@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Theme colors */
+  --color-blueGray-light: #adb2d4;
+  --color-blueGray-dark: #7a7f9e;
+  --color-skyBlue-light: #c7d9dd;
+  --color-skyBlue-dark: #8b9ba0;
+  --color-mintGreen-light: #d5e5d5;
+  --color-mintGreen-dark: #96a396;
+  --color-creamYellow-light: #eef1da;
+  --color-creamYellow-dark: #a6a998;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Base colors */
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Theme colors from Tailwind config */
+  --blueGray-light: theme('colors.blueGray.light');
+  --blueGray-dark: theme('colors.blueGray.dark');
+  --skyBlue-light: theme('colors.skyBlue.light');
+  --skyBlue-dark: theme('colors.skyBlue.dark');
+  --mintGreen-light: theme('colors.mintGreen.light');
+  --mintGreen-dark: theme('colors.mintGreen.dark');
+  --creamYellow-light: theme('colors.creamYellow.light');
+  --creamYellow-dark: theme('colors.creamYellow.dark');
+
+  /* Surface colors */
+  --surface-1: #ffffff;
+  --surface-2: #f3f4f6;
+  --surface-3: #e5e7eb;
+
+  /* Text colors */
+  --text-primary: #171717;
+  --text-secondary: #4b5563;
+  --text-tertiary: #6b7280;
+
+  /* Accent colors */
+  --accent-1: #adb2d4;
+  --accent-2: #c7d9dd;
+  --accent-3: #d5e5d5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Base colors */
+    --background: #0a0a0a;
+    --foreground: #ededed;
+
+    /* Surface colors */
+    --surface-1: #1a1a1a;
+    --surface-2: #262626;
+    --surface-3: #333333;
+
+    /* Text colors */
+    --text-primary: #ededed;
+    --text-secondary: #a3a3a3;
+    --text-tertiary: #737373;
+
+    /* Accent colors */
+    --accent-1: #866e84;
+    --accent-2: #d69b7c;
+    --accent-3: #766554;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Winky Sans', sans-serif;
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.border-surface {
+  border-color: var(--surface-3);
+}
+
+/* Typography styles for blog posts */
+.prose {
+  @apply text-gray-800 dark:text-gray-200;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  @apply text-gray-900 dark:text-white font-bold;
+}
+
+.prose p {
+  @apply text-gray-800 dark:text-gray-200;
+}
+
+.prose a {
+  color: var(--accent-1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+  color: var(--accent-2);
+}
+
+.prose strong {
+  @apply text-gray-900 dark:text-white;
+}
+
+.prose ul,
+.prose ol {
+  @apply text-gray-800 dark:text-gray-200;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-gray-200 dark:border-gray-700;
+}
+
+.prose blockquote p {
+  @apply text-gray-700 dark:text-gray-300 italic;
+}
+
+.prose code {
+  @apply bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-1 py-0.5 rounded;
+}
+
+.prose pre {
+  @apply bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 p-4 rounded-lg;
+}
+
+.prose img {
+  @apply rounded-lg;
+}
+
+.prose hr {
+  @apply border-gray-200 dark:border-gray-700;
+}

@@ -1,0 +1,81 @@
+{
+  "common": {
+    "app_name": "Journario",
+    "dark_mode": "Dark Mode",
+    "light_mode": "Light Mode",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "loading": "Loading...",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year"
+  },
+  "auth": {
+    "sign_in": "Sign In",
+    "sign_out": "Sign Out",
+    "sign_up": "Sign Up",
+    "forgot_password": "Forgot Password?",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "confirm_password": "Confirm Password"
+  },
+  "journal": {
+    "title": "Journal",
+    "new_entry": "New Entry",
+    "edit_entry": "Edit Entry",
+    "write_today": "Write about your day...",
+    "how_was_day": "How was your day?",
+    "add_tags": "Add tags",
+    "select_mood": "Select your mood",
+    "moods": {
+      "happy": "Happy",
+      "calm": "Calm",
+      "sad": "Sad",
+      "anxious": "Anxious",
+      "angry": "Angry",
+      "neutral": "Neutral"
+    }
+  },
+  "todo": {
+    "title": "Todo",
+    "new_task": "New Task",
+    "edit_task": "Edit Task",
+    "task_title": "Task Title",
+    "description": "Description",
+    "due_date": "Due Date",
+    "priority": "Priority",
+    "recurring": "Recurring",
+    "completed": "Completed",
+    "incomplete": "Incomplete",
+    "mark_complete": "Mark as complete",
+    "mark_incomplete": "Mark as incomplete",
+    "recurrence": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "biweekly": "Biweekly",
+      "monthly": "Monthly",
+      "custom": "Custom"
+    }
+  },
+  "tags": {
+    "title": "Tags",
+    "create_tag": "Create Tag",
+    "edit_tag": "Edit Tag",
+    "tag_name": "Tag Name",
+    "select_color": "Select Color",
+    "colors": {
+      "pine": "Pine",
+      "bronze": "Bronze",
+      "mauve": "Mauve",
+      "mustard": "Mustard",
+      "reddish": "Reddish"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+import Stripe from 'stripe';
+
+import { NextResponse } from 'next/server';
+
+import { auth } from '@/lib/firebase-admin';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+  apiVersion: '2025-02-24.acacia',
+});
+
+export async function POST(request: Request) {
+  try {
+    const { idToken } = await request.json();
+
+    // Verify Firebase token
+    const decodedToken = await auth.verifyIdToken(idToken);
+    const userId = decodedToken.uid;
+    const email = decodedToken.email;
+
+    if (!email) {
+      return NextResponse.json({ error: 'Email not found' }, { status: 400 });
+    }
+
+    // Create or get Stripe customer
+    const customers = await stripe.customers.list({ email });
+    let customer;
+
+    if (customers.data.length > 0) {
+      customer = customers.data[0];
+    } else {
+      customer = await stripe.customers.create({
+        email,
+        metadata: {
+          firebaseUID: userId,
+        },
+      });
+    }
+
+    // Create Checkout Session
+    const session = await stripe.checkout.sessions.create({
+      customer: customer.id,
+      line_items: [
+        {
+          price: process.env.STRIPE_PRICE_ID,
+          quantity: 1,
+        },
+      ],
+      mode: 'subscription',
+      success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/profile?success=true`,
+      cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/pricing?canceled=true`,
+      metadata: {
+        firebaseUID: userId,
+      },
+    });
+
+    return NextResponse.json({ url: session.url });
+  } catch (error) {
+    console.error('Error creating checkout session:', error);
+    if (error instanceof Error) {
+      console.error('Error details:', {
+        message: error.message,
+        stack: error.stack,
+        name: error.name,
+      });
+    }
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Error creating checkout session' },
+      { status: 500 }
+    );
+  }
+}
