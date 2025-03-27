@@ -33,7 +33,7 @@ export default function EditTaskPage() {
 
   useEffect(() => {
     const fetchTask = async () => {
-      if (!user || !params.id) return;
+      if (!user || !params?.id) return;
 
       try {
         setLoading(true);
@@ -63,12 +63,12 @@ export default function EditTaskPage() {
     };
 
     fetchTask();
-  }, [user, params.id]);
+  }, [user, params?.id]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (!user || !params.id) {
+    if (!user || !params?.id) {
       setError('You must be logged in to edit a task');
       return;
     }
