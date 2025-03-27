@@ -33,7 +33,7 @@ export default function TaskPage() {
 
   useEffect(() => {
     const fetchTask = async () => {
-      if (!user || !params.id) return;
+      if (!user || !params?.id) return;
 
       try {
         setLoading(true);
@@ -61,7 +61,7 @@ export default function TaskPage() {
     };
 
     fetchTask();
-  }, [user, params.id]);
+  }, [user, params?.id]);
 
   if (loading) {
     return (
