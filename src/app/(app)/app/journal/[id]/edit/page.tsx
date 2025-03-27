@@ -31,7 +31,7 @@ const moods = [
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
-  const params = useParams();
+  const params = useParams() as { id: string };
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -43,13 +43,13 @@ export default function EditJournalEntryPage() {
 
   useEffect(() => {
     const fetchEntry = async () => {
-      if (!user || !params.id) return;
+      if (!user || !params?.id) return;
 
       try {
         setLoading(true);
         setError('');
 
-        const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
+        const entryRef = doc(db, 'users', user.uid, 'journal', params.id);
         const entrySnap = await getDoc(entryRef);
 
         if (!entrySnap.exists()) {
@@ -91,7 +91,7 @@ export default function EditJournalEntryPage() {
       setSaving(true);
       setError('');
 
-      const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
+      const entryRef = doc(db, 'users', user.uid, 'journal', params.id);
       await updateDoc(entryRef, {
         title: title.trim(),
         content: content.trim(),
