@@ -44,6 +44,19 @@ interface TaskItem {
   [key: string]: string | Date | boolean | 'low' | 'medium' | 'high' | string[] | undefined;
 }
 
+// Define mood emojis mapping
+const moodEmojis: Record<string, string> = {
+  happy: '😊',
+  excited: '🤩',
+  grateful: '🙏',
+  calm: '😌',
+  neutral: '😐',
+  tired: '😴',
+  anxious: '😰',
+  sad: '😢',
+  angry: '😠',
+};
+
 export default function AnalyticsPage() {
   const [user] = useAuthState(auth);
   const [loading, setLoading] = useState(true);
@@ -428,9 +441,14 @@ export default function AnalyticsPage() {
               <div className="space-y-4">
                 {Object.entries(analytics.journalEntriesByMood).map(([mood, count]) => (
                   <div key={mood} className="flex items-center justify-between">
-                    <span className="text-teal-600/70 dark:text-teal-200/70 capitalize">
-                      {mood}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl" role="img" aria-label={mood}>
+                        {moodEmojis[mood.toLowerCase()] || '😐'}
+                      </span>
+                      <span className="text-teal-600/70 dark:text-teal-200/70 capitalize">
+                        {mood}
+                      </span>
+                    </div>
                     <span className="font-medium text-teal-700 dark:text-teal-200">{count}</span>
                   </div>
                 ))}
