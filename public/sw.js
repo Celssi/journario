@@ -5,7 +5,7 @@ const urlsToCache = [
   '/pricing',
   '/changelog',
   '/privacy-policy',
-  '/terms',
+  '/terms-of-service',
   '/cookie-policy',
   '/manifest.json',
   '/icons/icon-192x192.png',
