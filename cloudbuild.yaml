@@ -21,6 +21,7 @@ steps:
       - '--build-arg=STRIPE_WEBHOOK_SECRET=$_STRIPE_WEBHOOK_SECRET'
       - '--build-arg=STRIPE_PRICE_ID=$_STRIPE_PRICE_ID'
       - '--build-arg=NEXT_PUBLIC_BASE_URL=$_NEXT_PUBLIC_BASE_URL'
+      - .
       - '-f'
       - Dockerfile
     id: Build
