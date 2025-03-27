@@ -388,44 +388,24 @@ function LandingContent({ t }: { t: (key: string) => string }) {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  Basic mood tracking
-                </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
                   5 tags
                 </li>
               </ul>
-              <Link href="/register">
-                <Button variant="primary" className="w-full">
-                  Get Started
-                </Button>
-              </Link>
+              <div className="mt-8">
+                <Link href="/register">
+                  <Button className="w-full">
+                    {t('landing.pricing.free.cta.getStarted')}
+                  </Button>
+                </Link>
+              </div>
             </div>
 
             {/* Pro Plan */}
             <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border-2 border-pineGreen-dark relative">
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-pineGreen-dark text-white px-4 py-1 rounded-full text-sm font-medium">
-                  Popular
-                </span>
-              </div>
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Premium</h3>
               <div className="text-4xl font-bold text-gray-900 dark:text-white mb-1">
                 €1<span className="text-base font-normal text-gray-500">/month</span>
               </div>
-              <div className="text-gray-600 dark:text-gray-300 mb-4">Billed monthly</div>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 For daily journaling & task management
               </p>
@@ -480,73 +460,9 @@ function LandingContent({ t }: { t: (key: string) => string }) {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  Advanced mood analytics
-                </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
                   <span>
                     <strong>Unlimited</strong> tags
                   </span>
-                </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Advanced recurring tasks
-                </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Data export
-                </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  Priority support
                 </li>
               </ul>
               <Link href="/register">
@@ -556,10 +472,6 @@ function LandingContent({ t }: { t: (key: string) => string }) {
               </Link>
             </div>
           </div>
-
-          <p className="text-center text-gray-600 dark:text-gray-300 mt-8">
-            {t('landing.pricing.guarantee')}
-          </p>
 
           {/* FAQ */}
           <div className="mt-20">

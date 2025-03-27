@@ -100,13 +100,12 @@ export default function PricingPage() {
               </div>
 
               <ul className="space-y-3 mb-8">
-                <li className="flex items-start">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-500 mr-2"
                     fill="none"
-                    viewBox="0 0 24 24"
                     stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
@@ -115,15 +114,14 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>{t('pricing.free.features.journalEntries')}</span>
+                  5 Journal entries
                 </li>
-                <li className="flex items-start">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-500 mr-2"
                     fill="none"
-                    viewBox="0 0 24 24"
                     stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
@@ -132,15 +130,14 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>{t('pricing.free.features.taskItems')}</span>
+                  10 Task items
                 </li>
-                <li className="flex items-start">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-500 mr-2"
                     fill="none"
-                    viewBox="0 0 24 24"
                     stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
@@ -149,24 +146,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>{t('pricing.free.features.moodTracking')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.free.features.tags')}</span>
+                  5 tags
                 </li>
               </ul>
             </CardContent>
@@ -203,13 +183,12 @@ export default function PricingPage() {
               </div>
 
               <ul className="space-y-3 mb-8">
-                <li className="flex items-start">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-500 mr-2"
                     fill="none"
-                    viewBox="0 0 24 24"
                     stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
@@ -218,15 +197,16 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>{t('pricing.premium.features.journalEntries')}</span>
+                  <span>
+                    <strong>Unlimited</strong> Journal entries
+                  </span>
                 </li>
-                <li className="flex items-start">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-500 mr-2"
                     fill="none"
-                    viewBox="0 0 24 24"
                     stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
@@ -235,15 +215,16 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>{t('pricing.premium.features.taskItems')}</span>
+                  <span>
+                    <strong>Unlimited</strong> Todo items
+                  </span>
                 </li>
-                <li className="flex items-start">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-500 mr-2"
                     fill="none"
-                    viewBox="0 0 24 24"
                     stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
                       strokeLinecap="round"
@@ -252,75 +233,9 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>{t('pricing.premium.features.moodAnalytics')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.premium.features.tags')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.premium.features.recurringTasks')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.premium.features.dataExport')}</span>
-                </li>
-                <li className="flex items-start">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-green-500 mr-2"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.premium.features.support')}</span>
+                  <span>
+                    <strong>Unlimited</strong> tags
+                  </span>
                 </li>
               </ul>
             </CardContent>
