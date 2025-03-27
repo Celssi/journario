@@ -184,6 +184,7 @@
   "legal": {
     "cookiePolicy": {
       "title": "Cookie Policy",
+      "subtitle": "Learn about how we use cookies to improve your experience",
       "resetPreferences": "You can also reset your cookie preferences at any time:",
       "resetButton": "Reset Cookie Preferences",
       "sections": {
@@ -231,6 +232,7 @@
     },
     "privacyPolicy": {
       "title": "Privacy Policy",
+      "subtitle": "Understanding how we protect and handle your data",
       "sections": {
         "introduction": {
           "title": "1. Introduction",
@@ -261,6 +263,7 @@
     },
     "termsOfService": {
       "title": "Terms of Service",
+      "subtitle": "Our terms and conditions for using Journario",
       "sections": {
         "agreement": {
           "title": "1. Agreement to Terms",
@@ -291,6 +294,7 @@
     },
     "changelog": {
       "title": "Changelog",
+      "subtitle": "What changed and when?",
       "versions": {
         "v0_1_0": {
           "title": "Version 0.1.0",
@@ -367,7 +371,7 @@
       }
     },
     "profile": {
-      "title": "Profile Information",
+      "title": "Profile",
       "subtitle": "This is all about you",
       "displayName": "Display Name",
       "email": "Email",

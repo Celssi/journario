@@ -8,8 +8,8 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Heading } from '@/components/ui/Heading';
-import { auth } from '@/lib/firebase';
 import { useTranslation } from '@/hooks/useTranslation';
+import { auth } from '@/lib/firebase';
 
 export default function PricingPage() {
   const [user] = useAuthState(auth);
@@ -81,9 +81,7 @@ export default function PricingPage() {
               {t('pricing.title')}
             </h1>
           </div>
-          <p className="text-2xl text-gray-600 dark:text-gray-300">
-            {t('pricing.subtitle')}
-          </p>
+          <p className="text-2xl text-gray-600 dark:text-gray-300">{t('pricing.subtitle')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -178,7 +176,9 @@ export default function PricingPage() {
               <div className="mb-6">
                 <p className="text-4xl font-bold">
                   {t('pricing.premium.price')}
-                  <span className="text-base font-normal text-gray-500">/{t('pricing.premium.period')}</span>
+                  <span className="text-base font-normal text-gray-500">
+                    /{t('pricing.premium.period')}
+                  </span>
                 </p>
               </div>
 
@@ -295,9 +295,7 @@ export default function PricingPage() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">
-                    {t('pricing.faq.cancel.question')}
-                  </h3>
+                  <h3 className="text-lg font-semibold mb-2">{t('pricing.faq.cancel.question')}</h3>
                   <p className="text-gray-600 dark:text-gray-400">
                     {t('pricing.faq.cancel.answer')}
                   </p>

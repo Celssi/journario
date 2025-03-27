@@ -1,5 +1,6 @@
 'use client';
 
+import { FirebaseError } from 'firebase/app';
 import {
   EmailAuthProvider,
   User as FirebaseUser,
@@ -11,7 +12,6 @@ import {
 } from 'firebase/auth';
 import { deleteDoc, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { User } from 'lucide-react';
-import { FirebaseError } from 'firebase/app';
 
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -287,15 +287,15 @@ export default function ProfilePage() {
       </div>
 
       {/* Content */}
-      <div className="relative z-0 container mx-auto px-4 py-12 max-w-2xl">
-        <div className="flex flex-col items-center justify-center gap-4 mb-8">
+      <div className="flex flex-col gap-8 mt-8 sm:mt-12 mb-24">
+        <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
-            <User className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <User className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
               {t('auth.profile.title')}
             </h1>
           </div>
-          <h2 className="text-2xl text-gray-600 dark:text-gray-300">
+          <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
             {t('auth.profile.subtitle')}
           </h2>
         </div>

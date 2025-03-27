@@ -76,7 +76,7 @@ export default function DashboardPage() {
           limit(3)
         );
         const journalSnapshot = await getDocs(journalQuery);
-        const entries = journalSnapshot.docs.map((doc) => ({
+        const entries = journalSnapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data(),
           createdAt: doc.data().createdAt?.toDate(),
@@ -91,7 +91,7 @@ export default function DashboardPage() {
           limit(5)
         );
         const tasksSnapshot = await getDocs(tasksQuery);
-        const tasks = tasksSnapshot.docs.map((doc) => ({
+        const tasks = tasksSnapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data(),
           createdAt: doc.data().createdAt?.toDate(),
@@ -102,7 +102,7 @@ export default function DashboardPage() {
         // Fetch stats
         const statsQuery = query(collection(db, 'users', user.uid, 'journal'));
         const statsSnapshot = await getDocs(statsQuery);
-        const allEntries = statsSnapshot.docs.map((doc) => ({
+        const allEntries = statsSnapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data(),
           createdAt: doc.data().createdAt?.toDate(),
@@ -110,7 +110,7 @@ export default function DashboardPage() {
 
         const tasksStatsQuery = query(collection(db, 'users', user.uid, 'tasks'));
         const tasksStatsSnapshot = await getDocs(tasksStatsQuery);
-        const allTasks = tasksStatsSnapshot.docs.map((doc) => ({
+        const allTasks = tasksStatsSnapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data(),
           createdAt: doc.data().createdAt?.toDate(),
@@ -119,8 +119,8 @@ export default function DashboardPage() {
 
         setStats({
           totalJournalEntries: allEntries.length,
-          completedTasks: allTasks.filter((task) => task.completed).length,
-          pendingTasks: allTasks.filter((task) => !task.completed).length,
+          completedTasks: allTasks.filter(task => task.completed).length,
+          pendingTasks: allTasks.filter(task => !task.completed).length,
           streak: calculateStreak(allEntries),
         });
       } catch (error) {
@@ -139,7 +139,9 @@ export default function DashboardPage() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const sortedEntries = [...entries].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+    const sortedEntries = [...entries].sort(
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+    );
     let streak = 0;
     const currentDate = today;
 

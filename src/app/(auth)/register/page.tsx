@@ -1,13 +1,9 @@
 'use client';
 
-import {
-  GoogleAuthProvider,
-  createUserWithEmailAndPassword,
-  signInWithPopup,
-} from 'firebase/auth';
+import { FirebaseError } from 'firebase/app';
+import { GoogleAuthProvider, createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { UserPlus } from 'lucide-react';
-import { FirebaseError } from 'firebase/app';
 
 import { FormEvent, useState } from 'react';
 

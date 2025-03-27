@@ -288,7 +288,7 @@ export function TopNav() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     <div className="flex items-center gap-2">
-                      <User className="w-4 h-4" />
+                      <User className="hidden w-4 h-4" />
                       Profile
                     </div>
                   </Link>
@@ -297,10 +297,12 @@ export function TopNav() {
                       signOut(auth);
                       setIsMenuOpen(false);
                     }}
-                    className="flex items-center gap-2 w-full px-4 py-2 text-sm font-medium text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light transition-colors duration-200"
+                    className={`block w-full text-left ${isActive('/logout')}`}
                   >
-                    <LogOut className="w-4 h-4" />
-                    Logout
+                    <div className="flex items-center gap-2">
+                      <LogOut className="hidden w-4 h-4" />
+                      Logout
+                    </div>
                   </button>
                 </>
               ) : (
@@ -315,9 +317,6 @@ export function TopNav() {
             </nav>
 
             <div className="flex items-center justify-between pt-4 mt-4 border-t border-surface">
-              <span className="text-sm text-secondary">
-                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-              </span>
               <button
                 onClick={() => {
                   console.log('Mobile theme toggle clicked, current theme:', theme);

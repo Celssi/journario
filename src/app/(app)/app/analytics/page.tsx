@@ -3,7 +3,7 @@
 import { collection, getDocs } from 'firebase/firestore';
 import { BarChart3, Tags } from 'lucide-react';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -121,29 +121,29 @@ export default function AnalyticsPage() {
 
       const [journalSnapshot, taskSnapshot] = await Promise.all([
         getDocs(journalRef),
-        getDocs(taskRef)
+        getDocs(taskRef),
       ]);
 
       const journalEntries: JournalEntry[] = [];
       const tasks: TaskItem[] = [];
 
-      journalSnapshot.forEach((doc) => {
+      journalSnapshot.forEach(doc => {
         const data = doc.data();
         journalEntries.push({
           id: doc.id,
           ...data,
           createdAt: data.createdAt?.toDate() || new Date(),
-          tags: data.tags || []
+          tags: data.tags || [],
         } as JournalEntry);
       });
 
-      taskSnapshot.forEach((doc) => {
+      taskSnapshot.forEach(doc => {
         const data = doc.data();
         tasks.push({
           id: doc.id,
           ...data,
           createdAt: data.createdAt?.toDate() || new Date(),
-          tags: data.tags || []
+          tags: data.tags || [],
         } as TaskItem);
       });
 
@@ -152,17 +152,17 @@ export default function AnalyticsPage() {
 
       // Calculate entries by month
       const entriesByMonth: { [key: string]: number } = {};
-      journalEntries.forEach((entry) => {
+      journalEntries.forEach(entry => {
         const monthYear = entry.createdAt.toLocaleDateString('en-US', {
           month: 'long',
-          year: 'numeric'
+          year: 'numeric',
         });
         entriesByMonth[monthYear] = (entriesByMonth[monthYear] || 0) + 1;
       });
 
       // Calculate entries by mood
       const entriesByMood: { [key: string]: number } = {};
-      journalEntries.forEach((entry) => {
+      journalEntries.forEach(entry => {
         if (entry.mood) {
           entriesByMood[entry.mood] = (entriesByMood[entry.mood] || 0) + 1;
         }
@@ -170,7 +170,7 @@ export default function AnalyticsPage() {
 
       // Calculate tasks by priority
       const tasksByPriority: { [key: string]: number } = {};
-      tasks.forEach((task) => {
+      tasks.forEach(task => {
         if (task.priority) {
           tasksByPriority[task.priority] = (tasksByPriority[task.priority] || 0) + 1;
         }
@@ -180,19 +180,19 @@ export default function AnalyticsPage() {
       const tasksByTag: { [key: string]: number } = {};
       const journalsByTag: { [key: string]: number } = {};
 
-      tasks.forEach((task) => {
-        task.tags?.forEach((tag) => {
+      tasks.forEach(task => {
+        task.tags?.forEach(tag => {
           tasksByTag[tag] = (tasksByTag[tag] || 0) + 1;
         });
       });
 
-      journalEntries.forEach((entry) => {
-        entry.tags?.forEach((tag) => {
+      journalEntries.forEach(entry => {
+        entry.tags?.forEach(tag => {
           journalsByTag[tag] = (journalsByTag[tag] || 0) + 1;
         });
       });
 
-      const completedTasks = tasks.filter((task) => task.completed).length;
+      const completedTasks = tasks.filter(task => task.completed).length;
       const taskCompletionRate = tasks.length > 0 ? (completedTasks / tasks.length) * 100 : 0;
 
       const streak = calculateJournalStreak(journalEntries);
@@ -236,15 +236,15 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8 mt-12">
-      <div className="flex flex-col items-center justify-center gap-4 mb-4">
+    <div className="flex flex-col gap-8 mt-8 sm:mt-12">
+      <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
         <div className="flex items-center gap-3">
-          <BarChart3 className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
-          <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+          <BarChart3 className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
             Analytics
           </h1>
         </div>
-        <h2 className="text-2xl text-gray-600 dark:text-gray-300">
+        <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
           Track your progress and insights
         </h2>
       </div>

@@ -1,6 +1,8 @@
 import { ReactNode } from 'react';
+
 import Image from 'next/image';
 import Link from 'next/link';
+
 import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { initI18next } from '@/i18n/server';
@@ -21,14 +23,14 @@ function LandingContent({ t }: { t: (key: string) => string }) {
       <section className="relative py-20 md:py-32">
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
-            <div className="flex-1 text-center md:text-left">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <div className="flex-1 text-center">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6">
                 {t('landing.hero.title')}
               </h1>
-              <p className="text-xl text-gray-100 mb-8 max-w-xl mx-auto md:mx-0">
+              <p className="text-lg sm:text-xl text-gray-100 mb-6 sm:mb-8 max-w-xl mx-auto">
                 {t('landing.hero.subtitle')}
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/register">
                   <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
                     {t('landing.hero.cta.getStarted')}
@@ -73,8 +75,8 @@ function LandingContent({ t }: { t: (key: string) => string }) {
                     </div>
                   </div>
                 </div>
-                <div className="absolute -bottom-6 -right-6 w-64 h-40 bg-white/10 backdrop-blur-md rounded-xl shadow-xl transform rotate-6 -z-10 border border-white/20"></div>
-                <div className="absolute -bottom-3 -left-3 w-48 h-32 bg-white/5 backdrop-blur-md rounded-xl shadow-xl transform -rotate-3 -z-20 border border-white/20"></div>
+                <div className="absolute -bottom-6 right-0 sm:-right-6 w-64 h-40 bg-white/10 backdrop-blur-md rounded-xl shadow-xl transform rotate-6 -z-10 border border-white/20"></div>
+                <div className="absolute -bottom-3 left-0 sm:-left-3 w-48 h-32 bg-white/5 backdrop-blur-md rounded-xl shadow-xl transform -rotate-3 -z-20 border border-white/20"></div>
               </div>
             </div>
           </div>
@@ -223,9 +225,9 @@ function LandingContent({ t }: { t: (key: string) => string }) {
       <section className="py-20 bg-gradient-to-b from-gray-100 to-white dark:from-gray-900 dark:to-gray-950 relative overflow-hidden">
         {/* Decorative elements */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(114,116,89,0.08),transparent_50%)] dark:bg-[radial-gradient(circle_at_30%_50%,rgba(64,144,128,0.1),transparent_50%)]"></div>
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-reddishBrown-light/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 right-10 w-72 h-72 bg-gradient-to-br from-oceanBlue-light/20 to-transparent rounded-full blur-3xl"></div>
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 -left-20 w-72 h-72 bg-gradient-to-br from-reddishBrown-light/20 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 -right-20 w-72 h-72 bg-gradient-to-br from-oceanBlue-light/20 to-transparent rounded-full blur-3xl"></div>
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
@@ -393,9 +395,7 @@ function LandingContent({ t }: { t: (key: string) => string }) {
               </ul>
               <div className="mt-8">
                 <Link href="/register">
-                  <Button className="w-full">
-                    {t('landing.pricing.free.cta.getStarted')}
-                  </Button>
+                  <Button className="w-full">{t('landing.pricing.free.cta.getStarted')}</Button>
                 </Link>
               </div>
             </div>

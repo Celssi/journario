@@ -68,27 +68,27 @@ options:
   substitutionOption: ALLOW_LOOSE
   logging: CLOUD_LOGGING_ONLY
 substitutions:
-  _DEPLOY_REGION: "europe-north1"
-  _AR_HOSTNAME: "europe-north1-docker.pkg.dev"
-  _TRIGGER_ID: "2aef9581-f399-46b3-b590-c171159e54ac"
-  _AR_REPOSITORY: "cloud-run-source-deploy"
-  _AR_PROJECT_ID: "celssi"
-  _PLATFORM: "managed"
-  _SERVICE_NAME: "journario"
-  _FIREBASE_API_KEY: "AIzaSyCDVDNf1E9LnJb8W0dIW7D1ulK6Ma1xc0U"
-  _FIREBASE_AUTH_DOMAIN: "journario-61c28.firebaseapp.com"
-  _FIREBASE_PROJECT_ID: "journario-61c28"
-  _FIREBASE_STORAGE_BUCKET: "journario-61c28.firebasestorage.app"
-  _FIREBASE_MESSAGING_SENDER_ID: "755799955870"
-  _FIREBASE_APP_ID: "1:755799955870:web:c3375637ff07725d341e8f"
-  _FIREBASE_MEASUREMENT_ID: "G-VEZND7SKZT"
-  _FIREBASE_CLIENT_EMAIL: "firebase-adminsdk-fbsvc@journario-61c28.iam.gserviceaccount.com"
+  _DEPLOY_REGION: 'europe-north1'
+  _AR_HOSTNAME: 'europe-north1-docker.pkg.dev'
+  _TRIGGER_ID: '2aef9581-f399-46b3-b590-c171159e54ac'
+  _AR_REPOSITORY: 'cloud-run-source-deploy'
+  _AR_PROJECT_ID: 'celssi'
+  _PLATFORM: 'managed'
+  _SERVICE_NAME: 'journario'
+  _FIREBASE_API_KEY: 'AIzaSyCDVDNf1E9LnJb8W0dIW7D1ulK6Ma1xc0U'
+  _FIREBASE_AUTH_DOMAIN: 'journario-61c28.firebaseapp.com'
+  _FIREBASE_PROJECT_ID: 'journario-61c28'
+  _FIREBASE_STORAGE_BUCKET: 'journario-61c28.firebasestorage.app'
+  _FIREBASE_MESSAGING_SENDER_ID: '755799955870'
+  _FIREBASE_APP_ID: '1:755799955870:web:c3375637ff07725d341e8f'
+  _FIREBASE_MEASUREMENT_ID: 'G-VEZND7SKZT'
+  _FIREBASE_CLIENT_EMAIL: 'firebase-adminsdk-fbsvc@journario-61c28.iam.gserviceaccount.com'
   _FIREBASE_PRIVATE_KEY: "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCmznbpX+RxBOYM\nD/2yHVrGjl+Gmm5peIuPWDh0yqhYRLtijesT1Zlb6oqafhQBlkc4LlevEbh7ciHR\n3ik4mp8dQVi+DuNl5SD80sF9LPxIA3M8sJgSlak9YYAaoMXs/HuxW4+QP/5xcwzM\nE+4PXtx1KLLwmrbUGwbMqm28z0AX3q8yYN2TxVLnIjUF4F4t7ES5lNTh9WjD9+KM\ngSqCrnr/8s4YoYk0GmhRazBIeMVlf65VYWu8EZMKebx/mY9fecvvJYNg17e26NlR\nYORYDNaEjyvjiWBbh4M4iYG4BGQn8Bw7nKhc6VxPW72d3W0KZT/bGmG3QMFQv9Zz\n1KW1eJ+DAgMBAAECggEAUJrSgWGSLT8Vv1x21nwy4mHoLU4w7oyOu/0AgwdvJABK\noIw9vX7pNa53vcIQ/tdUoQRb4MBqalSznQuC1dR58RQjwuvE3PdE4ochctCrNE1e\ngURAqDJj7sJPug5YtnUnfIPnMuiJlt7mnzM+RXUsiPzaw0Ov93z74yi0EJoBucZb\nmG3vkmvSV7h94atNFs+d0vz8i36v5g78QjMjS3mDI60b4Np2+Xeb1wsC2f7a0CX9\ncmHOI9PWjUEWX1LW+8H3t+1jRv2tP7MSwjQ//qmCW12WioXuY815w0Wpn6TH9L/g\n0yPHUoydB4bop7fRraiQBFjHaqJTq3rhjU+BF8oXYQKBgQDp6d/wDqmtioxQ9S/3\nY3+1nSfkUJ+WQrWJI+6TgCTlUCa7g4A/YnmrcOPKYkMjr4j5gd4XI40XqkZ3C8iz\nxoczVZjbhzQuHb+u8yGy0P9g3aC5gyjDiio2hH3fJeTuotDwlZu0vlg3gDveCRbD\nTrgmglw769bjohi3jHCl1hIBMwKBgQC2jny9kKgDAYZhsw4ZxOWx5/bj7+2GOM6C\nLDNzJ3T1XOO8p222VXeIe10Y6z96pIVWQMTkdnxUoVlbMap5bNoXPyQ0o7Bru/+i\n4nApkvCDEmdOP/l1ULshMPVGz6sTDJitwx2zibY156BeeQFGK+QWHSsNUGYveUvn\nqr80I5GIcQKBgQCR030JcoqzpxFNE15A82XVulD5VI35JkN4aM8+Y4Ac+bf75MJa\nQbEqgWlxbYr/v1o8eosTj9VRMJVXeCA6e4UkKrPuAD82lNNAZVDX4tWi9OhTXwJV\nzVf9vuGd8UjkwNpTcmGs75GdoDMyfCYVwoipcVHBBYllRlP0cfh0Wp3E4wKBgAJk\njbgCXGFltLg1G5s03Hnfe3nzXB6lQfes0qPQwZSxuf5wB10bc6yjSU4ZT0SxQVon\nES2Za/nD/6LVXNGonpctabES8C4JUcl1xFiXJ3XgWOBKsF9cRoeh16Us9aYTRTEJ\n3KrMxEmilpSGa4Da9GthyH2tLxmyMk+ACm+Jg8/RAoGBANkhe1dxNFi+TsGbucQW\nCXbLDSP7saTSvQItGAAFLHvMl7Zs0HXs7raZkTcxgMeRYia5+WavX4qVtGmEwQGZ\nMFg4O+odDHuKk+oO0r/3uYTO/bSDiGvJjZJ+GG5m67AQoj/VbxqkdcrCafWH7YeS\nly/X3H1QZcjgFfoieLl2JtLt\n-----END PRIVATE KEY-----\n"
-  _STRIPE_PUBLISHABLE_KEY: "pk_live_51PCzFNIry76jX5qgTxaDQY7gYo7fvvVUyr0DSt5fFbpB38ElqLivtqpf75FtOCwE1Myplmv5fAMuqgDte3f5qg2v00H8XLnstB"
-  _STRIPE_SECRET_KEY: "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"
-  _STRIPE_WEBHOOK_SECRET: "whsec_cEw60nu2Bf5NksWMDOnCVd52dqJDIRSS"
-  _STRIPE_PRICE_ID: "price_1R6bS8Iry76jX5qgXjPG9FBt"
-  _NEXT_PUBLIC_BASE_URL: "https://journario.com"
+  _STRIPE_PUBLISHABLE_KEY: 'pk_live_51PCzFNIry76jX5qgTxaDQY7gYo7fvvVUyr0DSt5fFbpB38ElqLivtqpf75FtOCwE1Myplmv5fAMuqgDte3f5qg2v00H8XLnstB'
+  _STRIPE_SECRET_KEY: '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'
+  _STRIPE_WEBHOOK_SECRET: 'whsec_cEw60nu2Bf5NksWMDOnCVd52dqJDIRSS'
+  _STRIPE_PRICE_ID: 'price_1R6bS8Iry76jX5qgXjPG9FBt'
+  _NEXT_PUBLIC_BASE_URL: 'https://journario.com'
 tags:
   - gcp-cloud-build-deploy-cloud-run
   - gcp-cloud-build-deploy-cloud-run-managed

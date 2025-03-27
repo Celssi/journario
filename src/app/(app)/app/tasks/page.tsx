@@ -11,7 +11,7 @@ import {
 } from 'firebase/firestore';
 import { CheckSquare } from 'lucide-react';
 
-import { FormEvent, useEffect, useState, useCallback } from 'react';
+import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';

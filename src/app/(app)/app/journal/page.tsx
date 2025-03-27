@@ -2,7 +2,7 @@
 
 import { collection, deleteDoc, doc, getDocs, orderBy, query } from 'firebase/firestore';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';

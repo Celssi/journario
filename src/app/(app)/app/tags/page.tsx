@@ -3,7 +3,7 @@
 import { collection, getDocs, query, updateDoc } from 'firebase/firestore';
 import { Pencil, Trash2 } from 'lucide-react';
 
-import { useEffect, useState, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Button } from '@/components/ui/Button';
