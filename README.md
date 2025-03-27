@@ -1,12 +1,12 @@
-# Journario - A Cozy Journal & Todo App
+# Journario - A Cozy Journal & Task App
 
-Journario is a personal journal and todo application with a warm, cozy feel. It helps you keep track of your thoughts, moods, and tasks in one beautiful interface.
+Journario is a personal journal and task application with a warm, cozy feel. It helps you keep track of your thoughts, moods, and tasks in one beautiful interface.
 
 ## Features
 
 - Write daily journal entries
-- Manage todo items (one-time and recurring)
-- Tag journal and todo items for easy organization
+- Manage task items (one-time and recurring)
+- Tag journal and task items for easy organization
 - Track your mood with journal entries
 - Dark and light theme
 - Multiple language support

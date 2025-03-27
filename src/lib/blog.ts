@@ -2,58 +2,49 @@ import fs from 'fs';
 import matter from 'gray-matter';
 import path from 'path';
 
-const postsDirectory = path.join(process.cwd(), 'src/content/blog');
-
 export interface BlogPost {
   slug: string;
   title: string;
-  description: string;
+  excerpt: string;
   date: string;
   author: string;
-  image: string;
-  tags: string[];
   content: string;
+  imageUrl: string;
+  tags: string[];
 }
 
 export async function getAllPosts(): Promise<BlogPost[]> {
-  const fileNames = fs.readdirSync(postsDirectory);
+  const postsDirectory = path.join(process.cwd(), 'src/content/blog');
+  const filenames = fs.readdirSync(postsDirectory);
 
-  const allPostsData = await Promise.all(
-    fileNames.map(async fileName => {
-      const slug = fileName.replace(/\.md$/, '');
-      const fullPath = path.join(postsDirectory, fileName);
-      const fileContents = fs.readFileSync(fullPath, 'utf8');
+  return filenames
+    .filter(filename => filename.endsWith('.md'))
+    .map(filename => {
+      const filePath = path.join(postsDirectory, filename);
+      const fileContents = fs.readFileSync(filePath, 'utf8');
       const { data, content } = matter(fileContents);
 
       return {
-        slug,
+        slug: filename.replace(/\.md$/, ''),
         title: data.title,
-        description: data.description,
+        excerpt: data.description,
         date: data.date,
         author: data.author,
-        image: data.image,
-        tags: data.tags,
-        content,
+        content: content,
+        imageUrl: data.image,
+        tags: data.tags || [],
       };
     })
-  );
-
-  return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost> {
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
-  const { data, content } = matter(fileContents);
+  const posts = await getAllPosts();
+  const post = posts.find(post => post.slug === slug);
 
-  return {
-    slug,
-    title: data.title,
-    description: data.description,
-    date: data.date,
-    author: data.author,
-    image: data.image,
-    tags: data.tags,
-    content,
-  };
+  if (!post) {
+    throw new Error('Post not found');
+  }
+
+  return post;
 }

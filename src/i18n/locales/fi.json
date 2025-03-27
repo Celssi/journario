@@ -1,0 +1,44 @@
+{
+  "app": {
+    "analytics": {
+      "title": "Analytiikka",
+      "overview": {
+        "title": "Yleiskatsaus",
+        "totalEntries": "Yhteensä päiväkirjamerkintöjä",
+        "totalTasks": "Yhteensä tehtäviä",
+        "completionRate": "Tehtävien suoritusaste",
+        "averageMood": "Keskimääräinen mieliala"
+      },
+      "mood": {
+        "title": "Mielialan seuranta",
+        "happy": "Iloinen",
+        "excited": "Innostunut",
+        "grateful": "Kiitollinen",
+        "calm": "Rauhallinen",
+        "neutral": "Neutraali",
+        "tired": "Väsynyt",
+        "anxious": "Ahdistunut",
+        "sad": "Surullinen",
+        "angry": "Vihainen"
+      },
+      "productivity": {
+        "title": "Tuottavuus",
+        "tasksCompleted": "Suoritetut tehtävät",
+        "tasksCreated": "Luodut tehtävät",
+        "completionRate": "Suoritusaste"
+      },
+      "time": {
+        "title": "Aika-analyysi",
+        "mostActive": "Aktiivisimmat ajat",
+        "weekday": "Arkipäivä",
+        "weekend": "Viikonloppu"
+      },
+      "tags": {
+        "title": "Käytetyimmät tunnisteet",
+        "journal": "Päiväkirjan tunnisteet",
+        "tasks": "Tehtävien tunnisteet"
+      },
+      "noData": "Valitulle ajanjaksolle ei ole tietoja"
+    }
+  }
+}

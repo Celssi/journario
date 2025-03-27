@@ -3,7 +3,7 @@ title: 'How Journaling Can Improve Your Mental Health: A Personal Journey'
 date: '2025-03-24'
 description: "Discover how the simple act of putting pen to paper can transform your mental well-being, with practical tips and personal insights from someone who's been there."
 author: 'Journario Team'
-image: '/images/blog/writing.jpg'
+image: '/blog/writing.jpg'
 tags: ['journaling', 'self-care']
 ---
 

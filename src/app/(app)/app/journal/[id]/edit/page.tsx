@@ -15,16 +15,17 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { auth, db } from '@/lib/firebase';
 
-const MOODS = [
-  'Happy',
-  'Excited',
-  'Grateful',
-  'Relaxed',
-  'Neutral',
-  'Anxious',
-  'Sad',
-  'Frustrated',
-  'Angry',
+// Define mood options with emojis
+const moods = [
+  { value: 'happy', label: 'Happy', emoji: '😊' },
+  { value: 'excited', label: 'Excited', emoji: '🤩' },
+  { value: 'grateful', label: 'Grateful', emoji: '🙏' },
+  { value: 'calm', label: 'Calm', emoji: '😌' },
+  { value: 'neutral', label: 'Neutral', emoji: '😐' },
+  { value: 'tired', label: 'Tired', emoji: '😴' },
+  { value: 'anxious', label: 'Anxious', emoji: '😰' },
+  { value: 'sad', label: 'Sad', emoji: '😢' },
+  { value: 'angry', label: 'Angry', emoji: '😠' },
 ];
 
 export default function EditJournalEntryPage() {
@@ -212,22 +213,23 @@ export default function EditJournalEntryPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1">
+              <label className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-2">
                 Mood
               </label>
-              <div className="flex flex-wrap gap-2">
-                {MOODS.map(m => (
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
+                {moods.map(moodOption => (
                   <button
-                    key={m}
+                    key={moodOption.value}
                     type="button"
-                    onClick={() => setMood(m)}
-                    className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                      mood === m
-                        ? 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-300/20'
-                        : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/10'
+                    onClick={() => setMood(moodOption.value)}
+                    className={`py-2 px-3 rounded-md text-sm flex flex-col items-center ${
+                      mood === moodOption.value
+                        ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-300/20'
+                        : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
                     }`}
                   >
-                    {m}
+                    <span className="text-2xl mb-1">{moodOption.emoji}</span>
+                    <span>{moodOption.label}</span>
                   </button>
                 ))}
               </div>

@@ -1,8 +1,9 @@
 import { ReactNode } from 'react';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
+import { I18nProvider } from '@/components/I18nProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
 import { TopNav } from '@/components/layout/TopNav';
@@ -21,19 +22,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Journario - Journal and Todo App',
-  description: 'A cozy journal and todo app to help you organize your thoughts and tasks',
+  title: 'Journario - Journal and Task App',
+  description: 'A cozy journal and task app to help you organize your thoughts and tasks',
   manifest: '/manifest.json',
-  themeColor: '#4f46e5',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
     title: 'Journario',
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
   },
   icons: {
     icon: [
@@ -49,6 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  colorScheme: 'light dark',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,29 +59,25 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Winky+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <meta name="theme-color" content="#4f46e5" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Journario" />
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-TileColor" content="#4f46e5" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
         <link rel="shortcut icon" href="/favicon.ico" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col`}
       >
-        <ThemeProvider>
-          <TopNav />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-          <CookieConsent />
-        </ThemeProvider>
+        <I18nProvider>
+          <ThemeProvider>
+            <TopNav />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            <CookieConsent />
+          </ThemeProvider>
+        </I18nProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `

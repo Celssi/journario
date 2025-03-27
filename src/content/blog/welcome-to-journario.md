@@ -3,7 +3,7 @@ title: 'Welcome to Journario'
 description: 'An introduction to Journario and its features'
 date: '2025-03-23'
 author: 'Journario Team'
-image: '/images/blog/welcome.jpg'
+image: '/blog/welcome.jpg'
 tags: ['introduction', 'features']
 ---
 

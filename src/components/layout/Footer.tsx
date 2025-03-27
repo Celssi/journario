@@ -29,10 +29,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/app/todos"
+                  href="/app/tasks"
                   className="text-gray-600 hover:text-blueGray-dark dark:text-gray-400 dark:hover:text-blueGray-light inline-block"
                 >
-                  Todos
+                  Tasks
                 </Link>
               </li>
               <li>

@@ -2,14 +2,16 @@
 
 import { collection, deleteDoc, doc, getDocs, orderBy, query } from 'firebase/firestore';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 
 type JournalEntry = {
@@ -44,12 +46,10 @@ export default function JournalPage() {
   const [uniqueTags, setUniqueTags] = useState<string[]>([]);
   const [uniqueMoods, setUniqueMoods] = useState<string[]>([]);
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const { t } = useTranslation();
 
-  useEffect(() => {
-    fetchEntries();
-  }, [user, sortOrder]);
-
-  const fetchEntries = async () => {
+  const fetchEntries = useCallback(async () => {
     if (!user) return;
 
     try {
@@ -84,19 +84,19 @@ export default function JournalPage() {
       console.error('Error fetching journal entries:', error);
       setLoading(false);
     }
-  };
+  }, [user, sortOrder]);
+
+  useEffect(() => {
+    fetchEntries();
+  }, [fetchEntries]);
 
   const deleteEntry = async (entryId: string) => {
-    if (
-      !user ||
-      !window.confirm(
-        'Are you sure you want to delete this journal entry? This action cannot be undone.'
-      )
-    ) {
+    if (!user || !window.confirm(t('app.journal.entry.deleteConfirm'))) {
       return;
     }
 
     try {
+      setIsDeleting(true);
       const entryRef = doc(db, 'users', user.uid, 'journal', entryId);
       await deleteDoc(entryRef);
 
@@ -104,7 +104,9 @@ export default function JournalPage() {
       setEntries(entries.filter(entry => entry.id !== entryId));
     } catch (error) {
       console.error('Error deleting journal entry:', error);
-      alert('Failed to delete journal entry. Please try again.');
+      alert(t('app.journal.entry.deleteError'));
+    } finally {
+      setIsDeleting(false);
     }
   };
 
@@ -148,9 +150,9 @@ export default function JournalPage() {
     yesterday.setDate(yesterday.getDate() - 1);
 
     if (date.toDateString() === today.toDateString()) {
-      return 'Today';
+      return t('app.journal.date.today');
     } else if (date.toDateString() === yesterday.toDateString()) {
-      return 'Yesterday';
+      return t('app.journal.date.yesterday');
     } else {
       return new Date(dateString).toLocaleDateString(undefined, {
         weekday: 'long',
@@ -166,17 +168,17 @@ export default function JournalPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-rose-400 dark:border-rose-300 mx-auto"></div>
-          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">Loading journal entries...</p>
+          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">{t('common.loading')}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold bg-gradient-to-r from-rose-200 to-teal-200 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
-          Journal
+          {t('app.journal.title')}
         </h1>
         <Link href="/app/journal/new">
           <Button
@@ -197,171 +199,142 @@ export default function JournalPage() {
                 d="M12 4v16m8-8H4"
               />
             </svg>
-            New Entry
+            {t('app.journal.newEntry')}
           </Button>
         </Link>
       </div>
 
       <div className="space-y-4">
-        <div className="flex flex-col md:flex-row gap-4">
-          <Input
-            type="text"
-            placeholder="Search entries..."
-            value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            className="flex-1 max-w-md bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
+        <Input
+          type="text"
+          placeholder={t('app.journal.search.placeholder')}
+          value={searchQuery}
+          onChange={e => setSearchQuery(e.target.value)}
+          className="max-w-md"
+        />
+
+        <div className="flex flex-wrap gap-4">
+          <Select
+            value={selectedTag || ''}
+            onChange={e => setSelectedTag(e.target.value || null)}
+            options={[
+              { value: '', label: t('app.journal.filters.allTags') },
+              ...uniqueTags.map(tag => ({
+                value: tag,
+                label: tag,
+              })),
+            ]}
           />
 
-          <Button
-            variant="outline"
-            onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')}
-            className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
-          >
-            Sort by date {sortOrder === 'desc' ? '(Newest first)' : '(Oldest first)'}
-          </Button>
-        </div>
+          <Select
+            value={selectedMood || ''}
+            onChange={e => setSelectedMood(e.target.value || null)}
+            options={[
+              { value: '', label: t('app.journal.filters.allMoods') },
+              ...uniqueMoods.map(mood => ({
+                value: mood,
+                label: `${moodEmojis[mood.toLowerCase()]} ${t(`app.journal.moods.${mood.toLowerCase()}`)}`,
+              })),
+            ]}
+          />
 
-        <div>
-          <label className="text-sm font-medium text-rose-600/70 dark:text-rose-200/70 mb-2 block">
-            Filter by tag:
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setSelectedTag(null)}
-              className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                !selectedTag
-                  ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200'
-                  : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
-              }`}
-            >
-              All
-            </button>
-
-            {uniqueTags.map(tag => (
-              <button
-                key={tag}
-                onClick={() => setSelectedTag(tag)}
-                className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                  selectedTag === tag
-                    ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200'
-                    : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
-                }`}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <label className="text-sm font-medium text-rose-600/70 dark:text-rose-200/70 mb-2 block">
-            Filter by mood:
-          </label>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setSelectedMood(null)}
-              className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                !selectedMood
-                  ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200'
-                  : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
-              }`}
-            >
-              All
-            </button>
-
-            {uniqueMoods.map(mood => (
-              <button
-                key={mood}
-                onClick={() => setSelectedMood(mood)}
-                className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
-                  selectedMood === mood
-                    ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200'
-                    : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
-                }`}
-              >
-                {moodEmojis[mood]} {mood}
-              </button>
-            ))}
-          </div>
+          <Select
+            value={sortOrder}
+            onChange={e => setSortOrder(e.target.value as 'desc' | 'asc')}
+            options={[
+              { value: 'desc', label: t('app.journal.filters.sortNewest') },
+              { value: 'asc', label: t('app.journal.filters.sortOldest') },
+            ]}
+          />
         </div>
       </div>
 
       <div className="space-y-8">
-        {Object.entries(groupedEntries).map(([date, entries]) => (
-          <div key={date} className="space-y-4">
-            <h2 className="text-lg font-semibold text-rose-600/70 dark:text-rose-200/70">
-              {formatDate(date)}
-            </h2>
-            <div className="grid gap-4">
-              {entries.map(entry => (
-                <Card
-                  key={entry.id}
-                  className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none"
-                >
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="space-y-2">
-                        <h3 className="text-lg font-medium text-rose-700 dark:text-rose-200">
-                          {entry.title || 'Untitled Entry'}
-                        </h3>
-                        <p className="text-rose-600/70 dark:text-rose-200/70 line-clamp-2">
-                          {entry.content}
-                        </p>
-                        <div className="flex flex-wrap gap-2">
+        {filteredEntries.length === 0 ? (
+          <div className="text-center py-8">
+            <p className="text-gray-500 dark:text-gray-400">{t('app.journal.search.noResults')}</p>
+          </div>
+        ) : (
+          Object.entries(groupedEntries).map(([date, dateEntries]) => (
+            <div key={date}>
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-200 mb-4">
+                {formatDate(date)}
+              </h2>
+              <div className="space-y-4">
+                {dateEntries.map(entry => (
+                  <Card key={entry.id} className="mb-4">
+                    <CardHeader>
+                      <CardTitle className="flex items-center justify-between">
+                        <span>{entry.title}</span>
+                        <div className="flex items-center gap-2">
                           {entry.mood && (
-                            <span className="text-sm bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200 px-2 py-1 rounded-lg">
-                              {moodEmojis[entry.mood]} {entry.mood}
+                            <span className="text-2xl" title={entry.mood}>
+                              {moodEmojis[entry.mood.toLowerCase()] || '😐'}
                             </span>
                           )}
-                          {entry.tags?.map(tag => (
-                            <span
-                              key={tag}
-                              className="text-sm bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 px-2 py-1 rounded-lg"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <Link href={`/app/journal/${entry.id}`}>
                           <Button
-                            variant="outline"
+                            variant="text"
                             size="sm"
-                            className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
+                            onClick={() => deleteEntry(entry.id)}
+                            className="text-gray-500 hover:text-red-500"
                           >
-                            View
+                            {isDeleting ? (
+                              <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
+                            ) : (
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-4 w-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                />
+                              </svg>
+                            )}
                           </Button>
-                        </Link>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => deleteEntry(entry.id)}
-                          className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        ))}
+                        </div>
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-gray-600 dark:text-gray-300 whitespace-pre-wrap">
+                        {entry.content}
+                      </p>
+                      {entry.tags && entry.tags.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {entry.tags.map((tag, index) => {
+                            const colorClasses = [
+                              'bg-blueGray-light dark:bg-blueGray-dark text-gray-700 dark:text-gray-200',
+                              'bg-skyBlue-light dark:bg-skyBlue-dark text-gray-700 dark:text-gray-200',
+                              'bg-mintGreen-light dark:bg-mintGreen-dark text-gray-700 dark:text-gray-200',
+                              'bg-creamYellow-light dark:bg-creamYellow-dark text-gray-700 dark:text-gray-200',
+                            ];
+                            const colorClass = colorClasses[index % colorClasses.length];
 
-        {filteredEntries.length === 0 && (
-          <div className="text-center py-8">
-            <p className="text-rose-600/70 dark:text-rose-200/70">No journal entries found</p>
-            <Link href="/app/journal/new">
-              <Button
-                variant="text"
-                className="mt-2 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
-              >
-                Create your first entry
-              </Button>
-            </Link>
-          </div>
+                            return (
+                              <span
+                                key={tag}
+                                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${colorClass}`}
+                              >
+                                {tag}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+                      <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+                        {formatDate(entry.createdAt.toISOString())}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          ))
         )}
       </div>
     </div>

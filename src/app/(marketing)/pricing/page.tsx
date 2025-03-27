@@ -9,10 +9,12 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Heading } from '@/components/ui/Heading';
 import { auth } from '@/lib/firebase';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function PricingPage() {
   const [user] = useAuthState(auth);
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const handleUpgrade = async () => {
     if (!user) return;
@@ -76,11 +78,11 @@ export default function PricingPage() {
               />
             </svg>
             <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              Simple, Transparent Pricing
+              {t('pricing.title')}
             </h1>
           </div>
           <p className="text-2xl text-gray-600 dark:text-gray-300">
-            Choose the plan that's right for you
+            {t('pricing.subtitle')}
           </p>
         </div>
 
@@ -88,13 +90,13 @@ export default function PricingPage() {
           {/* Free Plan */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800 flex flex-col">
             <CardHeader className="pb-0">
-              <CardTitle className="text-2xl">Free</CardTitle>
-              <p className="text-gray-500 mt-2">For casual journaling</p>
+              <CardTitle className="text-2xl">{t('pricing.free.title')}</CardTitle>
+              <p className="text-gray-500 mt-2">{t('pricing.free.subtitle')}</p>
             </CardHeader>
             <CardContent className="pt-6 flex-grow">
               <div className="mb-6">
-                <p className="text-4xl font-bold">€0</p>
-                <p className="text-gray-500 text-sm">Forever free</p>
+                <p className="text-4xl font-bold">{t('pricing.free.price')}</p>
+                <p className="text-gray-500 text-sm">{t('pricing.free.period')}</p>
               </div>
 
               <ul className="space-y-3 mb-8">
@@ -113,7 +115,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>5 Journal entries</span>
+                  <span>{t('pricing.free.features.journalEntries')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -130,7 +132,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>10 Todo items</span>
+                  <span>{t('pricing.free.features.taskItems')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -147,7 +149,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>Basic mood tracking</span>
+                  <span>{t('pricing.free.features.moodTracking')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -164,19 +166,19 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>5 tags</span>
+                  <span>{t('pricing.free.features.tags')}</span>
                 </li>
               </ul>
             </CardContent>
             <CardFooter className="mt-auto">
               {user ? (
                 <Button className="w-full" variant="outline">
-                  Current Plan
+                  {t('pricing.free.cta.currentPlan')}
                 </Button>
               ) : (
                 <Link href="/register" className="w-full">
                   <Button className="w-full" variant="outline">
-                    Get Started
+                    {t('pricing.free.cta.getStarted')}
                   </Button>
                 </Link>
               )}
@@ -186,18 +188,18 @@ export default function PricingPage() {
           {/* Premium Plan */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-pineGreen-dark relative overflow-hidden flex flex-col">
             <div className="absolute top-0 right-0 bg-pineGreen-dark text-white px-3 py-1 text-sm font-medium">
-              Popular
+              {t('pricing.premium.badge')}
             </div>
             <CardHeader className="pb-0">
-              <CardTitle className="text-2xl">Premium</CardTitle>
-              <p className="text-gray-500 mt-2">For daily journaling & task management</p>
+              <CardTitle className="text-2xl">{t('pricing.premium.title')}</CardTitle>
+              <p className="text-gray-500 mt-2">{t('pricing.premium.subtitle')}</p>
             </CardHeader>
             <CardContent className="pt-6 flex-grow">
               <div className="mb-6">
                 <p className="text-4xl font-bold">
-                  €1<span className="text-base font-normal text-gray-500">/month</span>
+                  {t('pricing.premium.price')}
+                  <span className="text-base font-normal text-gray-500">/{t('pricing.premium.period')}</span>
                 </p>
-                <p className="text-gray-500 text-sm">Billed monthly</p>
               </div>
 
               <ul className="space-y-3 mb-8">
@@ -216,9 +218,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>
-                    <strong>Unlimited</strong> Journal entries
-                  </span>
+                  <span>{t('pricing.premium.features.journalEntries')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -235,9 +235,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>
-                    <strong>Unlimited</strong> Todo items
-                  </span>
+                  <span>{t('pricing.premium.features.taskItems')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -254,7 +252,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>Advanced mood analytics</span>
+                  <span>{t('pricing.premium.features.moodAnalytics')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -271,9 +269,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>
-                    <strong>Unlimited</strong> tags
-                  </span>
+                  <span>{t('pricing.premium.features.tags')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -290,7 +286,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>Advanced recurring tasks</span>
+                  <span>{t('pricing.premium.features.recurringTasks')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -307,7 +303,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>Data export</span>
+                  <span>{t('pricing.premium.features.dataExport')}</span>
                 </li>
                 <li className="flex items-start">
                   <svg
@@ -324,7 +320,7 @@ export default function PricingPage() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>Priority support</span>
+                  <span>{t('pricing.premium.features.support')}</span>
                 </li>
               </ul>
             </CardContent>
@@ -336,12 +332,12 @@ export default function PricingPage() {
                   onClick={handleUpgrade}
                   disabled={loading}
                 >
-                  {loading ? 'Loading...' : 'Upgrade Now'}
+                  {loading ? t('pricing.premium.cta.loading') : t('pricing.premium.cta.upgrade')}
                 </Button>
               ) : (
                 <Link href="/register" className="w-full">
                   <Button className="w-full" variant="primary">
-                    Get Started
+                    {t('pricing.premium.cta.getStarted')}
                   </Button>
                 </Link>
               )}
@@ -368,7 +364,7 @@ export default function PricingPage() {
                   />
                 </svg>
                 <Heading as="h2" size="xl">
-                  Frequently Asked Questions
+                  {t('pricing.faq.title')}
                 </Heading>
               </div>
             </CardHeader>
@@ -376,30 +372,28 @@ export default function PricingPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
                 <div>
                   <h3 className="text-lg font-semibold mb-2">
-                    Can I upgrade or downgrade anytime?
+                    {t('pricing.faq.upgrade.question')}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    Yes, you can upgrade to Premium at any time. If you downgrade to the Free plan,
-                    you'll maintain access to Premium until the end of your billing period.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-semibold mb-2">How do I cancel my subscription?</h3>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    You can cancel your subscription at any time from your account settings. Your
-                    subscription will remain active until the end of your current billing period.
+                    {t('pricing.faq.upgrade.answer')}
                   </p>
                 </div>
 
                 <div>
                   <h3 className="text-lg font-semibold mb-2">
-                    What happens to my data if I downgrade?
+                    {t('pricing.faq.cancel.question')}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    When downgrading to Free, all your existing data remains accessible. You'll only
-                    be limited in creating new entries once you reach the Free plan limits (5
-                    journal entries and 10 todo items).
+                    {t('pricing.faq.cancel.answer')}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold mb-2">
+                    {t('pricing.faq.downgrade.question')}
+                  </h3>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    {t('pricing.faq.downgrade.answer')}
                   </p>
                 </div>
               </div>

@@ -49,7 +49,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       </div>
 
       {/* Main Content */}
-      <main className="relative z-0 container mx-auto px-4 py-12">{children}</main>
+      <main className="relative z-0 container mx-auto px-2">{children}</main>
     </div>
   );
 }

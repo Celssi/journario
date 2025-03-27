@@ -4,7 +4,19 @@ import { BookOpen } from 'lucide-react';
 
 import React from 'react';
 
+import { useTranslation } from '@/hooks/useTranslation';
+
 export default function Changelog() {
+  const { t } = useTranslation();
+
+  const features = [
+    t('legal.changelog.versions.v0_1_0.features.basicJournal'),
+    t('legal.changelog.versions.v0_1_0.features.authentication'),
+    t('legal.changelog.versions.v0_1_0.features.darkMode'),
+    t('legal.changelog.versions.v0_1_0.features.responsive'),
+    t('legal.changelog.versions.v0_1_0.features.search'),
+  ];
+
   return (
     <div className="relative min-h-screen">
       {/* Background Image with Overlay */}
@@ -29,7 +41,9 @@ export default function Changelog() {
               Journario
             </h1>
           </div>
-          <h2 className="text-2xl text-gray-600 dark:text-gray-300">Changelog</h2>
+          <h2 className="text-2xl text-gray-600 dark:text-gray-300">
+            {t('legal.changelog.title')}
+          </h2>
         </div>
 
         <div className="space-y-8 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-xl p-8 shadow-lg">
@@ -37,20 +51,20 @@ export default function Changelog() {
           <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <div className="flex items-center gap-4 mb-4">
               <h2 className="text-2xl font-semibold text-gray-800 dark:text-white">
-                Version 0.1.0
+                {t('legal.changelog.versions.v0_1_0.title')}
               </h2>
-              <span className="text-sm text-gray-500 dark:text-gray-400">March 2024</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">
+                {t('legal.changelog.versions.v0_1_0.date')}
+              </span>
             </div>
             <div className="space-y-4">
               <p className="text-gray-700 dark:text-gray-300">
-                First version of Journario released! This initial release includes:
+                {t('legal.changelog.versions.v0_1_0.intro')}
               </p>
-              <ul className="space-y-2 text-gray-700 dark:text-gray-300">
-                <li className="pl-4">• Basic journal entry creation and management</li>
-                <li className="pl-4">• User authentication and account management</li>
-                <li className="pl-4">• Dark mode support</li>
-                <li className="pl-4">• Responsive design for all devices</li>
-                <li className="pl-4">• Basic search functionality</li>
+              <ul className="space-y-2 text-gray-700 dark:text-gray-300 list-disc pl-6">
+                {features.map((feature, index) => (
+                  <li key={index}>{t(feature)}</li>
+                ))}
               </ul>
             </div>
           </section>
@@ -60,11 +74,10 @@ export default function Changelog() {
 
           <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
-              Future Updates
+              {t('legal.changelog.futureUpdates.title')}
             </h2>
             <p className="text-gray-700 dark:text-gray-300">
-              We're constantly working on improving Journario. Stay tuned for more features and
-              improvements in future updates!
+              {t('legal.changelog.futureUpdates.content')}
             </p>
           </section>
         </div>

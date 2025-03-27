@@ -1,7 +1,7 @@
 'use client';
 
 import { doc, getDoc } from 'firebase/firestore';
-import { ArrowLeft, Calendar, Clock, Edit2, Smile } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Edit2 } from 'lucide-react';
 
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -12,6 +12,19 @@ import { useParams } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
+
+// Define mood emojis mapping
+const moodEmojis: Record<string, string> = {
+  happy: '😊',
+  excited: '🤩',
+  grateful: '🙏',
+  calm: '😌',
+  neutral: '😐',
+  tired: '😴',
+  anxious: '😰',
+  sad: '😢',
+  angry: '😠',
+};
 
 type JournalEntry = {
   id: string;
@@ -153,12 +166,21 @@ export default function JournalEntryPage() {
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4" />
-                <span>{entry.createdAt.toLocaleTimeString()}</span>
+                <span>
+                  {entry.createdAt.toLocaleTimeString(undefined, {
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                  })}
+                </span>
               </div>
               {entry.mood && (
                 <div className="flex items-center gap-1">
-                  <Smile className="h-4 w-4" />
-                  <span>{entry.mood}</span>
+                  <span className="flex items-center gap-1">
+                    <span className="text-xl">{moodEmojis[entry.mood.toLowerCase()]}</span>
+                    <span>{entry.mood}</span>
+                  </span>
                 </div>
               )}
             </div>
@@ -173,15 +195,23 @@ export default function JournalEntryPage() {
           </div>
 
           {entry.tags && entry.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 pt-4">
-              {entry.tags.map(tag => (
-                <span
-                  key={tag}
-                  className="text-xs px-2 py-1 rounded-lg bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70"
-                >
-                  {tag}
-                </span>
-              ))}
+            <div className="flex flex-wrap gap-1 mt-4">
+              {entry.tags.map((tag: string, index: number) => {
+                const colors = [
+                  'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',
+                  'bg-skyBlue-light/10 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light',
+                  'bg-mintGreen-light/10 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light',
+                  'bg-creamYellow-light/10 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light',
+                ];
+                return (
+                  <span
+                    key={tag}
+                    className={`px-2 py-0.5 rounded-full text-xs ${colors[index % colors.length]}`}
+                  >
+                    {tag}
+                  </span>
+                );
+              })}
             </div>
           )}
         </CardContent>

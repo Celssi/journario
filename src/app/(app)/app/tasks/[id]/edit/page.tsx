@@ -17,7 +17,7 @@ import { auth, db } from '@/lib/firebase';
 
 type Priority = 'low' | 'medium' | 'high';
 
-export default function EditTodoPage() {
+export default function EditTaskPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
   const params = useParams();
@@ -32,44 +32,44 @@ export default function EditTodoPage() {
   const [tags, setTags] = useState('');
 
   useEffect(() => {
-    const fetchTodo = async () => {
+    const fetchTask = async () => {
       if (!user || !params.id) return;
 
       try {
         setLoading(true);
         setError('');
 
-        const todoRef = doc(db, 'users', user.uid, 'todos', params.id as string);
-        const todoSnap = await getDoc(todoRef);
+        const taskRef = doc(db, 'users', user.uid, 'tasks', params.id as string);
+        const taskSnap = await getDoc(taskRef);
 
-        if (!todoSnap.exists()) {
-          setError('Todo not found');
+        if (!taskSnap.exists()) {
+          setError('Task not found');
           setLoading(false);
           return;
         }
 
-        const data = todoSnap.data();
+        const data = taskSnap.data();
         setTitle(data.title);
         setDescription(data.description || '');
         setDueDate(data.dueDate ? new Date(data.dueDate.toDate()).toISOString().split('T')[0] : '');
         setPriority(data.priority || 'medium');
         setTags(data.tags?.join(', ') || '');
       } catch (error) {
-        console.error('Error fetching todo:', error);
-        setError('Failed to load todo');
+        console.error('Error fetching task:', error);
+        setError('Failed to load task');
       } finally {
         setLoading(false);
       }
     };
 
-    fetchTodo();
+    fetchTask();
   }, [user, params.id]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     if (!user || !params.id) {
-      setError('You must be logged in to edit a todo');
+      setError('You must be logged in to edit a task');
       return;
     }
 
@@ -82,8 +82,8 @@ export default function EditTodoPage() {
       setSaving(true);
       setError('');
 
-      const todoRef = doc(db, 'users', user.uid, 'todos', params.id as string);
-      await updateDoc(todoRef, {
+      const taskRef = doc(db, 'users', user.uid, 'tasks', params.id as string);
+      await updateDoc(taskRef, {
         title: title.trim(),
         description: description.trim() || null,
         priority,
@@ -92,10 +92,10 @@ export default function EditTodoPage() {
         updatedAt: new Date(),
       });
 
-      router.push('/app/todos');
+      router.push('/app/tasks');
     } catch (error) {
-      console.error('Error updating todo:', error);
-      setError('Failed to update todo. Please try again.');
+      console.error('Error updating task:', error);
+      setError('Failed to update task. Please try again.');
       setSaving(false);
     }
   };
@@ -105,7 +105,7 @@ export default function EditTodoPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-400 dark:border-teal-300 mx-auto"></div>
-          <p className="mt-4 text-teal-600/70 dark:text-teal-200/70">Loading todo...</p>
+          <p className="mt-4 text-teal-600/70 dark:text-teal-200/70">Loading task...</p>
         </div>
       </div>
     );
@@ -115,13 +115,13 @@ export default function EditTodoPage() {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8">
         <div className="flex items-center justify-between">
-          <Link href="/app/todos">
+          <Link href="/app/tasks">
             <Button
               variant="outline"
               className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Todos
+              Back to Tasks
             </Button>
           </Link>
         </div>
@@ -130,12 +130,12 @@ export default function EditTodoPage() {
           <CardContent className="p-6">
             <div className="text-center py-8">
               <p className="text-teal-600/70 dark:text-teal-200/70">{error}</p>
-              <Link href="/app/todos">
+              <Link href="/app/tasks">
                 <Button
                   variant="text"
                   className="mt-4 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
                 >
-                  Return to Todos
+                  Return to Tasks
                 </Button>
               </Link>
             </div>
@@ -148,13 +148,13 @@ export default function EditTodoPage() {
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
       <div className="flex items-center justify-between">
-        <Link href="/app/todos">
+        <Link href="/app/tasks">
           <Button
             variant="outline"
             className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Todos
+            Back to Tasks
           </Button>
         </Link>
       </div>
@@ -197,7 +197,7 @@ export default function EditTodoPage() {
                 id="description"
                 value={description}
                 onChange={e => setDescription(e.target.value)}
-                placeholder="Add some details about this todo..."
+                placeholder="Add some details about this task..."
                 rows={3}
                 className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
               />
@@ -281,7 +281,7 @@ export default function EditTodoPage() {
             </div>
 
             <div className="flex justify-end gap-4 pt-4">
-              <Link href="/app/todos">
+              <Link href="/app/tasks">
                 <Button
                   type="button"
                   variant="outline"

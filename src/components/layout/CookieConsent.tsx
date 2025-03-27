@@ -5,9 +5,11 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
+  const { t } = useTranslation();
 
   useEffect(() => {
     // Check if user has already made a cookie choice
@@ -53,24 +55,22 @@ export function CookieConsent() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex-1">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
-              Cookie Consent
+              {t('cookieConsent.title')}
             </h3>
             <p className="text-gray-600 dark:text-gray-400 text-sm">
-              We use cookies to enhance your browsing experience, analyze site traffic, and
-              personalize content. By clicking "Accept All", you consent to our use of cookies. You
-              can read more in our{' '}
+              {t('cookieConsent.description')}{' '}
               <Link href="/cookie-policy" className="text-blueGray-dark hover:underline">
-                Cookie Policy
+                {t('cookieConsent.policyLink')}
               </Link>
               .
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={acceptEssential}>
-              Essential Only
+              {t('cookieConsent.buttons.essential')}
             </Button>
             <Button variant="primary" onClick={acceptAll}>
-              Accept All
+              {t('cookieConsent.buttons.acceptAll')}
             </Button>
           </div>
         </div>

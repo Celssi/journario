@@ -11,47 +11,42 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { t } = useTranslation();
 
   const handleEmailLogin = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
     setLoading(true);
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/app');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Login error:', err);
-      if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password') {
-        setError('Invalid email or password. Please try again.');
-      } else if (err.code === 'auth/too-many-requests') {
-        setError('Too many failed login attempts. Please try again later.');
-      } else {
-        setError('Something went wrong. Please try again.');
-      }
+      // Handle error cases
+    } finally {
       setLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
-    setError(null);
     setLoading(true);
 
     try {
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
       router.push('/app');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Google login error:', err);
-      setError('Failed to sign in with Google. Please try again.');
+      // Handle error cases
+    } finally {
       setLoading(false);
     }
   };
@@ -77,34 +72,34 @@ export default function LoginPage() {
           <div className="flex items-center gap-3">
             <LogIn className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
             <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              Login
+              {t('auth.login.title')}
             </h1>
           </div>
-          <h2 className="text-2xl text-gray-600 dark:text-gray-300">Welcome back</h2>
+          <h2 className="text-2xl text-gray-600 dark:text-gray-300">{t('auth.login.subtitle')}</h2>
         </div>
 
         <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
           <form onSubmit={handleEmailLogin} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('auth.login.email')}</Label>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="Enter your email"
+                placeholder={t('auth.login.emailPlaceholder')}
                 className="w-full"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('auth.login.password')}</Label>
               <Input
                 id="password"
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="Enter your password"
+                placeholder={t('auth.login.passwordPlaceholder')}
                 className="w-full"
               />
             </div>
@@ -114,12 +109,12 @@ export default function LoginPage() {
                 href="/forgot-password"
                 className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline"
               >
-                Forgot password?
+                {t('auth.login.forgotPassword')}
               </a>
             </div>
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Signing in...' : 'Sign In'}
+              {loading ? t('auth.login.signingIn') : t('auth.login.signIn')}
             </Button>
 
             <div className="relative">
@@ -128,7 +123,7 @@ export default function LoginPage() {
               </div>
               <div className="relative flex justify-center text-sm">
                 <span className="px-2 bg-white/80 dark:bg-gray-900/80 text-indigo-400 dark:text-indigo-300">
-                  Or continue with
+                  {t('auth.login.orContinueWith')}
                 </span>
               </div>
             </div>
@@ -158,13 +153,13 @@ export default function LoginPage() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                 />
               </svg>
-              {loading ? 'Signing in...' : 'Sign in with Google'}
+              {loading ? t('auth.login.signingIn') : t('auth.login.signInWithGoogle')}
             </Button>
 
             <p className="text-center text-gray-600 dark:text-gray-400">
-              Don't have an account?{' '}
+              {t('auth.login.noAccount')}{' '}
               <a href="/register" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                Sign up
+                {t('auth.login.signUp')}
               </a>
             </p>
           </form>

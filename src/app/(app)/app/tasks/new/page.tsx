@@ -16,7 +16,7 @@ import { auth, db } from '@/lib/firebase';
 
 type Priority = 'low' | 'medium' | 'high';
 
-export default function NewTodoPage() {
+export default function NewTaskPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -45,7 +45,7 @@ export default function NewTodoPage() {
       setIsSubmitting(true);
       setError('');
 
-      const todoData = {
+      const taskData = {
         title: title.trim(),
         description: description.trim() || null,
         completed: false,
@@ -56,11 +56,11 @@ export default function NewTodoPage() {
         dueDate: dueDate ? new Date(dueDate) : null,
       };
 
-      await addDoc(collection(db, 'users', user.uid, 'todos'), todoData);
+      await addDoc(collection(db, 'users', user.uid, 'tasks'), taskData);
 
-      router.push('/app/todos');
+      router.push('/app/tasks');
     } catch (error) {
-      console.error('Error adding todo:', error);
+      console.error('Error adding task:', error);
       setError('Failed to add task. Please try again.');
       setIsSubmitting(false);
     }
@@ -97,7 +97,7 @@ export default function NewTodoPage() {
         <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-200 to-amber-200 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
           New Task
         </h1>
-        <Link href="/app/todos">
+        <Link href="/app/tasks">
           <Button
             variant="outline"
             className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
@@ -218,7 +218,7 @@ export default function NewTodoPage() {
             </div>
 
             <div className="flex justify-end gap-4 pt-4">
-              <Link href="/app/todos">
+              <Link href="/app/tasks">
                 <Button
                   type="button"
                   variant="outline"

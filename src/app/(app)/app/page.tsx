@@ -9,19 +9,60 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+
+interface JournalEntry {
+  id: string;
+  title?: string;
+  content: string;
+  createdAt: Date;
+  mood?: string;
+  tags?: string[];
+}
+
+interface Task {
+  id: string;
+  title: string;
+  completed: boolean;
+  createdAt: Date;
+  dueDate?: Date;
+  priority?: 'low' | 'medium' | 'high';
+  tags?: string[];
+}
+
+interface DashboardStats {
+  totalJournalEntries: number;
+  completedTasks: number;
+  pendingTasks: number;
+  streak: number;
+}
+
+// Define mood emojis mapping
+const moodEmojis: Record<string, string> = {
+  happy: '😊',
+  excited: '🤩',
+  grateful: '🙏',
+  calm: '😌',
+  neutral: '😐',
+  tired: '😴',
+  anxious: '😰',
+  sad: '😢',
+  angry: '😠',
+};
 
 export default function DashboardPage() {
   const [user] = useAuthState(auth);
-  const [recentEntries, setRecentEntries] = useState<any[]>([]);
-  const [pendingTodos, setPendingTodos] = useState<any[]>([]);
+  const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
+  const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
-  const [stats, setStats] = useState({
+  const [stats, setStats] = useState<DashboardStats>({
     totalJournalEntries: 0,
-    completedTodos: 0,
-    pendingTodos: 0,
+    completedTasks: 0,
+    pendingTasks: 0,
     streak: 0,
   });
+  const { t } = useTranslation();
 
   useEffect(() => {
     async function fetchData() {
@@ -35,46 +76,56 @@ export default function DashboardPage() {
           limit(3)
         );
         const journalSnapshot = await getDocs(journalQuery);
-        const journalEntries = journalSnapshot.docs.map(doc => ({
+        const entries = journalSnapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
-        }));
-        setRecentEntries(journalEntries);
+          createdAt: doc.data().createdAt?.toDate(),
+        })) as JournalEntry[];
+        setRecentEntries(entries);
 
-        // Fetch pending todos
-        const todosQuery = query(
-          collection(db, 'users', user.uid, 'todos'),
+        // Fetch pending tasks
+        const tasksQuery = query(
+          collection(db, 'users', user.uid, 'tasks'),
           where('completed', '==', false),
-          orderBy('createdAt', 'asc'),
+          orderBy('createdAt', 'desc'),
           limit(5)
         );
-        const todosSnapshot = await getDocs(todosQuery);
-        const todos = todosSnapshot.docs.map(doc => ({
+        const tasksSnapshot = await getDocs(tasksQuery);
+        const tasks = tasksSnapshot.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
-        }));
-        setPendingTodos(todos);
+          createdAt: doc.data().createdAt?.toDate(),
+          dueDate: doc.data().dueDate?.toDate(),
+        })) as Task[];
+        setPendingTasks(tasks);
 
         // Fetch stats
-        // For a production app, you might want to store stats in a separate document
-        // or compute them server-side for better performance
-        const allJournalQuery = query(collection(db, 'users', user.uid, 'journal'));
-        const allJournalSnapshot = await getDocs(allJournalQuery);
+        const statsQuery = query(collection(db, 'users', user.uid, 'journal'));
+        const statsSnapshot = await getDocs(statsQuery);
+        const allEntries = statsSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+          createdAt: doc.data().createdAt?.toDate(),
+        })) as JournalEntry[];
 
-        const allTodosQuery = query(collection(db, 'users', user.uid, 'todos'));
-        const allTodosSnapshot = await getDocs(allTodosQuery);
-        const completedTodos = allTodosSnapshot.docs.filter(doc => doc.data().completed).length;
+        const tasksStatsQuery = query(collection(db, 'users', user.uid, 'tasks'));
+        const tasksStatsSnapshot = await getDocs(tasksStatsQuery);
+        const allTasks = tasksStatsSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+          createdAt: doc.data().createdAt?.toDate(),
+          dueDate: doc.data().dueDate?.toDate(),
+        })) as Task[];
 
         setStats({
-          totalJournalEntries: allJournalSnapshot.docs.length,
-          completedTodos,
-          pendingTodos: allTodosSnapshot.docs.length - completedTodos,
-          streak: calculateStreak(allJournalSnapshot.docs),
+          totalJournalEntries: allEntries.length,
+          completedTasks: allTasks.filter((task) => task.completed).length,
+          pendingTasks: allTasks.filter((task) => !task.completed).length,
+          streak: calculateStreak(allEntries),
         });
-
-        setLoading(false);
       } catch (error) {
         console.error('Error fetching dashboard data:', error);
+      } finally {
         setLoading(false);
       }
     }
@@ -82,37 +133,28 @@ export default function DashboardPage() {
     fetchData();
   }, [user]);
 
-  // Calculate streak of consecutive days with journal entries
-  function calculateStreak(entries: any[]) {
+  function calculateStreak(entries: JournalEntry[]): number {
     if (entries.length === 0) return 0;
 
-    const dates = entries
-      .map(entry => {
-        const date = entry.data().createdAt.toDate();
-        return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-      })
-      .sort((a, b) => b - a); // Sort in descending order
-
-    const uniqueDates = [...new Set(dates)];
-
-    // Check if there's an entry for today
     const today = new Date();
-    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+    today.setHours(0, 0, 0, 0);
 
+    const sortedEntries = [...entries].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
     let streak = 0;
-    let currentDate = todayDate;
+    const currentDate = today;
 
-    if (uniqueDates[0] === todayDate) {
-      streak = 1;
+    for (const entry of sortedEntries) {
+      const entryDate = new Date(entry.createdAt);
+      entryDate.setHours(0, 0, 0, 0);
 
-      for (let i = 1; i < uniqueDates.length; i++) {
-        const expectedPreviousDate = currentDate - 86400000; // 86400000 ms = 1 day
-        if (uniqueDates[i] === expectedPreviousDate) {
-          streak++;
-          currentDate = expectedPreviousDate;
-        } else {
-          break;
-        }
+      if (entryDate.getTime() === currentDate.getTime()) {
+        streak++;
+        currentDate.setDate(currentDate.getDate() - 1);
+      } else if (entryDate.getTime() === currentDate.getTime() - 86400000) {
+        streak++;
+        currentDate.setDate(currentDate.getDate() - 1);
+      } else {
+        break;
       }
     }
 
@@ -124,7 +166,7 @@ export default function DashboardPage() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-rose-400 dark:border-rose-300 mx-auto"></div>
-          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">Loading your dashboard...</p>
+          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -132,15 +174,16 @@ export default function DashboardPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-rose-200 to-teal-200 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
-          Welcome{user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
+      <div className="flex items-center justify-between flex-col sm:flex-row gap-8 sm:gap-4 py-4 sm:py-0">
+        <h1 className="text-4xl sm:text-3xl font-bold bg-gradient-to-r from-rose-200 to-teal-200 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
+          {t('app.dashboard.title')}
+          {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
         </h1>
-        <div className="flex gap-4">
-          <Link href="/app/journal/new">
+        <div className="flex flex-col sm:flex-row gap-6 sm:gap-4 w-full sm:w-auto">
+          <Link href="/app/journal/new" className="w-full sm:w-auto">
             <Button
               variant="primary"
-              className="flex items-center gap-2 bg-rose-100 hover:bg-rose-200 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-700 dark:text-rose-200"
+              className="flex items-center gap-2 bg-rose-100 hover:bg-rose-200 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-700 dark:text-rose-200 w-full"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -156,13 +199,13 @@ export default function DashboardPage() {
                   d="M12 4v16m8-8H4"
                 />
               </svg>
-              New Entry
+              {t('app.dashboard.newEntry')}
             </Button>
           </Link>
-          <Link href="/app/todos/new">
+          <Link href="/app/tasks/new" className="w-full sm:w-auto">
             <Button
               variant="outline"
-              className="flex items-center gap-2 border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
+              className="flex items-center gap-2 border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200 w-full"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -178,7 +221,7 @@ export default function DashboardPage() {
                   d="M12 4v16m8-8H4"
                 />
               </svg>
-              New Todo
+              {t('app.dashboard.newTask')}
             </Button>
           </Link>
         </div>
@@ -187,9 +230,9 @@ export default function DashboardPage() {
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent className="pt-4">
+          <CardContent>
             <p className="text-sm font-medium text-rose-700/70 dark:text-rose-200/70 mb-3">
-              Journal Entries
+              {t('app.dashboard.stats.journalEntries')}
             </p>
             <div className="flex items-center justify-between">
               <p className="text-2xl font-bold text-rose-700 dark:text-rose-200">
@@ -216,13 +259,13 @@ export default function DashboardPage() {
         </Card>
 
         <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent className="pt-4">
+          <CardContent>
             <p className="text-sm font-medium text-teal-700/70 dark:text-teal-200/70 mb-3">
-              Completed Todos
+              {t('app.dashboard.stats.completedTasks')}
             </p>
             <div className="flex items-center justify-between">
               <p className="text-2xl font-bold text-teal-700 dark:text-teal-200">
-                {stats.completedTodos}
+                {stats.completedTasks}
               </p>
               <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
                 <svg
@@ -245,13 +288,13 @@ export default function DashboardPage() {
         </Card>
 
         <Card className="bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/10 shadow-lg shadow-amber-100/50 dark:shadow-amber-900/30 hover:shadow-xl hover:shadow-amber-100/60 dark:hover:shadow-amber-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent className="pt-4">
+          <CardContent>
             <p className="text-sm font-medium text-amber-700/70 dark:text-amber-200/70 mb-3">
-              Pending Todos
+              {t('app.dashboard.stats.pendingTasks')}
             </p>
             <div className="flex items-center justify-between">
               <p className="text-2xl font-bold text-amber-700 dark:text-amber-200">
-                {stats.pendingTodos}
+                {stats.pendingTasks}
               </p>
               <div className="p-2 bg-amber-200/50 dark:bg-amber-200/10 rounded-full">
                 <svg
@@ -273,19 +316,19 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-violet-50 to-violet-100/50 dark:from-violet-900/20 dark:to-violet-800/10 shadow-lg shadow-violet-100/50 dark:shadow-violet-900/30 hover:shadow-xl hover:shadow-violet-100/60 dark:hover:shadow-violet-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent className="pt-4">
-            <p className="text-sm font-medium text-violet-700/70 dark:text-violet-200/70 mb-3">
-              Day Streak
+        <Card className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-900/20 dark:to-purple-800/10 shadow-lg shadow-purple-100/50 dark:shadow-purple-900/30 hover:shadow-xl hover:shadow-purple-100/60 dark:hover:shadow-purple-900/40 transition-all duration-300 rounded-2xl border-none">
+          <CardContent>
+            <p className="text-sm font-medium text-purple-700/70 dark:text-purple-200/70 mb-3">
+              {t('app.dashboard.stats.streak')}
             </p>
             <div className="flex items-center justify-between">
-              <p className="text-2xl font-bold text-violet-700 dark:text-violet-200">
+              <p className="text-2xl font-bold text-purple-700 dark:text-purple-200">
                 {stats.streak}
               </p>
-              <div className="p-2 bg-violet-200/50 dark:bg-violet-200/10 rounded-full">
+              <div className="p-2 bg-purple-200/50 dark:bg-purple-200/10 rounded-full">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-violet-700 dark:text-violet-200"
+                  className="h-6 w-6 text-purple-700 dark:text-purple-200"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -326,7 +369,7 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <CardTitle className="text-xl font-bold text-rose-700 dark:text-rose-200">
-                Recent Journal Entries
+                {t('app.dashboard.recentEntries.title')}
               </CardTitle>
             </div>
             <Link href="/app/journal">
@@ -335,7 +378,7 @@ export default function DashboardPage() {
                 size="sm"
                 className="text-rose-600/70 hover:text-rose-700 dark:text-rose-200/70 dark:hover:text-rose-200"
               >
-                View All
+                {t('app.dashboard.recentEntries.viewAll')}
               </Button>
             </Link>
           </CardHeader>
@@ -348,24 +391,53 @@ export default function DashboardPage() {
                     href={`/app/journal/${entry.id}`}
                     className="block p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-rose-200/50 dark:border-rose-200/10 hover:border-rose-300 dark:hover:border-rose-300/20 transition-colors"
                   >
-                    <h3 className="font-medium text-rose-700 dark:text-rose-200">
-                      {entry.title || 'Untitled Entry'}
-                    </h3>
-                    <p className="text-sm text-rose-600/70 dark:text-rose-200/70 mt-1">
-                      {new Date(entry.createdAt.toDate()).toLocaleDateString()}
-                    </p>
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-medium text-rose-700 dark:text-rose-200">
+                        {entry.title || t('app.dashboard.recentEntries.untitled')}
+                      </h3>
+                      {entry.mood && (
+                        <span className="text-xl" title={entry.mood}>
+                          {moodEmojis[entry.mood.toLowerCase()]}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between mt-2">
+                      <p className="text-sm text-rose-600/70 dark:text-rose-200/70">
+                        {new Date(entry.createdAt).toLocaleDateString()}
+                      </p>
+                      {entry.tags && entry.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {entry.tags.map((tag: string, index: number) => {
+                            const colors = [
+                              'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',
+                              'bg-skyBlue-light/10 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light',
+                              'bg-mintGreen-light/10 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light',
+                              'bg-creamYellow-light/10 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light',
+                            ];
+                            return (
+                              <span
+                                key={tag}
+                                className={`px-2 py-0.5 rounded-full text-xs ${colors[index % colors.length]}`}
+                              >
+                                {tag}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </Link>
                 ))}
               </div>
             ) : (
               <div className="text-center py-8 text-rose-600/70 dark:text-rose-200/70">
-                <p>No journal entries yet</p>
+                <p>{t('app.dashboard.recentEntries.noEntries')}</p>
                 <Link href="/app/journal/new">
                   <Button
                     variant="text"
                     className="mt-2 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
                   >
-                    Create your first entry
+                    {t('app.dashboard.recentEntries.createFirst')}
                   </Button>
                 </Link>
               </div>
@@ -373,7 +445,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* Pending Todos */}
+        {/* Pending Tasks */}
         <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <div className="flex items-center gap-3">
@@ -394,47 +466,84 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <CardTitle className="text-xl font-bold text-teal-700 dark:text-teal-200">
-                Pending Todos
+                {t('app.dashboard.pendingTasks.title')}
               </CardTitle>
             </div>
-            <Link href="/app/todos">
+            <Link href="/app/tasks">
               <Button
                 variant="text"
                 size="sm"
                 className="text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200"
               >
-                View All
+                {t('app.dashboard.pendingTasks.viewAll')}
               </Button>
             </Link>
           </CardHeader>
           <CardContent>
-            {pendingTodos.length > 0 ? (
+            {pendingTasks.length > 0 ? (
               <div className="space-y-4">
-                {pendingTodos.map(todo => (
+                {pendingTasks.map(task => (
                   <Link
-                    key={todo.id}
-                    href={`/app/todos/${todo.id}`}
+                    key={task.id}
+                    href={`/app/tasks/${task.id}`}
                     className="block p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-teal-200/50 dark:border-teal-200/10 hover:border-teal-300 dark:hover:border-teal-300/20 transition-colors"
                   >
-                    <h3 className="font-medium text-teal-700 dark:text-teal-200">{todo.title}</h3>
-                    <p className="text-sm text-teal-600/70 dark:text-teal-200/70 mt-1">
-                      Due:{' '}
-                      {todo.dueDate
-                        ? new Date(todo.dueDate.toDate()).toLocaleDateString()
-                        : 'No due date'}
-                    </p>
+                    {task.priority && (
+                      <div
+                        className={`px-2 py-0.5 text-xs rounded-full mb-4 w-fit ${
+                          task.priority === 'high'
+                            ? 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200'
+                            : task.priority === 'medium'
+                              ? 'bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200'
+                              : 'bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200'
+                        }`}
+                      >
+                        {task.priority}
+                      </div>
+                    )}
+
+                    <h3 className="font-medium text-teal-700 dark:text-teal-200">{task.title}</h3>
+                    <div className="flex items-center justify-between mt-2">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm text-teal-600/70 dark:text-teal-200/70">
+                          {task.dueDate
+                            ? new Date(task.dueDate).toLocaleDateString()
+                            : t('app.dashboard.pendingTasks.noDueDate')}
+                        </p>
+                      </div>
+                      {task.tags && task.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1">
+                          {task.tags.map((tag: string, index: number) => {
+                            const colors = [
+                              'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',
+                              'bg-skyBlue-light/10 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light',
+                              'bg-mintGreen-light/10 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light',
+                              'bg-creamYellow-light/10 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light',
+                            ];
+                            return (
+                              <span
+                                key={tag}
+                                className={`px-2 py-0.5 rounded-full text-xs ${colors[index % colors.length]}`}
+                              >
+                                {tag}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </Link>
                 ))}
               </div>
             ) : (
               <div className="text-center py-8 text-teal-600/70 dark:text-teal-200/70">
-                <p>No pending tasks</p>
-                <Link href="/app/todos/new">
+                <p>{t('app.dashboard.pendingTasks.noTasks')}</p>
+                <Link href="/app/tasks/new">
                   <Button
                     variant="text"
                     className="mt-2 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
                   >
-                    Create your first task
+                    {t('app.dashboard.pendingTasks.createFirst')}
                   </Button>
                 </Link>
               </div>

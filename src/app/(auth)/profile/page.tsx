@@ -11,6 +11,7 @@ import {
 } from 'firebase/auth';
 import { deleteDoc, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { User } from 'lucide-react';
+import { FirebaseError } from 'firebase/app';
 
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -22,7 +23,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '@/i18n/config';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 
 export default function ProfilePage() {
@@ -32,7 +33,6 @@ export default function ProfilePage() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [preferredLanguage, setPreferredLanguage] = useState(DEFAULT_LANGUAGE);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
@@ -47,12 +47,13 @@ export default function ProfilePage() {
   const [subscriptionSuccess, setSubscriptionSuccess] = useState<string | null>(null);
   const [isLoadingPortal, setIsLoadingPortal] = useState(false);
   const router = useRouter();
+  const { t } = useTranslation();
 
   // Check for success message from subscription
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     if (searchParams.get('success') === 'true') {
-      setSubscriptionSuccess('Your subscription has been activated successfully!');
+      setSubscriptionSuccess(t('auth.profile.subscription.success'));
       // Update subscription status
       if (user) {
         const userDoc = doc(db, 'users', user.uid);
@@ -64,7 +65,7 @@ export default function ProfilePage() {
         });
       }
     }
-  }, [user]);
+  }, [user, t]);
 
   // Redirect if not logged in
   useEffect(() => {
@@ -83,7 +84,6 @@ export default function ProfilePage() {
         const userDoc = await getDoc(doc(db, 'users', user.uid));
         if (userDoc.exists()) {
           const data = userDoc.data();
-          setPreferredLanguage(data.settings?.language || DEFAULT_LANGUAGE);
           setSubscriptionStatus(
             data.isPremium
               ? 'premium'
@@ -112,15 +112,12 @@ export default function ProfilePage() {
       // Update Firestore document
       await updateDoc(doc(db, 'users', user.uid), {
         displayName,
-        settings: {
-          language: preferredLanguage,
-        },
       });
 
-      setSaveSuccess('Profile updated successfully');
-    } catch (err: any) {
+      setSaveSuccess(t('auth.profile.errors.saveSuccess'));
+    } catch (err) {
       console.error('Error updating profile:', err);
-      setSaveError('Failed to update profile. Please try again.');
+      setSaveError(t('auth.profile.errors.saveError'));
     } finally {
       setIsSaving(false);
     }
@@ -134,7 +131,7 @@ export default function ProfilePage() {
 
     try {
       if (newPassword !== confirmPassword) {
-        setPasswordError('New passwords do not match');
+        setPasswordError(t('auth.profile.changePassword.errors.passwordMismatch'));
         return;
       }
 
@@ -145,16 +142,17 @@ export default function ProfilePage() {
       // Update password
       await updatePassword(user, newPassword);
 
-      setPasswordSuccess('Password updated successfully');
+      setPasswordSuccess(t('auth.profile.changePassword.success'));
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error changing password:', err);
-      if (err.code === 'auth/wrong-password') {
-        setPasswordError('Current password is incorrect');
+      const firebaseError = err as FirebaseError;
+      if (firebaseError.code === 'auth/wrong-password') {
+        setPasswordError(t('auth.profile.changePassword.errors.wrongPassword'));
       } else {
-        setPasswordError('Failed to update password. Please try again.');
+        setPasswordError(t('auth.profile.changePassword.errors.generic'));
       }
     } finally {
       setIsChangingPassword(false);
@@ -220,7 +218,7 @@ export default function ProfilePage() {
     if (!user) return;
 
     if (confirmDeleteText !== 'DELETE') {
-      setPasswordError('Please type DELETE to confirm account deletion');
+      setPasswordError(t('auth.profile.deleteAccount.errors.wrongPassword'));
       return;
     }
 
@@ -241,12 +239,13 @@ export default function ProfilePage() {
       await deleteUser(user);
 
       router.push('/');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error deleting account:', err);
-      if (err.code === 'auth/wrong-password') {
-        setPasswordError('Current password is incorrect');
+      const firebaseError = err as FirebaseError;
+      if (firebaseError.code === 'auth/wrong-password') {
+        setPasswordError(t('auth.profile.deleteAccount.errors.wrongPassword'));
       } else {
-        setPasswordError('Failed to delete account. Please try again.');
+        setPasswordError(t('auth.profile.deleteAccount.errors.generic'));
       }
     }
   };
@@ -260,7 +259,9 @@ export default function ProfilePage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pineGreen-dark mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400">Loading...</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">
+            {t('auth.profile.subscription.loading')}
+          </p>
         </div>
       </div>
     );
@@ -291,10 +292,12 @@ export default function ProfilePage() {
           <div className="flex items-center gap-3">
             <User className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
             <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              Profile Information
+              {t('auth.profile.title')}
             </h1>
           </div>
-          <h2 className="text-2xl text-gray-600 dark:text-gray-300">This is all about you</h2>
+          <h2 className="text-2xl text-gray-600 dark:text-gray-300">
+            {t('auth.profile.subtitle')}
+          </h2>
         </div>
 
         <div className="space-y-6">
@@ -302,19 +305,19 @@ export default function ProfilePage() {
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="displayName">Display Name</Label>
+                <Label htmlFor="displayName">{t('auth.profile.displayName')}</Label>
                 <Input
                   id="displayName"
                   type="text"
                   value={displayName}
                   onChange={e => setDisplayName(e.target.value)}
-                  placeholder="Your display name"
+                  placeholder={t('auth.profile.displayName')}
                   className="w-full"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t('auth.profile.email')}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -324,29 +327,13 @@ export default function ProfilePage() {
                 />
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="language">Preferred Language</Label>
-                <select
-                  id="language"
-                  value={preferredLanguage}
-                  onChange={e => setPreferredLanguage(e.target.value as 'en' | 'fi')}
-                  className="w-full px-3 py-2 border border-gray-300 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400"
-                >
-                  {SUPPORTED_LANGUAGES.map(lang => (
-                    <option key={lang.code} value={lang.code}>
-                      {lang.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
               <Button
                 onClick={handleSaveProfile}
                 disabled={isSaving}
                 className="w-full"
                 variant="primary"
               >
-                {isSaving ? 'Saving...' : 'Save Changes'}
+                {isSaving ? t('auth.profile.saving') : t('auth.profile.saveChanges')}
               </Button>
 
               {saveError && <p className="text-red-500 text-sm">{saveError}</p>}
@@ -357,7 +344,7 @@ export default function ProfilePage() {
           {/* Subscription Management */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
             <CardHeader>
-              <CardTitle>Subscription</CardTitle>
+              <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               {subscriptionSuccess && (
@@ -367,7 +354,7 @@ export default function ProfilePage() {
               )}
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="current-plan">Current Plan</Label>
+                  <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
                   <p className="text-lg font-semibold capitalize">{subscriptionStatus}</p>
                 </div>
                 {subscriptionStatus === 'premium' ? (
@@ -378,7 +365,9 @@ export default function ProfilePage() {
                       onClick={handleCustomerPortal}
                       disabled={isLoadingPortal}
                     >
-                      {isLoadingPortal ? 'Loading...' : 'Manage Subscription'}
+                      {isLoadingPortal
+                        ? t('auth.profile.subscription.loading')
+                        : t('auth.profile.subscription.manageSubscription')}
                     </Button>
                     <Button
                       className="w-full"
@@ -386,13 +375,15 @@ export default function ProfilePage() {
                       onClick={handleCancelSubscription}
                       disabled={isSubscribing}
                     >
-                      {isSubscribing ? 'Processing...' : 'Cancel Subscription'}
+                      {isSubscribing
+                        ? t('auth.profile.subscription.processing')
+                        : t('auth.profile.subscription.cancelSubscription')}
                     </Button>
                   </div>
                 ) : (
                   <Link href="/pricing" className="w-full block">
                     <Button className="w-full" variant="primary">
-                      Upgrade to Premium
+                      {t('auth.profile.subscription.upgradeToPremium')}
                     </Button>
                   </Link>
                 )}
@@ -404,11 +395,13 @@ export default function ProfilePage() {
           {!isGoogleUser && (
             <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
               <CardHeader>
-                <CardTitle>Change Password</CardTitle>
+                <CardTitle>{t('auth.profile.changePassword.title')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="currentPassword">Current Password</Label>
+                  <Label htmlFor="currentPassword">
+                    {t('auth.profile.changePassword.currentPassword')}
+                  </Label>
                   <Input
                     id="currentPassword"
                     type="password"
@@ -419,7 +412,9 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="newPassword">New Password</Label>
+                  <Label htmlFor="newPassword">
+                    {t('auth.profile.changePassword.newPassword')}
+                  </Label>
                   <Input
                     id="newPassword"
                     type="password"
@@ -430,7 +425,9 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">Confirm New Password</Label>
+                  <Label htmlFor="confirmPassword">
+                    {t('auth.profile.changePassword.confirmPassword')}
+                  </Label>
                   <Input
                     id="confirmPassword"
                     type="password"
@@ -446,7 +443,9 @@ export default function ProfilePage() {
                   className="w-full"
                   variant="primary"
                 >
-                  {isChangingPassword ? 'Changing Password...' : 'Change Password'}
+                  {isChangingPassword
+                    ? t('auth.profile.changePassword.changingPassword')
+                    : t('auth.profile.changePassword.changePassword')}
                 </Button>
 
                 {passwordError && <p className="text-red-500 text-sm">{passwordError}</p>}
@@ -458,17 +457,15 @@ export default function ProfilePage() {
           {/* Account Deletion */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
             <CardHeader>
-              <CardTitle>Delete Account</CardTitle>
+              <CardTitle>{t('auth.profile.deleteAccount.title')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-gray-600 dark:text-gray-400">
-                Once you delete your account, there is no going back. Please be certain.
+                {t('auth.profile.deleteAccount.warning')}
               </p>
 
               <div className="space-y-2">
-                <Label htmlFor="confirmDelete">
-                  Type <span className="font-mono">DELETE</span> to confirm
-                </Label>
+                <Label htmlFor="confirmDelete">{t('auth.profile.deleteAccount.confirmText')}</Label>
                 <Input
                   id="confirmDelete"
                   type="text"
@@ -484,7 +481,7 @@ export default function ProfilePage() {
                 className="w-full"
                 variant="outline"
               >
-                Delete Account
+                {t('auth.profile.deleteAccount.deleteAccount')}
               </Button>
             </CardContent>
           </Card>

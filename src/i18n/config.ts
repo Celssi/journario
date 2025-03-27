@@ -1,29 +1,27 @@
-export const SUPPORTED_LANGUAGES = [
-  { code: 'en', name: 'English' },
-  { code: 'fi', name: 'Finnish (Suomi)' },
-  { code: 'sv', name: 'Swedish (Svenska)' },
-  { code: 'no', name: 'Norwegian (Norsk)' },
-  { code: 'pl', name: 'Polish (Polski)' },
-  { code: 'et', name: 'Estonian (Eesti)' },
-  { code: 'es', name: 'Spanish (Español)' },
-  { code: 'fr', name: 'French (Français)' },
-  { code: 'ru', name: 'Russian (Русский)' },
-  { code: 'uk', name: 'Ukrainian (Українська)' },
-  { code: 'pt', name: 'Portuguese (Português)' },
-  { code: 'de', name: 'German (Deutsch)' },
-  { code: 'it', name: 'Italian (Italiano)' },
-  { code: 'da', name: 'Danish (Dansk)' },
-];
+import i18n from 'i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
 
-export const DEFAULT_LANGUAGE = 'en';
+import { initReactI18next } from 'react-i18next';
 
-export async function getMessages(locale: string) {
-  try {
-    // This is a dynamic import, which enables code-splitting
-    return (await import(`./${locale}.json`)).default;
-  } catch (error) {
-    console.error(`Failed to load messages for locale: ${locale}`, error);
-    // Fallback to English if the requested locale is not available
-    return (await import(`./en.json`)).default;
-  }
-}
+import enTranslations from './locales/en.json';
+import fiTranslations from './locales/fi.json';
+
+i18n
+  .use(LanguageDetector)
+  .use(initReactI18next)
+  .init({
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false,
+    },
+    resources: {
+      en: {
+        translation: enTranslations,
+      },
+      fi: {
+        translation: fiTranslations,
+      },
+    },
+  });
+
+export default i18n;

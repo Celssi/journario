@@ -14,7 +14,7 @@ export function BlogCard({ post }: BlogCardProps) {
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-sm transition-all hover:shadow-md">
       <div className="relative h-48 w-full overflow-hidden">
         <Image
-          src={post.image}
+          src={post.imageUrl || '/background.jpg'}
           alt={post.title}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -27,7 +27,7 @@ export function BlogCard({ post }: BlogCardProps) {
               {post.title}
             </h3>
           </Link>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{post.description}</p>
+          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{post.excerpt}</p>
         </div>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">

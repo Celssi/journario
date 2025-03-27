@@ -1,5 +1,6 @@
 'use client';
 
+import { FirebaseError } from 'firebase/app';
 import { sendPasswordResetEmail } from 'firebase/auth';
 
 import { FormEvent, useState } from 'react';
@@ -27,11 +28,12 @@ export default function ResetPasswordPage() {
     try {
       await sendPasswordResetEmail(auth, email);
       setSuccess(true);
-    } catch (err: any) {
+    } catch (err) {
       let errorMessage = 'Failed to send reset email. Please try again.';
-      if (err.code === 'auth/user-not-found') {
+      const firebaseError = err as FirebaseError;
+      if (firebaseError.code === 'auth/user-not-found') {
         errorMessage = 'No account exists with this email.';
-      } else if (err.code === 'auth/invalid-email') {
+      } else if (firebaseError.code === 'auth/invalid-email') {
         errorMessage = 'Please enter a valid email address.';
       }
       setError(errorMessage);

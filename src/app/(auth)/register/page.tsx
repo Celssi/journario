@@ -4,10 +4,10 @@ import {
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   signInWithPopup,
-  updateProfile,
 } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { UserPlus } from 'lucide-react';
+import { FirebaseError } from 'firebase/app';
 
 import { FormEvent, useState } from 'react';
 
@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 
 export default function RegisterPage() {
@@ -27,6 +28,7 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { t } = useTranslation();
 
   // Password validation functions
   const hasMinLength = (pwd: string) => pwd.length >= 8;
@@ -36,41 +38,27 @@ export default function RegisterPage() {
   const hasNumber = (pwd: string) => /[0-9]/.test(pwd);
 
   const passwordRequirements = [
-    { check: hasMinLength, label: 'At least 8 characters' },
-    { check: hasUpperCase, label: 'One uppercase letter' },
-    { check: hasLowerCase, label: 'One lowercase letter' },
-    { check: hasSpecialChar, label: 'One special character' },
-    { check: hasNumber, label: 'One number' },
+    { check: hasMinLength, label: t('auth.register.requirements.minLength') },
+    { check: hasUpperCase, label: t('auth.register.requirements.uppercase') },
+    { check: hasLowerCase, label: t('auth.register.requirements.lowercase') },
+    { check: hasSpecialChar, label: t('auth.register.requirements.special') },
+    { check: hasNumber, label: t('auth.register.requirements.number') },
   ];
 
   const handleEmailRegister = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
-
-    // Validation
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
-
-    // Check all password requirements
-    const failedRequirements = passwordRequirements.filter(req => !req.check(password));
-    if (failedRequirements.length > 0) {
-      setError('Password does not meet requirements');
-      return;
-    }
-
     setLoading(true);
 
-    try {
-      // Create user
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
+    if (password !== confirmPassword) {
+      setError(t('auth.register.errors.passwordMismatch'));
+      setLoading(false);
+      return;
+    }
 
-      // Update profile with name
-      await updateProfile(user, {
-        displayName: name,
-      });
+    try {
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      const user = result.user;
 
       // Create user document in Firestore
       await setDoc(doc(db, 'users', user.uid), {
@@ -87,14 +75,15 @@ export default function RegisterPage() {
       });
 
       router.push('/app');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Registration error:', err);
-      if (err.code === 'auth/email-already-in-use') {
-        setError('This email is already registered. Please sign in instead.');
-      } else if (err.code === 'auth/invalid-email') {
-        setError('Invalid email address');
+      const firebaseError = err as FirebaseError;
+      if (firebaseError.code === 'auth/email-already-in-use') {
+        setError(t('auth.register.errors.emailInUse'));
+      } else if (firebaseError.code === 'auth/invalid-email') {
+        setError(t('auth.register.errors.invalidEmail'));
       } else {
-        setError('Something went wrong. Please try again.');
+        setError(t('auth.register.errors.generic'));
       }
       setLoading(false);
     }
@@ -106,31 +95,27 @@ export default function RegisterPage() {
 
     try {
       const provider = new GoogleAuthProvider();
-      const userCredential = await signInWithPopup(auth, provider);
-      const user = userCredential.user;
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
 
-      // Check if user document exists, if not create one
-      await setDoc(
-        doc(db, 'users', user.uid),
-        {
-          displayName: user.displayName,
-          email: user.email,
-          createdAt: new Date(),
-          isPremium: false,
-          subscriptionStatus: 'free',
-          subscriptionUpdatedAt: Date.now(),
-          subscriptionId: null,
-          customerId: null,
-          subscriptionCurrentPeriodEnd: null,
-          subscriptionCancelAtPeriodEnd: false,
-        },
-        { merge: true }
-      );
+      // Create user document in Firestore
+      await setDoc(doc(db, 'users', user.uid), {
+        displayName: user.displayName,
+        email: user.email,
+        createdAt: new Date(),
+        isPremium: false,
+        subscriptionStatus: 'free',
+        subscriptionUpdatedAt: Date.now(),
+        subscriptionId: null,
+        customerId: null,
+        subscriptionCurrentPeriodEnd: null,
+        subscriptionCancelAtPeriodEnd: false,
+      });
 
       router.push('/app');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Google registration error:', err);
-      setError('Failed to sign up with Google. Please try again.');
+      setError(t('auth.register.errors.generic'));
       setLoading(false);
     }
   };
@@ -156,50 +141,54 @@ export default function RegisterPage() {
           <div className="flex items-center gap-3">
             <UserPlus className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
             <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              Register
+              {t('auth.register.title')}
             </h1>
           </div>
-          <h2 className="text-2xl text-gray-600 dark:text-gray-300">Create your account</h2>
+          <h2 className="text-2xl text-gray-600 dark:text-gray-300">
+            {t('auth.register.subtitle')}
+          </h2>
         </div>
 
         <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
           <form onSubmit={handleEmailRegister} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="name">Full Name</Label>
+              <Label htmlFor="name">{t('auth.register.fullName')}</Label>
               <Input
                 id="name"
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder="Enter your full name"
+                placeholder={t('auth.register.namePlaceholder')}
                 className="w-full"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('auth.register.email')}</Label>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="Enter your email"
+                placeholder={t('auth.register.emailPlaceholder')}
                 className="w-full"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('auth.register.password')}</Label>
               <Input
                 id="password"
                 type="password"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="Create a password"
+                placeholder={t('auth.register.passwordPlaceholder')}
                 className="w-full"
               />
               <div className="mt-2 space-y-1">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Password requirements:</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {t('auth.register.passwordRequirements')}
+                </p>
                 <ul className="text-sm space-y-1">
                   {passwordRequirements.map((req, index) => (
                     <li
@@ -221,17 +210,19 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Label htmlFor="confirmPassword">{t('auth.register.confirmPassword')}</Label>
               <Input
                 id="confirmPassword"
                 type="password"
                 value={confirmPassword}
                 onChange={e => setConfirmPassword(e.target.value)}
-                placeholder="Confirm your password"
+                placeholder={t('auth.register.confirmPasswordPlaceholder')}
                 className="w-full"
               />
               {confirmPassword && password !== confirmPassword && (
-                <p className="text-sm text-red-600 dark:text-red-400">Passwords do not match</p>
+                <p className="text-sm text-red-600 dark:text-red-400">
+                  {t('auth.register.errors.passwordMismatch')}
+                </p>
               )}
             </div>
 
@@ -242,7 +233,7 @@ export default function RegisterPage() {
             )}
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Creating Account...' : 'Create Account'}
+              {loading ? t('auth.register.creatingAccount') : t('auth.register.createAccount')}
             </Button>
 
             <div className="relative">
@@ -251,7 +242,7 @@ export default function RegisterPage() {
               </div>
               <div className="relative flex justify-center text-sm">
                 <span className="px-2 bg-white/80 dark:bg-gray-900/80 text-indigo-400 dark:text-indigo-300">
-                  Or continue with
+                  {t('auth.register.orContinueWith')}
                 </span>
               </div>
             </div>
@@ -281,13 +272,13 @@ export default function RegisterPage() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                 />
               </svg>
-              {loading ? 'Signing up...' : 'Sign up with Google'}
+              {loading ? t('auth.register.creatingAccount') : t('auth.register.signUpWithGoogle')}
             </Button>
 
             <p className="text-center text-gray-600 dark:text-gray-400">
-              Already have an account?{' '}
+              {t('auth.register.haveAccount')}{' '}
               <a href="/login" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                Sign in
+                {t('auth.register.signIn')}
               </a>
             </p>
           </form>

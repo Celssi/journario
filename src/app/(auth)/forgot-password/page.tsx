@@ -11,6 +11,11 @@ import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { auth } from '@/lib/firebase';
 
+interface FirebaseAuthError {
+  code: string;
+  message: string;
+}
+
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -27,11 +32,12 @@ export default function ForgotPasswordPage() {
       await sendPasswordResetEmail(auth, email);
       setSuccess(true);
       setEmail('');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Password reset error:', err);
-      if (err.code === 'auth/user-not-found') {
+      const firebaseError = err as FirebaseAuthError;
+      if (firebaseError.code === 'auth/user-not-found') {
         setError('No account found with this email address.');
-      } else if (err.code === 'auth/invalid-email') {
+      } else if (firebaseError.code === 'auth/invalid-email') {
         setError('Please enter a valid email address.');
       } else {
         setError('Something went wrong. Please try again.');

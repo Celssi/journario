@@ -1,9 +1,9 @@
 'use client';
 
-import { collection, getDocs, orderBy, query } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { BarChart3, Tags } from 'lucide-react';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -13,11 +13,11 @@ interface Analytics {
   totalJournalEntries: number;
   journalEntriesByMonth: Record<string, number>;
   journalEntriesByMood: Record<string, number>;
-  totalTodos: number;
-  completedTodos: number;
-  todosByPriority: Record<string, number>;
-  todoCompletionRate: number;
-  todosByTag: Record<string, number>;
+  totalTasks: number;
+  completedTasks: number;
+  tasksByPriority: Record<string, number>;
+  taskCompletionRate: number;
+  tasksByTag: Record<string, number>;
   journalsByTag: Record<string, number>;
   journalStreak: number;
   averageJournalEntriesPerWeek: number;
@@ -28,16 +28,20 @@ interface JournalEntry {
   createdAt: Date;
   mood?: string;
   tags?: string[];
-  [key: string]: any;
+  content?: string;
+  title?: string;
+  [key: string]: string | Date | string[] | undefined;
 }
 
-interface TodoItem {
+interface TaskItem {
   id: string;
   createdAt: Date;
   completed: boolean;
   priority?: 'low' | 'medium' | 'high';
   tags?: string[];
-  [key: string]: any;
+  title?: string;
+  description?: string;
+  [key: string]: string | Date | boolean | 'low' | 'medium' | 'high' | string[] | undefined;
 }
 
 export default function AnalyticsPage() {
@@ -47,132 +51,18 @@ export default function AnalyticsPage() {
     totalJournalEntries: 0,
     journalEntriesByMonth: {},
     journalEntriesByMood: {},
-    totalTodos: 0,
-    completedTodos: 0,
-    todosByPriority: {},
-    todoCompletionRate: 0,
-    todosByTag: {},
+    totalTasks: 0,
+    completedTasks: 0,
+    tasksByPriority: {},
+    taskCompletionRate: 0,
+    tasksByTag: {},
     journalsByTag: {},
     journalStreak: 0,
     averageJournalEntriesPerWeek: 0,
   });
 
-  useEffect(() => {
-    if (user) {
-      fetchAnalytics();
-    }
-  }, [user]);
-
-  const fetchAnalytics = async () => {
-    if (!user) return;
-
-    try {
-      setLoading(true);
-
-      // Get all journal entries
-      const journalQuery = query(
-        collection(db, 'users', user.uid, 'journal'),
-        orderBy('createdAt', 'desc')
-      );
-      const journalSnapshot = await getDocs(journalQuery);
-      const journalEntries = journalSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-      })) as JournalEntry[];
-
-      // Get all todos
-      const todosQuery = query(collection(db, 'users', user.uid, 'todos'));
-      const todosSnapshot = await getDocs(todosQuery);
-      const todos = todosSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-      })) as TodoItem[];
-
-      // Journal entries by month
-      const journalEntriesByMonth: Record<string, number> = {};
-      journalEntries.forEach(entry => {
-        if (entry.createdAt) {
-          const monthYear = entry.createdAt.toLocaleDateString('en-US', {
-            month: 'short',
-            year: 'numeric',
-          });
-          journalEntriesByMonth[monthYear] = (journalEntriesByMonth[monthYear] || 0) + 1;
-        }
-      });
-
-      // Journal entries by mood
-      const journalEntriesByMood: Record<string, number> = {};
-      journalEntries.forEach(entry => {
-        if (entry.mood) {
-          journalEntriesByMood[entry.mood] = (journalEntriesByMood[entry.mood] || 0) + 1;
-        }
-      });
-
-      // Todos by priority
-      const todosByPriority: Record<string, number> = {
-        low: 0,
-        medium: 0,
-        high: 0,
-      };
-      todos.forEach(todo => {
-        if (todo.priority) {
-          todosByPriority[todo.priority] = (todosByPriority[todo.priority] || 0) + 1;
-        }
-      });
-
-      // Extract tags
-      const todosByTag: Record<string, number> = {};
-      todos.forEach(todo => {
-        if (todo.tags && Array.isArray(todo.tags)) {
-          todo.tags.forEach((tag: string) => {
-            todosByTag[tag] = (todosByTag[tag] || 0) + 1;
-          });
-        }
-      });
-
-      const journalsByTag: Record<string, number> = {};
-      journalEntries.forEach(entry => {
-        if (entry.tags && Array.isArray(entry.tags)) {
-          entry.tags.forEach((tag: string) => {
-            journalsByTag[tag] = (journalsByTag[tag] || 0) + 1;
-          });
-        }
-      });
-
-      // Calculate streak
-      const streak = calculateJournalStreak(journalEntries);
-
-      // Average entries per week
-      const averageJournalEntriesPerWeek = calculateAverageEntriesPerWeek(journalEntries);
-
-      // Completed todos
-      const completedTodos = todos.filter(todo => todo.completed).length;
-
-      setAnalytics({
-        totalJournalEntries: journalEntries.length,
-        journalEntriesByMonth,
-        journalEntriesByMood,
-        totalTodos: todos.length,
-        completedTodos,
-        todosByPriority,
-        todoCompletionRate: todos.length > 0 ? (completedTodos / todos.length) * 100 : 0,
-        todosByTag,
-        journalsByTag,
-        journalStreak: streak,
-        averageJournalEntriesPerWeek,
-      });
-
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching analytics:', error);
-      setLoading(false);
-    }
-  };
-
   // Calculate journal streak (consecutive days with entries)
-  const calculateJournalStreak = (entries: JournalEntry[]) => {
+  const calculateJournalStreak = useCallback((entries: JournalEntry[]) => {
     if (entries.length === 0) return 0;
 
     const dates = entries
@@ -207,28 +97,132 @@ export default function AnalyticsPage() {
     }
 
     return streak;
-  };
+  }, []);
 
-  // Calculate average entries per week
-  const calculateAverageEntriesPerWeek = (entries: JournalEntry[]) => {
-    if (entries.length <= 1) return entries.length;
+  const calculateAverageEntriesPerWeek = useCallback((entries: JournalEntry[]) => {
+    if (entries.length === 0) return 0;
 
-    const validEntries = entries.filter(entry => entry.createdAt);
-    if (validEntries.length <= 1) return validEntries.length;
+    const firstEntry = entries[entries.length - 1];
+    const lastEntry = entries[0];
 
-    // Sort by date (oldest first)
-    const sortedEntries = [...validEntries].sort(
-      (a, b) => a.createdAt.getTime() - b.createdAt.getTime()
+    const totalWeeks = Math.ceil(
+      (lastEntry.createdAt.getTime() - firstEntry.createdAt.getTime()) / (7 * 24 * 60 * 60 * 1000)
     );
 
-    const firstEntryDate = sortedEntries[0].createdAt;
-    const lastEntryDate = sortedEntries[sortedEntries.length - 1].createdAt;
+    return totalWeeks > 0 ? entries.length / totalWeeks : entries.length;
+  }, []);
 
-    const diffInDays = (lastEntryDate.getTime() - firstEntryDate.getTime()) / (1000 * 60 * 60 * 24);
-    const diffInWeeks = diffInDays / 7;
+  const fetchAnalytics = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    try {
+      const journalRef = collection(db, 'users', user.uid, 'journal');
+      const taskRef = collection(db, 'users', user.uid, 'tasks');
 
-    return diffInWeeks > 0 ? sortedEntries.length / diffInWeeks : sortedEntries.length;
-  };
+      const [journalSnapshot, taskSnapshot] = await Promise.all([
+        getDocs(journalRef),
+        getDocs(taskRef)
+      ]);
+
+      const journalEntries: JournalEntry[] = [];
+      const tasks: TaskItem[] = [];
+
+      journalSnapshot.forEach((doc) => {
+        const data = doc.data();
+        journalEntries.push({
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate() || new Date(),
+          tags: data.tags || []
+        } as JournalEntry);
+      });
+
+      taskSnapshot.forEach((doc) => {
+        const data = doc.data();
+        tasks.push({
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate() || new Date(),
+          tags: data.tags || []
+        } as TaskItem);
+      });
+
+      // Sort entries by date (newest first)
+      journalEntries.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+
+      // Calculate entries by month
+      const entriesByMonth: { [key: string]: number } = {};
+      journalEntries.forEach((entry) => {
+        const monthYear = entry.createdAt.toLocaleDateString('en-US', {
+          month: 'long',
+          year: 'numeric'
+        });
+        entriesByMonth[monthYear] = (entriesByMonth[monthYear] || 0) + 1;
+      });
+
+      // Calculate entries by mood
+      const entriesByMood: { [key: string]: number } = {};
+      journalEntries.forEach((entry) => {
+        if (entry.mood) {
+          entriesByMood[entry.mood] = (entriesByMood[entry.mood] || 0) + 1;
+        }
+      });
+
+      // Calculate tasks by priority
+      const tasksByPriority: { [key: string]: number } = {};
+      tasks.forEach((task) => {
+        if (task.priority) {
+          tasksByPriority[task.priority] = (tasksByPriority[task.priority] || 0) + 1;
+        }
+      });
+
+      // Calculate tasks and journals by tag
+      const tasksByTag: { [key: string]: number } = {};
+      const journalsByTag: { [key: string]: number } = {};
+
+      tasks.forEach((task) => {
+        task.tags?.forEach((tag) => {
+          tasksByTag[tag] = (tasksByTag[tag] || 0) + 1;
+        });
+      });
+
+      journalEntries.forEach((entry) => {
+        entry.tags?.forEach((tag) => {
+          journalsByTag[tag] = (journalsByTag[tag] || 0) + 1;
+        });
+      });
+
+      const completedTasks = tasks.filter((task) => task.completed).length;
+      const taskCompletionRate = tasks.length > 0 ? (completedTasks / tasks.length) * 100 : 0;
+
+      const streak = calculateJournalStreak(journalEntries);
+      const averageEntriesPerWeek = calculateAverageEntriesPerWeek(journalEntries);
+
+      setAnalytics({
+        totalJournalEntries: journalEntries.length,
+        journalEntriesByMonth: entriesByMonth,
+        journalEntriesByMood: entriesByMood,
+        totalTasks: tasks.length,
+        completedTasks,
+        tasksByPriority,
+        taskCompletionRate,
+        tasksByTag,
+        journalsByTag,
+        journalStreak: streak,
+        averageJournalEntriesPerWeek: averageEntriesPerWeek,
+      });
+    } catch (error) {
+      console.error('Error fetching analytics:', error);
+    } finally {
+      setLoading(false);
+    }
+  }, [user, calculateJournalStreak, calculateAverageEntriesPerWeek]);
+
+  useEffect(() => {
+    if (user) {
+      fetchAnalytics();
+    }
+  }, [user, fetchAnalytics]);
 
   if (loading) {
     return (
@@ -242,8 +236,8 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col items-center justify-center gap-4 mb-8">
+    <div className="flex flex-col gap-8 mt-12">
+      <div className="flex flex-col items-center justify-center gap-4 mb-4">
         <div className="flex items-center gap-3">
           <BarChart3 className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
           <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
@@ -255,7 +249,7 @@ export default function AnalyticsPage() {
         </h2>
       </div>
 
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <div className="container mx-auto px-4 py-4 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Journal Stats */}
           <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
@@ -295,7 +289,7 @@ export default function AnalyticsPage() {
               </p>
               <div className="flex items-center justify-between">
                 <p className="text-2xl font-bold text-teal-700 dark:text-teal-200">
-                  {analytics.completedTodos}
+                  {analytics.completedTasks}
                 </p>
                 <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
                   <svg
@@ -325,7 +319,7 @@ export default function AnalyticsPage() {
               </p>
               <div className="flex items-center justify-between">
                 <p className="text-2xl font-bold text-amber-700 dark:text-amber-200">
-                  {analytics.todoCompletionRate.toFixed(1)}%
+                  {analytics.taskCompletionRate.toFixed(1)}%
                 </p>
                 <div className="p-2 bg-amber-200/50 dark:bg-amber-200/10 rounded-full">
                   <svg
@@ -444,7 +438,7 @@ export default function AnalyticsPage() {
             </CardContent>
           </Card>
 
-          {/* Todos by Priority */}
+          {/* Tasks by Priority */}
           <Card className="bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/10 shadow-lg shadow-amber-100/50 dark:shadow-amber-900/30 hover:shadow-xl hover:shadow-amber-100/60 dark:hover:shadow-amber-900/40 transition-all duration-300 rounded-2xl border-none">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
@@ -471,7 +465,7 @@ export default function AnalyticsPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {Object.entries(analytics.todosByPriority).map(([priority, count]) => (
+                {Object.entries(analytics.tasksByPriority).map(([priority, count]) => (
                   <div key={priority} className="flex items-center justify-between">
                     <span className="text-amber-600/70 dark:text-amber-200/70 capitalize">
                       {priority}
@@ -497,7 +491,7 @@ export default function AnalyticsPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {Object.entries({ ...analytics.todosByTag, ...analytics.journalsByTag })
+                {Object.entries({ ...analytics.tasksByTag, ...analytics.journalsByTag })
                   .sort((a, b) => b[1] - a[1])
                   .slice(0, 5)
                   .map(([tag, count]) => (

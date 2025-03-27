@@ -1,3 +1,5 @@
+'use client';
+
 import { ReactNode } from 'react';
 
 import Image from 'next/image';
@@ -5,8 +7,11 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function Home() {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col min-h-screen relative">
       <div className="fixed inset-0 w-full h-full -z-10">
@@ -23,16 +28,15 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
             <div className="flex-1 text-center md:text-left">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-                Your Cozy Digital Journal & Task Manager
+                {t('landing.hero.title')}
               </h1>
               <p className="text-xl text-gray-100 mb-8 max-w-xl mx-auto md:mx-0">
-                Capture your thoughts, track your mood, and organize your tasks in one peaceful
-                space designed for mindfulness and productivity.
+                {t('landing.hero.subtitle')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Link href="/register">
                   <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
-                    Get Started Free
+                    {t('landing.hero.cta.getStarted')}
                   </Button>
                 </Link>
                 <Link href="/login">
@@ -40,7 +44,7 @@ export default function Home() {
                     variant="outline"
                     className="text-lg px-8 py-3 w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border-white/20"
                   >
-                    Sign In
+                    {t('landing.hero.cta.signIn')}
                   </Button>
                 </Link>
               </div>
@@ -49,29 +53,27 @@ export default function Home() {
               <div className="relative w-full max-w-lg mx-auto md:ml-auto md:mr-0">
                 <div className="bg-white/10 backdrop-blur-md rounded-xl shadow-2xl overflow-hidden border border-white/20">
                   <div className="p-4 border-b border-white/10 bg-white/5">
-                    <h3 className="text-lg font-semibold text-white">Today's Journal</h3>
+                    <h3 className="text-lg font-semibold text-white">
+                      {t('landing.journalPreview.title')}
+                    </h3>
                   </div>
                   <div className="p-6">
                     <div className="flex items-center gap-3 mb-4">
                       <span className="text-2xl">😌</span>
                       <span className="text-sm py-1 px-3 rounded-full bg-white/10 text-white">
-                        Calm
+                        {t('landing.journalPreview.mood')}
                       </span>
                     </div>
-                    <p className="text-gray-100 mb-4">
-                      Today was a peaceful day. I went for a morning walk and enjoyed the sunshine.
-                      Taking these small moments for myself has made a big difference in my overall
-                      well-being.
-                    </p>
+                    <p className="text-gray-100 mb-4">{t('landing.journalPreview.content')}</p>
                     <div className="flex gap-2">
                       <span className="text-xs py-1 px-2 rounded-full bg-white/10 text-white">
-                        gratitude
+                        {t('landing.journalPreview.tags.gratitude')}
                       </span>
                       <span className="text-xs py-1 px-2 rounded-full bg-white/10 text-white">
-                        nature
+                        {t('landing.journalPreview.tags.nature')}
                       </span>
                       <span className="text-xs py-1 px-2 rounded-full bg-white/10 text-white">
-                        self-care
+                        {t('landing.journalPreview.tags.selfCare')}
                       </span>
                     </div>
                   </div>
@@ -89,7 +91,7 @@ export default function Home() {
       <section className="py-20 bg-gradient-to-b from-white via-gray-50 to-gray-100 dark:from-gray-950 dark:via-gray-900 dark:to-gray-900">
         <div className="container mx-auto px-4">
           <Heading as="h2" size="3xl" className="text-center mb-16 text-gray-900 dark:text-white">
-            What makes Journario special?
+            {t('landing.features.title')}
           </Heading>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -110,8 +112,8 @@ export default function Home() {
                   />
                 </svg>
               }
-              title="Journal with Mood Tracking"
-              description="Capture your daily thoughts, experiences, and reflections while tracking your emotional state over time."
+              title={t('landing.features.items.journal.title')}
+              description={t('landing.features.items.journal.description')}
             />
 
             <FeatureCard
@@ -131,8 +133,8 @@ export default function Home() {
                   />
                 </svg>
               }
-              title="Thoughtful Task Management"
-              description="Organize your tasks with priorities, due dates, and categories while keeping everything simple and focused."
+              title={t('landing.features.items.tasks.title')}
+              description={t('landing.features.items.tasks.description')}
             />
 
             <FeatureCard
@@ -152,8 +154,8 @@ export default function Home() {
                   />
                 </svg>
               }
-              title="Smart Tagging System"
-              description="Tag your entries and tasks to easily connect ideas, projects, and themes across your journal and to-do lists."
+              title={t('landing.features.items.tags.title')}
+              description={t('landing.features.items.tags.description')}
             />
 
             <FeatureCard
@@ -173,8 +175,8 @@ export default function Home() {
                   />
                 </svg>
               }
-              title="Insightful Analytics"
-              description="Gain valuable insights into your habits, moods, and productivity patterns over time with beautiful visualizations."
+              title={t('landing.features.items.analytics.title')}
+              description={t('landing.features.items.analytics.description')}
             />
 
             <FeatureCard
@@ -194,8 +196,8 @@ export default function Home() {
                   />
                 </svg>
               }
-              title="Multilingual Support"
-              description="Use Journario in your preferred language, with support for English, Finnish, and more languages coming soon."
+              title={t('landing.features.items.multilingual.title')}
+              description={t('landing.features.items.multilingual.description')}
             />
 
             <FeatureCard
@@ -215,8 +217,8 @@ export default function Home() {
                   />
                 </svg>
               }
-              title="Cozy Dark Mode"
-              description="Easy on your eyes with a beautiful dark mode that adapts to your system preferences for comfortable day and night use."
+              title={t('landing.features.items.darkMode.title')}
+              description={t('landing.features.items.darkMode.description')}
             />
           </div>
         </div>
@@ -233,7 +235,7 @@ export default function Home() {
 
         <div className="container mx-auto px-4 relative z-10">
           <Heading as="h2" size="3xl" className="text-center mb-16 text-gray-900 dark:text-white">
-            How It Works
+            {t('landing.howItWorks.title')}
           </Heading>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
@@ -251,94 +253,96 @@ export default function Home() {
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-8 w-8"
-                    fill="currentColor"
-                    viewBox="0 0 256 256"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
                   >
-                    <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.83,40.31,185.71,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                    />
                   </svg>
                 </div>
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-white transform transition-all duration-500 group-hover:translate-y-1">
-                Sign Up for Free
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+                {t('landing.howItWorks.steps.step1.title')}
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 transition-all duration-500 group-hover:text-gray-900 dark:group-hover:text-white">
-                Start with our free plan or unlock unlimited features with Premium starting at
-                €1/month. No credit card required for free plan.
+              <p className="text-gray-600 dark:text-gray-300">
+                {t('landing.howItWorks.steps.step1.description')}
               </p>
             </div>
 
             {/* Step 2 */}
             <div className="flex flex-col items-center text-center group relative">
               <div className="relative">
-                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-skyBlue-light to-skyBlue-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-skyBlue-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-blueGray-light to-blueGray-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-blueGray-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
                   <div className="absolute inset-0 rounded-3xl bg-white/20 backdrop-blur-sm"></div>
                   <span className="relative transform transition-transform duration-500 group-hover:-rotate-3">
                     2
                   </span>
                 </div>
                 {/* Decorative icon */}
-                <div className="absolute -right-12 top-2 text-skyBlue-dark/70 dark:text-skyBlue-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-skyBlue-dark/90 dark:group-hover:text-skyBlue-light/90">
+                <div className="absolute -right-12 top-2 text-blueGray-dark/70 dark:text-blueGray-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-blueGray-dark/90 dark:group-hover:text-blueGray-light/90">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-8 w-8"
-                    fill="currentColor"
-                    viewBox="0 0 256 256"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
                   >
-                    <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM184,96a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,96Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,128Zm0,32a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h96A8,8,0,0,1,184,160Z" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    />
                   </svg>
                 </div>
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-white transform transition-all duration-500 group-hover:translate-y-1">
-                Journal and Organize
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+                {t('landing.howItWorks.steps.step2.title')}
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 transition-all duration-500 group-hover:text-gray-900 dark:group-hover:text-white">
-                Start adding journal entries and tasks. Use tags to keep everything organized and
-                connected.
+              <p className="text-gray-600 dark:text-gray-300">
+                {t('landing.howItWorks.steps.step2.description')}
               </p>
             </div>
 
             {/* Step 3 */}
             <div className="flex flex-col items-center text-center group relative">
               <div className="relative">
-                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-mintGreen-light to-mintGreen-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-mintGreen-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-blueGray-light to-blueGray-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-blueGray-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
                   <div className="absolute inset-0 rounded-3xl bg-white/20 backdrop-blur-sm"></div>
                   <span className="relative transform transition-transform duration-500 group-hover:-rotate-3">
                     3
                   </span>
                 </div>
                 {/* Decorative icon */}
-                <div className="absolute -right-12 top-2 text-mintGreen-dark/70 dark:text-mintGreen-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-mintGreen-dark/90 dark:group-hover:text-mintGreen-light/90">
+                <div className="absolute -right-12 top-2 text-blueGray-dark/70 dark:text-blueGray-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-blueGray-dark/90 dark:group-hover:text-blueGray-light/90">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-8 w-8"
-                    fill="currentColor"
-                    viewBox="0 0 256 256"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
                   >
-                    <path d="M224,56V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Zm-16,8H48V192H208ZM80,160a8,8,0,0,0,8-8V104a8,8,0,0,0-16,0v48A8,8,0,0,0,80,160Zm48,0a8,8,0,0,0,8-8V88a8,8,0,0,0-16,0v64A8,8,0,0,0,128,160Zm48,0a8,8,0,0,0,8-8V120a8,8,0,0,0-16,0v32A8,8,0,0,0,176,160Z" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                    />
                   </svg>
                 </div>
               </div>
-              <h3 className="text-2xl font-semibold mb-4 text-gray-900 dark:text-white transform transition-all duration-500 group-hover:translate-y-1">
-                Reflect and Improve
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+                {t('landing.howItWorks.steps.step3.title')}
               </h3>
-              <p className="text-gray-700 dark:text-gray-300 transition-all duration-500 group-hover:text-gray-900 dark:group-hover:text-white">
-                Use the analytics to discover patterns in your moods and productivity, helping you
-                make positive changes.
+              <p className="text-gray-600 dark:text-gray-300">
+                {t('landing.howItWorks.steps.step3.description')}
               </p>
             </div>
-          </div>
-
-          {/* Get Started Button */}
-          <div className="mt-16 text-center">
-            <Link href="/register">
-              <Button
-                variant="primary"
-                size="lg"
-                className="px-12 py-6 text-lg font-semibold shadow-xl hover:shadow-2xl transform transition-all duration-500 hover:-translate-y-1"
-              >
-                Get Started Now
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
@@ -348,27 +352,291 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(114,116,89,0.08),transparent_50%)] dark:bg-[radial-gradient(circle_at_70%_50%,rgba(64,144,128,0.1),transparent_50%)]"></div>
         <div className="container mx-auto px-4 relative z-10">
           <Heading as="h2" size="3xl" className="text-center mb-16 text-gray-900 dark:text-white">
-            What Our Users Say
+            {t('landing.testimonials.title')}
           </Heading>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <TestimonialCard
-              quote="Journario has transformed how I reflect on my days. The mood tracking feature helped me identify patterns I never noticed before."
-              author="Emma L."
-              title="Daily Journaler"
+              quote={t('landing.testimonials.items.user1.quote')}
+              author={t('landing.testimonials.items.user1.author')}
+              title={t('landing.testimonials.items.user1.title')}
             />
 
             <TestimonialCard
-              quote="As someone who loves organization, the tagging system is perfect for connecting my thoughts and tasks. Everything feels so integrated."
-              author="Michael T."
-              title="Project Manager"
+              quote={t('landing.testimonials.items.user2.quote')}
+              author={t('landing.testimonials.items.user2.author')}
+              title={t('landing.testimonials.items.user2.title')}
             />
 
             <TestimonialCard
-              quote="The clean, distraction-free interface makes it a joy to write. This is the first journal app I've actually stuck with consistently."
-              author="Sarah K."
-              title="Writer"
+              quote={t('landing.testimonials.items.user3.quote')}
+              author={t('landing.testimonials.items.user3.author')}
+              title={t('landing.testimonials.items.user3.title')}
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950 relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+              {t('landing.pricing.title')}
+            </h2>
+            <p className="text-xl text-gray-600 dark:text-gray-300">
+              {t('landing.pricing.subtitle')}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Free Plan */}
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border border-gray-200 dark:border-gray-700">
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                {t('landing.pricing.plans.free.name')}
+              </h3>
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-4">€0</div>
+              <p className="text-gray-600 dark:text-gray-300 mb-6">For casual journaling</p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  5 Journal entries
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  10 Task items
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Basic mood tracking
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  5 tags
+                </li>
+              </ul>
+              <Link href="/register">
+                <Button variant="primary" className="w-full">
+                  Get Started
+                </Button>
+              </Link>
+            </div>
+
+            {/* Pro Plan */}
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border-2 border-pineGreen-dark relative">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <span className="bg-pineGreen-dark text-white px-4 py-1 rounded-full text-sm font-medium">
+                  Popular
+                </span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Premium</h3>
+              <div className="text-4xl font-bold text-gray-900 dark:text-white mb-1">
+                €1<span className="text-base font-normal text-gray-500">/month</span>
+              </div>
+              <div className="text-gray-600 dark:text-gray-300 mb-4">Billed monthly</div>
+              <p className="text-gray-600 dark:text-gray-300 mb-6">
+                For daily journaling & task management
+              </p>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span>
+                    <strong>Unlimited</strong> Journal entries
+                  </span>
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span>
+                    <strong>Unlimited</strong> Todo items
+                  </span>
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Advanced mood analytics
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span>
+                    <strong>Unlimited</strong> tags
+                  </span>
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Advanced recurring tasks
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Data export
+                </li>
+                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                  <svg
+                    className="w-5 h-5 text-green-500 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Priority support
+                </li>
+              </ul>
+              <Link href="/register">
+                <Button variant="primary" className="w-full">
+                  Get Started
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          <p className="text-center text-gray-600 dark:text-gray-300 mt-8">
+            {t('landing.pricing.guarantee')}
+          </p>
+
+          {/* FAQ */}
+          <div className="mt-20">
+            <h3 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
+              {t('landing.pricing.faq.title')}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              {(
+                t('landing.pricing.faq.questions', { returnObjects: true }) as Array<{
+                  question: string;
+                  answer: string;
+                }>
+              ).map((item, index) => (
+                <div key={index} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                    {item.question}
+                  </h4>
+                  <p className="text-gray-600 dark:text-gray-300">{item.answer}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -378,23 +646,20 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.1),transparent_50%)]"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-            Ready to start your journaling journey?
+            {t('landing.cta.title')}
           </h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-200">
-            Join thousands of users who are improving their mindfulness and productivity with
-            Journario.
+            {t('landing.cta.subtitle')}
           </p>
           <Link href="/register">
             <Button
               variant="primary"
               className="text-lg px-12 py-4 rounded-xl transform transition-transform hover:scale-105 duration-300"
             >
-              Get Started Free
+              {t('landing.cta.button')}
             </Button>
           </Link>
-          <p className="mt-6 text-sm text-gray-300">
-            No credit card required. Free plan available forever.
-          </p>
+          <p className="mt-6 text-sm text-gray-300">{t('landing.cta.note')}</p>
         </div>
       </section>
     </div>
@@ -411,11 +676,9 @@ function FeatureCard({
   description: string;
 }) {
   return (
-    <div className="bg-white/80 dark:bg-gray-900/50 backdrop-blur-sm rounded-xl p-8 shadow-lg border border-gray-200/50 dark:border-gray-800/50 transition-all duration-300 hover:shadow-xl hover:border-purpleMauve-light/30 group">
-      <div className="text-gray-900 dark:text-gray-100 mb-6 transform transition-transform group-hover:scale-110 duration-300">
-        {icon}
-      </div>
-      <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">{title}</h3>
+    <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+      <div className="mb-4">{icon}</div>
+      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{title}</h3>
       <p className="text-gray-600 dark:text-gray-300">{description}</p>
     </div>
   );

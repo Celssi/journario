@@ -52,8 +52,8 @@ export function TopNav() {
                   <Link href="/app/journal" className={isActive('/app/journal')}>
                     Journal
                   </Link>
-                  <Link href="/app/todos" className={isActive('/app/todos')}>
-                    Todos
+                  <Link href="/app/tasks" className={isActive('/app/tasks')}>
+                    Tasks
                   </Link>
                   <Link href="/app/tags" className={isActive('/app/tags')}>
                     Tags
@@ -213,11 +213,11 @@ export function TopNav() {
                     Journal
                   </Link>
                   <Link
-                    href="/app/todos"
-                    className={`block ${isActive('/app/todos')}`}
+                    href="/app/tasks"
+                    className={`block ${isActive('/app/tasks')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Todos
+                    Tasks
                   </Link>
                   <Link
                     href="/app/tags"
