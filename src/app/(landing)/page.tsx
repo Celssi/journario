@@ -1,17 +1,12 @@
-'use client';
-
 import { ReactNode } from 'react';
-
 import Image from 'next/image';
 import Link from 'next/link';
-
 import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
-import { useTranslation } from '@/hooks/useTranslation';
+import { initI18next } from '@/i18n/server';
 
-export default function Home() {
-  const { t } = useTranslation();
-
+// Create a client component for the content
+function LandingContent({ t }: { t: (key: string) => string }) {
   return (
     <div className="flex flex-col min-h-screen relative">
       <div className="fixed inset-0 w-full h-full -z-10">
@@ -248,25 +243,8 @@ export default function Home() {
                     1
                   </span>
                 </div>
-                {/* Decorative icon */}
-                <div className="absolute -right-12 top-2 text-blueGray-dark/70 dark:text-blueGray-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-blueGray-dark/90 dark:group-hover:text-blueGray-light/90">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-8 w-8"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                    />
-                  </svg>
-                </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
                 {t('landing.howItWorks.steps.step1.title')}
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
@@ -283,25 +261,8 @@ export default function Home() {
                     2
                   </span>
                 </div>
-                {/* Decorative icon */}
-                <div className="absolute -right-12 top-2 text-blueGray-dark/70 dark:text-blueGray-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-blueGray-dark/90 dark:group-hover:text-blueGray-light/90">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-8 w-8"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                    />
-                  </svg>
-                </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
                 {t('landing.howItWorks.steps.step2.title')}
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
@@ -318,25 +279,8 @@ export default function Home() {
                     3
                   </span>
                 </div>
-                {/* Decorative icon */}
-                <div className="absolute -right-12 top-2 text-blueGray-dark/70 dark:text-blueGray-light/70 transform transition-all duration-500 group-hover:scale-110 group-hover:text-blueGray-dark/90 dark:group-hover:text-blueGray-light/90">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-8 w-8"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                    />
-                  </svg>
-                </div>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+              <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
                 {t('landing.howItWorks.steps.step3.title')}
               </h3>
               <p className="text-gray-600 dark:text-gray-300">
@@ -622,20 +566,33 @@ export default function Home() {
             <h3 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
               {t('landing.pricing.faq.title')}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-              {(
-                t('landing.pricing.faq.questions', { returnObjects: true }) as Array<{
-                  question: string;
-                  answer: string;
-                }>
-              ).map((item, index) => (
-                <div key={index} className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
-                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                    {item.question}
-                  </h4>
-                  <p className="text-gray-600 dark:text-gray-300">{item.answer}</p>
-                </div>
-              ))}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+                  {t('landing.pricing.faq.upgrade.question')}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {t('landing.pricing.faq.upgrade.answer')}
+                </p>
+              </div>
+
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+                  {t('landing.pricing.faq.cancel.question')}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {t('landing.pricing.faq.cancel.answer')}
+                </p>
+              </div>
+
+              <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                <h3 className="text-xl font-semibold mb-4 text-gray-900 dark:text-white">
+                  {t('landing.pricing.faq.downgrade.question')}
+                </h3>
+                <p className="text-gray-600 dark:text-gray-300">
+                  {t('landing.pricing.faq.downgrade.answer')}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -666,6 +623,7 @@ export default function Home() {
   );
 }
 
+// Create a client component for the feature card
 function FeatureCard({
   icon,
   title,
@@ -678,7 +636,7 @@ function FeatureCard({
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
       <div className="mb-4">{icon}</div>
-      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{title}</h3>
+      <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">{title}</h3>
       <p className="text-gray-600 dark:text-gray-300">{description}</p>
     </div>
   );
@@ -714,4 +672,10 @@ function TestimonialCard({
       </div>
     </div>
   );
+}
+
+// Main page component
+export default async function Home() {
+  const i18n = await initI18next('en', 'translation');
+  return <LandingContent t={i18n.t.bind(i18n)} />;
 }
