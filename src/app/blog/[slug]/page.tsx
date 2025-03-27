@@ -5,15 +5,14 @@ import { getPostBySlug } from '@/lib/blog';
 
 import { BlogPostClient } from './BlogPostClient';
 
-interface BlogPostPageProps {
-  params: {
-    slug: string;
-  };
-}
+type BlogPostPageProps = {
+  params: Promise<{ slug: string }>;
+};
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   try {
-    const post = await getPostBySlug(params.slug);
+    const { slug } = await params;
+    const post = await getPostBySlug(slug);
 
     return {
       title: `${post.title} | Journario Blog`,
@@ -46,7 +45,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   try {
-    const post = await getPostBySlug(params.slug);
+    const { slug } = await params;
+    const post = await getPostBySlug(slug);
     return <BlogPostClient post={post} />;
   } catch {
     notFound();
