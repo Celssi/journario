@@ -45,7 +45,7 @@ export default function JournalEntryPage() {
 
   useEffect(() => {
     const fetchEntry = async () => {
-      if (!user || !params.id) return;
+      if (!user || !params?.id) return;
 
       try {
         setLoading(true);
@@ -79,7 +79,7 @@ export default function JournalEntryPage() {
     };
 
     fetchEntry();
-  }, [user, params.id]);
+  }, [user, params?.id]);
 
   if (loading) {
     return (
