@@ -6,7 +6,21 @@ steps:
       - '-t'
       - >-
         $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
-      - .
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_API_KEY=$_FIREBASE_API_KEY'
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=$_FIREBASE_AUTH_DOMAIN'
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_PROJECT_ID=$_FIREBASE_PROJECT_ID'
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=$_FIREBASE_STORAGE_BUCKET'
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=$_FIREBASE_MESSAGING_SENDER_ID'
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_APP_ID=$_FIREBASE_APP_ID'
+      - '--build-arg=NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=$_FIREBASE_MEASUREMENT_ID'
+      - '--build-arg=FIREBASE_PROJECT_ID=$_FIREBASE_PROJECT_ID'
+      - '--build-arg=FIREBASE_CLIENT_EMAIL=$_FIREBASE_CLIENT_EMAIL'
+      - '--build-arg=FIREBASE_PRIVATE_KEY=$_FIREBASE_PRIVATE_KEY'
+      - '--build-arg=NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=$_STRIPE_PUBLISHABLE_KEY'
+      - '--build-arg=STRIPE_SECRET_KEY=$_STRIPE_SECRET_KEY'
+      - '--build-arg=STRIPE_WEBHOOK_SECRET=$_STRIPE_WEBHOOK_SECRET'
+      - '--build-arg=STRIPE_PRICE_ID=$_STRIPE_PRICE_ID'
+      - '--build-arg=NEXT_PUBLIC_BASE_URL=$_NEXT_PUBLIC_BASE_URL'
       - '-f'
       - Dockerfile
     id: Build
@@ -43,6 +57,7 @@ steps:
       - '--set-env-vars=STRIPE_SECRET_KEY=$_STRIPE_SECRET_KEY'
       - '--set-env-vars=STRIPE_WEBHOOK_SECRET=$_STRIPE_WEBHOOK_SECRET'
       - '--set-env-vars=STRIPE_PRICE_ID=$_STRIPE_PRICE_ID'
+      - '--set-env-vars=NEXT_PUBLIC_BASE_URL=$_NEXT_PUBLIC_BASE_URL'
     id: Deploy
     entrypoint: gcloud
 images:
@@ -72,6 +87,7 @@ substitutions:
   _STRIPE_SECRET_KEY: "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"
   _STRIPE_WEBHOOK_SECRET: "whsec_cEw60nu2Bf5NksWMDOnCVd52dqJDIRSS"
   _STRIPE_PRICE_ID: "price_1R6bS8Iry76jX5qgXjPG9FBt"
+  _NEXT_PUBLIC_BASE_URL: "https://journario.com"
 tags:
   - gcp-cloud-build-deploy-cloud-run
   - gcp-cloud-build-deploy-cloud-run-managed
