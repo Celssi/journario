@@ -423,11 +423,13 @@ export default function TagsPage() {
                           {tag.name}
                         </h3>
                       )}
-                      <div className="text-xs text-indigo-600/70 dark:text-indigo-300/70 mt-0.5 space-x-2">
-                        <span>{t('app.tags.usedIn.journal', { count: tag.usedIn.journal })}</span>
-                        <span>·</span>
-                        <span>{t('app.tags.usedIn.tasks', { count: tag.usedIn.tasks })}</span>
-                      </div>
+                      {editingTag?.original !== tag.name && (
+                        <div className="text-xs text-indigo-600/70 dark:text-indigo-300/70 mt-0.5 space-x-2">
+                          <span>{t('app.tags.usedIn.journal', { count: tag.usedIn.journal })}</span>
+                          <span>·</span>
+                          <span>{t('app.tags.usedIn.tasks', { count: tag.usedIn.tasks })}</span>
+                        </div>
+                      )}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       {editingTag?.original === tag.name ? (

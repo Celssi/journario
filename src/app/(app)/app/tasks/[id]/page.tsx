@@ -65,7 +65,7 @@ export default function TaskPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
+      <div className="flex items-center justify-center min-h-[60vh] max-w-3xl">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-400 dark:border-teal-300 mx-auto"></div>
           <p className="mt-4 text-teal-600/70 dark:text-teal-200/70">Loading task...</p>
@@ -76,7 +76,7 @@ export default function TaskPage() {
 
   if (error || !task) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <div className="flex items-center justify-between">
           <Link href="/app/tasks">
             <Button
@@ -109,7 +109,7 @@ export default function TaskPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
       <div className="flex items-center justify-between">
         <Link href="/app/tasks">
           <Button
@@ -175,7 +175,7 @@ export default function TaskPage() {
             )}
           </div>
           {task.tags && task.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1">
+            <div className="flex flex-wrap gap-1 mt-4">
               {task.tags.map((tag: string, index: number) => {
                 const colors = [
                   'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',

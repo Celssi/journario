@@ -7,6 +7,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
+import { Task } from '@/components/Task';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -351,7 +352,7 @@ export default function DashboardPage() {
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Journal Entries */}
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
+        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none h-fit">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-rose-200/50 dark:bg-rose-200/10 rounded-full">
@@ -448,7 +449,7 @@ export default function DashboardPage() {
         </Card>
 
         {/* Pending Tasks */}
-        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
+        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none h-fit">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
@@ -485,56 +486,28 @@ export default function DashboardPage() {
             {pendingTasks.length > 0 ? (
               <div className="space-y-4">
                 {pendingTasks.map(task => (
-                  <Link
+                  <Task
                     key={task.id}
-                    href={`/app/tasks/${task.id}`}
-                    className="block p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-teal-200/50 dark:border-teal-200/10 hover:border-teal-300 dark:hover:border-teal-300/20 transition-colors"
-                  >
-                    {task.priority && (
-                      <div
-                        className={`px-2 py-0.5 text-xs rounded-full mb-4 w-fit ${
-                          task.priority === 'high'
-                            ? 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200'
-                            : task.priority === 'medium'
-                              ? 'bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200'
-                              : 'bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200'
-                        }`}
-                      >
-                        {task.priority}
-                      </div>
-                    )}
-
-                    <h3 className="font-medium text-teal-700 dark:text-teal-200">{task.title}</h3>
-                    <div className="flex items-center justify-between mt-2">
-                      <div className="flex items-center gap-2">
-                        <p className="text-sm text-teal-600/70 dark:text-teal-200/70">
-                          {task.dueDate
-                            ? new Date(task.dueDate).toLocaleDateString()
-                            : t('app.dashboard.pendingTasks.noDueDate')}
-                        </p>
-                      </div>
-                      {task.tags && task.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1">
-                          {task.tags.map((tag: string, index: number) => {
-                            const colors = [
-                              'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',
-                              'bg-skyBlue-light/10 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light',
-                              'bg-mintGreen-light/10 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light',
-                              'bg-creamYellow-light/10 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light',
-                            ];
-                            return (
-                              <span
-                                key={tag}
-                                className={`px-2 py-0.5 rounded-full text-xs ${colors[index % colors.length]}`}
-                              >
-                                {tag}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </Link>
+                    task={task}
+                    onUpdate={() => {
+                      // Refresh the tasks list
+                      const tasksQuery = query(
+                        collection(db, 'users', user?.uid || '', 'tasks'),
+                        where('completed', '==', false),
+                        orderBy('createdAt', 'desc'),
+                        limit(5)
+                      );
+                      getDocs(tasksQuery).then(tasksSnapshot => {
+                        const tasks = tasksSnapshot.docs.map(doc => ({
+                          id: doc.id,
+                          ...doc.data(),
+                          createdAt: doc.data().createdAt?.toDate(),
+                          dueDate: doc.data().dueDate?.toDate(),
+                        })) as Task[];
+                        setPendingTasks(tasks);
+                      });
+                    }}
+                  />
                 ))}
               </div>
             ) : (

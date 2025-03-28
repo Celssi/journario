@@ -9,24 +9,10 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
+import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
-import { Textarea } from '@/components/ui/Textarea';
 import { auth, db } from '@/lib/firebase';
-
-// Define mood options with emojis
-const moods = [
-  { value: 'happy', label: 'Happy', emoji: '😊' },
-  { value: 'excited', label: 'Excited', emoji: '🤩' },
-  { value: 'grateful', label: 'Grateful', emoji: '🙏' },
-  { value: 'calm', label: 'Calm', emoji: '😌' },
-  { value: 'neutral', label: 'Neutral', emoji: '😐' },
-  { value: 'tired', label: 'Tired', emoji: '😴' },
-  { value: 'anxious', label: 'Anxious', emoji: '😰' },
-  { value: 'sad', label: 'Sad', emoji: '😢' },
-  { value: 'angry', label: 'Angry', emoji: '😠' },
-];
 
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
@@ -167,115 +153,23 @@ export default function EditJournalEntryPage() {
         </Link>
       </div>
 
-      <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-        <CardContent className="p-2 sm:p-6">
-          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
-            {error && (
-              <div className="bg-rose-100/50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-200 p-3 rounded-lg text-sm">
-                {error}
-              </div>
-            )}
-
-            <div>
-              <label
-                htmlFor="title"
-                className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1"
-              >
-                Title <span className="text-rose-500">*</span>
-              </label>
-              <Input
-                id="title"
-                type="text"
-                value={title}
-                onChange={e => setTitle(e.target.value)}
-                placeholder="Give your entry a title"
-                required
-                className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="content"
-                className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1"
-              >
-                Content <span className="text-rose-500">*</span>
-              </label>
-              <Textarea
-                id="content"
-                value={content}
-                onChange={e => setContent(e.target.value)}
-                placeholder="Write your thoughts..."
-                rows={10}
-                className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20 px-3 py-2"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-2">
-                Mood
-              </label>
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
-                {moods.map(moodOption => (
-                  <button
-                    key={moodOption.value}
-                    type="button"
-                    onClick={() => setMood(moodOption.value)}
-                    className={`py-2 px-3 rounded-md text-sm flex flex-col items-center ${
-                      mood === moodOption.value
-                        ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-300/20'
-                        : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
-                    }`}
-                  >
-                    <span className="text-2xl mb-1">{moodOption.emoji}</span>
-                    <span>{moodOption.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="tags"
-                className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1"
-              >
-                Tags
-              </label>
-              <Input
-                id="tags"
-                type="text"
-                value={tags}
-                onChange={e => setTags(e.target.value)}
-                placeholder="personal, thoughts, ideas"
-                className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
-              />
-              <p className="mt-1 text-sm text-rose-600/70 dark:text-rose-200/70">
-                Separate tags with commas
-              </p>
-            </div>
-
-            <div className="flex justify-end gap-4 pt-4">
-              <Link href={`/app/journal/${params.id}`}>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
-                >
-                  Cancel
-                </Button>
-              </Link>
-              <Button
-                type="submit"
-                disabled={saving}
-                className="bg-rose-100 hover:bg-rose-200 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-700 dark:text-rose-200"
-              >
-                {saving ? 'Saving...' : 'Save Changes'}
-              </Button>
-            </div>
-          </form>
-        </CardContent>
-      </Card>
+      <JournalEntryForm
+        title={title}
+        content={content}
+        mood={mood}
+        tags={tags}
+        error={error}
+        isSubmitting={saving}
+        onSubmit={handleSubmit}
+        onTitleChange={setTitle}
+        onContentChange={setContent}
+        onMoodChange={setMood}
+        onTagsChange={setTags}
+        submitButtonText="Save Changes"
+        cancelButtonText="Cancel"
+        cancelButtonHref={`/app/journal/${params.id}`}
+        isEdit
+      />
     </div>
   );
 }
