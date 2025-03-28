@@ -18,7 +18,6 @@ import Link from 'next/link';
 
 import { Task } from '@/components/Task';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
