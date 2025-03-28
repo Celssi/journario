@@ -108,6 +108,7 @@ export default function TasksPage() {
       await addDoc(collection(db, 'users', user.uid, 'tasks'), {
         title: newTaskTitle.trim(),
         completed: false,
+        priority: 'medium',
         createdAt: serverTimestamp(),
       });
 

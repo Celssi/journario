@@ -102,7 +102,7 @@ export default function EditTaskPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
+      <div className="flex items-center justify-center min-h-[60vh] max-w-3xl mx-auto">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-400 dark:border-teal-300 mx-auto"></div>
           <p className="mt-4 text-teal-600/70 dark:text-teal-200/70">Loading task...</p>
@@ -113,7 +113,7 @@ export default function EditTaskPage() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <div className="flex items-center justify-between">
           <Link href="/app/tasks">
             <Button
@@ -146,7 +146,7 @@ export default function EditTaskPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
       <div className="flex items-center justify-between">
         <Link href="/app/tasks">
           <Button
@@ -160,8 +160,8 @@ export default function EditTaskPage() {
       </div>
 
       <Card className="bg-gradient-to-br from-teal-50 to-teal-100/80 dark:from-teal-900/40 dark:to-teal-800/30 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
-        <CardContent className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <CardContent className="p-2 sm:p-6">
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
             {error && (
               <div className="bg-rose-100/50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-200 p-3 rounded-lg text-sm">
                 {error}
@@ -199,7 +199,7 @@ export default function EditTaskPage() {
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Add some details about this task..."
                 rows={3}
-                className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
+                className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20 px-3 py-2"
               />
             </div>
 

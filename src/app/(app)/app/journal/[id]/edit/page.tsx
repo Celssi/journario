@@ -121,7 +121,7 @@ export default function EditJournalEntryPage() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <div className="flex items-center justify-between">
           <Link href={`/app/journal/${params.id}`}>
             <Button
@@ -154,7 +154,7 @@ export default function EditJournalEntryPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
       <div className="flex items-center justify-between">
         <Link href={`/app/journal/${params.id}`}>
           <Button
@@ -168,8 +168,8 @@ export default function EditJournalEntryPage() {
       </div>
 
       <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-        <CardContent className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <CardContent className="p-2 sm:p-6">
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
             {error && (
               <div className="bg-rose-100/50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-200 p-3 rounded-lg text-sm">
                 {error}
@@ -207,7 +207,7 @@ export default function EditJournalEntryPage() {
                 onChange={e => setContent(e.target.value)}
                 placeholder="Write your thoughts..."
                 rows={10}
-                className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
+                className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20 px-3 py-2"
                 required
               />
             </div>
@@ -247,7 +247,7 @@ export default function EditJournalEntryPage() {
                 type="text"
                 value={tags}
                 onChange={e => setTags(e.target.value)}
-                placeholder="personal, thoughts, ideas (comma separated)"
+                placeholder="personal, thoughts, ideas"
                 className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
               />
               <p className="mt-1 text-sm text-rose-600/70 dark:text-rose-200/70">

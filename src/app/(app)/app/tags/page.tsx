@@ -403,71 +403,74 @@ export default function TagsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTags.map(tag => (
-              <Card key={tag.name} className="mb-4">
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between">
-                    <span>{tag.name}</span>
-                    <div className="flex items-center gap-2">
+              <Card
+                key={tag.name}
+                className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border border-indigo-100/20 dark:border-indigo-700/20"
+              >
+                <CardContent className="p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex-1 min-w-0">
                       {editingTag?.original === tag.name ? (
-                        <div className="flex items-center gap-2">
-                          <Input
-                            value={newTagName}
-                            onChange={e => setNewTagName(e.target.value)}
-                            className="w-32"
-                            placeholder={t('app.tags.newName')}
-                          />
+                        <Input
+                          type="text"
+                          value={editingTag.new}
+                          onChange={e => setEditingTag({ ...editingTag, new: e.target.value })}
+                          className="bg-white/50 dark:bg-white/5 border-indigo-200/50 dark:border-indigo-200/10 focus:border-indigo-300 dark:focus:border-indigo-300/20 h-7 text-sm"
+                          autoFocus
+                        />
+                      ) : (
+                        <h3 className="text-base font-medium text-indigo-700 dark:text-indigo-200 truncate">
+                          {tag.name}
+                        </h3>
+                      )}
+                      <div className="text-xs text-indigo-600/70 dark:text-indigo-300/70 mt-0.5 space-x-2">
+                        <span>{t('app.tags.usedIn.journal', { count: tag.usedIn.journal })}</span>
+                        <span>·</span>
+                        <span>{t('app.tags.usedIn.tasks', { count: tag.usedIn.tasks })}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {editingTag?.original === tag.name ? (
+                        <>
                           <Button
-                            variant="outline"
+                            variant="text"
                             size="sm"
                             onClick={saveRenameTag}
-                            disabled={!newTagName || newTagName === tag.name}
+                            disabled={isCreating}
+                            className="h-7 px-2 text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
                           >
-                            {t('app.tags.save')}
+                            {t('common.save')}
                           </Button>
                           <Button
                             variant="text"
                             size="sm"
                             onClick={cancelRenameTag}
-                            className="text-gray-500 hover:text-red-500"
+                            className="h-7 px-2 text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
                           >
-                            {t('app.tags.cancel')}
+                            {t('common.cancel')}
                           </Button>
-                        </div>
+                        </>
                       ) : (
-                        <div className="flex items-center gap-2">
+                        <>
                           <Button
                             variant="text"
                             size="sm"
                             onClick={() => startRenameTag(tag.name)}
-                            className="text-gray-500 hover:text-blue-500"
+                            className="h-10 w-10 text-indigo-500/70 hover:text-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300"
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Pencil className="h-5 w-5" />
                           </Button>
                           <Button
                             variant="text"
                             size="sm"
                             onClick={() => deleteTag(tag.name)}
-                            className="text-gray-500 hover:text-red-500"
+                            disabled={isCreating}
+                            className="h-10 w-10 text-indigo-500/70 hover:text-rose-500 dark:text-indigo-400 dark:hover:text-rose-400"
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="h-5 w-5" />
                           </Button>
-                        </div>
+                        </>
                       )}
-                    </div>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-300">
-                    <div>
-                      <span className="font-medium">{tag.count}</span> {t('app.tags.totalUses')}
-                    </div>
-                    <div>
-                      <span className="font-medium">{tag.usedIn.journal}</span>{' '}
-                      {t('app.tags.inJournal')}
-                    </div>
-                    <div>
-                      <span className="font-medium">{tag.usedIn.tasks}</span>{' '}
-                      {t('app.tags.inTasks')}
                     </div>
                   </div>
                 </CardContent>

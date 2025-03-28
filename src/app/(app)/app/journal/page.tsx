@@ -268,15 +268,37 @@ export default function JournalPage() {
                         <span>{entry.title}</span>
                         <div className="flex items-center gap-2">
                           {entry.mood && (
-                            <span className="text-2xl" title={entry.mood}>
+                            <span className="text-2xl p-2" title={entry.mood}>
                               {moodEmojis[entry.mood.toLowerCase()] || '😐'}
                             </span>
                           )}
+                          <Link href={`/app/journal/${entry.id}/edit`}>
+                            <Button
+                              variant="text"
+                              size="sm"
+                              className="h-10 w-10 text-gray-500 hover:text-blue-500"
+                            >
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                />
+                              </svg>
+                            </Button>
+                          </Link>
                           <Button
                             variant="text"
                             size="sm"
                             onClick={() => deleteEntry(entry.id)}
-                            className="text-gray-500 hover:text-red-500"
+                            className="h-10 w-10 text-gray-500 hover:text-red-500"
                           >
                             {isDeleting ? (
                               <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>

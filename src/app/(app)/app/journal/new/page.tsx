@@ -74,7 +74,7 @@ export default function NewJournalEntryPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold bg-gradient-to-r from-rose-200 to-teal-200 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
           New Journal Entry
@@ -82,8 +82,8 @@ export default function NewJournalEntryPage() {
       </div>
 
       <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <CardContent className="p-6">
+        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
+          <CardContent className="p-2 sm:p-6">
             {error && (
               <div className="mb-4 p-4 bg-red-100/50 dark:bg-red-900/20 text-red-700 dark:text-red-200 rounded-lg">
                 {error}
@@ -121,7 +121,7 @@ export default function NewJournalEntryPage() {
                   onChange={e => setContent(e.target.value)}
                   placeholder="Write your thoughts..."
                   rows={8}
-                  className="w-full rounded-lg bg-white/50 dark:bg-white/5 border border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20 text-rose-700 dark:text-rose-200 placeholder:text-rose-600/50 dark:placeholder:text-rose-200/50"
+                  className="w-full rounded-lg bg-white/50 dark:bg-white/5 border border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20 text-rose-700 dark:text-rose-200 placeholder:text-rose-600/50 dark:placeholder:text-rose-200/50 px-3 py-2"
                 />
               </div>
 
@@ -160,7 +160,7 @@ export default function NewJournalEntryPage() {
                   type="text"
                   value={tags}
                   onChange={e => setTags(e.target.value)}
-                  placeholder="gratitude, reflection, highlight (comma separated)"
+                  placeholder="gratitude, reflection, highlight"
                   className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
                 />
                 <p className="mt-1 text-xs text-rose-600/70 dark:text-rose-200/70">

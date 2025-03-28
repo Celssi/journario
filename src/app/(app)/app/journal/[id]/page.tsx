@@ -94,7 +94,7 @@ export default function JournalEntryPage() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8">
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <div className="flex items-center justify-between">
           <Link href="/app/journal">
             <Button
@@ -129,7 +129,7 @@ export default function JournalEntryPage() {
   if (!entry) return null;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
       <div className="flex items-center justify-between">
         <Link href="/app/journal">
           <Button
