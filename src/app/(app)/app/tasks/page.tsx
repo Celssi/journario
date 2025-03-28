@@ -121,12 +121,6 @@ export default function TasksPage() {
     }
   };
 
-  const stats = {
-    total: tasks.length,
-    completed: tasks.filter(task => task.completed).length,
-    active: tasks.filter(task => !task.completed).length,
-  };
-
   if (loading && !tasks.length) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
