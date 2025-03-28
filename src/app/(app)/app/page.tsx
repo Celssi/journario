@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { Task } from '@/components/Task';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { MiniCard } from '@/components/ui/MiniCard';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 
@@ -232,121 +233,93 @@ export default function DashboardPage() {
 
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent>
-            <p className="text-sm font-medium text-rose-700/70 dark:text-rose-200/70 mb-3">
-              {t('app.dashboard.stats.journalEntries')}
-            </p>
-            <div className="flex items-center justify-between">
-              <p className="text-2xl font-bold text-rose-700 dark:text-rose-200">
-                {stats.totalJournalEntries}
-              </p>
-              <div className="p-2 bg-rose-200/50 dark:bg-rose-200/10 rounded-full">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-rose-700 dark:text-rose-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                  />
-                </svg>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <MiniCard
+          title={t('app.dashboard.stats.journalEntries')}
+          value={stats.totalJournalEntries}
+          color="rose"
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+              />
+            </svg>
+          }
+        />
 
-        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent>
-            <p className="text-sm font-medium text-teal-700/70 dark:text-teal-200/70 mb-3">
-              {t('app.dashboard.stats.completedTasks')}
-            </p>
-            <div className="flex items-center justify-between">
-              <p className="text-2xl font-bold text-teal-700 dark:text-teal-200">
-                {stats.completedTasks}
-              </p>
-              <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-teal-700 dark:text-teal-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <MiniCard
+          title={t('app.dashboard.stats.completedTasks')}
+          value={stats.completedTasks}
+          color="teal"
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          }
+        />
 
-        <Card className="bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/10 shadow-lg shadow-amber-100/50 dark:shadow-amber-900/30 hover:shadow-xl hover:shadow-amber-100/60 dark:hover:shadow-amber-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent>
-            <p className="text-sm font-medium text-amber-700/70 dark:text-amber-200/70 mb-3">
-              {t('app.dashboard.stats.pendingTasks')}
-            </p>
-            <div className="flex items-center justify-between">
-              <p className="text-2xl font-bold text-amber-700 dark:text-amber-200">
-                {stats.pendingTasks}
-              </p>
-              <div className="p-2 bg-amber-200/50 dark:bg-amber-200/10 rounded-full">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-amber-700 dark:text-amber-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <MiniCard
+          title={t('app.dashboard.stats.pendingTasks')}
+          value={stats.pendingTasks}
+          color="amber"
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          }
+        />
 
-        <Card className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-900/20 dark:to-purple-800/10 shadow-lg shadow-purple-100/50 dark:shadow-purple-900/30 hover:shadow-xl hover:shadow-purple-100/60 dark:hover:shadow-purple-900/40 transition-all duration-300 rounded-2xl border-none">
-          <CardContent>
-            <p className="text-sm font-medium text-purple-700/70 dark:text-purple-200/70 mb-3">
-              {t('app.dashboard.stats.streak')}
-            </p>
-            <div className="flex items-center justify-between">
-              <p className="text-2xl font-bold text-purple-700 dark:text-purple-200">
-                {stats.streak}
-              </p>
-              <div className="p-2 bg-purple-200/50 dark:bg-purple-200/10 rounded-full">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6 text-purple-700 dark:text-purple-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <MiniCard
+          title={t('app.dashboard.stats.streak')}
+          value={stats.streak}
+          color="violet"
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          }
+        />
       </div>
 
       {/* Main Content */}

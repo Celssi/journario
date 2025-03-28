@@ -1,3 +1,5 @@
+'use client';
+
 import { ReactNode } from 'react';
 
 import Image from 'next/image';
@@ -5,10 +7,12 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
-import { initI18next } from '@/i18n/server';
+import { useTranslation } from '@/hooks/useTranslation';
 
 // Create a client component for the content
-function LandingContent({ t }: { t: (key: string) => string }) {
+function LandingContent() {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col min-h-screen relative">
       <div className="fixed inset-0 w-full h-full -z-10">
@@ -189,12 +193,12 @@ function LandingContent({ t }: { t: (key: string) => string }) {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
                   />
                 </svg>
               }
-              title={t('landing.features.items.multilingual.title')}
-              description={t('landing.features.items.multilingual.description')}
+              title={t('landing.features.items.responsive.title')}
+              description={t('landing.features.items.responsive.description')}
             />
 
             <FeatureCard
@@ -587,7 +591,6 @@ function TestimonialCard({
 }
 
 // Main page component
-export default async function Home() {
-  const i18n = await initI18next('en', 'translation');
-  return <LandingContent t={i18n.t.bind(i18n)} />;
+export default function Home() {
+  return <LandingContent />;
 }

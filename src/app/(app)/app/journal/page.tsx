@@ -262,7 +262,10 @@ export default function JournalPage() {
               </h2>
               <div className="space-y-4">
                 {dateEntries.map(entry => (
-                  <Card key={entry.id} className="mb-4">
+                  <Card
+                    key={entry.id}
+                    className="mb-4 bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none"
+                  >
                     <CardHeader>
                       <CardTitle className="flex items-center justify-between">
                         <span>{entry.title}</span>

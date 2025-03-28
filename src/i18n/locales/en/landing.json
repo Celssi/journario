@@ -36,9 +36,9 @@
         "title": "Insightful Analytics",
         "description": "Gain valuable insights into your habits, moods, and productivity patterns over time with beautiful visualizations."
       },
-      "multilingual": {
-        "title": "Multilingual Support",
-        "description": "Use Journario in your preferred language, with support for English, Finnish, and more languages coming soon."
+      "responsive": {
+        "title": "Responsive Design",
+        "description": "Seamlessly use Journario on any device - from your phone to your desktop. The interface adapts perfectly to your screen size."
       },
       "darkMode": {
         "title": "Cozy Dark Mode",
@@ -83,24 +83,69 @@
       }
     }
   },
-  "news": {
-    "title": "Latest News",
-    "subtitle": "Stay updated with the latest features and improvements",
-    "items": {
-      "launch": {
-        "title": "✨ Introducing Journario: Your New Digital Companion",
-        "date": "March 25, 2024",
-        "content": {
-          "paragraph1": "🎉 Today, we're thrilled to announce the official launch of Journario, a thoughtfully crafted platform that combines personal journaling with intuitive task management. Born from the belief that self-reflection and productivity go hand in hand, Journario offers a unique space where you can both document your thoughts and organize your daily life. Our platform features seamless integration between journal entries and tasks, a clean and minimalist interface, smart organization with tagging, robust privacy controls, and cross-platform access for when inspiration strikes.",
-          "paragraph2": "🎨 We've designed Journario with a focus on creating a cozy, distraction-free environment where you can reflect, plan, and grow. The interface is intentionally simple yet powerful, providing all the tools you need without overwhelming you with unnecessary features. Available in both free and Premium tiers, Journario ensures that essential journaling and task management capabilities are accessible to everyone, while offering advanced organization tools and additional storage for those who need more.",
-          "paragraph3": "🚀 This launch marks the beginning of our journey together. We're committed to growing and evolving Journario based on your needs and feedback, while staying true to our core mission: helping you maintain a meaningful personal journal while keeping your daily life organized. We invite you to start your journey with Journario today and experience a new way of journaling and task management that works in harmony with your life."
+  "pricing": {
+    "title": "Simple, Transparent Pricing",
+    "subtitle": "Choose the plan that's right for you",
+    "free": {
+      "title": "Free",
+      "subtitle": "For casual journaling",
+      "price": "€0",
+      "period": "Forever free",
+      "cta": {
+        "currentPlan": "Current Plan",
+        "getStarted": "Get Started"
+      }
+    },
+    "premium": {
+      "title": "Premium",
+      "subtitle": "For daily journaling & task management",
+      "badge": "Popular",
+      "price": "€1",
+      "period": "month",
+      "cta": {
+        "upgrade": "Upgrade Now",
+        "loading": "Loading...",
+        "getStarted": "Get Started"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "upgrade": {
+        "question": "Can I upgrade or downgrade anytime?",
+        "answer": "Yes, you can upgrade to Premium at any time. If you downgrade to the Free plan, you'll maintain access to Premium until the end of your billing period."
+      },
+      "cancel": {
+        "question": "How do I cancel my subscription?",
+        "answer": "You can cancel your subscription at any time from your account settings. Your subscription will remain active until the end of your current billing period."
+      },
+      "downgrade": {
+        "question": "What happens to my data if I downgrade?",
+        "answer": "When downgrading to Free, all your existing data remains accessible. You'll only be limited in creating new entries once you reach the Free plan limits (5 journal entries and 10 task items)."
+      }
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "features": {
+          "journalEntries": "5 Journal entries",
+          "taskItems": "10 Task items",
+          "tags": "5 tags"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "features": {
+          "journalEntries": "Unlimited Journal entries",
+          "taskItems": "Unlimited Task items",
+          "tags": "Unlimited tags"
         }
       }
     }
   },
-  "blog": {
-    "title": "Blog",
-    "subtitle": "Discover insights, tips, and stories about journaling and personal growth",
-    "backToBlog": "Back to Blog"
+  "cta": {
+    "title": "Ready to Start Your Journey?",
+    "subtitle": "Join thousands of users who have found their perfect digital companion for journaling and task management.",
+    "button": "Get Started Free",
+    "note": "No credit card required. Cancel anytime."
   }
 }

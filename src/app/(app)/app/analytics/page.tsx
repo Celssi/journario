@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { MiniCard } from '@/components/ui/MiniCard';
 import { auth, db } from '@/lib/firebase';
 
 interface Analytics {
@@ -265,124 +266,96 @@ export default function AnalyticsPage() {
       <div className="container mx-auto px-4 py-4 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Journal Stats */}
-          <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-            <CardContent className="pt-4">
-              <p className="text-sm font-medium text-rose-700/70 dark:text-rose-200/70 mb-3">
-                Total Journal Entries
-              </p>
-              <div className="flex items-center justify-between">
-                <p className="text-2xl font-bold text-rose-700 dark:text-rose-200">
-                  {analytics.totalJournalEntries}
-                </p>
-                <div className="p-2 bg-rose-200/50 dark:bg-rose-200/10 rounded-full">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-rose-700 dark:text-rose-200"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <MiniCard
+            title="Total Journal Entries"
+            value={analytics.totalJournalEntries}
+            color="rose"
+            icon={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+            }
+          />
 
           {/* Completed Tasks */}
-          <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
-            <CardContent className="pt-4">
-              <p className="text-sm font-medium text-teal-700/70 dark:text-teal-200/70 mb-3">
-                Completed Tasks
-              </p>
-              <div className="flex items-center justify-between">
-                <p className="text-2xl font-bold text-teal-700 dark:text-teal-200">
-                  {analytics.completedTasks}
-                </p>
-                <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-teal-700 dark:text-teal-200"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <MiniCard
+            title="Completed Tasks"
+            value={analytics.completedTasks}
+            color="teal"
+            icon={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            }
+          />
 
           {/* Completion Rate */}
-          <Card className="bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/10 shadow-lg shadow-amber-100/50 dark:shadow-amber-900/30 hover:shadow-xl hover:shadow-amber-100/60 dark:hover:shadow-amber-900/40 transition-all duration-300 rounded-2xl border-none">
-            <CardContent className="pt-4">
-              <p className="text-sm font-medium text-amber-700/70 dark:text-amber-200/70 mb-3">
-                Task Completion Rate
-              </p>
-              <div className="flex items-center justify-between">
-                <p className="text-2xl font-bold text-amber-700 dark:text-amber-200">
-                  {analytics.taskCompletionRate.toFixed(1)}%
-                </p>
-                <div className="p-2 bg-amber-200/50 dark:bg-amber-200/10 rounded-full">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-amber-700 dark:text-amber-200"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <MiniCard
+            title="Task Completion Rate"
+            value={`${analytics.taskCompletionRate.toFixed(1)}%`}
+            color="amber"
+            icon={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            }
+          />
 
           {/* Average Entries */}
-          <Card className="bg-gradient-to-br from-violet-50 to-violet-100/50 dark:from-violet-900/20 dark:to-violet-800/10 shadow-lg shadow-violet-100/50 dark:shadow-violet-900/30 hover:shadow-xl hover:shadow-violet-100/60 dark:hover:shadow-violet-900/40 transition-all duration-300 rounded-2xl border-none">
-            <CardContent className="pt-4">
-              <p className="text-sm font-medium text-violet-700/70 dark:text-violet-200/70 mb-3">
-                Avg. Entries/Week
-              </p>
-              <div className="flex items-center justify-between">
-                <p className="text-2xl font-bold text-violet-700 dark:text-violet-200">
-                  {analytics.averageJournalEntriesPerWeek.toFixed(1)}
-                </p>
-                <div className="p-2 bg-violet-200/50 dark:bg-violet-200/10 rounded-full">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 text-violet-700 dark:text-violet-200"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <MiniCard
+            title="Avg. Entries/Week"
+            value={analytics.averageJournalEntriesPerWeek.toFixed(1)}
+            color="violet"
+            icon={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                />
+              </svg>
+            }
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
