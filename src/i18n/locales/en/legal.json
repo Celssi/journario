@@ -1,0 +1,134 @@
+{
+  "cookiePolicy": {
+    "title": "Cookie Policy",
+    "subtitle": "Learn about how we use cookies to improve your experience",
+    "resetPreferences": "You can also reset your cookie preferences at any time:",
+    "resetButton": "Reset Cookie Preferences",
+    "sections": {
+      "whatAreCookies": {
+        "title": "1. What Are Cookies",
+        "content": "Cookies are small text files that are placed on your computer or mobile device when you visit our website. They help us provide you with a better experience by enabling us to monitor which pages you find useful and which you do not."
+      },
+      "howWeUseCookies": {
+        "title": "2. How We Use Cookies",
+        "intro": "We use cookies for the following purposes:",
+        "purposes": [
+          "Essential cookies: Required for the website to function properly",
+          "Analytics cookies: Help us understand how visitors interact with our website",
+          "Preference cookies: Remember your settings and choices",
+          "Authentication cookies: Keep you logged in to your account"
+        ]
+      },
+      "typesOfCookies": {
+        "title": "3. Types of Cookies We Use",
+        "types": [
+          {
+            "title": "Essential Cookies",
+            "description": "These cookies are necessary for the website to function properly. They enable core functionality such as security, network management, and accessibility."
+          },
+          {
+            "title": "Analytics Cookies",
+            "description": "We use analytics cookies to help us understand how visitors interact with our website. This helps us improve our services and user experience."
+          },
+          {
+            "title": "Preference Cookies",
+            "description": "These cookies remember your settings and choices to enhance your experience on our website."
+          }
+        ]
+      },
+      "managingCookies": {
+        "title": "4. Managing Cookies",
+        "content": "You can control and/or delete cookies as you wish. You can delete all cookies that are already on your computer and you can set most browsers to prevent them from being placed. However, if you do this, you may have to manually adjust some preferences every time you visit a site and some services and functionalities may not work."
+      },
+      "contact": {
+        "title": "5. Contact Us",
+        "intro": "If you have any questions about our use of cookies, please contact us at:",
+        "email": "Email: info@esotericwitch.com"
+      }
+    }
+  },
+  "privacyPolicy": {
+    "title": "Privacy Policy",
+    "subtitle": "Understanding how we protect and handle your data",
+    "sections": {
+      "introduction": {
+        "title": "1. Introduction",
+        "content": "At Journario, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our service."
+      },
+      "informationWeCollect": {
+        "title": "2. Information We Collect",
+        "content": "We collect information that you provide directly to us, including but not limited to your name, email address, and any other information you choose to provide."
+      },
+      "howWeUseYourInformation": {
+        "title": "3. How We Use Your Information",
+        "content": "We use the information we collect to provide, maintain, and improve our services, to communicate with you, and to protect our legal rights."
+      },
+      "informationSharing": {
+        "title": "4. Information Sharing",
+        "content": "We do not sell or rent your personal information to third parties. We may share your information with service providers who assist in operating our service."
+      },
+      "dataSecurity": {
+        "title": "5. Data Security",
+        "content": "We implement appropriate security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction."
+      },
+      "contact": {
+        "title": "6. Contact Us",
+        "intro": "If you have any questions about this Privacy Policy, please contact us at:",
+        "email": "Email: info@esotericwitch.com"
+      }
+    }
+  },
+  "termsOfService": {
+    "title": "Terms of Service",
+    "subtitle": "Our terms and conditions for using Journario",
+    "sections": {
+      "agreement": {
+        "title": "1. Agreement to Terms",
+        "content": "By accessing or using Journario, you agree to be bound by these Terms of Service and all applicable laws and regulations."
+      },
+      "useLicense": {
+        "title": "2. Use License",
+        "content": "Permission is granted to temporarily access Journario for personal, non-commercial use only. This license does not include any resale or commercial use of Journario or its contents."
+      },
+      "userResponsibilities": {
+        "title": "3. User Responsibilities",
+        "content": "You are responsible for maintaining the confidentiality of your account and for all activities that occur under your account."
+      },
+      "contentGuidelines": {
+        "title": "4. Content Guidelines",
+        "content": "Users must not post content that is illegal, offensive, or violates any third-party rights."
+      },
+      "termination": {
+        "title": "5. Termination",
+        "content": "We reserve the right to terminate or suspend your account and access to Journario at our sole discretion, without prior notice."
+      },
+      "contact": {
+        "title": "6. Contact Us",
+        "intro": "If you have any questions about these Terms of Service, please contact us at:",
+        "email": "Email: info@esotericwitch.com"
+      }
+    }
+  },
+  "changelog": {
+    "title": "Changelog",
+    "subtitle": "What changed and when?",
+    "versions": {
+      "v0_1_0": {
+        "title": "Version 0.1.0",
+        "date": "March 2024",
+        "intro": "First version of Journario released! This initial release includes:",
+        "features": {
+          "basicJournal": "Basic journal entry creation and management",
+          "authentication": "User authentication and account management",
+          "darkMode": "Dark mode support",
+          "responsive": "Responsive design for all devices",
+          "search": "Basic search functionality"
+        }
+      }
+    },
+    "futureUpdates": {
+      "title": "Future Updates",
+      "content": "We're constantly working on improving Journario. Stay tuned for more features and improvements in future updates!"
+    }
+  }
+}
