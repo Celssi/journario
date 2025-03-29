@@ -5,6 +5,7 @@ import cookieConsent from './locales/en/cookieConsent.json';
 import landing from './locales/en/landing.json';
 import legal from './locales/en/legal.json';
 import navigation from './locales/en/navigation.json';
+import news from './locales/en/news.json';
 import pricing from './locales/en/pricing.json';
 
 /**
@@ -21,5 +22,6 @@ export const combineTranslations = () => {
     legal,
     pricing,
     cookieConsent,
+    news,
   };
 };

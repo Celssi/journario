@@ -30,24 +30,24 @@ export default function NewsPage() {
           <div className="flex items-center gap-3">
             <Newspaper className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              {t('app.news.title')}
+              {t('news.title')}
             </h1>
           </div>
           <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
-            {t('landing.news.subtitle')}
+            {t('news.subtitle')}
           </h2>
         </div>
 
         <div className="max-w-4xl mx-auto space-y-8 px-4 sm:px-0">
           <NewsItem
-            title={t('landing.news.items.launch.title')}
-            date={t('landing.news.items.launch.date')}
+            title={t('news.items.launch.title')}
+            date={t('news.items.launch.date')}
           >
-            <Text>{t('landing.news.items.launch.content.paragraph1')}</Text>
+            <Text>{t('news.items.launch.content.paragraph1')}</Text>
 
-            <Text>{t('landing.news.items.launch.content.paragraph2')}</Text>
+            <Text>{t('news.items.launch.content.paragraph2')}</Text>
 
-            <Text>{t('landing.news.items.launch.content.paragraph3')}</Text>
+            <Text>{t('news.items.launch.content.paragraph3')}</Text>
           </NewsItem>
         </div>
       </div>
