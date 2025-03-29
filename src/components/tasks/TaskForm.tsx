@@ -2,6 +2,7 @@ import { FormEvent } from 'react';
 
 import Link from 'next/link';
 
+import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -167,17 +168,11 @@ export function TaskForm({
             >
               Tags
             </label>
-            <Input
-              id="tags"
-              type="text"
+            <TagInput
               value={tags}
-              onChange={e => onTagsChange(e.target.value)}
+              onChange={onTagsChange}
               placeholder="work, personal, urgent (comma separated)"
-              className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
             />
-            <p className="mt-1 text-sm text-teal-600/70 dark:text-teal-200/70">
-              Separate tags with commas
-            </p>
           </div>
 
           <div className="flex justify-end gap-4 pt-4">

@@ -2,6 +2,7 @@
 
 import { FormEvent } from 'react';
 
+import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -131,17 +132,11 @@ export function JournalEntryForm({
             >
               Tags
             </label>
-            <Input
-              id="tags"
-              type="text"
+            <TagInput
               value={tags}
-              onChange={e => onTagsChange(e.target.value)}
+              onChange={onTagsChange}
               placeholder="personal, thoughts, ideas"
-              className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
             />
-            <p className="mt-1 text-xs text-rose-600/70 dark:text-rose-200/70">
-              Separate tags with commas
-            </p>
           </div>
         </CardContent>
 
