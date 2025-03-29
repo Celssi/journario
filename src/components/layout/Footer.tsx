@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 backdrop-blur-sm">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           {/* Product Column */}
           <div>
             <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Product</h4>
@@ -120,6 +120,43 @@ export function Footer() {
                 >
                   Cookie Policy
                 </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Other Projects Column */}
+          <div>
+            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Other Projects</h4>
+            <ul className="space-y-1.5">
+              <li>
+                <a
+                  href="https://wryterio.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 hover:text-blueGray-dark dark:text-gray-400 dark:hover:text-blueGray-light inline-block"
+                >
+                  Wryterio
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://esotericwitch.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 hover:text-blueGray-dark dark:text-gray-400 dark:hover:text-blueGray-light inline-block"
+                >
+                  Esoteric Witch
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://celssi.fi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 hover:text-blueGray-dark dark:text-gray-400 dark:hover:text-blueGray-light inline-block"
+                >
+                  Celssi
+                </a>
               </li>
             </ul>
           </div>
