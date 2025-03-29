@@ -29,6 +29,11 @@ export default function EditTaskPage() {
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
   const [tags, setTags] = useState('');
+  const [recurrence, setRecurrence] = useState<{
+    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+    interval?: number;
+    endDate?: string;
+  }>({ frequency: 'none' });
 
   useEffect(() => {
     const fetchTask = async () => {
@@ -53,6 +58,15 @@ export default function EditTaskPage() {
         setDueDate(data.dueDate ? new Date(data.dueDate.toDate()).toISOString().split('T')[0] : '');
         setPriority(data.priority || 'medium');
         setTags(data.tags?.join(', ') || '');
+        if (data.recurrence) {
+          setRecurrence({
+            frequency: data.recurrence.frequency,
+            interval: data.recurrence.interval,
+            endDate: data.recurrence.endDate
+              ? new Date(data.recurrence.endDate.toDate()).toISOString().split('T')[0]
+              : undefined,
+          });
+        }
       } catch (error) {
         console.error('Error fetching task:', error);
         setError('Failed to load task');
@@ -89,6 +103,14 @@ export default function EditTaskPage() {
         tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
         dueDate: dueDate ? new Date(dueDate) : null,
         updatedAt: new Date(),
+        recurrence:
+          recurrence.frequency !== 'none'
+            ? {
+                frequency: recurrence.frequency,
+                interval: recurrence.interval || 1,
+                endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
+              }
+            : null,
       });
 
       router.push('/app/tasks');
@@ -173,6 +195,9 @@ export default function EditTaskPage() {
         onPriorityChange={setPriority}
         onTagsChange={setTags}
         submitButtonText="Save Changes"
+        showCancelButton
+        recurrence={recurrence}
+        onRecurrenceChange={setRecurrence}
       />
     </div>
   );

@@ -39,10 +39,7 @@ export default function NewsPage() {
         </div>
 
         <div className="max-w-4xl mx-auto space-y-8 px-4 sm:px-0">
-          <NewsItem
-            title={t('news.items.launch.title')}
-            date={t('news.items.launch.date')}
-          >
+          <NewsItem title={t('news.items.launch.title')} date={t('news.items.launch.date')}>
             <Text>{t('news.items.launch.content.paragraph1')}</Text>
 
             <Text>{t('news.items.launch.content.paragraph2')}</Text>

@@ -122,6 +122,46 @@
     "sortOrder": "Sort order",
     "filters": {
       "allTags": "All Tasks"
+    },
+    "groups": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "future": "Future",
+      "noDueDate": "No Due Date"
+    },
+    "form": {
+      "title": "Title",
+      "titlePlaceholder": "What needs to be done?",
+      "description": "Description",
+      "descriptionPlaceholder": "Add some details about this task...",
+      "recurrenceLabel": "Recurrence",
+      "dueDate": "Due Date",
+      "firstOccurrence": "First Occurrence",
+      "endDate": "End Date (Optional)",
+      "priorityLabel": "Priority",
+      "tags": "Tags",
+      "tagsPlaceholder": "work, personal, urgent",
+      "recurrence": {
+        "none": "No Recurrence",
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly",
+        "yearly": "Yearly",
+        "repeatEvery": "Repeat every",
+        "dailyUnit": "day(s)",
+        "weeklyUnit": "week(s)",
+        "monthlyUnit": "month(s)",
+        "yearlyUnit": "year(s)",
+        "scheduleTypeLabel": "Schedule Type",
+        "fromDueDate": "Follow schedule",
+        "fromCompletion": "From completion date"
+      },
+      "priority": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
     }
   },
   "tags": {

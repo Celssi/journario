@@ -1,6 +1,6 @@
 'use client';
 
-import { deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 
 import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -21,6 +21,12 @@ interface TaskProps {
     tags?: string[];
     priority?: 'low' | 'medium' | 'high';
     userId?: string;
+    recurrence?: {
+      frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
+      interval: number;
+      endDate?: Date;
+      scheduleType?: 'fromDueDate' | 'fromCompletion';
+    };
   };
   onUpdate?: () => void;
 }
@@ -30,15 +36,81 @@ export function Task({ task, onUpdate }: TaskProps) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  const calculateNextDueDate = (
+    currentDueDate: Date,
+    frequency: string,
+    interval: number,
+    scheduleType: 'fromDueDate' | 'fromCompletion' = 'fromDueDate'
+  ): Date => {
+    // If scheduling from completion, use current date as base
+    const baseDate = scheduleType === 'fromCompletion' ? new Date() : new Date(currentDueDate);
+    const nextDate = new Date(baseDate);
+
+    switch (frequency) {
+      case 'daily':
+        nextDate.setDate(nextDate.getDate() + interval);
+        break;
+      case 'weekly':
+        nextDate.setDate(nextDate.getDate() + interval * 7);
+        break;
+      case 'monthly':
+        nextDate.setMonth(nextDate.getMonth() + interval);
+        break;
+      case 'yearly':
+        nextDate.setFullYear(nextDate.getFullYear() + interval);
+        break;
+    }
+    return nextDate;
+  };
+
   const toggleComplete = async () => {
     const newStatus = !isCompleted;
     setIsCompleted(newStatus);
 
     try {
       const taskRef = doc(db, 'users', user?.uid || '', 'tasks', task.id);
-      await updateDoc(taskRef, {
-        completed: newStatus,
-      });
+
+      if (newStatus && task.recurrence) {
+        // For recurring tasks, create a new instance with the next due date
+        const currentDueDate =
+          task.dueDate instanceof Date ? task.dueDate : new Date(task.dueDate as string);
+        const nextDueDate = calculateNextDueDate(
+          currentDueDate,
+          task.recurrence.frequency,
+          task.recurrence.interval,
+          task.recurrence.scheduleType
+        );
+
+        // Check if we've reached the end date
+        if (task.recurrence.endDate && nextDueDate > task.recurrence.endDate) {
+          // If we've reached the end date, just mark the current task as completed
+          await updateDoc(taskRef, {
+            completed: true,
+          });
+        } else {
+          // Create a new instance of the recurring task
+          // Omit the id field and create a new task object
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { id, ...taskWithoutId } = task;
+          await addDoc(collection(db, 'users', user?.uid || '', 'tasks'), {
+            ...taskWithoutId,
+            completed: false,
+            dueDate: nextDueDate,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+
+          // Mark the current task as completed
+          await updateDoc(taskRef, {
+            completed: true,
+          });
+        }
+      } else {
+        // For non-recurring tasks, just update the completion status
+        await updateDoc(taskRef, {
+          completed: newStatus,
+        });
+      }
 
       if (onUpdate) {
         onUpdate();
@@ -193,6 +265,15 @@ export function Task({ task, onUpdate }: TaskProps) {
         {task.dueDate && (
           <div className="text-sm text-gray-500 dark:text-gray-400 mt-8">
             Due: {formatDueDate(task.dueDate)}
+            {task.recurrence && (
+              <span className="ml-2 text-xs bg-teal-100/50 dark:bg-teal-200/10 text-teal-700 dark:text-teal-200 px-2 py-0.5 rounded-full">
+                {task.recurrence.frequency.charAt(0).toUpperCase() +
+                  task.recurrence.frequency.slice(1)}
+                {task.recurrence.interval > 1 &&
+                  ` every ${task.recurrence.interval} ${task.recurrence.frequency}s`}
+                {task.recurrence.scheduleType === 'fromCompletion' && ' from completion'}
+              </span>
+            )}
           </div>
         )}
         {task.tags && task.tags.length > 0 && (

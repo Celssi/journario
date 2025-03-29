@@ -28,11 +28,11 @@ interface JournalEntryFormProps {
   tags: string;
   error?: string;
   isSubmitting: boolean;
-  onSubmit: (e: FormEvent) => Promise<void>;
-  onTitleChange: (value: string) => void;
-  onContentChange: (value: string) => void;
-  onMoodChange: (value: string) => void;
-  onTagsChange: (value: string) => void;
+  onSubmitAction: (e: FormEvent) => Promise<void>;
+  onTitleChangeAction: (value: string) => void;
+  onContentChangeAction: (value: string) => void;
+  onMoodChangeAction: (value: string) => void;
+  onTagsChangeAction: (value: string) => void;
   submitButtonText: string;
   cancelButtonText: string;
   cancelButtonHref: string;
@@ -46,11 +46,11 @@ export function JournalEntryForm({
   tags,
   error,
   isSubmitting,
-  onSubmit,
-  onTitleChange,
-  onContentChange,
-  onMoodChange,
-  onTagsChange,
+  onSubmitAction,
+  onTitleChangeAction,
+  onContentChangeAction,
+  onMoodChangeAction,
+  onTagsChangeAction,
   submitButtonText,
   cancelButtonText,
   cancelButtonHref,
@@ -58,7 +58,7 @@ export function JournalEntryForm({
 }: JournalEntryFormProps) {
   return (
     <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
-      <form onSubmit={onSubmit} className="space-y-3 sm:space-y-6">
+      <form onSubmit={onSubmitAction} className="space-y-3 sm:space-y-6">
         <CardContent className="p-2 sm:p-6 flex flex-col gap-4">
           {error && (
             <div className="bg-rose-100/50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-200 p-3 rounded-lg text-sm">
@@ -77,7 +77,7 @@ export function JournalEntryForm({
               id="title"
               type="text"
               value={title}
-              onChange={e => onTitleChange(e.target.value)}
+              onChange={e => onTitleChangeAction(e.target.value)}
               placeholder="Give your entry a title"
               required={isEdit}
               className="bg-white/90 dark:bg-white/5 border-rose-300 dark:border-rose-200/10 focus:border-rose-400 dark:focus:border-rose-300/20 text-rose-800 dark:text-rose-200 placeholder-rose-600 dark:placeholder-rose-300/50"
@@ -94,7 +94,7 @@ export function JournalEntryForm({
             <Textarea
               id="content"
               value={content}
-              onChange={e => onContentChange(e.target.value)}
+              onChange={e => onContentChangeAction(e.target.value)}
               placeholder="Write your thoughts..."
               rows={10}
               className="bg-white/90 dark:bg-white/5 border-rose-300 dark:border-rose-200/10 focus:border-rose-400 dark:focus:border-rose-300/20 text-rose-800 dark:text-rose-200 placeholder-rose-600 dark:placeholder-rose-300/50 px-3 py-2"
@@ -111,7 +111,7 @@ export function JournalEntryForm({
                 <button
                   key={moodOption.value}
                   type="button"
-                  onClick={() => onMoodChange(moodOption.value)}
+                  onClick={() => onMoodChangeAction(moodOption.value)}
                   className={`py-2 px-3 rounded-md text-sm flex flex-col items-center ${
                     mood === moodOption.value
                       ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-300/20'
@@ -134,7 +134,7 @@ export function JournalEntryForm({
             </label>
             <TagInput
               value={tags}
-              onChange={onTagsChange}
+              onChange={onTagsChangeAction}
               placeholder="personal, thoughts, ideas"
             />
           </div>

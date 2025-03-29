@@ -4,5 +4,6 @@
   "error": "Error",
   "success": "Success",
   "save": "Save",
+  "saving": "Saving...",
   "cancel": "Cancel"
 }

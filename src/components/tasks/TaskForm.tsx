@@ -6,7 +6,9 @@ import { TagInput } from '@/components/TagInput';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
+import { useTranslation } from '@/hooks/useTranslation';
 
 type Priority = 'low' | 'medium' | 'high';
 
@@ -26,6 +28,18 @@ interface TaskFormProps {
   onTagsChange: (value: string) => void;
   submitButtonText: string;
   showCancelButton?: boolean;
+  recurrence?: {
+    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+    interval?: number;
+    endDate?: string;
+    scheduleType?: 'fromDueDate' | 'fromCompletion';
+  };
+  onRecurrenceChange?: (value: {
+    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+    interval?: number;
+    endDate?: string;
+    scheduleType?: 'fromDueDate' | 'fromCompletion';
+  }) => void;
 }
 
 export function TaskForm({
@@ -44,7 +58,11 @@ export function TaskForm({
   onTagsChange,
   submitButtonText,
   showCancelButton = true,
+  recurrence = { frequency: 'none' },
+  onRecurrenceChange,
 }: TaskFormProps) {
+  const { t } = useTranslation();
+
   const getPriorityClasses = (value: Priority) => {
     const baseClasses =
       'py-2 px-4 rounded-lg text-sm font-medium focus:outline-none transition-colors duration-200';
@@ -85,14 +103,14 @@ export function TaskForm({
               htmlFor="title"
               className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
             >
-              Title <span className="text-rose-500">*</span>
+              {t('app.tasks.form.title')} <span className="text-rose-500">*</span>
             </label>
             <Input
               id="title"
               type="text"
               value={title}
               onChange={e => onTitleChange(e.target.value)}
-              placeholder="What needs to be done?"
+              placeholder={t('app.tasks.form.titlePlaceholder')}
               required
               className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50"
             />
@@ -103,13 +121,13 @@ export function TaskForm({
               htmlFor="description"
               className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
             >
-              Description
+              {t('app.tasks.form.description')}
             </label>
             <Textarea
               id="description"
               value={description}
               onChange={e => onDescriptionChange(e.target.value)}
-              placeholder="Add some details about this task..."
+              placeholder={t('app.tasks.form.descriptionPlaceholder')}
               rows={3}
               className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 px-3 py-2"
             />
@@ -117,10 +135,111 @@ export function TaskForm({
 
           <div>
             <label
+              htmlFor="recurrence"
+              className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+            >
+              {t('app.tasks.form.recurrenceLabel')}
+            </label>
+            <div className="flex items-center gap-4">
+              <Select
+                id="recurrence"
+                value={recurrence.frequency}
+                onChange={e =>
+                  onRecurrenceChange?.({
+                    ...recurrence,
+                    frequency: e.target.value as 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none',
+                  })
+                }
+                options={[
+                  { value: 'none', label: t('app.tasks.form.recurrence.none') },
+                  { value: 'daily', label: t('app.tasks.form.recurrence.daily') },
+                  { value: 'weekly', label: t('app.tasks.form.recurrence.weekly') },
+                  { value: 'monthly', label: t('app.tasks.form.recurrence.monthly') },
+                  { value: 'yearly', label: t('app.tasks.form.recurrence.yearly') },
+                ]}
+                className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200"
+              />
+              {recurrence.frequency !== 'none' && (
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-teal-700 dark:text-teal-200">
+                    {t('app.tasks.form.recurrence.repeatEvery')}
+                  </span>
+                  <Input
+                    type="number"
+                    min="1"
+                    value={recurrence.interval || 1}
+                    onChange={e =>
+                      onRecurrenceChange?.({ ...recurrence, interval: parseInt(e.target.value) })
+                    }
+                    className="w-20 bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200"
+                  />
+                  <span className="text-sm text-teal-700 dark:text-teal-200">
+                    {t(`app.tasks.form.recurrence.${recurrence.frequency}Unit`, {
+                      count: recurrence.interval || 1,
+                    })}
+                  </span>
+                </div>
+              )}
+            </div>
+            {recurrence.frequency !== 'none' && (
+              <>
+                <div className="mt-4">
+                  <label className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1">
+                    {t('app.tasks.form.recurrence.scheduleTypeLabel')}
+                  </label>
+                  <div className="flex gap-4">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="scheduleType"
+                        value="fromDueDate"
+                        checked={
+                          !recurrence.scheduleType || recurrence.scheduleType === 'fromDueDate'
+                        }
+                        onChange={e =>
+                          onRecurrenceChange?.({
+                            ...recurrence,
+                            scheduleType: e.target.value as 'fromDueDate' | 'fromCompletion',
+                          })
+                        }
+                        className="text-teal-600 focus:ring-teal-500"
+                      />
+                      <span className="text-sm text-teal-700 dark:text-teal-200">
+                        {t('app.tasks.form.recurrence.fromDueDate')}
+                      </span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="scheduleType"
+                        value="fromCompletion"
+                        checked={recurrence.scheduleType === 'fromCompletion'}
+                        onChange={e =>
+                          onRecurrenceChange?.({
+                            ...recurrence,
+                            scheduleType: e.target.value as 'fromDueDate' | 'fromCompletion',
+                          })
+                        }
+                        className="text-teal-600 focus:ring-teal-500"
+                      />
+                      <span className="text-sm text-teal-700 dark:text-teal-200">
+                        {t('app.tasks.form.recurrence.fromCompletion')}
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div>
+            <label
               htmlFor="dueDate"
               className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
             >
-              Due Date
+              {recurrence.frequency === 'none'
+                ? t('app.tasks.form.dueDate')
+                : t('app.tasks.form.firstOccurrence')}
             </label>
             <Input
               id="dueDate"
@@ -132,9 +251,28 @@ export function TaskForm({
             />
           </div>
 
+          {recurrence.frequency !== 'none' && (
+            <div>
+              <label
+                htmlFor="endDate"
+                className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+              >
+                {t('app.tasks.form.endDate')}
+              </label>
+              <Input
+                id="endDate"
+                type="date"
+                value={recurrence.endDate || ''}
+                onChange={e => onRecurrenceChange?.({ ...recurrence, endDate: e.target.value })}
+                min={dueDate}
+                className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 [color-scheme:light_dark]"
+              />
+            </div>
+          )}
+
           <div>
             <label className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1">
-              Priority
+              {t('app.tasks.form.priorityLabel')}
             </label>
             <div className="flex gap-2">
               <button
@@ -142,21 +280,21 @@ export function TaskForm({
                 onClick={() => onPriorityChange('low')}
                 className={getPriorityClasses('low')}
               >
-                Low
+                {t('app.tasks.form.priority.low')}
               </button>
               <button
                 type="button"
                 onClick={() => onPriorityChange('medium')}
                 className={getPriorityClasses('medium')}
               >
-                Medium
+                {t('app.tasks.form.priority.medium')}
               </button>
               <button
                 type="button"
                 onClick={() => onPriorityChange('high')}
                 className={getPriorityClasses('high')}
               >
-                High
+                {t('app.tasks.form.priority.high')}
               </button>
             </div>
           </div>
@@ -166,9 +304,13 @@ export function TaskForm({
               htmlFor="tags"
               className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
             >
-              Tags
+              {t('app.tasks.form.tags')}
             </label>
-            <TagInput value={tags} onChange={onTagsChange} placeholder="work, personal, urgent" />
+            <TagInput
+              value={tags}
+              onChange={onTagsChange}
+              placeholder={t('app.tasks.form.tagsPlaceholder')}
+            />
           </div>
 
           <div className="flex justify-end gap-4 pt-4">
@@ -179,7 +321,7 @@ export function TaskForm({
                   variant="outline"
                   className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </Button>
               </Link>
             )}
@@ -188,7 +330,7 @@ export function TaskForm({
               disabled={isSubmitting}
               className="bg-teal-100 hover:bg-teal-200 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-700 dark:text-teal-200"
             >
-              {isSubmitting ? 'Saving...' : submitButtonText}
+              {isSubmitting ? t('common.saving') : submitButtonText}
             </Button>
           </div>
         </form>

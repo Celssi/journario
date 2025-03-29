@@ -1,5 +1,6 @@
 'use client';
 
+import { isBefore, isToday, isTomorrow, startOfDay } from 'date-fns';
 import {
   addDoc,
   collection,
@@ -32,6 +33,11 @@ type Task = {
   tags?: string[];
   priority?: 'low' | 'medium' | 'high';
   createdAt: Date;
+};
+
+type TaskGroup = {
+  title: string;
+  tasks: Task[];
 };
 
 export default function TasksPage() {
@@ -124,6 +130,65 @@ export default function TasksPage() {
     } finally {
       setAddingTask(false);
     }
+  };
+
+  const groupTasks = (tasksToGroup: Task[]): TaskGroup[] => {
+    const today = startOfDay(new Date());
+    const filteredTasks = tasksToGroup.filter(
+      task => !selectedTag || (task.tags && task.tags.includes(selectedTag))
+    );
+
+    // Initialize groups
+    const groups: TaskGroup[] = [
+      { title: t('app.tasks.groups.overdue'), tasks: [] },
+      { title: t('app.tasks.groups.today'), tasks: [] },
+      { title: t('app.tasks.groups.tomorrow'), tasks: [] },
+      { title: t('app.tasks.groups.future'), tasks: [] },
+      { title: t('app.tasks.groups.noDueDate'), tasks: [] },
+    ];
+
+    // Sort tasks into groups
+    filteredTasks.forEach(task => {
+      if (!task.dueDate) {
+        groups[4].tasks.push(task);
+      } else {
+        const dueDate = startOfDay(task.dueDate);
+        if (isBefore(dueDate, today)) {
+          groups[0].tasks.push(task);
+        } else if (isToday(dueDate)) {
+          groups[1].tasks.push(task);
+        } else if (isTomorrow(dueDate)) {
+          groups[2].tasks.push(task);
+        } else {
+          groups[3].tasks.push(task);
+        }
+      }
+    });
+
+    // Sort tasks within each group
+    groups.forEach(group => {
+      group.tasks.sort((a, b) => {
+        if (sortBy === 'priority') {
+          const priorityOrder = { high: 3, medium: 2, low: 1, undefined: 0 };
+          const priorityA = priorityOrder[a.priority || 'undefined'];
+          const priorityB = priorityOrder[b.priority || 'undefined'];
+          return sortOrder === 'asc' ? priorityA - priorityB : priorityB - priorityA;
+        } else if (sortBy === 'dueDate') {
+          if (!a.dueDate) return sortOrder === 'asc' ? 1 : -1;
+          if (!b.dueDate) return sortOrder === 'asc' ? -1 : 1;
+          return sortOrder === 'asc'
+            ? a.dueDate.getTime() - b.dueDate.getTime()
+            : b.dueDate.getTime() - a.dueDate.getTime();
+        } else {
+          return sortOrder === 'asc'
+            ? a.createdAt.getTime() - b.createdAt.getTime()
+            : b.createdAt.getTime() - a.createdAt.getTime();
+        }
+      });
+    });
+
+    // Only return groups that have tasks
+    return groups.filter(group => group.tasks.length > 0);
   };
 
   if (loading && !tasks.length) {
@@ -243,13 +308,24 @@ export default function TasksPage() {
         </form>
 
         {/* Task List */}
-        <div className="space-y-4">
+        <div className="space-y-8">
+          {groupTasks(tasks).map(group => (
+            <div key={group.title} className="space-y-4">
+              <h2 className="text-lg font-semibold text-teal-800 dark:text-teal-200 flex items-center gap-2">
+                {group.title}
+                <span className="text-sm font-normal text-teal-600 dark:text-teal-400">
+                  ({group.tasks.length})
+                </span>
+              </h2>
+              <div className="space-y-4">
+                {group.tasks.map(task => (
+                  <Task key={task.id} task={task} onUpdate={fetchTasks} />
+                ))}
+              </div>
+            </div>
+          ))}
           {tasks.filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))
-            .length > 0 ? (
-            tasks
-              .filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))
-              .map(task => <Task key={task.id} task={task} onUpdate={fetchTasks} />)
-          ) : (
+            .length === 0 && (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">{t('app.tasks.search.noResults')}</p>
             </div>

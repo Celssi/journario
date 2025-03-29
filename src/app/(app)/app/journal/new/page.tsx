@@ -72,11 +72,11 @@ export default function NewJournalEntryPage() {
         tags={tags}
         error={error}
         isSubmitting={isSubmitting}
-        onSubmit={handleSubmit}
-        onTitleChange={setTitle}
-        onContentChange={setContent}
-        onMoodChange={setMood}
-        onTagsChange={setTags}
+        onSubmitAction={handleSubmit}
+        onTitleChangeAction={setTitle}
+        onContentChangeAction={setContent}
+        onMoodChangeAction={setMood}
+        onTagsChangeAction={setTags}
         submitButtonText="Save Entry"
         cancelButtonText="Cancel"
         cancelButtonHref="/app/journal"

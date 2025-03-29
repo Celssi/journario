@@ -25,6 +25,12 @@ export default function NewTaskPage() {
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
   const [tags, setTags] = useState('');
+  const [recurrence, setRecurrence] = useState<{
+    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+    interval?: number;
+    endDate?: string;
+    scheduleType?: 'fromDueDate' | 'fromCompletion';
+  }>({ frequency: 'none', scheduleType: 'fromDueDate' });
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -52,6 +58,15 @@ export default function NewTaskPage() {
         priority,
         tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
         dueDate: dueDate ? new Date(dueDate) : null,
+        recurrence:
+          recurrence.frequency !== 'none'
+            ? {
+                frequency: recurrence.frequency,
+                interval: recurrence.interval || 1,
+                endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
+                scheduleType: recurrence.scheduleType || 'fromDueDate',
+              }
+            : null,
       };
 
       await addDoc(collection(db, 'users', user.uid, 'tasks'), taskData);
@@ -95,6 +110,8 @@ export default function NewTaskPage() {
         onPriorityChange={setPriority}
         onTagsChange={setTags}
         submitButtonText="Create Task"
+        recurrence={recurrence}
+        onRecurrenceChange={setRecurrence}
       />
     </div>
   );

@@ -160,11 +160,11 @@ export default function EditJournalEntryPage() {
         tags={tags}
         error={error}
         isSubmitting={saving}
-        onSubmit={handleSubmit}
-        onTitleChange={setTitle}
-        onContentChange={setContent}
-        onMoodChange={setMood}
-        onTagsChange={setTags}
+        onSubmitAction={handleSubmit}
+        onTitleChangeAction={setTitle}
+        onContentChangeAction={setContent}
+        onMoodChangeAction={setMood}
+        onTagsChangeAction={setTags}
         submitButtonText="Save Changes"
         cancelButtonText="Cancel"
         cancelButtonHref={`/app/journal/${params.id}`}
