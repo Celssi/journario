@@ -31,10 +31,10 @@ export function LandingContent() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
             <div className="flex-1 text-center">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 sm:mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6">
                 {t('landing.hero.title')}
               </h1>
-              <p className="text-lg sm:text-xl text-gray-100 mb-6 sm:mb-8 max-w-xl mx-auto">
+              <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-100 mb-6 sm:mb-8 max-w-xl mx-auto">
                 {t('landing.hero.subtitle')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -46,7 +46,7 @@ export function LandingContent() {
                 <Link href="/login">
                   <Button
                     variant="outline"
-                    className="text-lg px-8 py-3 w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border-white/20"
+                    className="text-lg px-8 py-3 w-full sm:w-auto bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white border-gray-200 dark:border-gray-600"
                   >
                     {t('landing.hero.cta.signIn')}
                   </Button>
@@ -487,10 +487,10 @@ export function LandingContent() {
       <section className="py-20 bg-gradient-to-br from-oceanBlue-dark to-oceanBlue-darker relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.1),transparent_50%)]"></div>
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
             {t('landing.cta.title')}
           </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-200">
+          <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-600 dark:text-gray-200">
             {t('landing.cta.subtitle')}
           </p>
           <Link href="/register">
@@ -501,7 +501,7 @@ export function LandingContent() {
               {t('landing.cta.button')}
             </Button>
           </Link>
-          <p className="mt-6 text-sm text-gray-300">{t('landing.cta.note')}</p>
+          <p className="mt-6 text-sm text-gray-500 dark:text-gray-300">{t('landing.cta.note')}</p>
         </div>
       </section>
     </div>

@@ -12,11 +12,11 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 export function Card({ className, children, variant = 'default', ...props }: CardProps) {
   const variantStyles = {
     default:
-      'bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-gray-200 dark:border-gray-800 shadow-lg shadow-blueGray-light/5 dark:shadow-blueGray-dark/5',
+      'bg-white/95 dark:bg-gray-900/80 backdrop-blur-sm border border-gray-300 dark:border-gray-800 shadow-lg hover:shadow-xl transition-all duration-300',
     outlined:
-      'border border-gray-200 dark:border-gray-700 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200',
+      'border-2 border-gray-300 dark:border-gray-700 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200',
     filled:
-      'bg-blueGray-light/10 dark:bg-blueGray-dark/10 shadow-md shadow-blueGray-light/10 dark:shadow-blueGray-dark/10',
+      'bg-blueGray-light/20 dark:bg-blueGray-dark/10 shadow-md hover:shadow-lg transition-all duration-300',
   };
 
   return (

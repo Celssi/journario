@@ -94,7 +94,7 @@ export function TaskForm({
               onChange={e => onTitleChange(e.target.value)}
               placeholder="What needs to be done?"
               required
-              className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
+              className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50"
             />
           </div>
 
@@ -111,7 +111,7 @@ export function TaskForm({
               onChange={e => onDescriptionChange(e.target.value)}
               placeholder="Add some details about this task..."
               rows={3}
-              className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20 px-3 py-2"
+              className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 px-3 py-2"
             />
           </div>
 
@@ -128,7 +128,7 @@ export function TaskForm({
               value={dueDate}
               onChange={e => onDueDateChange(e.target.value)}
               min={new Date().toISOString().split('T')[0]}
-              className="bg-white/50 dark:bg-white/5 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
+              className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 [color-scheme:light_dark]"
             />
           </div>
 
@@ -168,11 +168,7 @@ export function TaskForm({
             >
               Tags
             </label>
-            <TagInput
-              value={tags}
-              onChange={onTagsChange}
-              placeholder="work, personal, urgent (comma separated)"
-            />
+            <TagInput value={tags} onChange={onTagsChange} placeholder="work, personal, urgent" />
           </div>
 
           <div className="flex justify-end gap-4 pt-4">

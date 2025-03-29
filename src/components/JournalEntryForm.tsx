@@ -80,7 +80,7 @@ export function JournalEntryForm({
               onChange={e => onTitleChange(e.target.value)}
               placeholder="Give your entry a title"
               required={isEdit}
-              className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20"
+              className="bg-white/90 dark:bg-white/5 border-rose-300 dark:border-rose-200/10 focus:border-rose-400 dark:focus:border-rose-300/20 text-rose-800 dark:text-rose-200 placeholder-rose-600 dark:placeholder-rose-300/50"
             />
           </div>
 
@@ -97,7 +97,7 @@ export function JournalEntryForm({
               onChange={e => onContentChange(e.target.value)}
               placeholder="Write your thoughts..."
               rows={10}
-              className="bg-white/50 dark:bg-white/5 border-rose-200/50 dark:border-rose-200/10 focus:border-rose-300 dark:focus:border-rose-300/20 px-3 py-2"
+              className="bg-white/90 dark:bg-white/5 border-rose-300 dark:border-rose-200/10 focus:border-rose-400 dark:focus:border-rose-300/20 text-rose-800 dark:text-rose-200 placeholder-rose-600 dark:placeholder-rose-300/50 px-3 py-2"
               required
             />
           </div>

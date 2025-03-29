@@ -9,8 +9,8 @@ import Link from 'next/link';
 
 import { Task } from '@/components/Task';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { MiniCard } from '@/components/ui/MiniCard';
+import { RecentList } from '@/components/ui/RecentList';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 
@@ -179,7 +179,7 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
       <div className="flex items-center justify-between flex-col sm:flex-row gap-8 sm:gap-4 py-4 sm:py-0">
-        <h1 className="text-4xl sm:text-3xl font-bold bg-gradient-to-r from-rose-200 to-teal-200 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-3xl font-bold bg-gradient-to-r from-rose-500 to-teal-500 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
           {t('app.dashboard.title')}
           {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
         </h1>
@@ -187,7 +187,7 @@ export default function DashboardPage() {
           <Link href="/app/journal/new" className="w-full sm:w-auto">
             <Button
               variant="primary"
-              className="flex items-center gap-2 bg-rose-100 hover:bg-rose-200 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-700 dark:text-rose-200 w-full"
+              className="flex items-center gap-2 bg-rose-500 hover:bg-rose-600 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-white dark:text-rose-200 w-full shadow-sm"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -209,7 +209,7 @@ export default function DashboardPage() {
           <Link href="/app/tasks/new" className="w-full sm:w-auto">
             <Button
               variant="outline"
-              className="flex items-center gap-2 border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200 w-full"
+              className="flex items-center gap-2 border-2 border-teal-500 hover:border-teal-600 text-teal-700 dark:text-teal-200 w-full shadow-sm"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -325,179 +325,79 @@ export default function DashboardPage() {
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Journal Entries */}
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none h-fit">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-rose-200/50 dark:bg-rose-200/10 rounded-full">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-rose-700 dark:text-rose-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H14"
-                  />
-                </svg>
-              </div>
-              <CardTitle className="text-xl font-bold text-rose-700 dark:text-rose-200">
-                {t('app.dashboard.recentEntries.title')}
-              </CardTitle>
-            </div>
-            <Link href="/app/journal">
-              <Button
-                variant="text"
-                size="sm"
-                className="text-rose-600/70 hover:text-rose-700 dark:text-rose-200/70 dark:hover:text-rose-200"
-              >
-                {t('app.dashboard.recentEntries.viewAll')}
-              </Button>
-            </Link>
-          </CardHeader>
-          <CardContent>
-            {recentEntries.length > 0 ? (
-              <div className="space-y-4">
-                {recentEntries.map(entry => (
-                  <Link
-                    key={entry.id}
-                    href={`/app/journal/${entry.id}`}
-                    className="block p-4 rounded-xl bg-white/50 dark:bg-white/5 border border-rose-200/50 dark:border-rose-200/10 hover:border-rose-300 dark:hover:border-rose-300/20 transition-colors"
-                  >
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-medium text-rose-700 dark:text-rose-200">
-                        {entry.title || t('app.dashboard.recentEntries.untitled')}
-                      </h3>
-                      {entry.mood && (
-                        <span className="text-xl" title={entry.mood}>
-                          {moodEmojis[entry.mood.toLowerCase()]}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center justify-between mt-2">
-                      <p className="text-sm text-rose-600/70 dark:text-rose-200/70">
-                        {new Date(entry.createdAt).toLocaleDateString()}
-                      </p>
-                      {entry.tags && entry.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1">
-                          {entry.tags.map((tag: string, index: number) => {
-                            const colors = [
-                              'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',
-                              'bg-skyBlue-light/10 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light',
-                              'bg-mintGreen-light/10 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light',
-                              'bg-creamYellow-light/10 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light',
-                            ];
-                            return (
-                              <span
-                                key={tag}
-                                className={`px-2 py-0.5 rounded-full text-xs ${colors[index % colors.length]}`}
-                              >
-                                {tag}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-8 text-rose-600/70 dark:text-rose-200/70">
-                <p>{t('app.dashboard.recentEntries.noEntries')}</p>
-                <Link href="/app/journal/new">
-                  <Button
-                    variant="text"
-                    className="mt-2 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
-                  >
-                    {t('app.dashboard.recentEntries.createFirst')}
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <RecentList
+          title={t('app.dashboard.recentEntries.title')}
+          viewAllText={t('app.dashboard.recentEntries.viewAll')}
+          viewAllHref="/app/journal"
+          items={recentEntries.map(entry => ({
+            id: entry.id,
+            title: entry.title || t('app.dashboard.recentEntries.untitled'),
+            subtitle: new Date(entry.createdAt).toLocaleDateString(),
+            icon: entry.mood ? (
+              <span className="text-xl" title={entry.mood}>
+                {moodEmojis[entry.mood.toLowerCase()]}
+              </span>
+            ) : undefined,
+            tags: entry.tags,
+            href: `/app/journal/${entry.id}`,
+          }))}
+          emptyText={t('app.dashboard.recentEntries.noEntries')}
+          createFirstText={t('app.dashboard.recentEntries.createFirst')}
+          createFirstHref="/app/journal/new"
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+              />
+            </svg>
+          }
+          color="rose"
+        />
 
         {/* Pending Tasks */}
-        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none h-fit">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-teal-700 dark:text-teal-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
-                  />
-                </svg>
-              </div>
-              <CardTitle className="text-xl font-bold text-teal-700 dark:text-teal-200">
-                {t('app.dashboard.pendingTasks.title')}
-              </CardTitle>
-            </div>
-            <Link href="/app/tasks">
-              <Button
-                variant="text"
-                size="sm"
-                className="text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200"
-              >
-                {t('app.dashboard.pendingTasks.viewAll')}
-              </Button>
-            </Link>
-          </CardHeader>
-          <CardContent>
-            {pendingTasks.length > 0 ? (
-              <div className="space-y-4">
-                {pendingTasks.map(task => (
-                  <Task
-                    key={task.id}
-                    task={task}
-                    onUpdate={() => {
-                      // Refresh the tasks list
-                      const tasksQuery = query(
-                        collection(db, 'users', user?.uid || '', 'tasks'),
-                        where('completed', '==', false),
-                        orderBy('createdAt', 'desc'),
-                        limit(5)
-                      );
-                      getDocs(tasksQuery).then(tasksSnapshot => {
-                        const tasks = tasksSnapshot.docs.map(doc => ({
-                          id: doc.id,
-                          ...doc.data(),
-                          createdAt: doc.data().createdAt?.toDate(),
-                          dueDate: doc.data().dueDate?.toDate(),
-                        })) as Task[];
-                        setPendingTasks(tasks);
-                      });
-                    }}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-8 text-teal-600/70 dark:text-teal-200/70">
-                <p>{t('app.dashboard.pendingTasks.noTasks')}</p>
-                <Link href="/app/tasks/new">
-                  <Button
-                    variant="text"
-                    className="mt-2 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
-                  >
-                    {t('app.dashboard.pendingTasks.createFirst')}
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <RecentList
+          title={t('app.dashboard.pendingTasks.title')}
+          viewAllText={t('app.dashboard.pendingTasks.viewAll')}
+          viewAllHref="/app/tasks"
+          items={pendingTasks.map(task => ({
+            id: task.id,
+            title: task.title,
+            subtitle: task.dueDate
+              ? `Due: ${new Date(task.dueDate).toLocaleDateString()}`
+              : undefined,
+            tags: task.tags,
+            href: `/app/tasks/${task.id}`,
+          }))}
+          emptyText={t('app.dashboard.pendingTasks.noTasks')}
+          createFirstText={t('app.dashboard.pendingTasks.createFirst')}
+          createFirstHref="/app/tasks/new"
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H14"
+              />
+            </svg>
+          }
+          color="teal"
+        />
       </div>
     </div>
   );

@@ -49,7 +49,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
               clipRule="evenodd"
             />
           </svg>
-          {t('landing.blog.backToBlog')}
+          {t('app.landing.blog.backToBlog')}
         </Link>
 
         <div className="mx-auto max-w-3xl rounded-xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-xl">

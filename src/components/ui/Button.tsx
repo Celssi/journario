@@ -34,7 +34,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       secondary:
         'bg-skyBlue-light dark:bg-skyBlue-dark text-gray-800 dark:text-white hover:bg-mintGreen-light dark:hover:bg-mintGreen-dark',
       outline:
-        'bg-transparent border-2 border-blueGray-light dark:border-blueGray-dark text-gray-800 dark:text-white hover:bg-blueGray-light/10 dark:hover:bg-blueGray-dark/10',
+        'bg-white/80 dark:bg-gray-900/80 border-2 border-blueGray-light dark:border-blueGray-dark text-gray-800 dark:text-white hover:bg-blueGray-light/10 dark:hover:bg-blueGray-dark/10',
       text: 'bg-transparent text-gray-800 dark:text-white hover:bg-blueGray-light/10 dark:hover:bg-blueGray-dark/10 shadow-none hover:shadow-none',
     };
 

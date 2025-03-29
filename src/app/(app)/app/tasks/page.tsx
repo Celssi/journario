@@ -130,8 +130,8 @@ export default function TasksPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-400 dark:border-teal-300 mx-auto"></div>
-          <p className="mt-4 text-teal-600/70 dark:text-teal-200/70">{t('common.loading')}</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-600 dark:border-teal-300 mx-auto"></div>
+          <p className="mt-4 text-teal-800 dark:text-teal-200/70">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -140,13 +140,13 @@ export default function TasksPage() {
   return (
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-200 to-amber-200 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-400 to-amber-400 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
           {t('app.tasks.title')}
         </h1>
         <Link href="/app/tasks/new">
           <Button
             variant="primary"
-            className="flex items-center gap-2 bg-teal-100 hover:bg-teal-200 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-700 dark:text-teal-200"
+            className="flex items-center gap-2 bg-teal-200 hover:bg-teal-300 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-800 dark:text-teal-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -173,7 +173,7 @@ export default function TasksPage() {
             variant="outline"
             size="sm"
             onClick={() => setShowCompleted(!showCompleted)}
-            className={`flex items-center gap-2 transition-colors bg-white/80 dark:bg-white/5 border-gray-200 dark:border-gray-800 hover:bg-gray-50/80 dark:hover:bg-white/10 text-gray-700 dark:text-gray-200 w-full sm:w-fit justify-center sm:justify-start`}
+            className={`flex items-center gap-2 transition-colors bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-800 dark:text-gray-200 w-full sm:w-fit justify-center sm:justify-start`}
           >
             <CheckSquare className="h-4 w-4" />
             {showCompleted ? t('app.tasks.hideCompleted') : t('app.tasks.showCompleted')}
@@ -229,7 +229,7 @@ export default function TasksPage() {
               value={newTaskTitle}
               onChange={e => setNewTaskTitle(e.target.value)}
               placeholder={t('app.tasks.addPlaceholder')}
-              className="bg-white/80 dark:bg-white/5 border-gray-200 dark:border-gray-800 focus:border-emerald-500 dark:focus:border-emerald-500"
+              className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-emerald-500 dark:focus:border-emerald-500"
               fullWidth
             />
             <Button
@@ -244,8 +244,7 @@ export default function TasksPage() {
 
         {/* Task List */}
         <div className="space-y-4">
-          {tasks
-            .filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))
+          {tasks.filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))
             .length > 0 ? (
             tasks
               .filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))

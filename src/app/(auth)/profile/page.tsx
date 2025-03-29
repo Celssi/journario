@@ -291,7 +291,7 @@ export default function ProfilePage() {
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
             <User className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
               {t('auth.profile.title')}
             </h1>
           </div>
@@ -318,18 +318,12 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <Label htmlFor="email">{t('auth.profile.email')}</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={email}
-                  disabled
-                  className="w-full bg-gray-50 dark:bg-gray-800"
-                />
+                <Input id="email" type="email" value={email} disabled className="w-full" />
               </div>
 
               <Button
                 onClick={handleSaveProfile}
-                disabled={isSaving}
+                disabled={isSaving || !displayName || displayName === user?.displayName}
                 className="w-full"
                 variant="primary"
               >
@@ -355,7 +349,9 @@ export default function ProfilePage() {
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
-                  <p className="text-lg font-semibold capitalize">{subscriptionStatus}</p>
+                  <p className="text-lg font-semibold capitalize text-gray-700 dark:text-gray-100">
+                    {subscriptionStatus}
+                  </p>
                 </div>
                 {subscriptionStatus === 'premium' ? (
                   <div className="space-y-2 w-full">

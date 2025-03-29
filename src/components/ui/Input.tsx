@@ -27,7 +27,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             'rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm',
             'focus:border-blueGray-dark focus:outline-none focus:ring-1 focus:ring-blueGray-dark',
             'dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100',
-            'placeholder:text-gray-400 dark:placeholder:text-gray-500',
+            'text-gray-700 dark:text-gray-100',
+            'placeholder:text-gray-500 dark:placeholder:text-gray-500',
+            'disabled:opacity-75 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-700 dark:disabled:bg-gray-800 dark:disabled:text-gray-400',
             error && 'border-red-500 focus:border-red-500 focus:ring-red-500',
             fullWidth ? 'w-full' : '',
             className

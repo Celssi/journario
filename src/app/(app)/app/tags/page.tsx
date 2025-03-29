@@ -321,7 +321,7 @@ export default function TagsPage() {
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-200 to-amber-200 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-400 to-amber-400 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
           {t('app.tags.title')}
         </h1>
         <Button
@@ -415,8 +415,7 @@ export default function TagsPage() {
                           type="text"
                           value={editingTag.new}
                           onChange={e => setEditingTag({ ...editingTag, new: e.target.value })}
-                          className="bg-white/50 dark:bg-white/5 border-indigo-200/50 dark:border-indigo-200/10 focus:border-indigo-300 dark:focus:border-indigo-300/20 h-7 text-sm"
-                          autoFocus
+                          className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-violet-500 dark:focus:border-violet-500 text-gray-800 dark:text-gray-100 placeholder-gray-700 dark:placeholder-gray-400"
                         />
                       ) : (
                         <h3 className="text-base font-medium text-indigo-700 dark:text-indigo-200 truncate">

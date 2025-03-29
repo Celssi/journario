@@ -167,8 +167,8 @@ export default function JournalPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-rose-400 dark:border-rose-300 mx-auto"></div>
-          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">{t('common.loading')}</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-rose-600 dark:border-rose-300 mx-auto"></div>
+          <p className="mt-4 text-rose-800 dark:text-rose-200/70">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -177,13 +177,13 @@ export default function JournalPage() {
   return (
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-rose-200 to-teal-200 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-rose-400 to-teal-400 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
           {t('app.journal.title')}
         </h1>
         <Link href="/app/journal/new">
           <Button
             variant="primary"
-            className="flex items-center gap-2 bg-rose-100 hover:bg-rose-200 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-700 dark:text-rose-200"
+            className="flex items-center gap-2 bg-rose-200 hover:bg-rose-300 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-800 dark:text-rose-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -210,7 +210,7 @@ export default function JournalPage() {
           placeholder={t('app.journal.search.placeholder')}
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          className="max-w-md"
+          className="max-w-md bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-rose-500 dark:focus:border-rose-500 placeholder-gray-700 dark:placeholder-gray-400"
         />
 
         <div className="flex flex-wrap gap-4">
@@ -264,7 +264,7 @@ export default function JournalPage() {
                 {dateEntries.map(entry => (
                   <Card
                     key={entry.id}
-                    className="mb-4 bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none"
+                    className="group bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-300/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-300/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl"
                   >
                     <CardHeader>
                       <CardTitle className="flex items-center justify-between">
@@ -351,7 +351,7 @@ export default function JournalPage() {
                           })}
                         </div>
                       )}
-                      <div className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+                      <div className="mt-4 text-sm text-gray-700 dark:text-gray-400">
                         {formatDate(entry.createdAt.toISOString())}
                       </div>
                     </CardContent>

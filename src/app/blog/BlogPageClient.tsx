@@ -31,12 +31,12 @@ export function BlogPageClient({ posts }: BlogPageClientProps) {
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
             <Newspaper className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              {t('landing.blog.title')}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+              {t('app.landing.blog.title')}
             </h1>
           </div>
           <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
-            {t('landing.blog.subtitle')}
+            {t('app.landing.blog.subtitle')}
           </h2>
         </div>
 
