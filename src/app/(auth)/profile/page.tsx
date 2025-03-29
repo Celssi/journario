@@ -46,8 +46,19 @@ export default function ProfilePage() {
   );
   const [subscriptionSuccess, setSubscriptionSuccess] = useState<string | null>(null);
   const [isLoadingPortal, setIsLoadingPortal] = useState(false);
+  const [notificationPermission, setNotificationPermission] =
+    useState<NotificationPermission>('default');
+  const [isRequestingPermission, setIsRequestingPermission] = useState(false);
+  const [notificationError, setNotificationError] = useState<string | null>(null);
   const router = useRouter();
   const { t } = useTranslation();
+
+  // Check notification permission status
+  useEffect(() => {
+    if ('Notification' in window) {
+      setNotificationPermission(Notification.permission);
+    }
+  }, []);
 
   // Check for success message from subscription
   useEffect(() => {
@@ -250,6 +261,26 @@ export default function ProfilePage() {
     }
   };
 
+  const handleRequestNotificationPermission = async () => {
+    if (!('Notification' in window)) {
+      setNotificationError(t('auth.profile.notifications.error'));
+      return;
+    }
+
+    setIsRequestingPermission(true);
+    setNotificationError(null);
+
+    try {
+      const permission = await Notification.requestPermission();
+      setNotificationPermission(permission);
+    } catch (error) {
+      console.error('Error requesting notification permission:', error);
+      setNotificationError(t('auth.profile.notifications.error'));
+    } finally {
+      setIsRequestingPermission(false);
+    }
+  };
+
   const isGoogleUser = user?.providerData.some(
     provider => provider.providerId === GoogleAuthProvider.PROVIDER_ID
   );
@@ -332,6 +363,33 @@ export default function ProfilePage() {
 
               {saveError && <p className="text-red-500 text-sm">{saveError}</p>}
               {saveSuccess && <p className="text-green-500 text-sm">{saveSuccess}</p>}
+            </CardContent>
+          </Card>
+
+          {/* Notification Settings */}
+          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+            <CardHeader>
+              <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 dark:text-gray-400">
+                {notificationPermission === 'granted'
+                  ? t('auth.profile.notifications.permissionGranted')
+                  : t('auth.profile.notifications.permissionDenied')}
+              </p>
+              {notificationPermission !== 'granted' && (
+                <Button
+                  onClick={handleRequestNotificationPermission}
+                  disabled={isRequestingPermission}
+                  className="w-full mt-4"
+                  variant="primary"
+                >
+                  {isRequestingPermission
+                    ? t('auth.profile.notifications.requesting')
+                    : t('auth.profile.notifications.enableNotifications')}
+                </Button>
+              )}
+              {notificationError && <p className="text-red-500 text-sm">{notificationError}</p>}
             </CardContent>
           </Card>
 
