@@ -2,11 +2,12 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.checkTaskNotifications = void 0;
 const admin = require("firebase-admin");
-const functions = require("firebase-functions");
+const scheduler_1 = require("firebase-functions/v2/scheduler");
 admin.initializeApp();
-exports.checkTaskNotifications = functions.pubsub
-    .schedule('every 1 minutes')
-    .onRun(async () => {
+exports.checkTaskNotifications = (0, scheduler_1.onSchedule)({
+    schedule: 'every 1 minutes',
+    timeZone: 'UTC'
+}, async (event) => {
     const now = new Date();
     const currentHour = now.getHours();
     const currentMinute = now.getMinutes();
