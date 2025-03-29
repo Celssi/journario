@@ -25,6 +25,13 @@
       "noDueDate": "No due date"
     }
   },
+  "landing": {
+    "blog": {
+      "title": "Blog",
+      "subtitle": "Read our latest articles and updates",
+      "backToBlog": "Back to Blog"
+    }
+  },
   "journal": {
     "title": "Journal",
     "newEntry": "New Entry",
@@ -112,7 +119,10 @@
     "sortOrderAsc": "Ascending",
     "sortOrderDesc": "Descending",
     "sortBy": "Sort by",
-    "sortOrder": "Sort order"
+    "sortOrder": "Sort order",
+    "filters": {
+      "allTags": "All Tasks"
+    }
   },
   "tags": {
     "title": "Tags",

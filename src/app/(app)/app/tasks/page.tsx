@@ -43,6 +43,8 @@ export default function TasksPage() {
   const [sortBy, setSortBy] = useState<'createdAt' | 'dueDate' | 'priority'>('createdAt');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [addingTask, setAddingTask] = useState(false);
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [uniqueTags, setUniqueTags] = useState<string[]>([]);
   const { t } = useTranslation();
 
   const fetchTasks = useCallback(async () => {
@@ -73,6 +75,10 @@ export default function TasksPage() {
         createdAt: doc.data().createdAt?.toDate(),
         dueDate: doc.data().dueDate?.toDate(),
       })) as Task[];
+
+      // Extract unique tags
+      const allTags = fetchedTasks.flatMap(task => task.tags || []);
+      setUniqueTags([...new Set(allTags)]);
 
       // Special handling for priority sorting since Firebase can't do custom ordering
       if (sortBy === 'priority') {
@@ -176,6 +182,21 @@ export default function TasksPage() {
           <div className="flex flex-col md:flex-row gap-4">
             <div className="space-y-2">
               <Select
+                value={selectedTag || ''}
+                onChange={e => setSelectedTag(e.target.value || null)}
+                options={[
+                  { value: '', label: t('app.tasks.filters.allTags') },
+                  ...uniqueTags.map(tag => ({
+                    value: tag,
+                    label: tag,
+                  })),
+                ]}
+                fullWidth={false}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Select
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value as 'createdAt' | 'dueDate' | 'priority')}
                 options={[
@@ -223,8 +244,12 @@ export default function TasksPage() {
 
         {/* Task List */}
         <div className="space-y-4">
-          {tasks.length > 0 ? (
-            tasks.map(task => <Task key={task.id} task={task} onUpdate={fetchTasks} />)
+          {tasks
+            .filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))
+            .length > 0 ? (
+            tasks
+              .filter(task => !selectedTag || (task.tags && task.tags.includes(selectedTag)))
+              .map(task => <Task key={task.id} task={task} onUpdate={fetchTasks} />)
           ) : (
             <div className="text-center py-8">
               <p className="text-gray-500 dark:text-gray-400">{t('app.tasks.search.noResults')}</p>
