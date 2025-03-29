@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
+import { FirebaseMessaging } from '@/components/FirebaseMessaging';
 import { I18nProvider } from '@/components/I18nProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
@@ -12,13 +13,13 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import './globals.css';
 
 const geistSans = Geist({
-  variable: '--font-geist-sans',
   subsets: ['latin'],
+  variable: '--font-geist-sans',
 });
 
 const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
   subsets: ['latin'],
+  variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
@@ -41,6 +42,9 @@ export const metadata: Metadata = {
       { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     other: [{ rel: 'mask-icon', url: '/icons/icon-192x192.png' }],
+  },
+  formatDetection: {
+    telephone: false,
   },
 };
 
@@ -72,6 +76,7 @@ export default function RootLayout({
       >
         <I18nProvider>
           <ThemeProvider>
+            <FirebaseMessaging />
             <TopNav />
             <main className="flex-grow">{children}</main>
             <Footer />

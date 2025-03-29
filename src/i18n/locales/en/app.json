@@ -139,6 +139,7 @@
       "dueDate": "Due Date",
       "firstOccurrence": "First Occurrence",
       "endDate": "End Date (Optional)",
+      "notificationTime": "Send notifications",
       "priorityLabel": "Priority",
       "tags": "Tags",
       "tagsPlaceholder": "work, personal, urgent",

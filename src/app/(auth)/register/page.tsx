@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+import { requestNotificationPermission } from '@/lib/firebase-messaging';
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
@@ -56,6 +57,9 @@ export default function RegisterPage() {
       const result = await createUserWithEmailAndPassword(auth, email, password);
       const user = result.user;
 
+      // Request notification permission and get FCM token
+      const fcmToken = await requestNotificationPermission();
+
       // Create user document in Firestore
       await setDoc(doc(db, 'users', user.uid), {
         displayName: name,
@@ -68,6 +72,7 @@ export default function RegisterPage() {
         customerId: null,
         subscriptionCurrentPeriodEnd: null,
         subscriptionCancelAtPeriodEnd: false,
+        fcmToken,
       });
 
       router.push('/app');
@@ -94,6 +99,9 @@ export default function RegisterPage() {
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
 
+      // Request notification permission and get FCM token
+      const fcmToken = await requestNotificationPermission();
+
       // Create user document in Firestore
       await setDoc(doc(db, 'users', user.uid), {
         displayName: user.displayName,
@@ -106,6 +114,7 @@ export default function RegisterPage() {
         customerId: null,
         subscriptionCurrentPeriodEnd: null,
         subscriptionCancelAtPeriodEnd: false,
+        fcmToken,
       });
 
       router.push('/app');

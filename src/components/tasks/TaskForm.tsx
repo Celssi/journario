@@ -18,6 +18,7 @@ interface TaskFormProps {
   dueDate: string;
   priority: Priority;
   tags: string;
+  notificationTime?: string;
   error?: string;
   isSubmitting: boolean;
   onSubmit: (e: FormEvent) => Promise<void>;
@@ -26,6 +27,7 @@ interface TaskFormProps {
   onDueDateChange: (value: string) => void;
   onPriorityChange: (value: Priority) => void;
   onTagsChange: (value: string) => void;
+  onNotificationTimeChange?: (value: string) => void;
   submitButtonText: string;
   showCancelButton?: boolean;
   recurrence?: {
@@ -48,6 +50,7 @@ export function TaskForm({
   dueDate,
   priority,
   tags,
+  notificationTime = '09:00',
   error,
   isSubmitting,
   onSubmit,
@@ -56,6 +59,7 @@ export function TaskForm({
   onDueDateChange,
   onPriorityChange,
   onTagsChange,
+  onNotificationTimeChange,
   submitButtonText,
   showCancelButton = true,
   recurrence = { frequency: 'none' },
@@ -269,6 +273,29 @@ export function TaskForm({
               />
             </div>
           )}
+
+          <div>
+            <div className="flex items-center gap-2 text-sm font-medium text-teal-700 dark:text-teal-200 mb-1">
+              <input
+                type="checkbox"
+                checked={!!notificationTime}
+                onChange={e => onNotificationTimeChange?.(e.target.checked ? '09:00' : '')}
+                className="h-4 w-4 text-teal-600 focus:ring-teal-500"
+              />
+              {t('app.tasks.form.notificationTime')}
+            </div>
+            {notificationTime && (
+              <div className="mt-2">
+                <Input
+                  id="notificationTime"
+                  type="time"
+                  value={notificationTime}
+                  onChange={e => onNotificationTimeChange?.(e.target.value)}
+                  className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200"
+                />
+              </div>
+            )}
+          </div>
 
           <div>
             <label className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1">

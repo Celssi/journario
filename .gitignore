@@ -49,3 +49,4 @@ next-env.d.ts
 # Docker
 .docker/
 docker-compose.override.yml
+/functions/node_modules/

@@ -29,6 +29,7 @@ export default function EditTaskPage() {
   const [dueDate, setDueDate] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
   const [tags, setTags] = useState('');
+  const [notificationTime, setNotificationTime] = useState('');
   const [recurrence, setRecurrence] = useState<{
     frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
     interval?: number;
@@ -58,6 +59,7 @@ export default function EditTaskPage() {
         setDueDate(data.dueDate ? new Date(data.dueDate.toDate()).toISOString().split('T')[0] : '');
         setPriority(data.priority || 'medium');
         setTags(data.tags?.join(', ') || '');
+        setNotificationTime(data.notificationTime || '');
         if (data.recurrence) {
           setRecurrence({
             frequency: data.recurrence.frequency,
@@ -102,6 +104,7 @@ export default function EditTaskPage() {
         priority,
         tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
         dueDate: dueDate ? new Date(dueDate) : null,
+        notificationTime,
         updatedAt: new Date(),
         recurrence:
           recurrence.frequency !== 'none'
@@ -186,6 +189,7 @@ export default function EditTaskPage() {
         dueDate={dueDate}
         priority={priority}
         tags={tags}
+        notificationTime={notificationTime}
         error={error}
         isSubmitting={saving}
         onSubmit={handleSubmit}
@@ -194,6 +198,7 @@ export default function EditTaskPage() {
         onDueDateChange={setDueDate}
         onPriorityChange={setPriority}
         onTagsChange={setTags}
+        onNotificationTimeChange={setNotificationTime}
         submitButtonText="Save Changes"
         showCancelButton
         recurrence={recurrence}
