@@ -22,9 +22,9 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage(payload => {
   console.log('Received background message:', payload);
 
-  const notificationTitle = payload.data.title;
+  const notificationTitle = payload.notification.title;
   const notificationOptions = {
-    body: payload.data.body,
+    body: payload.notification.body,
     icon: '/icons/icon-192x192.png',
     badge: '/icons/icon-192x192.png',
     data: payload.data,
@@ -49,9 +49,9 @@ messaging.onBackgroundMessage(payload => {
 messaging.onMessage(payload => {
   console.log('Received foreground message:', payload);
 
-  const notificationTitle = payload.data.title;
+  const notificationTitle = payload.notification.title;
   const notificationOptions = {
-    body: payload.data.body,
+    body: payload.notification.body,
     icon: '/icons/icon-192x192.png',
     badge: '/icons/icon-192x192.png',
     data: payload.data,
