@@ -252,9 +252,11 @@ export function Task({ task, onUpdate }: TaskProps) {
                 </svg>
               )}
             </button>
-            <span className={`${isCompleted ? 'line-through text-gray-500' : ''}`}>
-              {task.title}
-            </span>
+            <Link href={`/app/tasks/${task.id}`} className="hover:underline">
+              <span className={`${isCompleted ? 'line-through text-gray-500' : ''}`}>
+                {task.title}
+              </span>
+            </Link>
           </div>
         </CardTitle>
       </CardHeader>

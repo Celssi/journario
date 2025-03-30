@@ -266,95 +266,99 @@ export default function JournalPage() {
                     key={entry.id}
                     className="group bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-300/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-300/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl"
                   >
-                    <CardHeader>
-                      <CardTitle className="flex items-center justify-between">
-                        <span>{entry.title}</span>
-                        <div className="flex items-center gap-2">
-                          {entry.mood && (
-                            <span className="text-2xl p-2" title={entry.mood}>
-                              {moodEmojis[entry.mood.toLowerCase()] || '😐'}
-                            </span>
-                          )}
-                          <Link href={`/app/journal/${entry.id}/edit`}>
-                            <Button
-                              variant="text"
-                              size="sm"
-                              className="h-10 w-10 text-gray-500 hover:text-blue-500"
-                            >
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-5 w-5"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                />
-                              </svg>
-                            </Button>
-                          </Link>
-                          <Button
-                            variant="text"
-                            size="sm"
-                            onClick={() => deleteEntry(entry.id)}
-                            className="h-10 w-10 text-gray-500 hover:text-red-500"
-                          >
-                            {isDeleting ? (
-                              <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
-                            ) : (
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                />
-                              </svg>
-                            )}
-                          </Button>
-                        </div>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600 dark:text-gray-300 whitespace-pre-wrap">
-                        {entry.content}
-                      </p>
-                      {entry.tags && entry.tags.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {entry.tags.map((tag, index) => {
-                            const colorClasses = [
-                              'bg-blueGray-light dark:bg-blueGray-dark text-gray-700 dark:text-gray-200',
-                              'bg-skyBlue-light dark:bg-skyBlue-dark text-gray-700 dark:text-gray-200',
-                              'bg-mintGreen-light dark:bg-mintGreen-dark text-gray-700 dark:text-gray-200',
-                              'bg-creamYellow-light dark:bg-creamYellow-dark text-gray-700 dark:text-gray-200',
-                            ];
-                            const colorClass = colorClasses[index % colorClasses.length];
-
-                            return (
-                              <span
-                                key={tag}
-                                className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${colorClass}`}
-                              >
-                                {tag}
+                    <Link href={`/app/journal/${entry.id}`}>
+                      <CardHeader>
+                        <CardTitle className="flex items-center justify-between">
+                          <span>{entry.title}</span>
+                          <div className="flex items-center gap-2">
+                            {entry.mood && (
+                              <span className="text-2xl p-2" title={entry.mood}>
+                                {moodEmojis[entry.mood.toLowerCase()] || '😐'}
                               </span>
-                            );
-                          })}
+                            )}
+                          </div>
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-600 dark:text-gray-300 whitespace-pre-wrap">
+                          {entry.content}
+                        </p>
+                        {entry.tags && entry.tags.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {entry.tags.map((tag, index) => {
+                              const colorClasses = [
+                                'bg-blueGray-light dark:bg-blueGray-dark text-gray-700 dark:text-gray-200',
+                                'bg-skyBlue-light dark:bg-skyBlue-dark text-gray-700 dark:text-gray-200',
+                                'bg-mintGreen-light dark:bg-mintGreen-dark text-gray-700 dark:text-gray-200',
+                                'bg-creamYellow-light dark:bg-creamYellow-dark text-gray-700 dark:text-gray-200',
+                              ];
+                              const colorClass = colorClasses[index % colorClasses.length];
+
+                              return (
+                                <span
+                                  key={tag}
+                                  className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${colorClass}`}
+                                >
+                                  {tag}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        )}
+                        <div className="mt-4 text-sm text-gray-700 dark:text-gray-400">
+                          {formatDate(entry.createdAt.toISOString())}
                         </div>
-                      )}
-                      <div className="mt-4 text-sm text-gray-700 dark:text-gray-400">
-                        {formatDate(entry.createdAt.toISOString())}
-                      </div>
-                    </CardContent>
+                      </CardContent>
+                    </Link>
+                    <div className="absolute top-4 right-4 flex items-center gap-2">
+                      <Link href={`/app/journal/${entry.id}/edit`}>
+                        <Button
+                          variant="text"
+                          size="sm"
+                          className="h-10 w-10 text-gray-500 hover:text-blue-500"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                            />
+                          </svg>
+                        </Button>
+                      </Link>
+                      <Button
+                        variant="text"
+                        size="sm"
+                        onClick={() => deleteEntry(entry.id)}
+                        className="h-10 w-10 text-gray-500 hover:text-red-500"
+                      >
+                        {isDeleting ? (
+                          <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
+                        ) : (
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            className="h-4 w-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            />
+                          </svg>
+                        )}
+                      </Button>
+                    </div>
                   </Card>
                 ))}
               </div>
