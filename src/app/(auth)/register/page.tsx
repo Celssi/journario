@@ -73,6 +73,7 @@ export default function RegisterPage() {
         subscriptionCurrentPeriodEnd: null,
         subscriptionCancelAtPeriodEnd: false,
         fcmToken,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       });
 
       router.push('/app');
@@ -115,6 +116,7 @@ export default function RegisterPage() {
         subscriptionCurrentPeriodEnd: null,
         subscriptionCancelAtPeriodEnd: false,
         fcmToken,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       });
 
       router.push('/app');

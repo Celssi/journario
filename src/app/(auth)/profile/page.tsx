@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
+import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 
@@ -33,6 +34,7 @@ export default function ProfilePage() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [timezone, setTimezone] = useState('');
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
   const [passwordError, setPasswordError] = useState<string | null>(null);
@@ -102,6 +104,7 @@ export default function ProfilePage() {
                 ? 'canceled'
                 : 'free'
           );
+          setTimezone(data.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
         }
       };
       loadUserData();
@@ -123,6 +126,7 @@ export default function ProfilePage() {
       // Update Firestore document
       await updateDoc(doc(db, 'users', user.uid), {
         displayName,
+        timezone,
       });
 
       setSaveSuccess(t('auth.profile.errors.saveSuccess'));
@@ -336,14 +340,27 @@ export default function ProfilePage() {
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="displayName">{t('auth.profile.displayName')}</Label>
+                <Label htmlFor="name">{t('auth.profile.displayName')}</Label>
                 <Input
-                  id="displayName"
+                  id="name"
                   type="text"
                   value={displayName}
                   onChange={e => setDisplayName(e.target.value)}
-                  placeholder={t('auth.profile.displayName')}
                   className="w-full"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="timezone">{t('auth.profile.timezone')}</Label>
+                <Select
+                  id="timezone"
+                  value={timezone}
+                  onChange={e => setTimezone(e.target.value)}
+                  options={Intl.supportedValuesOf('timeZone').map(tz => ({
+                    value: tz,
+                    label: tz.replace(/_/g, ' '),
+                  }))}
+                  fullWidth
                 />
               </div>
 

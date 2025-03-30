@@ -1,6 +1,7 @@
 import { getMessaging, getToken } from 'firebase/messaging';
+import { doc, updateDoc } from 'firebase/firestore';
 
-import { app } from './firebase';
+import { app, db } from './firebase';
 
 let messaging: ReturnType<typeof getMessaging> | null = null;
 
@@ -26,6 +27,17 @@ export const requestNotificationPermission = async () => {
   } catch (error) {
     console.error('Error requesting notification permission:', error);
     return null;
+  }
+};
+
+export const updateUserFcmToken = async (userId: string, fcmToken: string) => {
+  try {
+    await updateDoc(doc(db, 'users', userId), {
+      fcmToken,
+    });
+    console.log('FCM token updated successfully');
+  } catch (error) {
+    console.error('Error updating FCM token:', error);
   }
 };
 
