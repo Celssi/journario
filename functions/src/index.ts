@@ -1,5 +1,6 @@
 import * as admin from 'firebase-admin';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
+import { zonedTimeToUtc, utcToZonedTime } from 'date-fns-tz';
 
 admin.initializeApp();
 
@@ -10,9 +11,7 @@ export const checkTaskNotifications = onSchedule({
   console.log('Function started at:', new Date().toISOString());
   
   const now = new Date();
-  const currentHour = now.getHours();
-  const currentMinute = now.getMinutes();
-  console.log(`Current UTC time: ${currentHour}:${currentMinute}`);
+  console.log(`Current UTC time: ${now.toISOString()}`);
 
   try {
     // Get all users
@@ -52,7 +51,7 @@ export const checkTaskNotifications = onSchedule({
         console.log(`Task ${taskDoc.id} notification time: ${hours}:${minutes}`);
 
         // Convert current UTC time to user's timezone
-        const userTime = new Date(now.toLocaleString('en-US', { timeZone: userTimezone }));
+        const userTime = utcToZonedTime(now, userTimezone);
         const userHour = userTime.getHours();
         const userMinute = userTime.getMinutes();
         console.log(`User's local time: ${userHour}:${userMinute}`);
