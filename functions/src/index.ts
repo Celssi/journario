@@ -24,9 +24,13 @@ export const checkTaskNotifications = onSchedule({
       const userData = userDoc.data();
       const userId = userDoc.id;
 
-      // Skip if user has no FCM token
-      if (!userData.fcmToken) {
-        console.log(`User ${userId} has no FCM token, skipping`);
+      console.log(`Processing user ${userId}`);
+      console.log('User data:', userData);
+      console.log('FCM tokens:', userData.fcmTokens);
+
+      // Skip if user has no FCM tokens
+      if (!userData.fcmTokens || userData.fcmTokens.length === 0) {
+        console.log(`User ${userId} has no FCM tokens, skipping`);
         continue;
       }
 
@@ -86,10 +90,25 @@ export const checkTaskNotifications = onSchedule({
         if (isSameHour && (isSameMinute || isOneMinuteBefore || isOneMinuteAfter)) {
           console.log(`Sending notification for task ${taskId} to user ${userId}`);
 
+          // Get all valid tokens (both PWA and browser)
+          const validTokens = userData.fcmTokens
+            .filter((device: { token: string; deviceType: string }) => 
+              device.deviceType === 'pwa' || device.deviceType === 'browser'
+            )
+            .map((device: { token: string }) => device.token);
+
+          if (validTokens.length === 0) {
+            console.log(`No valid tokens found for user ${userId}, skipping notification`);
+            continue;
+          }
+
+          console.log(`Found ${validTokens.length} valid tokens for user ${userId}`);
+
           const message = {
             notification: {
               title: task.title,
               body: task.description || 'Task reminder',
+              icon: '/icons/icon-192x192.png',
             },
             data: {
               taskId,
@@ -97,11 +116,11 @@ export const checkTaskNotifications = onSchedule({
               title: task.title,
               body: task.description || 'Task reminder',
             },
-            token: userData.fcmToken,
+            tokens: validTokens,
           };
 
           try {
-            const response = await admin.messaging().send(message);
+            const response = await admin.messaging().sendEachForMulticast(message);
             console.log('Successfully sent notification:', response);
 
             // Update lastNotificationSent timestamp
