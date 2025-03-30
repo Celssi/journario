@@ -22,11 +22,38 @@ const messaging = firebase.messaging();
 messaging.onBackgroundMessage(payload => {
   console.log('Received background message:', payload);
 
-  const notificationTitle = payload.notification.title;
+  const notificationTitle = payload.data.title;
   const notificationOptions = {
-    body: payload.notification.body,
-    icon: '/icon-192x192.png',
-    badge: '/icon-192x192.png',
+    body: payload.data.body,
+    icon: '/icons/icon-192x192.png',
+    badge: '/icons/icon-192x192.png',
+    data: payload.data,
+    tag: payload.data?.taskId || 'default',
+    renotify: true,
+    actions: [
+      {
+        action: 'open',
+        title: 'Open Task',
+      },
+      {
+        action: 'complete',
+        title: 'Mark as Complete',
+      },
+    ],
+  };
+
+  self.registration.showNotification(notificationTitle, notificationOptions);
+});
+
+// Handle foreground messages
+messaging.onMessage(payload => {
+  console.log('Received foreground message:', payload);
+
+  const notificationTitle = payload.data.title;
+  const notificationOptions = {
+    body: payload.data.body,
+    icon: '/icons/icon-192x192.png',
+    badge: '/icons/icon-192x192.png',
     data: payload.data,
     tag: payload.data?.taskId || 'default',
     renotify: true,

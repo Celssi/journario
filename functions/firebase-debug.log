@@ -1,0 +1,73 @@
+[debug] [2025-03-30T06:45:12.160Z] ----------------------------------------------------------------------
+[debug] [2025-03-30T06:45:12.162Z] Command:       /Users/laurimukkala/.nvm/versions/node/v22.2.0/bin/node /Users/laurimukkala/.nvm/versions/node/v22.2.0/bin/firebase functions:delete checkTaskNotifications --force
+[debug] [2025-03-30T06:45:12.162Z] CLI Version:   14.0.1
+[debug] [2025-03-30T06:45:12.162Z] Platform:      darwin
+[debug] [2025-03-30T06:45:12.162Z] Node Version:  v22.2.0
+[debug] [2025-03-30T06:45:12.163Z] Time:          Sun Mar 30 2025 09:45:12 GMT+0300 (Eastern European Summer Time)
+[debug] [2025-03-30T06:45:12.163Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-03-30T06:45:12.259Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-03-30T06:45:12.259Z] > authorizing via signed-in user (lauri.mukkala.fi@gmail.com)
+[debug] [2025-03-30T06:45:12.259Z] [iam] checking project journario-61c28 for permissions ["cloudfunctions.functions.delete","cloudfunctions.functions.list","firebase.projects.get"]
+[debug] [2025-03-30T06:45:12.260Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:12.260Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:12.261Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28:testIamPermissions [none]
+[debug] [2025-03-30T06:45:12.261Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28:testIamPermissions x-goog-quota-user=projects/journario-61c28
+[debug] [2025-03-30T06:45:12.261Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28:testIamPermissions {"permissions":["cloudfunctions.functions.delete","cloudfunctions.functions.list","firebase.projects.get"]}
+[debug] [2025-03-30T06:45:13.101Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28:testIamPermissions 200
+[debug] [2025-03-30T06:45:13.101Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28:testIamPermissions {"permissions":["cloudfunctions.functions.delete","cloudfunctions.functions.list","firebase.projects.get"]}
+[debug] [2025-03-30T06:45:13.101Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:13.101Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:13.101Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:13.101Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:13.101Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/journario-61c28/adminSdkConfig [none]
+[debug] [2025-03-30T06:45:13.102Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v1/projects/journario-61c28/locations/-/functions [none]
+[debug] [2025-03-30T06:45:13.347Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/journario-61c28/adminSdkConfig 200
+[debug] [2025-03-30T06:45:13.347Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/journario-61c28/adminSdkConfig {"projectId":"journario-61c28","storageBucket":"journario-61c28.firebasestorage.app"}
+[debug] [2025-03-30T06:45:13.904Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v1/projects/journario-61c28/locations/-/functions 200
+[debug] [2025-03-30T06:45:13.904Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v1/projects/journario-61c28/locations/-/functions {}
+[debug] [2025-03-30T06:45:13.905Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:13.905Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:13.905Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/-/functions filter=environment%3D%22GEN_2%22
+[debug] [2025-03-30T06:45:14.980Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/-/functions 200
+[debug] [2025-03-30T06:45:14.980Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/-/functions {"functions":[{"name":"projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications","buildConfig":{"build":"projects/755799955870/locations/us-central1/builds/31f6c0e5-ad6d-46e9-b26a-1ba42b385b88","runtime":"nodejs22","entryPoint":"checkTaskNotifications","source":{"storageSource":{"bucket":"gcf-v2-sources-755799955870-us-central1","object":"checkTaskNotifications/function-source.zip","generation":"1743316998785472"}},"environmentVariables":{"GOOGLE_NODE_RUN_SCRIPTS":""},"dockerRepository":"projects/journario-61c28/locations/us-central1/repositories/gcf-artifacts","sourceProvenance":{"resolvedStorageSource":{"bucket":"gcf-v2-sources-755799955870-us-central1","object":"checkTaskNotifications/function-source.zip","generation":"1743316998785472"}},"dockerRegistry":"ARTIFACT_REGISTRY","serviceAccount":"projects/journario-61c28/serviceAccounts/755799955870-compute@developer.gserviceaccount.com","automaticUpdatePolicy":{}},"serviceConfig":{"service":"projects/journario-61c28/locations/us-central1/services/checktasknotifications","timeoutSeconds":60,"environmentVariables":{"FIREBASE_CONFIG":"{\"projectId\":\"journario-61c28\",\"storageBucket\":\"journario-61c28.firebasestorage.app\"}","GCLOUD_PROJECT":"journario-61c28","EVENTARC_CLOUD_EVENT_SOURCE":"projects/journario-61c28/locations/us-central1/services/checkTaskNotifications","FUNCTION_TARGET":"checkTaskNotifications","LOG_EXECUTION_ID":"true"},"maxInstanceCount":100,"ingressSettings":"ALLOW_ALL","uri":"https://checktasknotifications-j4bzt6q4va-uc.a.run.app","serviceAccountEmail":"755799955870-compute@developer.gserviceaccount.com","availableMemory":"256Mi","allTrafficOnLatestRevision":true,"revision":"checktasknotifications-00004-rep","maxInstanceRequestConcurrency":80,"availableCpu":"1"},"state":"ACTIVE","updateTime":"2025-03-30T06:44:13.124721371Z","labels":{"firebase-functions-hash":"2bbeaa16964989beb12147a653101629b2f98f35","deployment-tool":"cli-firebase","deployment-scheduled":"true"},"environment":"GEN_2","url":"https://us-central1-journario-61c28.cloudfunctions.net/checkTaskNotifications","createTime":"2025-03-30T06:32:03.120836652Z","satisfiesPzi":true}]}
+[debug] [2025-03-30T06:45:14.988Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:14.988Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:14.989Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28 [none]
+[debug] [2025-03-30T06:45:15.187Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28 200
+[debug] [2025-03-30T06:45:15.187Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/projects/journario-61c28 {"projectNumber":"755799955870","projectId":"journario-61c28","lifecycleState":"ACTIVE","name":"journario","labels":{"firebase":"enabled","firebase-core":"disabled"},"createTime":"2025-03-24T17:13:28.048464Z"}
+[info] i  functions: deleting Node.js 22 (2nd Gen) function checkTaskNotifications(us-central1)... 
+[debug] [2025-03-30T06:45:15.188Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:15.188Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:15.188Z] >>> [apiv2][query] DELETE https://cloudscheduler.googleapis.com/v1/projects/journario-61c28/locations/us-central1/jobs/firebase-schedule-checkTaskNotifications-us-central1 [none]
+[debug] [2025-03-30T06:45:20.460Z] <<< [apiv2][status] DELETE https://cloudscheduler.googleapis.com/v1/projects/journario-61c28/locations/us-central1/jobs/firebase-schedule-checkTaskNotifications-us-central1 200
+[debug] [2025-03-30T06:45:20.460Z] <<< [apiv2][body] DELETE https://cloudscheduler.googleapis.com/v1/projects/journario-61c28/locations/us-central1/jobs/firebase-schedule-checkTaskNotifications-us-central1 {}
+[debug] [2025-03-30T06:45:20.460Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:20.460Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:20.460Z] >>> [apiv2][query] DELETE https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications [none]
+[debug] [2025-03-30T06:45:21.360Z] <<< [apiv2][status] DELETE https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications 200
+[debug] [2025-03-30T06:45:21.360Z] <<< [apiv2][body] DELETE https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications {"name":"projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2025-03-30T06:45:21.274842995Z","target":"projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications","verb":"delete","cancelRequested":false,"apiVersion":"v2"},"done":false}
+[debug] [2025-03-30T06:45:21.361Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:21.361Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:21.361Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324 [none]
+[debug] [2025-03-30T06:45:22.158Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324 200
+[debug] [2025-03-30T06:45:22.158Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324 {"name":"projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2025-03-30T06:45:21.274842995Z","target":"projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications","verb":"delete","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications","environment":"GEN_2"},"stages":[{"name":"ARTIFACT_REGISTRY","state":"NOT_STARTED"},{"name":"SERVICE","message":"Deleting Cloud Run service","state":"IN_PROGRESS","resource":"projects/journario-61c28/locations/us-central1/services/checktasknotifications"}],"operationType":"DELETE_FUNCTION"},"done":false}
+[debug] [2025-03-30T06:45:22.659Z] [delete-default-us-central1-checkTaskNotifications] Retrying task index 0
+[debug] [2025-03-30T06:45:22.660Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:22.660Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:22.663Z] >>> [apiv2][query] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324 [none]
+[debug] [2025-03-30T06:45:23.492Z] <<< [apiv2][status] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324 200
+[debug] [2025-03-30T06:45:23.492Z] <<< [apiv2][body] GET https://cloudfunctions.googleapis.com/v2/projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324 {"name":"projects/journario-61c28/locations/us-central1/operations/operation-1743317121257-63189a5be5110-e10718d1-5d3dd324","metadata":{"@type":"type.googleapis.com/google.cloud.functions.v2.OperationMetadata","createTime":"2025-03-30T06:45:21.274842995Z","endTime":"2025-03-30T06:45:22.490381595Z","target":"projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications","verb":"delete","cancelRequested":false,"apiVersion":"v2","requestResource":{"@type":"type.googleapis.com/google.cloud.functions.v2.Function","name":"projects/journario-61c28/locations/us-central1/functions/checkTaskNotifications","environment":"GEN_2"},"stages":[{"name":"ARTIFACT_REGISTRY","message":"Deleting function artifacts in Artifact Registry","state":"COMPLETE"},{"name":"SERVICE","message":"Deleting Cloud Run service","state":"COMPLETE","resource":"projects/journario-61c28/locations/us-central1/services/checktasknotifications"}],"operationType":"DELETE_FUNCTION"},"done":true,"response":{"@type":"type.googleapis.com/google.protobuf.Empty"}}
+[info] ✔  functions[checkTaskNotifications(us-central1)] Successful delete operation. 
+[debug] [2025-03-30T06:45:23.493Z] Total Function Deployment time: 8305
+[debug] [2025-03-30T06:45:23.493Z] 1 Functions Deployed
+[debug] [2025-03-30T06:45:23.493Z] 0 Functions Errored
+[debug] [2025-03-30T06:45:23.493Z] 0 Function Deployments Aborted
+[debug] [2025-03-30T06:45:23.493Z] Average Function Deployment time: 8304
+[info] i  functions: cleaning up build files... 
+[debug] [2025-03-30T06:45:23.493Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:23.493Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:23.494Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:23.494Z] Checked if tokens are valid: true, expires at: 1743318762625
+[debug] [2025-03-30T06:45:23.494Z] >>> [apiv2][query] DELETE https://artifactregistry.googleapis.com/v1/projects/journario-61c28/locations/us-central1/repositories/gcf-artifacts/packages/journario--61c28__us--central1__check_task_notifications [none]
+[debug] [2025-03-30T06:45:23.494Z] >>> [apiv2][query] GET https://us.gcr.io/v2/journario-61c28/gcf/us-central1/tags/list [none]

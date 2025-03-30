@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.checkTaskNotifications = void 0;
 const admin = require("firebase-admin");
 const scheduler_1 = require("firebase-functions/v2/scheduler");
+const date_fns_tz_1 = require("date-fns-tz");
 admin.initializeApp();
 exports.checkTaskNotifications = (0, scheduler_1.onSchedule)({
     schedule: 'every 1 minutes',
@@ -10,9 +11,7 @@ exports.checkTaskNotifications = (0, scheduler_1.onSchedule)({
 }, async (event) => {
     console.log('Function started at:', new Date().toISOString());
     const now = new Date();
-    const currentHour = now.getHours();
-    const currentMinute = now.getMinutes();
-    console.log(`Current time: ${currentHour}:${currentMinute}`);
+    console.log(`Current UTC time: ${now.toISOString()}`);
     try {
         // Get all users
         const usersSnapshot = await admin.firestore().collection('users').get();
@@ -26,6 +25,10 @@ exports.checkTaskNotifications = (0, scheduler_1.onSchedule)({
                 console.log(`No FCM token found for user ${userId}, skipping...`);
                 continue;
             }
+            // Get user's timezone (default to UTC if not set)
+            const userTimezone = userData.timezone || 'UTC';
+            console.log(`User timezone: ${userTimezone}`);
+            console.log('User data:', userData);
             // Get user's tasks
             const tasksSnapshot = await userDoc.ref.collection('tasks').get();
             console.log(`Found ${tasksSnapshot.size} tasks for user ${userId}`);
@@ -39,11 +42,17 @@ exports.checkTaskNotifications = (0, scheduler_1.onSchedule)({
                 // Parse notification time (format: "HH:mm")
                 const [hours, minutes] = task.notificationTime.split(':').map(Number);
                 console.log(`Task ${taskDoc.id} notification time: ${hours}:${minutes}`);
+                // Get current time in user's timezone
+                const userTimeStr = (0, date_fns_tz_1.formatInTimeZone)(now, userTimezone, 'HH:mm');
+                const [userHour, userMinute] = userTimeStr.split(':').map(Number);
+                console.log(`User's local time: ${userHour}:${userMinute}`);
+                console.log(`Raw time string: ${userTimeStr}`);
                 // Check if it's time to send notification (within 1 minute window)
-                const isSameHour = hours === currentHour;
-                const isSameMinute = minutes === currentMinute;
-                const isOneMinuteBefore = hours === currentHour && minutes === currentMinute + 1;
-                const isOneMinuteAfter = hours === currentHour && minutes === currentMinute - 1;
+                const isSameHour = hours === userHour;
+                const isSameMinute = minutes === userMinute;
+                const isOneMinuteBefore = hours === userHour && minutes === userMinute + 1;
+                const isOneMinuteAfter = hours === userHour && minutes === userMinute - 1;
+                console.log(`Time comparison: isSameHour=${isSameHour}, isSameMinute=${isSameMinute}, isOneMinuteBefore=${isOneMinuteBefore}, isOneMinuteAfter=${isOneMinuteAfter}`);
                 if (isSameHour && (isSameMinute || isOneMinuteBefore || isOneMinuteAfter)) {
                     try {
                         // Send notification
@@ -73,7 +82,7 @@ exports.checkTaskNotifications = (0, scheduler_1.onSchedule)({
                     }
                 }
                 else {
-                    console.log(`Not time to send notification for task ${taskDoc.id}. Current time: ${currentHour}:${currentMinute}, Task time: ${hours}:${minutes}`);
+                    console.log(`Not time to send notification for task ${taskDoc.id}. User's local time: ${userHour}:${userMinute}, Task time: ${hours}:${minutes}`);
                 }
             }
         }

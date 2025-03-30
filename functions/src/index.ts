@@ -47,6 +47,18 @@ export const checkTaskNotifications = onSchedule({
           continue;
         }
 
+        // Check if notification was already sent today
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const notificationSent = task.notificationSent?.toDate();
+        if (notificationSent) {
+          notificationSent.setHours(0, 0, 0, 0);
+          if (notificationSent.getTime() === today.getTime()) {
+            console.log(`Notification already sent today for task ${taskDoc.id}, skipping...`);
+            continue;
+          }
+        }
+
         // Parse notification time (format: "HH:mm")
         const [hours, minutes] = task.notificationTime.split(':').map(Number);
         console.log(`Task ${taskDoc.id} notification time: ${hours}:${minutes}`);
@@ -69,13 +81,15 @@ export const checkTaskNotifications = onSchedule({
           try {
             // Send notification
             const message = {
-              notification: {
-                title: 'Task Reminder',
-                body: task.title,
-              },
               data: {
                 taskId: taskDoc.id,
                 type: 'task',
+                title: task.title,
+                body: task.title,
+              },
+              notification: {
+                title: task.title,
+                body: task.title,
               },
               token: userData.fcmToken,
             };
@@ -83,6 +97,12 @@ export const checkTaskNotifications = onSchedule({
             console.log('Sending notification with message:', message);
             const response = await admin.messaging().send(message);
             console.log(`Successfully sent notification for task ${taskDoc.id} to user ${userId}. Response:`, response);
+
+            // Update task with notificationSent timestamp
+            await taskDoc.ref.update({
+              notificationSent: admin.firestore.FieldValue.serverTimestamp(),
+            });
+            console.log(`Updated notificationSent timestamp for task ${taskDoc.id}`);
           } catch (error) {
             console.error(`Error sending notification for task ${taskDoc.id}:`, error);
             // Log more details about the error
