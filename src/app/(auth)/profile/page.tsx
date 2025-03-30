@@ -26,6 +26,7 @@ import { Label } from '@/components/ui/Label';
 import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
 
 export default function ProfilePage() {
   const [user, loading] = useAuthState(auth);
@@ -48,19 +49,29 @@ export default function ProfilePage() {
   );
   const [subscriptionSuccess, setSubscriptionSuccess] = useState<string | null>(null);
   const [isLoadingPortal, setIsLoadingPortal] = useState(false);
-  const [notificationPermission, setNotificationPermission] =
-    useState<NotificationPermission>('default');
-  const [isRequestingPermission, setIsRequestingPermission] = useState(false);
   const [notificationError, setNotificationError] = useState<string | null>(null);
+  const [registeredDevices, setRegisteredDevices] = useState<
+    Array<{ token: string; deviceType: string; lastActive: string }>
+  >([]);
+  const [isRequestingPermission, setIsRequestingPermission] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
 
-  // Check notification permission status
+  // Load registered devices
   useEffect(() => {
-    if ('Notification' in window) {
-      setNotificationPermission(Notification.permission);
-    }
-  }, []);
+    const loadRegisteredDevices = async () => {
+      if (user) {
+        const userDoc = await getDoc(doc(db, 'users', user.uid));
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          const devices = userData.fcmTokens || [];
+          setRegisteredDevices(devices);
+        }
+      }
+    };
+
+    loadRegisteredDevices();
+  }, [user]);
 
   // Check for success message from subscription
   useEffect(() => {
@@ -275,10 +286,47 @@ export default function ProfilePage() {
     setNotificationError(null);
 
     try {
-      const permission = await Notification.requestPermission();
-      setNotificationPermission(permission);
+      const deviceInfo = await requestNotificationPermission();
+      if (deviceInfo && user) {
+        await updateUserFcmToken(user.uid, deviceInfo);
+        setRegisteredDevices(prev => [...prev, deviceInfo]);
+      } else {
+        setNotificationError(t('auth.profile.notifications.permissionDenied'));
+      }
     } catch (error) {
       console.error('Error requesting notification permission:', error);
+      setNotificationError(t('auth.profile.notifications.error'));
+    } finally {
+      setIsRequestingPermission(false);
+    }
+  };
+
+  const handleDisableNotifications = async (deviceToken: string | null = null) => {
+    if (!user) return;
+
+    setIsRequestingPermission(true);
+    setNotificationError(null);
+
+    try {
+      const userDoc = await getDoc(doc(db, 'users', user.uid));
+      if (!userDoc.exists()) {
+        throw new Error('User document not found');
+      }
+
+      const userData = userDoc.data();
+      const currentTokens = userData.fcmTokens || [];
+
+      const updatedTokens = deviceToken
+        ? currentTokens.filter((device: { token: string }) => device.token !== deviceToken)
+        : [];
+
+      await updateDoc(doc(db, 'users', user.uid), {
+        fcmTokens: updatedTokens,
+      });
+
+      setRegisteredDevices(updatedTokens);
+    } catch (error) {
+      console.error('Error disabling notifications:', error);
       setNotificationError(t('auth.profile.notifications.error'));
     } finally {
       setIsRequestingPermission(false);
@@ -388,17 +436,17 @@ export default function ProfilePage() {
             <CardHeader>
               <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="space-y-4">
               <p className="text-gray-600 dark:text-gray-400">
-                {notificationPermission === 'granted'
-                  ? t('auth.profile.notifications.permissionGranted')
-                  : t('auth.profile.notifications.permissionDenied')}
+                {t('auth.profile.notifications.description')}
               </p>
-              {notificationPermission !== 'granted' && (
+
+              {/* Enable Notifications Button */}
+              {registeredDevices.length === 0 && (
                 <Button
                   onClick={handleRequestNotificationPermission}
                   disabled={isRequestingPermission}
-                  className="w-full mt-4"
+                  className="w-full"
                   variant="primary"
                 >
                   {isRequestingPermission
@@ -406,7 +454,57 @@ export default function ProfilePage() {
                     : t('auth.profile.notifications.enableNotifications')}
                 </Button>
               )}
-              {notificationError && <p className="text-red-500 text-sm">{notificationError}</p>}
+
+              {/* Registered Devices */}
+              {registeredDevices.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="font-medium text-gray-900 dark:text-gray-100">
+                    {t('auth.profile.notifications.registeredDevices')}
+                  </h3>
+                  <div className="space-y-2">
+                    {registeredDevices.map((device, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                      >
+                        <div>
+                          <p className="font-medium text-gray-900 dark:text-gray-100">
+                            {device.deviceType === 'pwa'
+                              ? t('auth.profile.notifications.pwaDevice')
+                              : t('auth.profile.notifications.browserDevice')}
+                          </p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">
+                            {new Date(device.lastActive).toLocaleString()}
+                          </p>
+                        </div>
+                        <Button
+                          onClick={() => handleDisableNotifications(device.token)}
+                          disabled={isRequestingPermission}
+                          variant="outline"
+                        >
+                          {t('auth.profile.notifications.disableDevice')}
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Disable All Notifications */}
+              {registeredDevices.length > 0 && (
+                <Button
+                  onClick={() => handleDisableNotifications(null)}
+                  disabled={isRequestingPermission}
+                  className="w-full mt-4"
+                  variant="outline"
+                >
+                  {t('auth.profile.notifications.disableAllDevices')}
+                </Button>
+              )}
+
+              {notificationError && (
+                <p className="text-red-500 text-sm mt-2">{notificationError}</p>
+              )}
             </CardContent>
           </Card>
 

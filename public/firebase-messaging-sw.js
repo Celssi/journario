@@ -26,7 +26,6 @@ messaging.onBackgroundMessage(payload => {
   const notificationOptions = {
     body: payload.notification.body,
     icon: '/icons/icon-192x192.png',
-    badge: '/icons/icon-192x192.png',
     data: payload.data,
     tag: payload.data?.taskId || 'default',
     renotify: true,
@@ -53,7 +52,6 @@ messaging.onMessage(payload => {
   const notificationOptions = {
     body: payload.notification.body,
     icon: '/icons/icon-192x192.png',
-    badge: '/icons/icon-192x192.png',
     data: payload.data,
     tag: payload.data?.taskId || 'default',
     renotify: true,

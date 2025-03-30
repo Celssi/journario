@@ -35,7 +35,7 @@ export function TopNav() {
           <div className="flex items-center gap-2">
             <Link href="/home" className="flex items-center gap-2 group">
               <BookOpen className="w-6 h-6 text-indigo-600 dark:text-indigo-400 transition-transform duration-200 group-hover:scale-110" />
-              <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+              <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 pr-4">
                 Journario
               </span>
             </Link>

@@ -1,15 +1,19 @@
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { getMessaging, getToken } from 'firebase/messaging';
-import { doc, updateDoc } from 'firebase/firestore';
 
 import { app, db } from './firebase';
 
-let messaging: ReturnType<typeof getMessaging> | null = null;
-
 const getMessagingInstance = () => {
-  if (typeof window !== 'undefined' && !messaging) {
-    messaging = getMessaging(app);
-  }
-  return messaging;
+  return getMessaging(app);
+};
+
+const isPWA = () => {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as any).standalone ||
+    document.referrer.includes('android-app://')
+  );
 };
 
 export const requestNotificationPermission = async () => {
@@ -17,11 +21,18 @@ export const requestNotificationPermission = async () => {
     const permission = await Notification.requestPermission();
     if (permission === 'granted') {
       const messaging = getMessagingInstance();
-      if (!messaging) return null;
-
-      return await getToken(messaging, {
+      const token = await getToken(messaging, {
         vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
       });
+
+      if (token) {
+        const deviceInfo = {
+          token,
+          deviceType: isPWA() ? 'pwa' : 'browser',
+          lastActive: new Date().toISOString(),
+        };
+        return deviceInfo;
+      }
     }
     return null;
   } catch (error) {
@@ -30,34 +41,35 @@ export const requestNotificationPermission = async () => {
   }
 };
 
-export const updateUserFcmToken = async (userId: string, fcmToken: string) => {
+export const updateUserFcmToken = async (
+  userId: string,
+  deviceInfo: { token: string; deviceType: string; lastActive: string }
+) => {
   try {
+    // Get current user document
+    const userDoc = await getDoc(doc(db, 'users', userId));
+    if (!userDoc.exists()) {
+      throw new Error('User document not found');
+    }
+
+    const userData = userDoc.data();
+    const currentTokens = userData.fcmTokens || [];
+
+    // Remove any existing token for this device type
+    const updatedTokens = currentTokens.filter(
+      (device: { deviceType: string }) => device.deviceType !== deviceInfo.deviceType
+    );
+
+    // Add the new token
+    updatedTokens.push(deviceInfo);
+
+    // Update user document with the new tokens array
     await updateDoc(doc(db, 'users', userId), {
-      fcmToken,
+      fcmTokens: updatedTokens,
     });
+
     console.log('FCM token updated successfully');
   } catch (error) {
     console.error('Error updating FCM token:', error);
-  }
-};
-
-export const initializeFirebaseMessaging = async () => {
-  if ('serviceWorker' in navigator) {
-    try {
-      const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
-      console.log('Service Worker registered:', registration);
-
-      // Listen for messages from the service worker
-      navigator.serviceWorker.addEventListener('message', event => {
-        if (event.data.type === 'COMPLETE_TASK') {
-          // Handle task completion
-          const taskId = event.data.taskId;
-          // You can implement the task completion logic here
-          console.log('Task completed:', taskId);
-        }
-      });
-    } catch (error) {
-      console.error('Service Worker registration failed:', error);
-    }
   }
 };

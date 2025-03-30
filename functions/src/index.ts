@@ -108,13 +108,17 @@ export const checkTaskNotifications = onSchedule({
             notification: {
               title: task.title,
               body: task.description || 'Task reminder',
-              icon: '/icons/icon-192x192.png',
             },
             data: {
               taskId,
               type: 'task_reminder',
               title: task.title,
               body: task.description || 'Task reminder',
+            },
+            webpush: {
+              notification: {
+                icon: '/icons/icon-192x192.png',
+              },
             },
             tokens: validTokens,
           };
@@ -123,12 +127,47 @@ export const checkTaskNotifications = onSchedule({
             const response = await admin.messaging().sendEachForMulticast(message);
             console.log('Successfully sent notification:', response);
 
+            // Log detailed error information if any
+            const failedTokens: string[] = [];
+            response.responses.forEach((resp, idx) => {
+              if (!resp.success) {
+                console.error(`Failed to send notification to token ${idx}:`, {
+                  error: resp.error,
+                  code: resp.error?.code,
+                  message: resp.error?.message,
+                  stack: resp.error?.stack
+                });
+                failedTokens.push(validTokens[idx]);
+              }
+            });
+
+            // Remove failed tokens from user's FCM tokens
+            if (failedTokens.length > 0) {
+              const userDoc = await admin.firestore().collection('users').doc(userId).get();
+              if (userDoc.exists) {
+                const userData = userDoc.data();
+                const currentTokens = userData?.fcmTokens || [];
+                const updatedTokens = currentTokens.filter(
+                  ((device: { token: string; deviceType: string; lastActive: string }) => !failedTokens.includes(device.token)) as any
+                );
+                await userDoc.ref.update({
+                  fcmTokens: updatedTokens
+                });
+                console.log(`Removed ${failedTokens.length} invalid tokens for user ${userId}`);
+              }
+            }
+
             // Update lastNotificationSent timestamp
             await taskDoc.ref.update({
               lastNotificationSent: admin.firestore.FieldValue.serverTimestamp(),
             });
-          } catch (error) {
-            console.error('Error sending notification:', error);
+          } catch (error: any) {
+            console.error('Error sending notification:', {
+              error,
+              code: error?.code,
+              message: error?.message,
+              stack: error?.stack
+            });
           }
         }
       }
