@@ -1,5 +1,5 @@
-import * as admin from 'firebase-admin';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
+import * as admin from 'firebase-admin';
 import { formatInTimeZone } from 'date-fns-tz';
 
 admin.initializeApp();
@@ -8,10 +8,12 @@ export const checkTaskNotifications = onSchedule({
   schedule: 'every 1 minutes',
   timeZone: 'UTC'
 }, async (event) => {
-  console.log('Function started at:', new Date().toISOString());
-  
   const now = new Date();
-  console.log(`Current UTC time: ${now.toISOString()}`);
+  const currentHour = now.getHours().toString().padStart(2, '0');
+  const currentMinute = now.getMinutes().toString().padStart(2, '0');
+  const currentTime = `${currentHour}:${currentMinute}`;
+
+  console.log('Checking notifications for time:', currentTime);
 
   try {
     // Get all users
@@ -19,112 +21,103 @@ export const checkTaskNotifications = onSchedule({
     console.log(`Found ${usersSnapshot.size} users`);
 
     for (const userDoc of usersSnapshot.docs) {
-      const userId = userDoc.id;
       const userData = userDoc.data();
-      console.log(`Processing user ${userId}`);
-      console.log('User FCM token:', userData.fcmToken);
+      const userId = userDoc.id;
 
+      // Skip if user has no FCM token
       if (!userData.fcmToken) {
-        console.log(`No FCM token found for user ${userId}, skipping...`);
+        console.log(`User ${userId} has no FCM token, skipping`);
         continue;
       }
 
-      // Get user's timezone (default to UTC if not set)
+      // Get user's timezone
       const userTimezone = userData.timezone || 'UTC';
-      console.log(`User timezone: ${userTimezone}`);
-      console.log('User data:', userData);
+      console.log(`User ${userId} timezone:`, userTimezone);
 
-      // Get user's tasks
-      const tasksSnapshot = await userDoc.ref.collection('tasks').get();
+      // Get current time in user's timezone
+      const userTimeStr = formatInTimeZone(now, userTimezone, 'HH:mm');
+      console.log(`User ${userId} current time:`, userTimeStr);
+
+      // Get all tasks for this user
+      const tasksSnapshot = await admin.firestore()
+        .collection('users')
+        .doc(userId)
+        .collection('tasks')
+        .get();
+
       console.log(`Found ${tasksSnapshot.size} tasks for user ${userId}`);
 
-      for (const taskDoc of tasksSnapshot.docs) {
-        const task = taskDoc.data();
-        console.log(`Processing task ${taskDoc.id}:`, task);
-
-        if (!task.notificationTime || task.completed) {
-          console.log(`Skipping task ${taskDoc.id}: ${!task.notificationTime ? 'no notification time' : 'completed'}`);
-          continue;
-        }
-
-        // Check if notification was already sent today
+      // Filter tasks that have notification time and haven't been sent today
+      const tasksToProcess = tasksSnapshot.docs.filter(doc => {
+        const task = doc.data();
+        const lastNotificationSent = task.lastNotificationSent ? new Date(task.lastNotificationSent) : null;
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        const notificationSent = task.notificationSent?.toDate();
-        if (notificationSent) {
-          notificationSent.setHours(0, 0, 0, 0);
-          if (notificationSent.getTime() === today.getTime()) {
-            console.log(`Notification already sent today for task ${taskDoc.id}, skipping...`);
-            continue;
-          }
-        }
+        
+        return task.notificationTime && 
+               (!lastNotificationSent || lastNotificationSent < today);
+      });
 
-        // Parse notification time (format: "HH:mm")
-        const [hours, minutes] = task.notificationTime.split(':').map(Number);
-        console.log(`Task ${taskDoc.id} notification time: ${hours}:${minutes}`);
+      console.log(`Found ${tasksToProcess.length} tasks to process for user ${userId}`);
 
-        // Get current time in user's timezone
-        const userTimeStr = formatInTimeZone(now, userTimezone, 'HH:mm');
-        const [userHour, userMinute] = userTimeStr.split(':').map(Number);
-        console.log(`User's local time: ${userHour}:${userMinute}`);
-        console.log(`Raw time string: ${userTimeStr}`);
+      for (const taskDoc of tasksToProcess) {
+        const task = taskDoc.data();
+        const taskId = taskDoc.id;
+
+        // Parse task notification time
+        const [taskHours, taskMinutes] = task.notificationTime.split(':').map(Number);
+        const [userHours, userMinutes] = userTimeStr.split(':').map(Number);
 
         // Check if it's time to send notification (within 1 minute window)
-        const isSameHour = hours === userHour;
-        const isSameMinute = minutes === userMinute;
-        const isOneMinuteBefore = hours === userHour && minutes === userMinute + 1;
-        const isOneMinuteAfter = hours === userHour && minutes === userMinute - 1;
+        const isSameHour = taskHours === userHours;
+        const isSameMinute = taskMinutes === userMinutes;
+        const isOneMinuteBefore = taskHours === userHours && taskMinutes === userMinutes + 1;
+        const isOneMinuteAfter = taskHours === userHours && taskMinutes === userMinutes - 1;
 
-        console.log(`Time comparison: isSameHour=${isSameHour}, isSameMinute=${isSameMinute}, isOneMinuteBefore=${isOneMinuteBefore}, isOneMinuteAfter=${isOneMinuteAfter}`);
+        console.log(`Time comparison for task ${taskId}:`, {
+          taskTime: task.notificationTime,
+          userTime: userTimeStr,
+          isSameHour,
+          isSameMinute,
+          isOneMinuteBefore,
+          isOneMinuteAfter
+        });
 
         if (isSameHour && (isSameMinute || isOneMinuteBefore || isOneMinuteAfter)) {
+          console.log(`Sending notification for task ${taskId} to user ${userId}`);
+
+          const message = {
+            notification: {
+              title: task.title,
+              body: task.description || 'Task reminder',
+            },
+            data: {
+              taskId,
+              type: 'task_reminder',
+              title: task.title,
+              body: task.description || 'Task reminder',
+            },
+            token: userData.fcmToken,
+          };
+
           try {
-            // Send notification
-            const message = {
-              data: {
-                taskId: taskDoc.id,
-                type: 'task',
-                title: task.title,
-                body: task.title,
-              },
-              notification: {
-                title: task.title,
-                body: task.title,
-              },
-              token: userData.fcmToken,
-            };
-
-            console.log('Sending notification with message:', message);
             const response = await admin.messaging().send(message);
-            console.log(`Successfully sent notification for task ${taskDoc.id} to user ${userId}. Response:`, response);
+            console.log('Successfully sent notification:', response);
 
-            // Update task with notificationSent timestamp
+            // Update lastNotificationSent timestamp
             await taskDoc.ref.update({
-              notificationSent: admin.firestore.FieldValue.serverTimestamp(),
+              lastNotificationSent: admin.firestore.FieldValue.serverTimestamp(),
             });
-            console.log(`Updated notificationSent timestamp for task ${taskDoc.id}`);
           } catch (error) {
-            console.error(`Error sending notification for task ${taskDoc.id}:`, error);
-            // Log more details about the error
-            if (error instanceof Error) {
-              console.error('Error name:', error.name);
-              console.error('Error message:', error.message);
-              console.error('Error stack:', error.stack);
-            }
+            console.error('Error sending notification:', error);
           }
-        } else {
-          console.log(`Not time to send notification for task ${taskDoc.id}. User's local time: ${userHour}:${userMinute}, Task time: ${hours}:${minutes}`);
         }
       }
     }
+
+    console.log('Finished checking notifications');
   } catch (error) {
-    console.error('Error in main function:', error);
-    if (error instanceof Error) {
-      console.error('Error name:', error.name);
-      console.error('Error message:', error.message);
-      console.error('Error stack:', error.stack);
-    }
+    console.error('Error in checkTaskNotifications:', error);
+    throw error;
   }
-  
-  console.log('Function completed at:', new Date().toISOString());
 });
