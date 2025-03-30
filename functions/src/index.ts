@@ -32,6 +32,7 @@ export const checkTaskNotifications = onSchedule({
       // Get user's timezone (default to UTC if not set)
       const userTimezone = userData.timezone || 'UTC';
       console.log(`User timezone: ${userTimezone}`);
+      console.log('User data:', userData);
 
       // Get user's tasks
       const tasksSnapshot = await userDoc.ref.collection('tasks').get();
@@ -54,12 +55,15 @@ export const checkTaskNotifications = onSchedule({
         const userTimeStr = formatInTimeZone(now, userTimezone, 'HH:mm');
         const [userHour, userMinute] = userTimeStr.split(':').map(Number);
         console.log(`User's local time: ${userHour}:${userMinute}`);
+        console.log(`Raw time string: ${userTimeStr}`);
 
         // Check if it's time to send notification (within 1 minute window)
         const isSameHour = hours === userHour;
         const isSameMinute = minutes === userMinute;
         const isOneMinuteBefore = hours === userHour && minutes === userMinute + 1;
         const isOneMinuteAfter = hours === userHour && minutes === userMinute - 1;
+
+        console.log(`Time comparison: isSameHour=${isSameHour}, isSameMinute=${isSameMinute}, isOneMinuteBefore=${isOneMinuteBefore}, isOneMinuteAfter=${isOneMinuteAfter}`);
 
         if (isSameHour && (isSameMinute || isOneMinuteBefore || isOneMinuteAfter)) {
           try {
