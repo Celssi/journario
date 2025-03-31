@@ -747,8 +747,8 @@ export default function AnalyticsPage() {
                     <CartesianGrid strokeDasharray="3 3" className="opacity-50" />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: 'currentColor', fontSize: 12 }}
-                      tickLine={{ stroke: 'currentColor' }}
+                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:text-gray-200' }}
+                      tickLine={{ stroke: '#374151', className: 'dark:stroke-gray-200' }}
                       tickFormatter={value => {
                         const date = new Date(value);
                         return date.toLocaleDateString('en-US', {
@@ -760,8 +760,8 @@ export default function AnalyticsPage() {
                       tickMargin={8}
                     />
                     <YAxis
-                      tick={{ fill: 'currentColor', fontSize: 12 }}
-                      tickLine={{ stroke: 'currentColor' }}
+                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:text-gray-200' }}
+                      tickLine={{ stroke: '#374151', className: 'dark:stroke-gray-200' }}
                       domain={[0, 8]}
                       ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8]}
                       width={80}
@@ -792,7 +792,7 @@ export default function AnalyticsPage() {
                                 <span className="mr-2">
                                   {moodEmojis[data.mood.toLowerCase()] || '😐'}
                                 </span>
-                                <span className="font-medium capitalize">{data.mood}</span>
+                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">{data.mood}</span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
                                 {date.toLocaleDateString('en-US', {
@@ -869,7 +869,7 @@ export default function AnalyticsPage() {
                             <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
                               <p className="text-lg mb-1">
                                 <span className="mr-2">{data.emoji}</span>
-                                <span className="font-medium capitalize">{data.name}</span>
+                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">{data.name}</span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
                                 {data.value} entries (

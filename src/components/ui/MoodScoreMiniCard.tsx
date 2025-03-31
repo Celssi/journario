@@ -143,7 +143,7 @@ export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMini
           <div className="px-4 py-3">
             <p className="text-lg font-semibold mb-2 flex items-center gap-2">
               {getMoodEmoji(score)}
-              <span>{getMoodLabel(score)}</span>
+              <span className="text-gray-900 dark:text-gray-200">{getMoodLabel(score)}</span>
             </p>
             <div className="text-sm text-gray-600 dark:text-gray-300">
               <p className="text-xs leading-relaxed">
