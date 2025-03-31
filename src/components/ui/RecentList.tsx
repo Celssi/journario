@@ -1,9 +1,13 @@
+import { doc, updateDoc } from 'firebase/firestore';
+
 import { ReactNode } from 'react';
+import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { auth, db } from '@/lib/firebase';
 
 type ColorTheme = 'rose' | 'teal' | 'amber' | 'violet';
 
@@ -11,29 +15,36 @@ interface RecentListProps {
   title: string;
   viewAllText: string;
   viewAllHref: string;
-  items: Array<{
-    id: string;
-    title: string;
-    subtitle?: string;
-    icon?: ReactNode;
-    tags?: string[];
-    href: string;
-  }> | Array<{
-    title: string;
-    items: Array<{
-      id: string;
-      title: string;
-      subtitle?: string;
-      icon?: ReactNode;
-      tags?: string[];
-      href: string;
-    }>;
-  }>;
+  items:
+    | Array<{
+        id: string;
+        title: string;
+        subtitle?: string;
+        icon?: ReactNode;
+        tags?: string[];
+        href: string;
+        completed?: boolean;
+        isTask?: boolean;
+      }>
+    | Array<{
+        title: string;
+        items: Array<{
+          id: string;
+          title: string;
+          subtitle?: string;
+          icon?: ReactNode;
+          tags?: string[];
+          href: string;
+          completed?: boolean;
+          isTask?: boolean;
+        }>;
+      }>;
   emptyText: string;
   createFirstText: string;
   createFirstHref: string;
   icon: ReactNode;
   color: ColorTheme;
+  onTaskUpdate?: () => void;
 }
 
 const colorThemes = {
@@ -107,8 +118,103 @@ export function RecentList({
   createFirstHref,
   icon,
   color,
+  onTaskUpdate,
 }: RecentListProps) {
   const theme = colorThemes[color];
+  const [user] = useAuthState(auth);
+
+  const toggleTaskComplete = async (taskId: string, currentStatus: boolean) => {
+    if (!user) return;
+
+    try {
+      const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
+      await updateDoc(taskRef, {
+        completed: !currentStatus,
+      });
+
+      if (onTaskUpdate) {
+        onTaskUpdate();
+      }
+    } catch (error) {
+      console.error('Error updating task:', error);
+    }
+  };
+
+  const renderTaskItem = (item: {
+    id: string;
+    title: string;
+    subtitle?: string;
+    icon?: ReactNode;
+    tags?: string[];
+    href: string;
+    completed?: boolean;
+    isTask?: boolean;
+  }) => (
+    <div key={item.id} className="flex items-center gap-2">
+      {item.isTask && (
+        <button
+          onClick={() => toggleTaskComplete(item.id, item.completed || false)}
+          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
+            item.completed
+              ? 'bg-emerald-500 border-emerald-500'
+              : 'border-gray-300 dark:border-gray-600'
+          }`}
+        >
+          {item.completed && (
+            <svg
+              className="w-3 h-3 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          )}
+        </button>
+      )}
+      <Link
+        href={item.href}
+        className={`block p-4 rounded-xl ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-all duration-200 shadow-sm hover:shadow-md flex-1`}
+      >
+        <div className="flex items-center justify-between">
+          <h3
+            className={`font-semibold ${theme.itemTitle} ${item.completed ? 'line-through text-gray-500' : ''}`}
+          >
+            {item.title}
+          </h3>
+          {item.icon}
+        </div>
+        <div className="flex items-center justify-between mt-2">
+          {item.subtitle && <p className={`text-sm ${theme.itemSubtitle}`}>{item.subtitle}</p>}
+          {item.tags && item.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {item.tags.map((tag: string, index: number) => {
+                const colors = [
+                  'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
+                  'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
+                  'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
+                  'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+                ];
+                return (
+                  <span
+                    key={tag}
+                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
+                  >
+                    {tag}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </Link>
+    </div>
+  );
 
   return (
     <Card className={`${theme.cardBg} ${theme.cardBorder} h-fit backdrop-blur-sm`}>
@@ -128,109 +234,44 @@ export function RecentList({
       <CardContent>
         {items.length > 0 ? (
           <div className="space-y-6">
-            {'items' in items[0] ? (
-              // Grouped items
-              (items as Array<{ title: string; items: Array<{
-                id: string;
-                title: string;
-                subtitle?: string;
-                icon?: ReactNode;
-                tags?: string[];
-                href: string;
-              }> }>).map(group => (
-                <div key={group.title} className="space-y-4">
-                  <h3 className={`text-sm font-semibold ${theme.itemSubtitle}`}>
-                    {group.title}
-                    <span className="ml-2 text-xs opacity-70">({group.items.length})</span>
-                  </h3>
-                  <div className="space-y-4">
-                    {group.items.map(item => (
-                      <Link
-                        key={item.id}
-                        href={item.href}
-                        className={`block p-4 rounded-xl ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-all duration-200 shadow-sm hover:shadow-md`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <h3 className={`font-semibold ${theme.itemTitle}`}>{item.title}</h3>
-                          {item.icon}
-                        </div>
-                        <div className="flex items-center justify-between mt-2">
-                          {item.subtitle && (
-                            <p className={`text-sm ${theme.itemSubtitle}`}>{item.subtitle}</p>
-                          )}
-                          {item.tags && item.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1">
-                              {item.tags.map((tag: string, index: number) => {
-                                const colors = [
-                                  'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
-                                  'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
-                                  'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
-                                  'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
-                                ];
-                                return (
-                                  <span
-                                    key={tag}
-                                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
-                                  >
-                                    {tag}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          )}
-                        </div>
-                      </Link>
-                    ))}
+            {'items' in items[0]
+              ? // Grouped items
+                (
+                  items as Array<{
+                    title: string;
+                    items: Array<{
+                      id: string;
+                      title: string;
+                      subtitle?: string;
+                      icon?: ReactNode;
+                      tags?: string[];
+                      href: string;
+                      completed?: boolean;
+                      isTask?: boolean;
+                    }>;
+                  }>
+                ).map(group => (
+                  <div key={group.title} className="space-y-4">
+                    <h3 className={`text-sm font-semibold ${theme.itemSubtitle}`}>
+                      {group.title}
+                      <span className="ml-2 text-xs opacity-70">({group.items.length})</span>
+                    </h3>
+                    <div className="space-y-4">{group.items.map(item => renderTaskItem(item))}</div>
                   </div>
-                </div>
-              ))
-            ) : (
-              // Regular items
-              (items as Array<{
-                id: string;
-                title: string;
-                subtitle?: string;
-                icon?: ReactNode;
-                tags?: string[];
-                href: string;
-              }>).map(item => (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`block p-4 rounded-xl ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-all duration-200 shadow-sm hover:shadow-md`}
-                >
-                  <div className="flex items-center justify-between">
-                    <h3 className={`font-semibold ${theme.itemTitle}`}>{item.title}</h3>
-                    {item.icon}
-                  </div>
-                  <div className="flex items-center justify-between mt-2">
-                    {item.subtitle && (
-                      <p className={`text-sm ${theme.itemSubtitle}`}>{item.subtitle}</p>
-                    )}
-                    {item.tags && item.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {item.tags.map((tag: string, index: number) => {
-                          const colors = [
-                            'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
-                            'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
-                            'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
-                            'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
-                          ];
-                          return (
-                            <span
-                              key={tag}
-                              className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
-                            >
-                              {tag}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              ))
-            )}
+                ))
+              : // Regular items
+                (
+                  items as Array<{
+                    id: string;
+                    title: string;
+                    subtitle?: string;
+                    icon?: ReactNode;
+                    tags?: string[];
+                    href: string;
+                    completed?: boolean;
+                    isTask?: boolean;
+                  }>
+                ).map(item => renderTaskItem(item))}
           </div>
         ) : (
           <div className={`text-center py-8 ${theme.itemSubtitle}`}>

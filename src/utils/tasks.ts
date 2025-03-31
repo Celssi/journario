@@ -4,6 +4,7 @@ export interface Task {
   id: string;
   title: string;
   completed: boolean;
+  skipped: boolean;
   createdAt: Date;
   dueDate?: Date;
   priority?: 'low' | 'medium' | 'high';
@@ -38,7 +39,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
       groups[4].items.push({
         id: task.id,
         title: task.title,
-        subtitle: undefined,
+        subtitle: 'No due date',
         tags: task.tags,
         href: `/app/tasks/${task.id}`,
       });
@@ -81,4 +82,4 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
   });
 
   return groups.filter(group => group.items.length > 0);
-} 
+}

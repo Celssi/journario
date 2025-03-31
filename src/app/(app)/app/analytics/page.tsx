@@ -16,8 +16,10 @@ interface Analytics {
   journalEntriesByMood: Record<string, number>;
   totalTasks: number;
   completedTasks: number;
+  skippedTasks: number;
   tasksByPriority: Record<string, number>;
   taskCompletionRate: number;
+  taskSkipRate: number;
   tasksByTag: Record<string, number>;
   journalsByTag: Record<string, number>;
   journalStreak: number;
@@ -67,8 +69,10 @@ export default function AnalyticsPage() {
     journalEntriesByMood: {},
     totalTasks: 0,
     completedTasks: 0,
+    skippedTasks: 0,
     tasksByPriority: {},
     taskCompletionRate: 0,
+    taskSkipRate: 0,
     tasksByTag: {},
     journalsByTag: {},
     journalStreak: 0,
@@ -207,7 +211,9 @@ export default function AnalyticsPage() {
       });
 
       const completedTasks = tasks.filter(task => task.completed).length;
+      const skippedTasks = tasks.filter(task => task.skipped).length;
       const taskCompletionRate = tasks.length > 0 ? (completedTasks / tasks.length) * 100 : 0;
+      const taskSkipRate = tasks.length > 0 ? (skippedTasks / tasks.length) * 100 : 0;
 
       const streak = calculateJournalStreak(journalEntries);
       const averageEntriesPerWeek = calculateAverageEntriesPerWeek(journalEntries);
@@ -218,8 +224,10 @@ export default function AnalyticsPage() {
         journalEntriesByMood: entriesByMood,
         totalTasks: tasks.length,
         completedTasks,
+        skippedTasks,
         tasksByPriority,
         taskCompletionRate,
+        taskSkipRate,
         tasksByTag,
         journalsByTag,
         journalStreak: streak,
@@ -357,6 +365,29 @@ export default function AnalyticsPage() {
             }
           />
 
+          {/* Skipped Tasks */}
+          <MiniCard
+            title="Skipped Tasks"
+            value={analytics.skippedTasks}
+            color="amber"
+            icon={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            }
+          />
+
           {/* Completion Rate */}
           <MiniCard
             title="Task Completion Rate"
@@ -375,6 +406,29 @@ export default function AnalyticsPage() {
                   strokeLinejoin="round"
                   strokeWidth={2}
                   d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+            }
+          />
+
+          {/* Task Skip Rate */}
+          <MiniCard
+            title="Task Skip Rate"
+            value={`${analytics.taskSkipRate.toFixed(1)}%`}
+            color="amber"
+            icon={
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
                 />
               </svg>
             }

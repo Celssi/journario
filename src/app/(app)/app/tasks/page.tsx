@@ -69,6 +69,7 @@ export default function TasksPage() {
         ...doc.data(),
         createdAt: doc.data().createdAt?.toDate(),
         dueDate: doc.data().dueDate?.toDate(),
+        skipped: doc.data().skipped || false,
       })) as TaskType[];
 
       // Extract unique tags
@@ -108,8 +109,10 @@ export default function TasksPage() {
       await addDoc(collection(db, 'users', user.uid, 'tasks'), {
         title: newTaskTitle.trim(),
         completed: false,
+        skipped: false,
         priority: 'medium',
         createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
       });
 
       setNewTaskTitle('');
@@ -123,7 +126,9 @@ export default function TasksPage() {
 
   const groupTasksByDate = (tasksToGroup: TaskType[]): TaskGroup[] => {
     const filteredTasks = tasksToGroup.filter(
-      task => !selectedTag || (task.tags && task.tags.includes(selectedTag))
+      task =>
+        (!selectedTag || (task.tags && task.tags.includes(selectedTag))) &&
+        (showCompleted || !task.skipped)
     );
 
     // Special handling for priority sorting since Firebase can't do custom ordering

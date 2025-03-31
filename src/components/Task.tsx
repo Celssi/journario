@@ -8,7 +8,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card, CardContent, CardHeader } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
 
 interface TaskProps {
@@ -16,6 +16,7 @@ interface TaskProps {
     id: string;
     title: string;
     completed: boolean;
+    skipped: boolean;
     dueDate?: string | Date;
     description?: string;
     tags?: string[];
@@ -34,6 +35,7 @@ interface TaskProps {
 export function Task({ task, onUpdate }: TaskProps) {
   const [user] = useAuthState(auth);
   const [isCompleted, setIsCompleted] = useState(task.completed);
+  const [isSkipped, setIsSkipped] = useState(task.skipped);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const calculateNextDueDate = (
@@ -61,6 +63,64 @@ export function Task({ task, onUpdate }: TaskProps) {
         break;
     }
     return nextDate;
+  };
+
+  const skipTask = async () => {
+    setIsSkipped(true);
+
+    try {
+      const taskRef = doc(db, 'users', user?.uid || '', 'tasks', task.id);
+
+      if (task.recurrence) {
+        // For recurring tasks, create a new instance with the next due date
+        const currentDueDate =
+          task.dueDate instanceof Date ? task.dueDate : new Date(task.dueDate as string);
+        const nextDueDate = calculateNextDueDate(
+          currentDueDate,
+          task.recurrence.frequency,
+          task.recurrence.interval,
+          task.recurrence.scheduleType
+        );
+
+        // Check if we've reached the end date
+        if (task.recurrence.endDate && nextDueDate > task.recurrence.endDate) {
+          // If we've reached the end date, just mark the current task as skipped
+          await updateDoc(taskRef, {
+            skipped: true,
+          });
+        } else {
+          // Create a new instance of the recurring task
+          // Omit the id field and create a new task object
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { id, ...taskWithoutId } = task;
+          await addDoc(collection(db, 'users', user?.uid || '', 'tasks'), {
+            ...taskWithoutId,
+            completed: false,
+            skipped: false,
+            dueDate: nextDueDate,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+
+          // Mark the current task as skipped
+          await updateDoc(taskRef, {
+            skipped: true,
+          });
+        }
+      } else {
+        // For non-recurring tasks, just mark as skipped
+        await updateDoc(taskRef, {
+          skipped: true,
+        });
+      }
+
+      if (onUpdate) {
+        onUpdate();
+      }
+    } catch (error) {
+      console.error('Error skipping task:', error);
+      setIsSkipped(false); // Revert back on error
+    }
   };
 
   const toggleComplete = async () => {
@@ -95,6 +155,7 @@ export function Task({ task, onUpdate }: TaskProps) {
           await addDoc(collection(db, 'users', user?.uid || '', 'tasks'), {
             ...taskWithoutId,
             completed: false,
+            skipped: false,
             dueDate: nextDueDate,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
@@ -167,137 +228,181 @@ export function Task({ task, onUpdate }: TaskProps) {
   };
 
   return (
-    <Card className={`group transition-all duration-300 ${isCompleted ? 'opacity-60' : ''}`}>
-      <CardHeader>
+    <Card
+      className={`group transition-all duration-300 bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 rounded-2xl border-none ${
+        isCompleted || isSkipped ? 'opacity-60' : ''
+      }`}
+    >
+      <CardHeader className="pb-2">
         <div className="flex w-full items-center justify-between">
-          {task.priority && (
-            <div className="mb-4">
-              <span className={`px-2 py-1 text-xs rounded-full ${getPriorityColor()}`}>
-                {task.priority}
-              </span>
-            </div>
-          )}
-
-          <div className="flex items-center gap-2">
-            <Link href={`/app/tasks/${task.id}/edit`}>
-              <Button variant="text" size="sm" className="text-gray-500 hover:text-blue-500">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                  />
-                </svg>
-              </Button>
-            </Link>
-            <Button
-              variant="text"
-              size="sm"
-              onClick={deleteTask}
-              disabled={isDeleting}
-              className="text-gray-500 hover:text-red-500"
-            >
-              {isDeleting ? (
-                <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
-              ) : (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                  />
-                </svg>
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2">
+              {task.priority && (
+                <span className={`px-2 py-1 text-xs rounded-full w-fit ${getPriorityColor()}`}>
+                  {task.priority}
+                </span>
               )}
-            </Button>
+              {task.recurrence && (
+                <span className="text-xs bg-teal-100/50 dark:bg-teal-200/10 text-teal-700 dark:text-teal-200 px-2 py-1 rounded-full">
+                  {task.recurrence.frequency.charAt(0).toUpperCase() +
+                    task.recurrence.frequency.slice(1)}
+                  {task.recurrence.interval > 1 &&
+                    ` every ${task.recurrence.interval} ${task.recurrence.frequency}s`}
+                  {task.recurrence.scheduleType === 'fromCompletion' && ' from completion'}
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={toggleComplete}
+                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
+                  isCompleted
+                    ? 'bg-emerald-500 border-emerald-500'
+                    : 'border-gray-300 dark:border-gray-600'
+                }`}
+              >
+                {isCompleted && (
+                  <svg
+                    className="w-3 h-3 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                )}
+              </button>
+              <Link href={`/app/tasks/${task.id}`} className="hover:underline">
+                <span
+                  className={`text-teal-700 dark:text-teal-200 font-semibold ${
+                    isCompleted || isSkipped ? 'line-through text-gray-500' : ''
+                  }`}
+                >
+                  {task.title}
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-end gap-4">
+            {task.dueDate && (
+              <div className="text-xs text-teal-600/70 dark:text-teal-200/70">
+                {formatDueDate(task.dueDate)}
+              </div>
+            )}
+            <div className="flex items-center gap-2">
+              <Link href={`/app/tasks/${task.id}/edit`}>
+                <Button
+                  variant="text"
+                  size="sm"
+                  className="text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    />
+                  </svg>
+                </Button>
+              </Link>
+              <Button
+                variant="text"
+                size="sm"
+                onClick={deleteTask}
+                disabled={isDeleting}
+                className="text-rose-600/70 hover:text-rose-700 dark:text-rose-200/70 dark:hover:text-rose-200"
+              >
+                {isDeleting ? (
+                  <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                    />
+                  </svg>
+                )}
+              </Button>
+            </div>
           </div>
         </div>
-
-        <CardTitle className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={toggleComplete}
-              className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
-                isCompleted
-                  ? 'bg-emerald-500 border-emerald-500'
-                  : 'border-gray-300 dark:border-gray-600'
-              }`}
-            >
-              {isCompleted && (
-                <svg
-                  className="w-3 h-3 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              )}
-            </button>
-            <Link href={`/app/tasks/${task.id}`} className="hover:underline">
-              <span className={`${isCompleted ? 'line-through text-gray-500' : ''}`}>
-                {task.title}
-              </span>
-            </Link>
-          </div>
-        </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-2">
         {task.description && (
-          <div className="text-gray-600 dark:text-gray-300 text-sm mt-4">{task.description}</div>
+          <div className="text-teal-600/70 dark:text-teal-200/70 text-sm">{task.description}</div>
         )}
-        {task.dueDate && (
-          <div className="text-sm text-gray-500 dark:text-gray-400 mt-8">
-            Due: {formatDueDate(task.dueDate)}
-            {task.recurrence && (
-              <span className="ml-2 text-xs bg-teal-100/50 dark:bg-teal-200/10 text-teal-700 dark:text-teal-200 px-2 py-0.5 rounded-full">
-                {task.recurrence.frequency.charAt(0).toUpperCase() +
-                  task.recurrence.frequency.slice(1)}
-                {task.recurrence.interval > 1 &&
-                  ` every ${task.recurrence.interval} ${task.recurrence.frequency}s`}
-                {task.recurrence.scheduleType === 'fromCompletion' && ' from completion'}
-              </span>
+        <div className="flex flex-col gap-4 mt-4">
+          <div className="flex items-center justify-between">
+            {task.tags && task.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1">
+                {task.tags.map((tag: string, index: number) => {
+                  const colors = [
+                    'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
+                    'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
+                    'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
+                    'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+                  ];
+                  return (
+                    <span
+                      key={tag}
+                      className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
+                    >
+                      {tag}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+
+            {!isCompleted && !isSkipped && (
+              <div className="flex gap-2">
+                {task.recurrence && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={skipTask}
+                    className="text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200 border-teal-300 dark:border-teal-200/10 hover:bg-teal-100/50 dark:hover:bg-teal-200/10"
+                  >
+                    Skip
+                  </Button>
+                )}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={toggleComplete}
+                  className={`${
+                    isCompleted
+                      ? 'text-emerald-600 dark:text-emerald-400 border-emerald-300 dark:border-emerald-200/10 hover:bg-emerald-100/50 dark:hover:bg-emerald-200/10'
+                      : 'text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200 border-teal-300 dark:border-teal-200/10 hover:bg-teal-100/50 dark:hover:bg-teal-200/10'
+                  }`}
+                >
+                  {isCompleted ? 'Completed' : 'Complete'}
+                </Button>
+              </div>
             )}
           </div>
-        )}
-        {task.tags && task.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-4">
-            {task.tags.map((tag: string, index: number) => {
-              const colors = [
-                'bg-blueGray-light/10 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light',
-                'bg-skyBlue-light/10 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light',
-                'bg-mintGreen-light/10 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light',
-                'bg-creamYellow-light/10 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light',
-              ];
-              return (
-                <span
-                  key={tag}
-                  className={`px-2 py-0.5 rounded-full text-xs ${colors[index % colors.length]}`}
-                >
-                  {tag}
-                </span>
-              );
-            })}
-          </div>
-        )}
+        </div>
       </CardContent>
     </Card>
   );

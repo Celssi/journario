@@ -56,74 +56,107 @@ export default function DashboardPage() {
   });
   const { t } = useTranslation();
 
-  useEffect(() => {
-    async function fetchData() {
-      if (!user) return;
+  const fetchData = async () => {
+    if (!user) return;
 
-      try {
-        // Fetch recent journal entries
-        const journalQuery = query(
-          collection(db, 'users', user.uid, 'journal'),
-          orderBy('createdAt', 'desc'),
-          limit(3)
-        );
-        const journalSnapshot = await getDocs(journalQuery);
-        const entries = journalSnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate(),
-        })) as JournalEntry[];
-        setRecentEntries(entries);
+    try {
+      // Fetch recent journal entries
+      const journalQuery = query(
+        collection(db, 'users', user.uid, 'journal'),
+        orderBy('createdAt', 'desc'),
+        limit(3)
+      );
+      const journalSnapshot = await getDocs(journalQuery);
+      const entries = journalSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+        createdAt: doc.data().createdAt?.toDate(),
+      })) as JournalEntry[];
+      setRecentEntries(entries);
 
-        // Fetch pending tasks
-        const tasksQuery = query(
-          collection(db, 'users', user.uid, 'tasks'),
-          where('completed', '==', false),
-          orderBy('createdAt', 'desc'),
-          limit(5)
-        );
-        const tasksSnapshot = await getDocs(tasksQuery);
-        const tasks = tasksSnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate(),
-          dueDate: doc.data().dueDate?.toDate(),
-        })) as TaskType[];
-        setPendingTasks(tasks);
+      // Fetch pending tasks
+      const tasksQuery = query(
+        collection(db, 'users', user.uid, 'tasks'),
+        where('completed', '==', false),
+        orderBy('createdAt', 'desc')
+      );
+      const tasksSnapshot = await getDocs(tasksQuery);
+      const tasks = tasksSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+        createdAt: doc.data().createdAt?.toDate(),
+        dueDate: doc.data().dueDate?.toDate(),
+        skipped: doc.data().skipped || false,
+      })) as TaskType[];
 
-        // Fetch stats
-        const statsQuery = query(collection(db, 'users', user.uid, 'journal'));
-        const statsSnapshot = await getDocs(statsQuery);
-        const allEntries = statsSnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate(),
-        })) as JournalEntry[];
+      // Filter out skipped tasks and sort by priority
+      const nonSkippedTasks = tasks.filter(task => !task.skipped);
 
-        const tasksStatsQuery = query(collection(db, 'users', user.uid, 'tasks'));
-        const tasksStatsSnapshot = await getDocs(tasksStatsQuery);
-        const allTasks = tasksStatsSnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate(),
-          dueDate: doc.data().dueDate?.toDate(),
-        })) as TaskType[];
+      // Get today's date at midnight for comparison
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
 
-        setStats({
-          totalJournalEntries: allEntries.length,
-          completedTasks: allTasks.filter(task => task.completed).length,
-          pendingTasks: allTasks.filter(task => !task.completed).length,
-          streak: calculateStreak(allEntries),
-        });
-      } catch (error) {
-        console.error('Error fetching dashboard data:', error);
-      } finally {
-        setLoading(false);
-      }
+      // Separate today's tasks and other tasks
+      const todaysTasks = nonSkippedTasks.filter(task => {
+        if (!task.dueDate) return false;
+        const taskDate = new Date(task.dueDate);
+        taskDate.setHours(0, 0, 0, 0);
+        return taskDate.getTime() === today.getTime();
+      });
+
+      const otherTasks = nonSkippedTasks.filter(task => {
+        if (!task.dueDate) return true;
+        const taskDate = new Date(task.dueDate);
+        taskDate.setHours(0, 0, 0, 0);
+        return taskDate.getTime() !== today.getTime();
+      });
+
+      // Sort other tasks by priority (high first)
+      const priorityOrder = { high: 3, medium: 2, low: 1, undefined: 0 };
+      otherTasks.sort((a, b) => {
+        const priorityA = priorityOrder[a.priority || 'undefined'];
+        const priorityB = priorityOrder[b.priority || 'undefined'];
+        return priorityB - priorityA;
+      });
+
+      // Combine today's tasks with up to 5 other tasks
+      setPendingTasks([...todaysTasks, ...otherTasks.slice(0, 5)]);
+
+      // Fetch stats
+      const statsQuery = query(collection(db, 'users', user.uid, 'journal'));
+      const statsSnapshot = await getDocs(statsQuery);
+      const allEntries = statsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+        createdAt: doc.data().createdAt?.toDate(),
+      })) as JournalEntry[];
+
+      const tasksStatsQuery = query(collection(db, 'users', user.uid, 'tasks'));
+      const tasksStatsSnapshot = await getDocs(tasksStatsQuery);
+      const allTasks = tasksStatsSnapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+        createdAt: doc.data().createdAt?.toDate(),
+        dueDate: doc.data().dueDate?.toDate(),
+        skipped: doc.data().skipped || false,
+      })) as TaskType[];
+
+      setStats({
+        totalJournalEntries: allEntries.length,
+        completedTasks: allTasks.filter(task => task.completed).length,
+        pendingTasks: allTasks.filter(task => !task.completed && !task.skipped).length,
+        streak: calculateStreak(allEntries),
+      });
+    } catch (error) {
+      console.error('Error fetching dashboard data:', error);
+    } finally {
+      setLoading(false);
     }
+  };
 
+  useEffect(() => {
     fetchData();
-  }, [user]);
+  }, [user, fetchData]);
 
   function calculateStreak(entries: JournalEntry[]): number {
     if (entries.length === 0) return 0;
@@ -358,7 +391,37 @@ export default function DashboardPage() {
           title={t('app.dashboard.pendingTasks.title')}
           viewAllText={t('app.dashboard.pendingTasks.viewAll')}
           viewAllHref="/app/tasks"
-          items={groupTasks(pendingTasks, t)}
+          items={groupTasks(pendingTasks, t).map(group => ({
+            title: group.title,
+            items: group.items.map(item => {
+              const task = pendingTasks.find(t => t.id === item.id);
+              if (!task) return item;
+
+              const getPriorityColor = () => {
+                switch (task.priority) {
+                  case 'high':
+                    return 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200';
+                  case 'medium':
+                    return 'bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200';
+                  case 'low':
+                    return 'bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200';
+                  default:
+                    return 'bg-gray-100/50 text-gray-700 dark:bg-gray-200/10 dark:text-gray-200';
+                }
+              };
+
+              return {
+                ...item,
+                completed: task.completed,
+                isTask: true,
+                icon: task.priority ? (
+                  <span className={`px-2 py-0.5 text-xs rounded-full ${getPriorityColor()}`}>
+                    {task.priority}
+                  </span>
+                ) : undefined,
+              };
+            }),
+          }))}
           emptyText={t('app.dashboard.pendingTasks.noTasks')}
           createFirstText={t('app.dashboard.pendingTasks.createFirst')}
           createFirstHref="/app/tasks/new"
@@ -379,6 +442,7 @@ export default function DashboardPage() {
             </svg>
           }
           color="teal"
+          onTaskUpdate={fetchData}
         />
       </div>
     </div>

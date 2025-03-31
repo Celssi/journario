@@ -54,6 +54,7 @@ export default function NewTaskPage() {
         title: title.trim(),
         description: description.trim() || null,
         completed: false,
+        skipped: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         priority,

@@ -18,6 +18,7 @@ type Task = {
   title: string;
   description?: string;
   completed: boolean;
+  skipped: boolean;
   dueDate?: Date;
   priority?: 'low' | 'medium' | 'high';
   tags?: string[];
@@ -61,6 +62,7 @@ export default function TaskPage() {
           title: data.title,
           description: data.description,
           completed: data.completed,
+          skipped: data.skipped,
           dueDate: data.dueDate?.toDate(),
           priority: data.priority,
           tags: data.tags,
@@ -266,6 +268,12 @@ export default function TaskPage() {
                   {task.recurrence.scheduleType === 'fromCompletion' && ' from completion'}
                 </span>
               )}
+            </div>
+          )}
+
+          {task.skipped && (
+            <div className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+              This task was skipped
             </div>
           )}
 
