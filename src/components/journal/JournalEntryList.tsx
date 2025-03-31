@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { moodEmojis } from '@/lib/moods';
 import { JournalEntry } from '@/models/journal';
@@ -18,6 +19,7 @@ interface JournalEntryListProps {
 
 export const JournalEntryList: React.FC<JournalEntryListProps> = observer(({ className }) => {
   const { t } = useTranslation();
+  const { confirm } = useConfirm();
   const [isDeleting, setIsDeleting] = useState(false);
 
   // Get filtered entries from store
@@ -55,7 +57,14 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(({ cla
   };
 
   const handleDeleteEntry = async (entryId: string) => {
-    if (!window.confirm(t('app.journal.entry.deleteConfirm'))) {
+    const confirmed = await confirm({
+      title: t('app.journal.entry.deleteTitle'),
+      description: t('app.journal.entry.deleteConfirm'),
+      confirmText: t('app.journal.entry.delete'),
+      variant: 'danger',
+    });
+
+    if (!confirmed) {
       return;
     }
 

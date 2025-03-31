@@ -6,6 +6,8 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader } from '@/components/ui/Card';
+import { useConfirm } from '@/hooks/useConfirm';
+import { useTranslation } from '@/hooks/useTranslation';
 import { ErrorStore, TasksStore, UIStore } from '@/stores';
 
 interface TaskProps {
@@ -31,6 +33,8 @@ interface TaskProps {
 }
 
 export function Task({ task, onUpdate }: TaskProps) {
+  const { t } = useTranslation();
+  const { confirm } = useConfirm();
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSkipped, setIsSkipped] = useState(task.skipped);
 
@@ -179,6 +183,17 @@ export function Task({ task, onUpdate }: TaskProps) {
   };
 
   const deleteTask = async () => {
+    const confirmed = await confirm({
+      title: t('app.tasks.deleteTitle'),
+      description: t('app.tasks.deleteConfirm'),
+      confirmText: t('app.tasks.delete'),
+      variant: 'danger',
+    });
+
+    if (!confirmed) {
+      return;
+    }
+
     UIStore.setLoading(`deleteTask_${task.id}`, true);
 
     try {

@@ -24,7 +24,6 @@ import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
-import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { AnalyticsStore } from '@/stores';
@@ -44,7 +43,6 @@ const MOOD_COLORS: Record<string, string> = {
 
 export default observer(function AnalyticsPage() {
   const [user] = useAuthState(auth);
-  const { t } = useTranslation();
 
   // Add style element for chart labels
   useEffect(() => {

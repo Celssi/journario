@@ -11,6 +11,7 @@ import { TopNav } from '@/components/layout/TopNav';
 import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { LoadingIndicator } from '@/components/ui/LoadingIndicator';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { ConfirmProvider } from '@/hooks/useConfirm';
 import { StoreProvider } from '@/providers/StoreProvider';
 
 import './globals.css';
@@ -80,13 +81,15 @@ export default function RootLayout({
         <StoreProvider>
           <I18nProvider>
             <ThemeProvider>
-              <FirebaseMessaging />
-              <TopNav />
-              <main className="flex-grow">{children}</main>
-              <Footer />
-              <CookieConsent />
-              <ErrorDisplay />
-              <LoadingIndicator fullScreen />
+              <ConfirmProvider>
+                <FirebaseMessaging />
+                <TopNav />
+                <main className="flex-grow">{children}</main>
+                <Footer />
+                <CookieConsent />
+                <ErrorDisplay message="" />
+                <LoadingIndicator fullScreen />
+              </ConfirmProvider>
             </ThemeProvider>
           </I18nProvider>
         </StoreProvider>

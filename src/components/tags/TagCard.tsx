@@ -6,6 +6,7 @@ import React from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
+import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TagStore } from '@/stores';
 
@@ -26,6 +27,7 @@ interface TagCardProps {
 
 export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => {
   const { t } = useTranslation();
+  const { confirm } = useConfirm();
 
   const startRenameTag = (tagName: string) => {
     TagStore.startEditingTag(tagName);
@@ -40,7 +42,14 @@ export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => 
   };
 
   const deleteTag = async (tagName: string) => {
-    if (!window.confirm(t('app.tags.deleteConfirm'))) {
+    const confirmed = await confirm({
+      title: t('app.tags.deleteTitle'),
+      description: t('app.tags.deleteConfirm'),
+      confirmText: t('app.tags.delete'),
+      variant: 'danger',
+    });
+
+    if (!confirmed) {
       return;
     }
 
