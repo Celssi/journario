@@ -12,29 +12,8 @@ import { useParams } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
-
-// Define mood emojis mapping
-const moodEmojis: Record<string, string> = {
-  happy: '😊',
-  excited: '🤩',
-  grateful: '🙏',
-  calm: '😌',
-  neutral: '😐',
-  tired: '😴',
-  anxious: '😰',
-  sad: '😢',
-  angry: '😠',
-};
-
-type JournalEntry = {
-  id: string;
-  title: string;
-  content: string;
-  mood?: string;
-  tags?: string[];
-  createdAt: Date;
-  updatedAt: Date;
-};
+import { moodEmojis } from '@/lib/moods';
+import { JournalEntry } from '@/models/journal';
 
 export default function JournalEntryPage() {
   const [user] = useAuthState(auth);

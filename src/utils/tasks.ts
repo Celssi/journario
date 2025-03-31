@@ -1,28 +1,7 @@
 import { isBefore, isToday, isTomorrow, startOfDay } from 'date-fns';
 
-export interface Task {
-  id: string;
-  title: string;
-  completed: boolean;
-  skipped: boolean;
-  createdAt: Date;
-  dueDate?: Date;
-  priority?: 'low' | 'medium' | 'high';
-  tags?: string[];
-}
-
-export interface GroupItem {
-  id: string;
-  title: string;
-  subtitle?: string;
-  tags?: string[];
-  href: string;
-}
-
-export interface Group {
-  title: string;
-  items: GroupItem[];
-}
+import { Group } from '@/models/group';
+import { Task } from '@/models/task';
 
 export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
   const today = startOfDay(new Date());

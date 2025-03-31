@@ -4,16 +4,12 @@ import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { auth, db } from '@/lib/firebase';
-
-interface Tag {
-  name: string;
-  count: number;
-}
+import { Tag } from '@/models/tag';
 
 interface TagSuggestionsProps {
   currentTags: string;
   onTagSelect: (tag: string) => void;
-  onTagsLoaded?: (tags: Tag[]) => void;
+  onTagsLoaded: (tags: Tag[]) => void;
   className?: string;
 }
 
@@ -68,7 +64,7 @@ export function TagSuggestions({
           .sort((a, b) => b.count - a.count);
 
         setAllTags(sortedTags);
-        onTagsLoaded?.(sortedTags);
+        onTagsLoaded(sortedTags);
       } catch (error) {
         console.error('Error fetching tags:', error);
       } finally {

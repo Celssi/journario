@@ -11,6 +11,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+import { JournalEntry } from '@/models/journal';
+import { TaskItem } from '@/models/task';
 
 interface Tag {
   name: string;
@@ -19,22 +21,6 @@ interface Tag {
     journal: number;
     tasks: number;
   };
-}
-
-interface JournalEntry {
-  id: string;
-  tags?: string[];
-  content?: string;
-  title?: string;
-  [key: string]: string | string[] | undefined;
-}
-
-interface TaskItem {
-  id: string;
-  tags?: string[];
-  title?: string;
-  description?: string;
-  [key: string]: string | string[] | undefined;
 }
 
 export default function TagsPage() {

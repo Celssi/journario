@@ -2,16 +2,7 @@ import fs from 'fs';
 import matter from 'gray-matter';
 import path from 'path';
 
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  author: string;
-  content: string;
-  imageUrl: string;
-  tags: string[];
-}
+import { BlogPost } from '@/models/blog';
 
 export async function getAllPosts(): Promise<BlogPost[]> {
   const postsDirectory = path.join(process.cwd(), 'src/content/blog');

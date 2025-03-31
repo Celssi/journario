@@ -2,7 +2,7 @@
 
 import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'light' | 'dark';
+import { Theme } from '@/models/theme';
 
 interface ThemeContextType {
   theme: Theme;

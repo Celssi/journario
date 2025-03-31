@@ -23,64 +23,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { auth, db } from '@/lib/firebase';
-
-interface Analytics {
-  totalJournalEntries: number;
-  journalEntriesByMonth: Record<string, number>;
-  journalEntriesByMood: Record<string, number>;
-  totalTasks: number;
-  completedTasks: number;
-  skippedTasks: number;
-  tasksByPriority: Record<string, number>;
-  taskCompletionRate: number;
-  taskSkipRate: number;
-  tasksByTag: Record<string, number>;
-  journalsByTag: Record<string, number>;
-  journalStreak: number;
-  averageJournalEntriesPerWeek: number;
-  moodTrend: Array<{ date: string; mood: string; moodValue: number }>;
-  moodTaskCorrelation: Array<{
-    mood: string;
-    completionRate: number;
-    averageTasksCreated: number;
-    averageJournalLength: number;
-  }>;
-}
-
-interface JournalEntry {
-  id: string;
-  createdAt: Date;
-  mood?: string;
-  tags?: string[];
-  content?: string;
-  title?: string;
-  [key: string]: string | Date | string[] | undefined;
-}
-
-interface TaskItem {
-  id: string;
-  createdAt: Date;
-  completed: boolean;
-  completedAt?: Date;
-  priority?: 'low' | 'medium' | 'high';
-  tags?: string[];
-  title?: string;
-  description?: string;
-  [key: string]: string | Date | boolean | 'low' | 'medium' | 'high' | string[] | undefined;
-}
-
-// Define mood emojis mapping
-const moodEmojis: Record<string, string> = {
-  happy: '😊',
-  excited: '🤩',
-  grateful: '🙏',
-  calm: '😌',
-  neutral: '😐',
-  tired: '😴',
-  anxious: '😰',
-  sad: '😢',
-  angry: '😠',
-};
+import { moodEmojis } from '@/lib/moods';
+import { Analytics } from '@/models/analytics';
+import { JournalEntry } from '@/models/journal';
+import { TaskItem } from '@/models/task';
 
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
 const MOOD_COLORS: Record<string, string> = {

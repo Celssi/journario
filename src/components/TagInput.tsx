@@ -2,21 +2,17 @@ import { KeyboardEvent, useState } from 'react';
 
 import { TagSuggestions } from '@/components/TagSuggestions';
 import { Input } from '@/components/ui/Input';
-
-interface Tag {
-  name: string;
-  count: number;
-}
+import { Tag } from '@/models/tag';
 
 interface TagInputProps {
-  value: string;
-  onChange: (value: string) => void;
+  tags: Tag[];
+  onChange: (tags: Tag[]) => void;
   placeholder?: string;
   className?: string;
 }
 
 export function TagInput({
-  value,
+  tags,
   onChange,
   placeholder = 'Separate tags with commas',
   className = '',
@@ -24,13 +20,10 @@ export function TagInput({
   const [allTags, setAllTags] = useState<Tag[]>([]);
 
   const handleTagSelect = (selectedTag: string) => {
-    const currentTags = value
-      .split(',')
-      .map(tag => tag.trim())
-      .filter(Boolean);
+    const currentTags = tags.map(tag => tag.name).filter(Boolean);
     if (!currentTags.includes(selectedTag)) {
       const newTags = [...currentTags, selectedTag].join(', ');
-      onChange(newTags);
+      onChange(newTags.split(', ').map(name => ({ name }) as Tag));
     }
   };
 
@@ -39,10 +32,7 @@ export function TagInput({
       e.preventDefault();
 
       // Get all tags except the last one (which is being typed)
-      const tagsArray = value
-        .split(',')
-        .map(tag => tag.trim())
-        .filter(Boolean);
+      const tagsArray = tags.map(tag => tag.name).filter(Boolean);
       const currentTagInput = tagsArray.pop()?.trim() || '';
 
       // If there's a current tag being typed, try to find a matching suggestion
@@ -56,7 +46,7 @@ export function TagInput({
         if (matchingTags.length === 1) {
           // If there's exactly one matching tag, use it
           const newTags = [...tagsArray, matchingTags[0].name].join(', ');
-          onChange(newTags);
+          onChange(newTags.split(', ').map(name => ({ name }) as Tag));
         }
       }
     }
@@ -66,14 +56,18 @@ export function TagInput({
     <div className={className}>
       <Input
         type="text"
-        value={value}
-        onChange={e => onChange(e.target.value)}
+        value={tags.map(tag => tag.name).join(', ')}
+        onChange={e => onChange(e.target.value.split(', ').map(name => ({ name }) as Tag))}
         onKeyDown={handleKeyDown}
         placeholder={placeholder}
         className="bg-white/50 dark:bg-white/5 border-indigo-200/50 dark:border-indigo-200/10 focus:border-indigo-300 dark:focus:border-indigo-300/20"
       />
       <p className="mt-1 text-xs text-indigo-600/70 dark:text-indigo-200/70 py-2">{placeholder}</p>
-      <TagSuggestions currentTags={value} onTagSelect={handleTagSelect} onTagsLoaded={setAllTags} />
+      <TagSuggestions
+        currentTags={tags.map(tag => tag.name).join(', ')}
+        onTagSelect={handleTagSelect}
+        onTagsLoaded={setAllTags}
+      />
     </div>
   );
 }

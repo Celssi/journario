@@ -13,36 +13,10 @@ import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { RecentList } from '@/components/ui/RecentList';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+import { moodEmojis } from '@/lib/moods';
+import { DashboardStats } from '@/models/dashboard';
+import { JournalEntry } from '@/models/journal';
 import { Task as TaskType, groupTasks } from '@/utils/tasks';
-
-interface JournalEntry {
-  id: string;
-  title?: string;
-  content: string;
-  createdAt: Date;
-  mood?: string;
-  tags?: string[];
-}
-
-interface DashboardStats {
-  totalJournalEntries: number;
-  completedTasks: number;
-  pendingTasks: number;
-  streak: number;
-}
-
-// Define mood emojis mapping
-const moodEmojis: Record<string, string> = {
-  happy: '😊',
-  excited: '🤩',
-  grateful: '🙏',
-  calm: '😌',
-  neutral: '😐',
-  tired: '😴',
-  anxious: '😰',
-  sad: '😢',
-  angry: '😠',
-};
 
 export default function DashboardPage() {
   const [user] = useAuthState(auth);
