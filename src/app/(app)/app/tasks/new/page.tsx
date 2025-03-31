@@ -5,15 +5,13 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { FormEvent, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
+import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
-import { Button } from '@/components/ui/Button';
 import { auth, db } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
-
-type Priority = 'low' | 'medium' | 'high';
+import { Priority, RecurrenceFrequency } from '@/models/task';
 
 export default function NewTaskPage() {
   const [user] = useAuthState(auth);
@@ -28,7 +26,7 @@ export default function NewTaskPage() {
   const [tags, setTags] = useState('');
   const [notificationTime, setNotificationTime] = useState('');
   const [recurrence, setRecurrence] = useState<{
-    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+    frequency: RecurrenceFrequency;
     interval?: number;
     endDate?: string;
     scheduleType?: 'fromDueDate' | 'fromCompletion';
@@ -95,19 +93,7 @@ export default function NewTaskPage() {
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-400 to-amber-400 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
-          New Task
-        </h1>
-        <Link href="/app/tasks">
-          <Button
-            variant="outline"
-            className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
-          >
-            Cancel
-          </Button>
-        </Link>
-      </div>
+      <TaskDetailHeader title="New Task" />
 
       <TaskForm
         title={title}

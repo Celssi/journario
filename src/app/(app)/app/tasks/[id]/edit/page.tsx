@@ -1,21 +1,19 @@
 'use client';
 
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { ArrowLeft } from 'lucide-react';
 
 import { FormEvent, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
+import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
-
-type Priority = 'low' | 'medium' | 'high';
+import { Priority } from '@/models/task';
 
 export default function EditTaskPage() {
   const [user] = useAuthState(auth);
@@ -35,7 +33,8 @@ export default function EditTaskPage() {
     frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
     interval?: number;
     endDate?: string;
-  }>({ frequency: 'none' });
+    scheduleType?: 'fromDueDate' | 'fromCompletion';
+  }>({ frequency: 'none', scheduleType: 'fromDueDate' });
 
   // Handle Tag[] or string input for tags
   const handleTagsChange = (value: string | Tag[]) => {
@@ -78,6 +77,7 @@ export default function EditTaskPage() {
             endDate: data.recurrence.endDate
               ? new Date(data.recurrence.endDate.toDate()).toISOString().split('T')[0]
               : undefined,
+            scheduleType: data.recurrence.scheduleType || 'fromDueDate',
           });
         }
       } catch (error) {
@@ -123,6 +123,7 @@ export default function EditTaskPage() {
                 frequency: recurrence.frequency,
                 interval: recurrence.interval || 1,
                 endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
+                scheduleType: recurrence.scheduleType || 'fromDueDate',
               }
             : null,
       });
@@ -138,61 +139,25 @@ export default function EditTaskPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh] max-w-3xl mx-auto">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-teal-400 dark:border-teal-300 mx-auto"></div>
-          <p className="mt-4 text-teal-600/70 dark:text-teal-200/70">Loading task...</p>
-        </div>
+        <LoadingSpinner size="lg" text="Loading task..." />
       </div>
     );
   }
 
-  if (error) {
+  if (error && !saving) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <div className="flex items-center justify-between">
-          <Link href="/app/tasks">
-            <Button
-              variant="outline"
-              className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Tasks
-            </Button>
-          </Link>
-        </div>
-
-        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 rounded-2xl border-none">
-          <CardContent className="p-6">
-            <div className="text-center py-8">
-              <p className="text-teal-600/70 dark:text-teal-200/70">{error}</p>
-              <Link href="/app/tasks">
-                <Button
-                  variant="text"
-                  className="mt-4 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
-                >
-                  Return to Tasks
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      <ErrorDisplay
+        message={error}
+        returnUrl={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}
+        returnLabel="Return to Task"
+        colorScheme="teal"
+      />
     );
   }
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
-      <div className="flex items-center justify-between">
-        <Link href="/app/tasks">
-          <Button
-            variant="outline"
-            className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
-          >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Tasks
-          </Button>
-        </Link>
-      </div>
+      <TaskDetailHeader title="Edit Task" />
 
       <TaskForm
         title={title}
@@ -210,9 +175,9 @@ export default function EditTaskPage() {
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
         onNotificationTimeChange={setNotificationTime}
-        submitButtonText="Update Task"
         recurrence={recurrence}
         onRecurrenceChange={setRecurrence}
+        submitButtonText="Update Task"
       />
     </div>
   );

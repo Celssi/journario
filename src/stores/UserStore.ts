@@ -17,6 +17,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 import { auth, db } from '@/lib/firebase';
 import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
 import { User } from '@/models/user';
+
 import ErrorStore from './ErrorStore';
 
 class UserStore {
@@ -398,7 +399,7 @@ class UserStore {
 
       runInAction(() => {
         this.authLoading = false;
-        
+
         switch (firebaseError.code) {
           case 'auth/invalid-email':
             this.setLoginError('Invalid email address');
@@ -476,7 +477,7 @@ class UserStore {
 
       runInAction(() => {
         this.authLoading = false;
-        
+
         switch (firebaseError.code) {
           case 'auth/email-already-in-use':
             this.setRegisterError('This email is already in use');
@@ -563,7 +564,7 @@ class UserStore {
 
       runInAction(() => {
         this.authLoading = false;
-        
+
         switch (firebaseError.code) {
           case 'auth/invalid-email':
             this.setResetPasswordError('Invalid email address');

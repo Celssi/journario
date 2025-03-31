@@ -4,6 +4,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 import { auth, db } from '@/lib/firebase';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
+
 import ErrorStore from './ErrorStore';
 
 export interface Tag {

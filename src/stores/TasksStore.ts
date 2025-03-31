@@ -15,6 +15,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
 import { Task } from '@/models/task';
+
 import ErrorStore from './ErrorStore';
 
 class TasksStore {

@@ -30,18 +30,6 @@ class ErrorStoreClass {
     // Return error ID so it can be referenced later
     return id;
   }
-
-  markAsHandled(id: string) {
-    const error = this.errors.find(e => e.id === id);
-    if (error) {
-      error.handled = true;
-    }
-  }
-
-  // Get all unhandled errors
-  get unhandledErrors(): ErrorItem[] {
-    return this.errors.filter(e => !e.handled).sort((a, b) => b.timestamp - a.timestamp);
-  }
 }
 
 const ErrorStore = new ErrorStoreClass();

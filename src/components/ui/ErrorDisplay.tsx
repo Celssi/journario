@@ -1,105 +1,77 @@
 'use client';
 
-import { observer } from 'mobx-react-lite';
+import React from 'react';
 
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
-import { ErrorStore } from '@/stores';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent } from '@/components/ui/Card';
 
 interface ErrorDisplayProps {
+  message: string;
   className?: string;
-  maxErrors?: number;
-  autoDismiss?: boolean;
-  dismissAfter?: number; // in ms
+  returnUrl?: string;
+  returnLabel?: string;
+  colorScheme?: 'teal' | 'rose' | 'gray' | 'indigo';
 }
 
-export const ErrorDisplay = observer(
-  ({
-    className = '',
-    maxErrors = 3,
-    autoDismiss = true,
-    dismissAfter = 5000,
-  }: ErrorDisplayProps) => {
-    const [dismissedErrors, setDismissedErrors] = useState<Set<string>>(new Set());
+export const ErrorDisplay: React.FC<ErrorDisplayProps> = ({
+  message,
+  className,
+  returnUrl = '/',
+  returnLabel = 'Return',
+  colorScheme = 'teal',
+}) => {
+  const getColorClasses = () => {
+    switch (colorScheme) {
+      case 'rose':
+        return {
+          card: 'from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-rose-100/50 dark:shadow-rose-900/30',
+          text: 'text-rose-600/70 dark:text-rose-200/70',
+          button: 'text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100',
+        };
+      case 'gray':
+        return {
+          card: 'from-gray-50 to-gray-100/50 dark:from-gray-900/20 dark:to-gray-800/10 shadow-gray-100/50 dark:shadow-gray-900/30',
+          text: 'text-gray-600/70 dark:text-gray-200/70',
+          button: 'text-gray-700 dark:text-gray-200 hover:text-gray-800 dark:hover:text-gray-100',
+        };
+      case 'indigo':
+        return {
+          card: 'from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-indigo-100/50 dark:shadow-indigo-900/30',
+          text: 'text-indigo-600/70 dark:text-indigo-200/70',
+          button:
+            'text-indigo-700 dark:text-indigo-200 hover:text-indigo-800 dark:hover:text-indigo-100',
+        };
+      case 'teal':
+      default:
+        return {
+          card: 'from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-teal-100/50 dark:shadow-teal-900/30',
+          text: 'text-teal-600/70 dark:text-teal-200/70',
+          button: 'text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100',
+        };
+    }
+  };
 
-    // Get unhandled errors from ErrorStore, filtering out manually dismissed ones
-    const errors = ErrorStore.unhandledErrors
-      .filter(error => !dismissedErrors.has(error.id))
-      .slice(0, maxErrors);
+  const colors = getColorClasses();
 
-    // Auto-dismiss errors after a timeout
-    useEffect(() => {
-      if (!autoDismiss) return;
-
-      const timers = errors.map(error => {
-        return setTimeout(() => {
-          handleDismissError(error.id);
-        }, dismissAfter);
-      });
-
-      return () => {
-        timers.forEach(timer => clearTimeout(timer));
-      };
-    }, [errors, autoDismiss, dismissAfter]);
-
-    // No errors to display
-    if (errors.length === 0) return null;
-
-    // Handle manually dismissing an error
-    const handleDismissError = (id: string) => {
-      // Add to local dismissed set to prevent flickering during transitions
-      setDismissedErrors(prev => new Set([...prev, id]));
-
-      // Mark as handled in the store
-      ErrorStore.markAsHandled(id);
-    };
-
-    return (
-      <div className={`fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md ${className}`}>
-        {errors.map(error => (
-          <div
-            key={error.id}
-            className={`p-4 rounded-lg shadow-lg border-l-4 animate-slide-in transition-all
-            ${
-              error.severity === 'error'
-                ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-700 dark:text-rose-200'
-                : error.severity === 'warning'
-                  ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-500 text-amber-700 dark:text-amber-200'
-                  : 'bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-700 dark:text-blue-200'
-            }`}
-          >
-            <div className="flex justify-between items-start">
-              <div className="flex-1">
-                <p className="font-medium">
-                  {error.severity === 'error'
-                    ? 'Error'
-                    : error.severity === 'warning'
-                      ? 'Warning'
-                      : 'Info'}
-                </p>
-                <p className="mt-1 text-sm">{error.message}</p>
-                {error.context && <p className="mt-1 text-xs opacity-70">{error.context}</p>}
-              </div>
-              <button
-                onClick={() => handleDismissError(error.id)}
-                className="ml-4 text-gray-400 hover:text-gray-500"
-                aria-label="Dismiss"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </button>
-            </div>
+  return (
+    <div className={`container mx-auto px-4 py-8 space-y-8 max-w-3xl ${className || ''}`}>
+      <Card className={`bg-gradient-to-br ${colors.card} shadow-lg rounded-2xl border-none`}>
+        <CardContent className="p-6">
+          <div className="text-center py-8">
+            <p className={colors.text}>{message}</p>
+            <Link href={returnUrl}>
+              <Button variant="text" className={`mt-4 ${colors.button}`}>
+                {returnLabel}
+              </Button>
+            </Link>
           </div>
-        ))}
-      </div>
-    );
-  }
-);
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
 
 // Add styles to handle animations
 const styles = `

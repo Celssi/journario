@@ -5,6 +5,7 @@ import { auth, db } from '@/lib/firebase';
 import { Analytics } from '@/models/analytics';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
+
 import ErrorStore from './ErrorStore';
 
 class AnalyticsStore {

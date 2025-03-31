@@ -1,17 +1,16 @@
 'use client';
 
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { ArrowLeft } from 'lucide-react';
 
 import { FormEvent, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
+import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
+import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
 
@@ -108,61 +107,25 @@ export default function EditJournalEntryPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-rose-400 dark:border-rose-300 mx-auto"></div>
-          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">Loading journal entry...</p>
-        </div>
+        <LoadingSpinner size="lg" color="rose" text="Loading journal entry..." />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <div className="flex items-center justify-between">
-          <Link href={`/app/journal/${params.id}`}>
-            <Button
-              variant="outline"
-              className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Entry
-            </Button>
-          </Link>
-        </div>
-
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 rounded-2xl border-none">
-          <CardContent className="p-6">
-            <div className="text-center py-8">
-              <p className="text-rose-600/70 dark:text-rose-200/70">{error}</p>
-              <Link href={`/app/journal/${params.id}`}>
-                <Button
-                  variant="text"
-                  className="mt-4 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
-                >
-                  Return to Entry
-                </Button>
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      <ErrorDisplay
+        message={error}
+        returnUrl={params?.id ? `/app/journal/${params.id}` : '/app/journal'}
+        returnLabel="Return to Entry"
+        colorScheme="rose"
+      />
     );
   }
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
-      <div className="flex items-center justify-between">
-        <Link href={`/app/journal/${params.id}`}>
-          <Button
-            variant="outline"
-            className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
-          >
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Entry
-          </Button>
-        </Link>
-      </div>
+      <JournalDetailHeader title="Edit Journal Entry" backUrl={`/app/journal/${params.id}`} />
 
       <JournalEntryForm
         title={title}

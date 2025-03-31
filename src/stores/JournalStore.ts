@@ -13,6 +13,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
 import { JournalEntry } from '@/models/journal';
+
 import ErrorStore from './ErrorStore';
 
 class JournalStore {

@@ -134,7 +134,10 @@ export const JournalEntryForm = observer(
     };
 
     // Use either the direct prop or the value from FormStore
-    const getFormValue = (field: string, defaultValue: string | number | boolean | string[] | Tag[]) => {
+    const getFormValue = (
+      field: string,
+      defaultValue: string | number | boolean | string[] | Tag[]
+    ) => {
       if (formId) {
         const value = FormStore.getField(formId, field);
         return value !== undefined ? value : defaultValue;
