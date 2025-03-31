@@ -28,6 +28,13 @@ class TasksStore {
 
   constructor() {
     makeAutoObservable(this);
+
+    // Bind methods to ensure correct 'this' context
+    this.fetchTasks = this.fetchTasks.bind(this);
+    this.fetchTask = this.fetchTask.bind(this);
+    this.addTask = this.addTask.bind(this);
+    this.updateTaskStatus = this.updateTaskStatus.bind(this);
+    this.deleteTask = this.deleteTask.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -83,6 +90,7 @@ class TasksStore {
         taskQuery = query(
           collection(db, 'users', user.uid, 'tasks'),
           where('completed', '==', false),
+          where('skipped', '==', false),
           orderBy(this.sortBy === 'priority' ? 'priority' : this.sortBy, this.sortOrder)
         );
       }

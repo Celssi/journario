@@ -28,9 +28,6 @@ import { Analytics } from '@/models/analytics';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
 
-// Add styles for chart labels in dark mode
-import './analytics.css';
-
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
 const MOOD_COLORS: Record<string, string> = {
   happy: '#10b981', // emerald-500
@@ -759,7 +756,7 @@ export default function AnalyticsPage() {
                                 <span className="mr-2">
                                   {moodEmojis[data.mood.toLowerCase()] || '😐'}
                                 </span>
-                                <span className="font-medium capitalize text-gray-900 dark:text-gray-600">
+                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">
                                   {data.mood}
                                 </span>
                               </p>

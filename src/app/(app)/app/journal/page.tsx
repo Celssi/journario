@@ -1,9 +1,8 @@
 'use client';
 
-import { collection, deleteDoc, doc, getDocs, orderBy, query } from 'firebase/firestore';
+import { observer } from 'mobx-react-lite';
 
-import { useCallback, useEffect, useState } from 'react';
-import { useAuthState } from 'react-firebase-hooks/auth';
+import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
 
@@ -13,84 +12,34 @@ import { Disclosure } from '@/components/ui/Disclosure';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
+import { JournalEntry } from '@/models/journal';
+import { JournalStore } from '@/stores';
 
-type JournalEntry = {
-  id: string;
-  title: string;
-  content: string;
-  mood?: string;
-  tags?: string[];
-  createdAt: Date;
-};
-
-export default function JournalPage() {
-  const [user] = useAuthState(auth);
-  const [entries, setEntries] = useState<JournalEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+const JournalPage = observer(() => {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
-  const [uniqueTags, setUniqueTags] = useState<string[]>([]);
-  const [uniqueMoods, setUniqueMoods] = useState<string[]>([]);
-  const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [isDeleting, setIsDeleting] = useState(false);
-  const { t } = useTranslation();
 
-  const fetchEntries = useCallback(async () => {
-    if (!user) return;
+  // Use MobX store instead of local state
+  const { entries, loading, sortOrder, uniqueTags, uniqueMoods } = JournalStore;
 
-    try {
-      setLoading(true);
-
-      const journalQuery = query(
-        collection(db, 'users', user.uid, 'journal'),
-        orderBy('createdAt', sortOrder)
-      );
-
-      const snapshot = await getDocs(journalQuery);
-      const fetchedEntries = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-      })) as JournalEntry[];
-
-      setEntries(fetchedEntries);
-
-      // Extract unique tags
-      const allTags = fetchedEntries.flatMap(entry => entry.tags || []);
-      setUniqueTags([...new Set(allTags)]);
-
-      // Extract unique moods
-      const allMoods = fetchedEntries
-        .map(entry => entry.mood)
-        .filter((mood): mood is string => Boolean(mood));
-      setUniqueMoods([...new Set(allMoods)]);
-
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching journal entries:', error);
-      setLoading(false);
-    }
-  }, [user, sortOrder]);
-
+  // Fetch entries when component mounts or sortOrder changes
   useEffect(() => {
-    fetchEntries();
-  }, [fetchEntries]);
+    // Call the method directly on the store
+    JournalStore.fetchEntries();
+  }, []); // Empty dependency array since we're using the store methods directly
 
-  const deleteEntry = async (entryId: string) => {
-    if (!user || !window.confirm(t('app.journal.entry.deleteConfirm'))) {
+  const handleDeleteEntry = async (entryId: string) => {
+    if (!window.confirm(t('app.journal.entry.deleteConfirm'))) {
       return;
     }
 
     try {
       setIsDeleting(true);
-      const entryRef = doc(db, 'users', user.uid, 'journal', entryId);
-      await deleteDoc(entryRef);
-
-      // Update local state
-      setEntries(entries.filter(entry => entry.id !== entryId));
+      await JournalStore.deleteEntry(entryId);
     } catch (error) {
       console.error('Error deleting journal entry:', error);
       alert(t('app.journal.entry.deleteError'));
@@ -106,7 +55,7 @@ export default function JournalPage() {
 
     if (searchQuery) {
       matchesSearch =
-        entry.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        entry.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         entry.content.toLowerCase().includes(searchQuery.toLowerCase());
     }
 
@@ -234,7 +183,7 @@ export default function JournalPage() {
 
               <Select
                 value={sortOrder}
-                onChange={e => setSortOrder(e.target.value as 'desc' | 'asc')}
+                onChange={e => JournalStore.setSortOrder(e.target.value as 'desc' | 'asc')}
                 options={[
                   { value: 'desc', label: t('app.journal.filters.sortNewest') },
                   { value: 'asc', label: t('app.journal.filters.sortOldest') },
@@ -273,7 +222,7 @@ export default function JournalPage() {
 
           <Select
             value={sortOrder}
-            onChange={e => setSortOrder(e.target.value as 'desc' | 'asc')}
+            onChange={e => JournalStore.setSortOrder(e.target.value as 'desc' | 'asc')}
             options={[
               { value: 'desc', label: t('app.journal.filters.sortNewest') },
               { value: 'asc', label: t('app.journal.filters.sortOldest') },
@@ -333,7 +282,7 @@ export default function JournalPage() {
                             onClick={e => {
                               e.preventDefault();
                               e.stopPropagation();
-                              deleteEntry(entry.id);
+                              handleDeleteEntry(entry.id);
                             }}
                             className="h-10 w-10 text-gray-500 hover:text-red-500"
                           >
@@ -403,4 +352,6 @@ export default function JournalPage() {
       </div>
     </div>
   );
-}
+});
+
+export default JournalPage;

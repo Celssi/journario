@@ -25,6 +25,12 @@ class JournalStore {
 
   constructor() {
     makeAutoObservable(this);
+
+    // Bind methods to ensure correct 'this' context
+    this.fetchEntries = this.fetchEntries.bind(this);
+    this.fetchEntry = this.fetchEntry.bind(this);
+    this.addEntry = this.addEntry.bind(this);
+    this.deleteEntry = this.deleteEntry.bind(this);
   }
 
   setLoading(loading: boolean) {

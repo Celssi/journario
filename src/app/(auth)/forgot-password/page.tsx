@@ -1,51 +1,44 @@
 'use client';
 
-import { sendPasswordResetEmail } from 'firebase/auth';
 import { Key } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
+
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth } from '@/lib/firebase';
+import { UserStore } from '@/stores';
 
-interface FirebaseAuthError {
-  code: string;
-  message: string;
-}
-
-export default function ForgotPasswordPage() {
+const ForgotPasswordPage = observer(() => {
   const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const router = useRouter();
   const { t } = useTranslation();
+
+  // Use MobX store
+  const {
+    resetPasswordError,
+    resetPasswordSuccess,
+    authLoading,
+    isAuthenticated,
+    resetPassword,
+  } = UserStore;
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push('/app');
+    }
+  }, [isAuthenticated, router]);
 
   const handleResetPassword = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
-    setSuccess(false);
-    setLoading(true);
-
-    try {
-      await sendPasswordResetEmail(auth, email);
-      setSuccess(true);
-      setEmail('');
-    } catch (err) {
-      console.error('Password reset error:', err);
-      const firebaseError = err as FirebaseAuthError;
-      if (firebaseError.code === 'auth/user-not-found') {
-        setError(t('auth.resetPassword.errors.userNotFound'));
-      } else if (firebaseError.code === 'auth/invalid-email') {
-        setError(t('auth.resetPassword.errors.invalidEmail'));
-      } else {
-        setError(t('auth.resetPassword.errors.generic'));
-      }
-    }
-    setLoading(false);
+    UserStore.resetMessages();
+    await resetPassword(email);
   };
 
   return (
@@ -79,13 +72,13 @@ export default function ForgotPasswordPage() {
 
         <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
           <form onSubmit={handleResetPassword} className="space-y-6">
-            {error && (
+            {resetPasswordError && (
               <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm">
-                {error}
+                {resetPasswordError}
               </div>
             )}
 
-            {success && (
+            {resetPasswordSuccess && (
               <div className="p-3 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm">
                 {t('auth.resetPassword.success')}
               </div>
@@ -103,8 +96,10 @@ export default function ForgotPasswordPage() {
               />
             </div>
 
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? t('auth.resetPassword.sending') : t('auth.resetPassword.sendResetLink')}
+            <Button type="submit" className="w-full" disabled={authLoading || !email}>
+              {authLoading
+                ? t('auth.resetPassword.sending')
+                : t('auth.resetPassword.sendResetLink')}
             </Button>
 
             <p className="text-center text-gray-600 dark:text-gray-400">
@@ -118,4 +113,6 @@ export default function ForgotPasswordPage() {
       </div>
     </div>
   );
-}
+});
+
+export default ForgotPasswordPage;

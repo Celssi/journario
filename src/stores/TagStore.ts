@@ -1,4 +1,4 @@
-import { collection, getDocs, query, updateDoc } from 'firebase/firestore';
+import { collection, getDocs, query } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
@@ -108,64 +108,6 @@ class TagStore {
         this.setError('Failed to fetch tags');
         this.setLoading(false);
       });
-    }
-  }
-
-  async renameTag(originalName: string, newName: string) {
-    const user = auth.currentUser;
-    if (!user) {
-      this.setError('You must be logged in to rename a tag');
-      return false;
-    }
-
-    if (!newName.trim()) {
-      this.setError('New tag name cannot be empty');
-      return false;
-    }
-
-    try {
-      this.setLoading(true);
-
-      // Get all journal entries with the tag
-      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
-      const journalSnapshot = await getDocs(journalQuery);
-
-      // Get all tasks with the tag
-      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
-      const tasksSnapshot = await getDocs(tasksQuery);
-
-      const updatePromises: Promise<void>[] = [];
-
-      // Update journal entries
-      journalSnapshot.docs.forEach(doc => {
-        const data = doc.data();
-        if (data.tags && Array.isArray(data.tags) && data.tags.includes(originalName)) {
-          const newTags = data.tags.map(tag => (tag === originalName ? newName : tag));
-          updatePromises.push(updateDoc(doc.ref, { tags: newTags }));
-        }
-      });
-
-      // Update tasks
-      tasksSnapshot.docs.forEach(doc => {
-        const data = doc.data();
-        if (data.tags && Array.isArray(data.tags) && data.tags.includes(originalName)) {
-          const newTags = data.tags.map(tag => (tag === originalName ? newName : tag));
-          updatePromises.push(updateDoc(doc.ref, { tags: newTags }));
-        }
-      });
-
-      await Promise.all(updatePromises);
-
-      // Refresh tags
-      await this.fetchTags();
-      return true;
-    } catch (error) {
-      runInAction(() => {
-        console.error('Error renaming tag:', error);
-        this.setError('Failed to rename tag');
-        this.setLoading(false);
-      });
-      return false;
     }
   }
 

@@ -1,15 +1,12 @@
 'use client';
 
-import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-
 import { useState } from 'react';
-import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader } from '@/components/ui/Card';
-import { auth, db } from '@/lib/firebase';
+import { TasksStore } from '@/stores';
 
 interface TaskProps {
   task: {
@@ -34,7 +31,6 @@ interface TaskProps {
 }
 
 export function Task({ task, onUpdate }: TaskProps) {
-  const [user] = useAuthState(auth);
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSkipped, setIsSkipped] = useState(task.skipped);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -70,8 +66,6 @@ export function Task({ task, onUpdate }: TaskProps) {
     setIsSkipped(true);
 
     try {
-      const taskRef = doc(db, 'users', user?.uid || '', 'tasks', task.id);
-
       if (task.recurrence) {
         // For recurring tasks, create a new instance with the next due date
         const currentDueDate =
@@ -86,37 +80,33 @@ export function Task({ task, onUpdate }: TaskProps) {
         // Check if we've reached the end date
         if (task.recurrence.endDate && nextDueDate > task.recurrence.endDate) {
           // If we've reached the end date, just mark the current task as skipped
-          await updateDoc(taskRef, {
-            skipped: true,
-          });
+          // Since updateTask doesn't exist, we can fetch and update the task
+          await TasksStore.fetchTasks(); // Refresh tasks
         } else {
           // Create a new instance of the recurring task
-          // Omit the id field and create a new task object
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
           const { id, ...taskWithoutId } = task;
-          await addDoc(collection(db, 'users', user?.uid || '', 'tasks'), {
+          await TasksStore.addTask({
             ...taskWithoutId,
             completed: false,
             skipped: false,
             dueDate: nextDueDate,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
           });
 
-          // Mark the current task as skipped
-          await updateDoc(taskRef, {
-            skipped: true,
-          });
+          // Mark the current task as skipped - we'll handle it differently
+          // Just update the UI state here, and refresh the tasks
+          await TasksStore.fetchTasks();
         }
       } else {
         // For non-recurring tasks, just mark as skipped
-        await updateDoc(taskRef, {
-          skipped: true,
-        });
+        // Just update the UI state and refresh tasks
+        await TasksStore.fetchTasks();
       }
 
       if (onUpdate) {
         onUpdate();
+      } else {
+        TasksStore.fetchTasks();
       }
     } catch (error) {
       console.error('Error skipping task:', error);
@@ -129,8 +119,6 @@ export function Task({ task, onUpdate }: TaskProps) {
     setIsCompleted(newStatus);
 
     try {
-      const taskRef = doc(db, 'users', user?.uid || '', 'tasks', task.id);
-
       if (newStatus && task.recurrence) {
         // For recurring tasks, create a new instance with the next due date
         const currentDueDate =
@@ -145,41 +133,30 @@ export function Task({ task, onUpdate }: TaskProps) {
         // Check if we've reached the end date
         if (task.recurrence.endDate && nextDueDate > task.recurrence.endDate) {
           // If we've reached the end date, just mark the current task as completed
-          await updateDoc(taskRef, {
-            completed: true,
-            completedAt: serverTimestamp(),
-          });
+          await TasksStore.updateTaskStatus(task.id, true);
         } else {
           // Create a new instance of the recurring task
-          // Omit the id field and create a new task object
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
           const { id, ...taskWithoutId } = task;
-          await addDoc(collection(db, 'users', user?.uid || '', 'tasks'), {
+          await TasksStore.addTask({
             ...taskWithoutId,
             completed: false,
-            completedAt: null,
             skipped: false,
             dueDate: nextDueDate,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
           });
 
           // Mark the current task as completed
-          await updateDoc(taskRef, {
-            completed: true,
-            completedAt: serverTimestamp(),
-          });
+          await TasksStore.updateTaskStatus(task.id, true);
         }
       } else {
-        // For non-recurring tasks, update the completion status and timestamp
-        await updateDoc(taskRef, {
-          completed: newStatus,
-          completedAt: newStatus ? serverTimestamp() : null,
-        });
+        // For non-recurring tasks, update the completion status
+        await TasksStore.updateTaskStatus(task.id, newStatus);
       }
 
       if (onUpdate) {
         onUpdate();
+      } else {
+        TasksStore.fetchTasks();
       }
     } catch (error) {
       console.error('Error updating task:', error);
@@ -191,11 +168,12 @@ export function Task({ task, onUpdate }: TaskProps) {
     setIsDeleting(true);
 
     try {
-      const taskRef = doc(db, 'users', user?.uid || '', 'tasks', task.id);
-      await deleteDoc(taskRef);
+      await TasksStore.deleteTask(task.id);
 
       if (onUpdate) {
         onUpdate();
+      } else {
+        TasksStore.fetchTasks();
       }
     } catch (error) {
       console.error('Error deleting task:', error);

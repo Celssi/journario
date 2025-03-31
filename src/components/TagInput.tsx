@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite';
 
-import { KeyboardEvent, useState } from 'react';
+import { ChangeEvent, KeyboardEvent, useState } from 'react';
 
 import { TagSuggestions } from '@/components/TagSuggestions';
 import { Input } from '@/components/ui/Input';
@@ -90,7 +90,7 @@ export const TagInput = observer(
       }
     };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
       const newTagsString = e.target.value;
 
       // Return in the same format as input

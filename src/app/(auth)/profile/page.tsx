@@ -1,17 +1,7 @@
 'use client';
 
-import { FirebaseError } from 'firebase/app';
-import {
-  EmailAuthProvider,
-  User as FirebaseUser,
-  GoogleAuthProvider,
-  deleteUser,
-  reauthenticateWithCredential,
-  updatePassword,
-  updateProfile,
-} from 'firebase/auth';
-import { deleteDoc, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { User } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -25,319 +15,105 @@ import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth, db } from '@/lib/firebase';
-import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
+import { auth } from '@/lib/firebase';
+import { UserStore } from '@/stores';
 
-export default function ProfilePage() {
-  const [user, loading] = useAuthState(auth);
+const ProfilePage = observer(() => {
+  const [authUser, loading] = useAuthState(auth);
   const [displayName, setDisplayName] = useState('');
-  const [email, setEmail] = useState('');
+  const [timezone, setTimezone] = useState('');
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [timezone, setTimezone] = useState('');
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
-  const [passwordError, setPasswordError] = useState<string | null>(null);
-  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
   const [confirmDeleteText, setConfirmDeleteText] = useState('');
-  const [isSaving, setIsSaving] = useState(false);
-  const [isChangingPassword, setIsChangingPassword] = useState(false);
-  const [isSubscribing, setIsSubscribing] = useState(false);
-  const [subscriptionStatus, setSubscriptionStatus] = useState<'free' | 'premium' | 'canceled'>(
-    'free'
-  );
-  const [subscriptionSuccess, setSubscriptionSuccess] = useState<string | null>(null);
-  const [isLoadingPortal, setIsLoadingPortal] = useState(false);
-  const [notificationError, setNotificationError] = useState<string | null>(null);
-  const [registeredDevices, setRegisteredDevices] = useState<
-    Array<{ token: string; deviceType: string; lastActive: string }>
-  >([]);
-  const [isRequestingPermission, setIsRequestingPermission] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
 
-  // Load registered devices
-  useEffect(() => {
-    const loadRegisteredDevices = async () => {
-      if (user) {
-        const userDoc = await getDoc(doc(db, 'users', user.uid));
-        if (userDoc.exists()) {
-          const userData = userDoc.data();
-          const devices = userData.fcmTokens || [];
-          setRegisteredDevices(devices);
-        }
-      }
-    };
+  // Use MobX store
+  const {
+    currentUser,
+    error,
+    saveSuccess,
+    passwordError,
+    passwordSuccess,
+    notificationError,
+    subscriptionSuccess,
+    isSaving,
+    isChangingPassword,
+    isRequestingPermission,
+    isLoadingPortal,
+    isSubscribing,
+    isGoogleUser,
+    loading: storeLoading,
+    updateProfile,
+    changePassword,
+    requestNotificationPermission: requestPermission,
+    disableNotifications,
+    deleteAccount,
+    customerPortal,
+    cancelSubscription,
+    resetMessages,
+  } = UserStore;
 
-    loadRegisteredDevices();
-  }, [user]);
+  // Load user data
+  useEffect(() => {
+    if (currentUser) {
+      setDisplayName(currentUser.displayName || '');
+      setTimezone(currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
+    }
+  }, [currentUser]);
+
+  // Redirect if not logged in
+  useEffect(() => {
+    if (!loading && !storeLoading && !authUser && !currentUser) {
+      router.push('/login');
+    }
+  }, [loading, storeLoading, authUser, currentUser, router]);
 
   // Check for success message from subscription
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     if (searchParams.get('success') === 'true') {
-      setSubscriptionSuccess(t('auth.profile.subscription.success'));
-      // Update subscription status
-      if (user) {
-        const userDoc = doc(db, 'users', user.uid);
-        updateDoc(userDoc, {
-          isPremium: true,
-          subscriptionStatus: 'premium',
-        }).then(() => {
-          setSubscriptionStatus('premium');
-        });
-      }
+      // Subscription success is now handled in the UserStore
     }
-  }, [user, t]);
-
-  // Redirect if not logged in
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
-  }, [user, loading, router]);
-
-  // Load user data
-  useEffect(() => {
-    if (user) {
-      setDisplayName(user.displayName || '');
-      setEmail(user.email || '');
-      // Load additional user data from Firestore
-      const loadUserData = async () => {
-        const userDoc = await getDoc(doc(db, 'users', user.uid));
-        if (userDoc.exists()) {
-          const data = userDoc.data();
-          setSubscriptionStatus(
-            data.isPremium
-              ? 'premium'
-              : data.subscriptionStatus === 'canceled'
-                ? 'canceled'
-                : 'free'
-          );
-          setTimezone(data.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
-        }
-      };
-      loadUserData();
-    }
-  }, [user]);
+  }, []);
 
   const handleSaveProfile = async () => {
-    if (!user) return;
-    setIsSaving(true);
-    setSaveError(null);
-    setSaveSuccess(null);
-
-    try {
-      // Update display name
-      await updateProfile(user as FirebaseUser, {
-        displayName: displayName,
-      });
-
-      // Update Firestore document
-      await updateDoc(doc(db, 'users', user.uid), {
-        displayName,
-        timezone,
-      });
-
-      setSaveSuccess(t('auth.profile.errors.saveSuccess'));
-    } catch (err) {
-      console.error('Error updating profile:', err);
-      setSaveError(t('auth.profile.errors.saveError'));
-    } finally {
-      setIsSaving(false);
-    }
+    resetMessages();
+    updateProfile(displayName, timezone);
   };
 
   const handleChangePassword = async () => {
-    if (!user) return;
-    setIsChangingPassword(true);
-    setPasswordError(null);
-    setPasswordSuccess(null);
+    resetMessages();
+    changePassword(currentPassword, newPassword, confirmPassword);
 
-    try {
-      if (newPassword !== confirmPassword) {
-        setPasswordError(t('auth.profile.changePassword.errors.passwordMismatch'));
-        return;
-      }
-
-      // Reauthenticate user
-      const credential = EmailAuthProvider.credential(user.email!, currentPassword);
-      await reauthenticateWithCredential(user, credential);
-
-      // Update password
-      await updatePassword(user, newPassword);
-
-      setPasswordSuccess(t('auth.profile.changePassword.success'));
+    // Clear password fields if successful
+    if (!passwordError && passwordSuccess) {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-    } catch (err) {
-      console.error('Error changing password:', err);
-      const firebaseError = err as FirebaseError;
-      if (firebaseError.code === 'auth/wrong-password') {
-        setPasswordError(t('auth.profile.changePassword.errors.wrongPassword'));
-      } else {
-        setPasswordError(t('auth.profile.changePassword.errors.generic'));
-      }
-    } finally {
-      setIsChangingPassword(false);
     }
   };
 
   const handleCustomerPortal = async () => {
-    if (!user) return;
-
-    setIsLoadingPortal(true);
-    try {
-      const idToken = await user.getIdToken();
-      const response = await fetch('/api/stripe/customer-portal', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ idToken }),
-      });
-
-      const data = await response.json();
-      if (data.error) {
-        throw new Error(data.error);
-      }
-
-      // Redirect to Stripe Customer Portal
-      window.location.href = data.url;
-    } catch (error) {
-      console.error('Error accessing customer portal:', error);
-    } finally {
-      setIsLoadingPortal(false);
-    }
-  };
-
-  const handleCancelSubscription = async () => {
-    if (!user) return;
-
-    setIsSubscribing(true);
-    try {
-      const idToken = await user.getIdToken();
-      const response = await fetch('/api/stripe/cancel-subscription', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ idToken }),
-      });
-
-      const data = await response.json();
-      if (data.error) {
-        throw new Error(data.error);
-      }
-
-      setSubscriptionStatus('canceled');
-    } catch (error) {
-      console.error('Error canceling subscription:', error);
-    } finally {
-      setIsSubscribing(false);
+    const url = await customerPortal();
+    if (url) {
+      window.location.href = url;
     }
   };
 
   const handleDeleteAccount = async () => {
-    if (!user) return;
-
     if (confirmDeleteText !== 'DELETE') {
-      setPasswordError(t('auth.profile.deleteAccount.errors.wrongPassword'));
       return;
     }
 
-    try {
-      // Reauthenticate user
-      const credential = EmailAuthProvider.credential(user.email!, currentPassword);
-      await reauthenticateWithCredential(user, credential);
-
-      // Cancel subscription if exists
-      if (subscriptionStatus === 'premium') {
-        await handleCancelSubscription();
-      }
-
-      // Delete user document from Firestore
-      await deleteDoc(doc(db, 'users', user.uid));
-
-      // Delete user account
-      await deleteUser(user);
-
+    const success = await deleteAccount(currentPassword);
+    if (success) {
       router.push('/');
-    } catch (err) {
-      console.error('Error deleting account:', err);
-      const firebaseError = err as FirebaseError;
-      if (firebaseError.code === 'auth/wrong-password') {
-        setPasswordError(t('auth.profile.deleteAccount.errors.wrongPassword'));
-      } else {
-        setPasswordError(t('auth.profile.deleteAccount.errors.generic'));
-      }
     }
   };
 
-  const handleRequestNotificationPermission = async () => {
-    if (!('Notification' in window)) {
-      setNotificationError(t('auth.profile.notifications.error'));
-      return;
-    }
-
-    setIsRequestingPermission(true);
-    setNotificationError(null);
-
-    try {
-      const deviceInfo = await requestNotificationPermission();
-      if (deviceInfo && user) {
-        await updateUserFcmToken(user.uid, deviceInfo);
-        setRegisteredDevices(prev => [...prev, deviceInfo]);
-      } else {
-        setNotificationError(t('auth.profile.notifications.permissionDenied'));
-      }
-    } catch (error) {
-      console.error('Error requesting notification permission:', error);
-      setNotificationError(t('auth.profile.notifications.error'));
-    } finally {
-      setIsRequestingPermission(false);
-    }
-  };
-
-  const handleDisableNotifications = async (deviceToken: string | null = null) => {
-    if (!user) return;
-
-    setIsRequestingPermission(true);
-    setNotificationError(null);
-
-    try {
-      const userDoc = await getDoc(doc(db, 'users', user.uid));
-      if (!userDoc.exists()) {
-        throw new Error('User document not found');
-      }
-
-      const userData = userDoc.data();
-      const currentTokens = userData.fcmTokens || [];
-
-      const updatedTokens = deviceToken
-        ? currentTokens.filter((device: { token: string }) => device.token !== deviceToken)
-        : [];
-
-      await updateDoc(doc(db, 'users', user.uid), {
-        fcmTokens: updatedTokens,
-      });
-
-      setRegisteredDevices(updatedTokens);
-    } catch (error) {
-      console.error('Error disabling notifications:', error);
-      setNotificationError(t('auth.profile.notifications.error'));
-    } finally {
-      setIsRequestingPermission(false);
-    }
-  };
-
-  const isGoogleUser = user?.providerData.some(
-    provider => provider.providerId === GoogleAuthProvider.PROVIDER_ID
-  );
-
-  if (loading) {
+  if (loading || storeLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
@@ -350,7 +126,7 @@ export default function ProfilePage() {
     );
   }
 
-  if (!user) {
+  if (!currentUser) {
     return null;
   }
 
@@ -414,153 +190,30 @@ export default function ProfilePage() {
 
               <div className="space-y-2">
                 <Label htmlFor="email">{t('auth.profile.email')}</Label>
-                <Input id="email" type="email" value={email} disabled className="w-full" />
+                <Input
+                  id="email"
+                  type="email"
+                  value={currentUser.email}
+                  disabled
+                  className="w-full"
+                />
               </div>
 
               <Button
                 onClick={handleSaveProfile}
-                disabled={isSaving || !displayName || displayName === user?.displayName}
+                disabled={isSaving || !displayName || displayName === currentUser.displayName}
                 className="w-full"
                 variant="primary"
               >
                 {isSaving ? t('auth.profile.saving') : t('auth.profile.saveChanges')}
               </Button>
 
-              {saveError && <p className="text-red-500 text-sm">{saveError}</p>}
+              {error && <p className="text-red-500 text-sm">{error}</p>}
               {saveSuccess && <p className="text-green-500 text-sm">{saveSuccess}</p>}
             </CardContent>
           </Card>
 
-          {/* Notification Settings */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
-            <CardHeader>
-              <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-gray-600 dark:text-gray-400">
-                {t('auth.profile.notifications.description')}
-              </p>
-
-              {/* Enable Notifications Button */}
-              {registeredDevices.length === 0 && (
-                <Button
-                  onClick={handleRequestNotificationPermission}
-                  disabled={isRequestingPermission}
-                  className="w-full"
-                  variant="primary"
-                >
-                  {isRequestingPermission
-                    ? t('auth.profile.notifications.requesting')
-                    : t('auth.profile.notifications.enableNotifications')}
-                </Button>
-              )}
-
-              {/* Registered Devices */}
-              {registeredDevices.length > 0 && (
-                <div className="space-y-2">
-                  <h3 className="font-medium text-gray-900 dark:text-gray-100">
-                    {t('auth.profile.notifications.registeredDevices')}
-                  </h3>
-                  <div className="space-y-2">
-                    {registeredDevices.map((device, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
-                      >
-                        <div>
-                          <p className="font-medium text-gray-900 dark:text-gray-100">
-                            {device.deviceType === 'pwa'
-                              ? t('auth.profile.notifications.pwaDevice')
-                              : t('auth.profile.notifications.browserDevice')}
-                          </p>
-                          <p className="text-sm text-gray-500 dark:text-gray-400">
-                            {new Date(device.lastActive).toLocaleString()}
-                          </p>
-                        </div>
-                        <Button
-                          onClick={() => handleDisableNotifications(device.token)}
-                          disabled={isRequestingPermission}
-                          variant="outline"
-                        >
-                          {t('auth.profile.notifications.disableDevice')}
-                        </Button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Disable All Notifications */}
-              {registeredDevices.length > 0 && (
-                <Button
-                  onClick={() => handleDisableNotifications(null)}
-                  disabled={isRequestingPermission}
-                  className="w-full mt-4"
-                  variant="outline"
-                >
-                  {t('auth.profile.notifications.disableAllDevices')}
-                </Button>
-              )}
-
-              {notificationError && (
-                <p className="text-red-500 text-sm mt-2">{notificationError}</p>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Subscription Management */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
-            <CardHeader>
-              <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {subscriptionSuccess && (
-                <div className="mb-4 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-lg">
-                  {subscriptionSuccess}
-                </div>
-              )}
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
-                  <p className="text-lg font-semibold capitalize text-gray-700 dark:text-gray-100">
-                    {subscriptionStatus}
-                  </p>
-                </div>
-                {subscriptionStatus === 'premium' ? (
-                  <div className="space-y-2 w-full">
-                    <Button
-                      className="w-full"
-                      variant="primary"
-                      onClick={handleCustomerPortal}
-                      disabled={isLoadingPortal}
-                    >
-                      {isLoadingPortal
-                        ? t('auth.profile.subscription.loading')
-                        : t('auth.profile.subscription.manageSubscription')}
-                    </Button>
-                    <Button
-                      className="w-full"
-                      variant="outline"
-                      onClick={handleCancelSubscription}
-                      disabled={isSubscribing}
-                    >
-                      {isSubscribing
-                        ? t('auth.profile.subscription.processing')
-                        : t('auth.profile.subscription.cancelSubscription')}
-                    </Button>
-                  </div>
-                ) : (
-                  <Link href="/pricing" className="w-full block">
-                    <Button className="w-full" variant="primary">
-                      {t('auth.profile.subscription.upgradeToPremium')}
-                    </Button>
-                  </Link>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Password Change */}
+          {/* Change Password */}
           {!isGoogleUser && (
             <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
               <CardHeader>
@@ -608,7 +261,13 @@ export default function ProfilePage() {
 
                 <Button
                   onClick={handleChangePassword}
-                  disabled={isChangingPassword}
+                  disabled={
+                    isChangingPassword ||
+                    !currentPassword ||
+                    !newPassword ||
+                    !confirmPassword ||
+                    newPassword !== confirmPassword
+                  }
                   className="w-full"
                   variant="primary"
                 >
@@ -623,15 +282,152 @@ export default function ProfilePage() {
             </Card>
           )}
 
-          {/* Account Deletion */}
+          {/* Notification Settings */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
             <CardHeader>
-              <CardTitle>{t('auth.profile.deleteAccount.title')}</CardTitle>
+              <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {t('auth.profile.notifications.description')}
+              </p>
+
+              <div className="space-y-4">
+                <Button
+                  onClick={() => requestPermission()}
+                  disabled={isRequestingPermission}
+                  className="w-full"
+                  variant="primary"
+                >
+                  {isRequestingPermission
+                    ? t('auth.profile.notifications.requesting')
+                    : t('auth.profile.notifications.enableNotifications')}
+                </Button>
+
+                {notificationError && <p className="text-red-500 text-sm">{notificationError}</p>}
+
+                {currentUser.fcmTokens && currentUser.fcmTokens.length > 0 && (
+                  <div className="mt-4">
+                    <h3 className="font-medium text-gray-900 dark:text-gray-100">
+                      {t('auth.profile.notifications.registeredDevices')}
+                    </h3>
+                    <div className="space-y-2">
+                      {currentUser.fcmTokens.map((device, index) => (
+                        <div
+                          key={index}
+                          className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                        >
+                          <div>
+                            <p className="font-medium text-gray-900 dark:text-gray-100">
+                              {device.deviceType === 'pwa'
+                                ? t('auth.profile.notifications.pwaDevice')
+                                : t('auth.profile.notifications.browserDevice')}
+                            </p>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                              {new Date(device.lastActive).toLocaleString()}
+                            </p>
+                          </div>
+                          <Button
+                            onClick={() => disableNotifications(device.token)}
+                            disabled={isRequestingPermission}
+                            variant="outline"
+                          >
+                            {t('auth.profile.notifications.disableDevice')}
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                    <Button
+                      onClick={() => disableNotifications()}
+                      className="mt-4 w-full"
+                      variant="outline"
+                    >
+                      {t('auth.profile.notifications.disableAllDevices')}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Subscription Management */}
+          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+            <CardHeader>
+              <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {subscriptionSuccess && (
+                <div className="mb-4 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-lg">
+                  {subscriptionSuccess}
+                </div>
+              )}
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
+                  <p className="text-lg font-semibold capitalize text-gray-700 dark:text-gray-100">
+                    {currentUser.subscriptionStatus}
+                  </p>
+                </div>
+                {currentUser.subscriptionStatus === 'premium' ? (
+                  <div className="space-y-2 w-full">
+                    <Button
+                      className="w-full"
+                      variant="primary"
+                      onClick={handleCustomerPortal}
+                      disabled={isLoadingPortal}
+                    >
+                      {isLoadingPortal
+                        ? t('auth.profile.subscription.loading')
+                        : t('auth.profile.subscription.manageSubscription')}
+                    </Button>
+                    <Button
+                      className="w-full"
+                      variant="outline"
+                      onClick={cancelSubscription}
+                      disabled={isSubscribing}
+                    >
+                      {isSubscribing
+                        ? t('auth.profile.subscription.processing')
+                        : t('auth.profile.subscription.cancelSubscription')}
+                    </Button>
+                  </div>
+                ) : (
+                  <Link href="/pricing" className="w-full block">
+                    <Button className="w-full" variant="primary">
+                      {t('auth.profile.subscription.upgradeToPremium')}
+                    </Button>
+                  </Link>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Delete Account */}
+          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+            <CardHeader>
+              <CardTitle className="text-red-600 dark:text-red-400">
+                {t('auth.profile.deleteAccount.title')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-sm text-red-600 dark:text-red-400">
                 {t('auth.profile.deleteAccount.warning')}
               </p>
+
+              {!isGoogleUser && (
+                <div className="space-y-2">
+                  <Label htmlFor="deletePassword">
+                    {t('auth.profile.changePassword.currentPassword')}
+                  </Label>
+                  <Input
+                    id="deletePassword"
+                    type="password"
+                    value={currentPassword}
+                    onChange={e => setCurrentPassword(e.target.value)}
+                    className="w-full"
+                  />
+                </div>
+              )}
 
               <div className="space-y-2">
                 <Label htmlFor="confirmDelete">{t('auth.profile.deleteAccount.confirmText')}</Label>
@@ -646,8 +442,8 @@ export default function ProfilePage() {
 
               <Button
                 onClick={handleDeleteAccount}
-                disabled={confirmDeleteText !== 'DELETE'}
-                className="w-full"
+                disabled={!currentPassword || confirmDeleteText !== 'DELETE'}
+                className="w-full bg-red-500 hover:bg-red-600 text-white dark:bg-red-600 dark:hover:bg-red-700"
                 variant="outline"
               >
                 {t('auth.profile.deleteAccount.deleteAccount')}
@@ -658,4 +454,6 @@ export default function ProfilePage() {
       </div>
     </div>
   );
-}
+});
+
+export default ProfilePage;

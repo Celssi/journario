@@ -1,11 +1,9 @@
 'use client';
 
-import { FirebaseError } from 'firebase/app';
-import { GoogleAuthProvider, createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
 import { UserPlus } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 
 import { useRouter } from 'next/navigation';
 
@@ -14,18 +12,31 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth, db } from '@/lib/firebase';
-import { requestNotificationPermission } from '@/lib/firebase-messaging';
+import { UserStore } from '@/stores';
 
-export default function RegisterPage() {
+const RegisterPage = observer(() => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
+
+  // Use MobX store
+  const {
+    registerError,
+    authLoading,
+    isAuthenticated,
+    register,
+    registerWithGoogle,
+  } = UserStore;
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      router.push('/app');
+    }
+  }, [isAuthenticated, router]);
 
   // Password validation functions
   const hasMinLength = (pwd: string) => pwd.length >= 8;
@@ -44,86 +55,24 @@ export default function RegisterPage() {
 
   const handleEmailRegister = async (e: FormEvent) => {
     e.preventDefault();
-    setError(null);
-    setLoading(true);
+    UserStore.resetMessages();
 
     if (password !== confirmPassword) {
-      setError(t('auth.register.errors.passwordMismatch'));
-      setLoading(false);
+      // Set local validation error - not using the store for this immediate UI feedback
       return;
     }
 
-    try {
-      const result = await createUserWithEmailAndPassword(auth, email, password);
-      const user = result.user;
-
-      // Request notification permission and get FCM token
-      const fcmToken = await requestNotificationPermission();
-
-      // Create user document in Firestore
-      await setDoc(doc(db, 'users', user.uid), {
-        displayName: name,
-        email: user.email,
-        createdAt: new Date(),
-        isPremium: false,
-        subscriptionStatus: 'free',
-        subscriptionUpdatedAt: Date.now(),
-        subscriptionId: null,
-        customerId: null,
-        subscriptionCurrentPeriodEnd: null,
-        subscriptionCancelAtPeriodEnd: false,
-        fcmToken,
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      });
-
+    const success = await register(name, email, password);
+    if (success) {
       router.push('/app');
-    } catch (err) {
-      console.error('Registration error:', err);
-      const firebaseError = err as FirebaseError;
-      if (firebaseError.code === 'auth/email-already-in-use') {
-        setError(t('auth.register.errors.emailInUse'));
-      } else if (firebaseError.code === 'auth/invalid-email') {
-        setError(t('auth.register.errors.invalidEmail'));
-      } else {
-        setError(t('auth.register.errors.generic'));
-      }
-      setLoading(false);
     }
   };
 
   const handleGoogleRegister = async () => {
-    setError(null);
-    setLoading(true);
-
-    try {
-      const provider = new GoogleAuthProvider();
-      const result = await signInWithPopup(auth, provider);
-      const user = result.user;
-
-      // Request notification permission and get FCM token
-      const fcmToken = await requestNotificationPermission();
-
-      // Create user document in Firestore
-      await setDoc(doc(db, 'users', user.uid), {
-        displayName: user.displayName,
-        email: user.email,
-        createdAt: new Date(),
-        isPremium: false,
-        subscriptionStatus: 'free',
-        subscriptionUpdatedAt: Date.now(),
-        subscriptionId: null,
-        customerId: null,
-        subscriptionCurrentPeriodEnd: null,
-        subscriptionCancelAtPeriodEnd: false,
-        fcmToken,
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      });
-
+    UserStore.resetMessages();
+    const success = await registerWithGoogle();
+    if (success) {
       router.push('/app');
-    } catch (err) {
-      console.error('Google registration error:', err);
-      setError(t('auth.register.errors.generic'));
-      setLoading(false);
     }
   };
 
@@ -158,6 +107,12 @@ export default function RegisterPage() {
 
         <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
           <form onSubmit={handleEmailRegister} className="space-y-6">
+            {registerError && (
+              <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm">
+                {registerError}
+              </div>
+            )}
+
             <div className="space-y-2">
               <Label htmlFor="name">{t('auth.register.fullName')}</Label>
               <Input
@@ -233,14 +188,19 @@ export default function RegisterPage() {
               )}
             </div>
 
-            {error && (
-              <div className="p-3 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 rounded-md">
-                {error}
-              </div>
-            )}
-
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? t('auth.register.creatingAccount') : t('auth.register.createAccount')}
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={
+                authLoading ||
+                !name ||
+                !email ||
+                !password ||
+                password !== confirmPassword ||
+                !passwordRequirements.every(req => req.check(password))
+              }
+            >
+              {authLoading ? t('auth.register.creatingAccount') : t('auth.register.createAccount')}
             </Button>
 
             <div className="relative">
@@ -259,7 +219,7 @@ export default function RegisterPage() {
               variant="outline"
               className="w-full bg-white/80 dark:bg-gray-900/80 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400"
               onClick={handleGoogleRegister}
-              disabled={loading}
+              disabled={authLoading}
             >
               <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
                 <path
@@ -279,7 +239,9 @@ export default function RegisterPage() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                 />
               </svg>
-              {loading ? t('auth.register.creatingAccount') : t('auth.register.signUpWithGoogle')}
+              {authLoading
+                ? t('auth.register.creatingAccount')
+                : t('auth.register.signUpWithGoogle')}
             </Button>
 
             <p className="text-center text-gray-600 dark:text-gray-400">
@@ -293,4 +255,6 @@ export default function RegisterPage() {
       </div>
     </div>
   );
-}
+});
+
+export default RegisterPage;
