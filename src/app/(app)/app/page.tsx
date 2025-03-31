@@ -2,13 +2,14 @@
 
 import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { MiniCard } from '@/components/ui/MiniCard';
+import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { RecentList } from '@/components/ui/RecentList';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
@@ -56,7 +57,7 @@ export default function DashboardPage() {
   });
   const { t } = useTranslation();
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     if (!user) return;
 
     try {
@@ -152,11 +153,11 @@ export default function DashboardPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user]);
 
   useEffect(() => {
     fetchData();
-  }, [user, fetchData]);
+  }, [fetchData]);
 
   function calculateStreak(entries: JournalEntry[]): number {
     if (entries.length === 0) return 0;
@@ -278,27 +279,7 @@ export default function DashboardPage() {
           }
         />
 
-        <MiniCard
-          title={t('app.dashboard.stats.completedTasks')}
-          value={stats.completedTasks}
-          color="teal"
-          icon={
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          }
-        />
+        <MoodScoreMiniCard />
 
         <MiniCard
           title={t('app.dashboard.stats.pendingTasks')}

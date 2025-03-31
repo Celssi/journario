@@ -16,6 +16,7 @@ interface TaskProps {
     id: string;
     title: string;
     completed: boolean;
+    completedAt?: Date;
     skipped: boolean;
     dueDate?: string | Date;
     description?: string;
@@ -146,6 +147,7 @@ export function Task({ task, onUpdate }: TaskProps) {
           // If we've reached the end date, just mark the current task as completed
           await updateDoc(taskRef, {
             completed: true,
+            completedAt: serverTimestamp(),
           });
         } else {
           // Create a new instance of the recurring task
@@ -155,6 +157,7 @@ export function Task({ task, onUpdate }: TaskProps) {
           await addDoc(collection(db, 'users', user?.uid || '', 'tasks'), {
             ...taskWithoutId,
             completed: false,
+            completedAt: null,
             skipped: false,
             dueDate: nextDueDate,
             createdAt: serverTimestamp(),
@@ -164,12 +167,14 @@ export function Task({ task, onUpdate }: TaskProps) {
           // Mark the current task as completed
           await updateDoc(taskRef, {
             completed: true,
+            completedAt: serverTimestamp(),
           });
         }
       } else {
-        // For non-recurring tasks, just update the completion status
+        // For non-recurring tasks, update the completion status and timestamp
         await updateDoc(taskRef, {
           completed: newStatus,
+          completedAt: newStatus ? serverTimestamp() : null,
         });
       }
 

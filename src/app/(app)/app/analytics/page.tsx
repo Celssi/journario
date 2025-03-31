@@ -2,12 +2,26 @@
 
 import { collection, getDocs } from 'firebase/firestore';
 import { BarChart3, Tags } from 'lucide-react';
+import {
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { MiniCard } from '@/components/ui/MiniCard';
+import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { auth, db } from '@/lib/firebase';
 
 interface Analytics {
@@ -24,6 +38,13 @@ interface Analytics {
   journalsByTag: Record<string, number>;
   journalStreak: number;
   averageJournalEntriesPerWeek: number;
+  moodTrend: Array<{ date: string; mood: string; moodValue: number }>;
+  moodTaskCorrelation: Array<{
+    mood: string;
+    completionRate: number;
+    averageTasksCreated: number;
+    averageJournalLength: number;
+  }>;
 }
 
 interface JournalEntry {
@@ -40,6 +61,7 @@ interface TaskItem {
   id: string;
   createdAt: Date;
   completed: boolean;
+  completedAt?: Date;
   priority?: 'low' | 'medium' | 'high';
   tags?: string[];
   title?: string;
@@ -60,6 +82,19 @@ const moodEmojis: Record<string, string> = {
   angry: '😠',
 };
 
+const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
+const MOOD_COLORS: Record<string, string> = {
+  happy: '#10b981', // emerald-500
+  excited: '#f59e0b', // amber-500
+  grateful: '#8b5cf6', // violet-500
+  calm: '#06b6d4', // cyan-500
+  neutral: '#6b7280', // gray-500
+  tired: '#9ca3af', // gray-400
+  anxious: '#f97316', // orange-500
+  sad: '#3b82f6', // blue-500
+  angry: '#ef4444', // red-500
+};
+
 export default function AnalyticsPage() {
   const [user] = useAuthState(auth);
   const [loading, setLoading] = useState(true);
@@ -77,6 +112,8 @@ export default function AnalyticsPage() {
     journalsByTag: {},
     journalStreak: 0,
     averageJournalEntriesPerWeek: 0,
+    moodTrend: [],
+    moodTaskCorrelation: [],
   });
 
   // Calculate journal streak (consecutive days with entries)
@@ -161,6 +198,7 @@ export default function AnalyticsPage() {
           id: doc.id,
           ...data,
           createdAt: data.createdAt?.toDate() || new Date(),
+          completedAt: data.completedAt?.toDate(),
           tags: data.tags || [],
         } as TaskItem);
       });
@@ -218,6 +256,94 @@ export default function AnalyticsPage() {
       const streak = calculateJournalStreak(journalEntries);
       const averageEntriesPerWeek = calculateAverageEntriesPerWeek(journalEntries);
 
+      // Calculate mood trend over time
+      const moodValues = {
+        excited: 8,
+        happy: 7,
+        grateful: 6,
+        calm: 5,
+        neutral: 4,
+        tired: 3,
+        anxious: 2,
+        sad: 1,
+        angry: 0,
+      };
+
+      // Calculate last 30 days mood score
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+      const moodTrend = journalEntries
+        .filter(entry => entry.mood)
+        .map(entry => ({
+          date: entry.createdAt.toISOString().split('T')[0],
+          mood: entry.mood as string,
+          moodValue: moodValues[entry.mood?.toLowerCase() as keyof typeof moodValues] ?? 4,
+          rawDate: entry.createdAt,
+        }))
+        .sort((a, b) => a.rawDate.getTime() - b.rawDate.getTime())
+        .map(({ date, mood, moodValue }) => ({ date, mood, moodValue }));
+
+      // Calculate mood-task correlation with additional metrics
+      const moodTaskCorrelation = Object.entries(entriesByMood).map(([mood]) => {
+        const moodEntries = journalEntries.filter(entry => entry.mood === mood);
+        const moodDates = moodEntries.map(
+          entry =>
+            new Date(
+              entry.createdAt.getFullYear(),
+              entry.createdAt.getMonth(),
+              entry.createdAt.getDate()
+            )
+        );
+
+        // Tasks completed on mood days (using completedAt)
+        const tasksCompletedOnMoodDays = tasks.filter(task => {
+          if (!task.completedAt) return false;
+          const completionDate = new Date(
+            task.completedAt.getFullYear(),
+            task.completedAt.getMonth(),
+            task.completedAt.getDate()
+          );
+          return moodDates.some(
+            date =>
+              date.getFullYear() === completionDate.getFullYear() &&
+              date.getMonth() === completionDate.getMonth() &&
+              date.getDate() === completionDate.getDate()
+          );
+        }).length;
+
+        // Tasks created on mood days
+        const tasksCreatedOnMoodDays = tasks.filter(task => {
+          if (!task.createdAt) return false;
+          const taskDate = new Date(
+            task.createdAt.getFullYear(),
+            task.createdAt.getMonth(),
+            task.createdAt.getDate()
+          );
+          return moodDates.some(
+            date =>
+              date.getFullYear() === taskDate.getFullYear() &&
+              date.getMonth() === taskDate.getMonth() &&
+              date.getDate() === taskDate.getDate()
+          );
+        });
+
+        // Average tasks created per day with this mood
+        const averageTasksCreated = tasksCreatedOnMoodDays.length / moodDates.length;
+
+        // Average journal entry length for this mood
+        const averageJournalLength =
+          moodEntries.reduce((acc, entry) => acc + (entry.content?.length || 0), 0) /
+          moodEntries.length;
+
+        return {
+          mood,
+          completionRate: tasksCompletedOnMoodDays,
+          averageTasksCreated,
+          averageJournalLength: Math.round(averageJournalLength),
+        };
+      });
+
       setAnalytics({
         totalJournalEntries: journalEntries.length,
         journalEntriesByMonth: entriesByMonth,
@@ -232,6 +358,8 @@ export default function AnalyticsPage() {
         journalsByTag,
         journalStreak: streak,
         averageJournalEntriesPerWeek: averageEntriesPerWeek,
+        moodTrend,
+        moodTaskCorrelation,
       });
     } catch (error) {
       console.error('Error fetching analytics:', error);
@@ -273,6 +401,9 @@ export default function AnalyticsPage() {
 
       <div className="container mx-auto px-4 py-4 space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Mood Score Card */}
+          <MoodScoreMiniCard />
+
           {/* Journal Stats */}
           <MiniCard
             title="Total Journal Entries"
@@ -597,6 +728,242 @@ export default function AnalyticsPage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Mental Health Analysis Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-lg shadow-indigo-100/50 dark:shadow-indigo-900/30 hover:shadow-xl hover:shadow-indigo-100/60 dark:hover:shadow-indigo-900/40 transition-all duration-300 rounded-2xl border-none">
+            <CardHeader>
+              <CardTitle className="text-xl font-bold text-indigo-700 dark:text-indigo-200">
+                Mood Trend Over Time
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-[300px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart
+                    data={analytics.moodTrend}
+                    margin={{ left: 5, right: 5, top: 5, bottom: 25 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" className="opacity-50" />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fill: 'currentColor', fontSize: 12 }}
+                      tickLine={{ stroke: 'currentColor' }}
+                      tickFormatter={value => {
+                        const date = new Date(value);
+                        return date.toLocaleDateString('en-US', {
+                          month: 'short',
+                          day: 'numeric',
+                        });
+                      }}
+                      height={30}
+                      tickMargin={8}
+                    />
+                    <YAxis
+                      tick={{ fill: 'currentColor', fontSize: 12 }}
+                      tickLine={{ stroke: 'currentColor' }}
+                      domain={[0, 8]}
+                      ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8]}
+                      width={80}
+                      tickMargin={4}
+                      tickFormatter={value => {
+                        const moodLabels = {
+                          8: '🤩 Excited',
+                          7: '😊 Happy',
+                          6: '🙏 Grateful',
+                          5: '😌 Calm',
+                          4: '😐 Neutral',
+                          3: '😴 Tired',
+                          2: '😰 Anxious',
+                          1: '😢 Sad',
+                          0: '😠 Angry',
+                        };
+                        return moodLabels[value as keyof typeof moodLabels] || '';
+                      }}
+                    />
+                    <Tooltip
+                      content={({ active, payload }) => {
+                        if (active && payload && payload.length) {
+                          const data = payload[0].payload;
+                          const date = new Date(data.date);
+                          return (
+                            <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
+                              <p className="text-lg mb-1">
+                                <span className="mr-2">
+                                  {moodEmojis[data.mood.toLowerCase()] || '😐'}
+                                </span>
+                                <span className="font-medium capitalize">{data.mood}</span>
+                              </p>
+                              <p className="text-gray-600 dark:text-gray-300">
+                                {date.toLocaleDateString('en-US', {
+                                  weekday: 'long',
+                                  year: 'numeric',
+                                  month: 'long',
+                                  day: 'numeric',
+                                })}
+                              </p>
+                            </div>
+                          );
+                        }
+                        return null;
+                      }}
+                    />
+                    <Legend />
+                    <Line
+                      type="monotone"
+                      dataKey="moodValue"
+                      stroke="#8b5cf6"
+                      strokeWidth={2}
+                      dot={{ fill: '#8b5cf6', strokeWidth: 2 }}
+                      activeDot={{ r: 6, fill: '#8b5cf6' }}
+                      name="Mood"
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-900/20 dark:to-purple-800/10 shadow-lg shadow-purple-100/50 dark:shadow-purple-900/30 hover:shadow-xl hover:shadow-purple-100/60 dark:hover:shadow-purple-900/40 transition-all duration-300 rounded-2xl border-none">
+            <CardHeader>
+              <CardTitle className="text-xl font-bold text-purple-700 dark:text-purple-200">
+                Mood Distribution
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="h-[300px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={Object.entries(analytics.journalEntriesByMood).map(([mood, count]) => ({
+                        name: mood,
+                        value: count,
+                        emoji: moodEmojis[mood.toLowerCase()] || '😐',
+                      }))}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={true}
+                      label={({ name, percent, emoji }) =>
+                        `${emoji} ${name} (${(percent * 100).toFixed(0)}%)`
+                      }
+                      outerRadius={100}
+                      innerRadius={60}
+                      fill="#8884d8"
+                      dataKey="value"
+                      paddingAngle={4}
+                    >
+                      {Object.entries(analytics.journalEntriesByMood).map(([mood]) => (
+                        <Cell
+                          key={`cell-${mood}`}
+                          fill={MOOD_COLORS[mood.toLowerCase()] || COLORS[0]}
+                          stroke="none"
+                          className="hover:opacity-80 transition-opacity duration-200"
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      content={({ active, payload }) => {
+                        if (active && payload && payload.length) {
+                          const data = payload[0].payload;
+                          return (
+                            <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
+                              <p className="text-lg mb-1">
+                                <span className="mr-2">{data.emoji}</span>
+                                <span className="font-medium capitalize">{data.name}</span>
+                              </p>
+                              <p className="text-gray-600 dark:text-gray-300">
+                                {data.value} entries (
+                                {(
+                                  (data.value /
+                                    Object.values(analytics.journalEntriesByMood).reduce(
+                                      (a, b) => a + b,
+                                      0
+                                    )) *
+                                  100
+                                ).toFixed(1)}
+                                %)
+                              </p>
+                            </div>
+                          );
+                        }
+                        return null;
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card className="bg-gradient-to-br from-cyan-50 to-cyan-100/50 dark:from-cyan-900/20 dark:to-cyan-800/10 shadow-lg shadow-cyan-100/50 dark:shadow-cyan-900/30 hover:shadow-xl hover:shadow-cyan-100/60 dark:hover:shadow-cyan-900/40 transition-all duration-300 rounded-2xl border-none mb-6">
+          <CardHeader>
+            <CardTitle className="text-xl font-bold text-cyan-700 dark:text-cyan-200">
+              Mood Impact Analysis
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {analytics.moodTaskCorrelation
+                .sort((a, b) => {
+                  const moodValues: Record<string, number> = {
+                    excited: 8,
+                    happy: 7,
+                    grateful: 6,
+                    calm: 5,
+                    neutral: 4,
+                    tired: 3,
+                    anxious: 2,
+                    sad: 1,
+                    angry: 0,
+                  };
+                  return (
+                    (moodValues[b.mood.toLowerCase()] || 0) -
+                    (moodValues[a.mood.toLowerCase()] || 0)
+                  );
+                })
+                .map(data => (
+                  <div key={data.mood} className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl">
+                        {moodEmojis[data.mood.toLowerCase()] || '😐'}
+                      </span>
+                      <span className="font-medium capitalize text-cyan-700 dark:text-cyan-200">
+                        {data.mood}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-4 pl-9">
+                      <div className="space-y-1">
+                        <p className="text-xs text-cyan-600/70 dark:text-cyan-300/70">
+                          Tasks Completed
+                        </p>
+                        <p className="font-medium text-cyan-700 dark:text-cyan-200">
+                          {Math.round(data.completionRate)}
+                        </p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-xs text-cyan-600/70 dark:text-cyan-300/70">
+                          Tasks Created
+                        </p>
+                        <p className="font-medium text-cyan-700 dark:text-cyan-200">
+                          {data.averageTasksCreated.toFixed(1)}/day
+                        </p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-xs text-cyan-600/70 dark:text-cyan-300/70">
+                          Avg. Journal Length
+                        </p>
+                        <p className="font-medium text-cyan-700 dark:text-cyan-200">
+                          {data.averageJournalLength} chars
+                        </p>
+                      </div>
+                    </div>
+                    <div className="h-[2px] bg-gradient-to-r from-cyan-200/50 to-transparent dark:from-cyan-700/30"></div>
+                  </div>
+                ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
