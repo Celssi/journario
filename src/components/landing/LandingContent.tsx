@@ -1,5 +1,7 @@
 'use client';
 
+import { User } from 'firebase/auth';
+
 import { ReactNode } from 'react';
 
 import Link from 'next/link';
@@ -8,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { useTranslation } from '@/hooks/useTranslation';
 
-export function LandingContent() {
+export function LandingContent({ user }: { user: User | null | undefined }) {
   const { t } = useTranslation();
 
   return (
@@ -37,21 +39,32 @@ export function LandingContent() {
               <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-100 mb-6 sm:mb-8 max-w-xl mx-auto">
                 {t('landing.hero.subtitle')}
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/register">
-                  <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
-                    {t('landing.hero.cta.getStarted')}
-                  </Button>
-                </Link>
-                <Link href="/login">
-                  <Button
-                    variant="outline"
-                    className="text-lg px-8 py-3 w-full sm:w-auto bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white border-gray-200 dark:border-gray-600"
-                  >
-                    {t('landing.hero.cta.signIn')}
-                  </Button>
-                </Link>
-              </div>
+              {!user && (
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Link href="/register">
+                    <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
+                      {t('landing.hero.cta.getStarted')}
+                    </Button>
+                  </Link>
+                  <Link href="/login">
+                    <Button
+                      variant="outline"
+                      className="text-lg px-8 py-3 w-full sm:w-auto bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white border-gray-200 dark:border-gray-600"
+                    >
+                      {t('landing.hero.cta.signIn')}
+                    </Button>
+                  </Link>
+                </div>
+              )}
+              {user && (
+                <div className="flex justify-center">
+                  <Link href="/profile">
+                    <Button variant="primary" className="text-lg px-8 py-3">
+                      Manage your subscription
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -368,8 +381,8 @@ export function LandingContent() {
                 </li>
               </ul>
               <div className="mt-8">
-                <Link href="/register">
-                  <Button className="w-full">{t('landing.pricing.free.cta.getStarted')}</Button>
+                <Link href={user ? "/profile" : "/register"}>
+                  <Button className="w-full">{user ? "Manage your subscription" : t('landing.pricing.free.cta.getStarted')}</Button>
                 </Link>
               </div>
             </div>
@@ -439,9 +452,9 @@ export function LandingContent() {
                   </span>
                 </li>
               </ul>
-              <Link href="/register">
+              <Link href={user ? "/profile" : "/register"}>
                 <Button variant="primary" className="w-full">
-                  Get Started
+                  {user ? "Manage your subscription" : "Get Started"}
                 </Button>
               </Link>
             </div>
@@ -493,12 +506,12 @@ export function LandingContent() {
           <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-600 dark:text-gray-200">
             {t('landing.cta.subtitle')}
           </p>
-          <Link href="/register">
+          <Link href={user ? "/profile" : "/register"}>
             <Button
               variant="primary"
               className="text-lg px-12 py-4 rounded-xl transform transition-transform hover:scale-105 duration-300"
             >
-              {t('landing.cta.button')}
+              {user ? "Manage your subscription" : t('landing.cta.button')}
             </Button>
           </Link>
           <p className="mt-6 text-sm text-gray-500 dark:text-gray-300">{t('landing.cta.note')}</p>

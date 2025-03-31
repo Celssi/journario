@@ -71,11 +71,13 @@ export default function LoginPage() {
         <div className="flex flex-col items-center justify-center gap-4 mb-8">
           <div className="flex items-center gap-3">
             <LogIn className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <h1 className="text-5xl font-bold text-center text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
               {t('auth.login.title')}
             </h1>
           </div>
-          <h2 className="text-2xl text-gray-600 dark:text-gray-300">{t('auth.login.subtitle')}</h2>
+          <h2 className="text-2xl text-center text-gray-600 dark:text-gray-300">
+            {t('auth.login.subtitle')}
+          </h2>
         </div>
 
         <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
