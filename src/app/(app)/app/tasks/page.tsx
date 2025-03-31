@@ -18,6 +18,7 @@ import Link from 'next/link';
 
 import { Task } from '@/components/Task';
 import { Button } from '@/components/ui/Button';
+import { Disclosure } from '@/components/ui/Disclosure';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -210,56 +211,112 @@ export default function TasksPage() {
       </div>
 
       <div className="space-y-6">
-        <div className="flex flex-col gap-4">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setShowCompleted(!showCompleted)}
-            className={`flex items-center gap-2 transition-colors bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-800 dark:text-gray-200 w-full sm:w-fit justify-center sm:justify-start`}
-          >
-            <CheckSquare className="h-4 w-4" />
-            {showCompleted ? t('app.tasks.hideCompleted') : t('app.tasks.showCompleted')}
-          </Button>
+        {/* Mobile filters */}
+        <div className="md:hidden">
+          <Disclosure title={t('app.tasks.filters.title')} defaultOpen={false}>
+            <div className="space-y-4">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowCompleted(!showCompleted)}
+                className={`flex items-center gap-2 transition-colors bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-800 dark:text-gray-200 w-full justify-center`}
+              >
+                <CheckSquare className="h-4 w-4" />
+                {showCompleted ? t('app.tasks.hideCompleted') : t('app.tasks.showCompleted')}
+              </Button>
 
-          <div className="flex flex-col md:flex-row gap-4">
-            <div className="space-y-2">
-              <Select
-                value={selectedTag || ''}
-                onChange={e => setSelectedTag(e.target.value || null)}
-                options={[
-                  { value: '', label: t('app.tasks.filters.allTags') },
-                  ...uniqueTags.map(tag => ({
-                    value: tag,
-                    label: tag,
-                  })),
-                ]}
-                fullWidth={false}
-              />
+              <div className="space-y-4">
+                <Select
+                  value={selectedTag || ''}
+                  onChange={e => setSelectedTag(e.target.value || null)}
+                  options={[
+                    { value: '', label: t('app.tasks.filters.allTags') },
+                    ...uniqueTags.map(tag => ({
+                      value: tag,
+                      label: tag,
+                    })),
+                  ]}
+                  fullWidth
+                />
+
+                <Select
+                  value={sortBy}
+                  onChange={e => setSortBy(e.target.value as 'createdAt' | 'dueDate' | 'priority')}
+                  options={[
+                    { value: 'createdAt', label: t('app.tasks.sortByCreated') },
+                    { value: 'dueDate', label: t('app.tasks.sortByDue') },
+                    { value: 'priority', label: t('app.tasks.sortByPriority') },
+                  ]}
+                  fullWidth
+                />
+
+                <Select
+                  value={sortOrder}
+                  onChange={e => setSortOrder(e.target.value as 'asc' | 'desc')}
+                  options={[
+                    { value: 'asc', label: t('app.tasks.sortOrderAsc') },
+                    { value: 'desc', label: t('app.tasks.sortOrderDesc') },
+                  ]}
+                  fullWidth
+                />
+              </div>
             </div>
+          </Disclosure>
+        </div>
 
-            <div className="space-y-2">
-              <Select
-                value={sortBy}
-                onChange={e => setSortBy(e.target.value as 'createdAt' | 'dueDate' | 'priority')}
-                options={[
-                  { value: 'createdAt', label: t('app.tasks.sortByCreated') },
-                  { value: 'dueDate', label: t('app.tasks.sortByDue') },
-                  { value: 'priority', label: t('app.tasks.sortByPriority') },
-                ]}
-                fullWidth={false}
-              />
-            </div>
+        {/* Desktop filters */}
+        <div className="hidden md:block">
+          <div className="flex flex-col gap-4">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowCompleted(!showCompleted)}
+              className={`flex items-center gap-2 transition-colors bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-800 dark:text-gray-200 w-full sm:w-fit justify-center sm:justify-start`}
+            >
+              <CheckSquare className="h-4 w-4" />
+              {showCompleted ? t('app.tasks.hideCompleted') : t('app.tasks.showCompleted')}
+            </Button>
 
-            <div className="space-y-2">
-              <Select
-                value={sortOrder}
-                onChange={e => setSortOrder(e.target.value as 'asc' | 'desc')}
-                options={[
-                  { value: 'asc', label: t('app.tasks.sortOrderAsc') },
-                  { value: 'desc', label: t('app.tasks.sortOrderDesc') },
-                ]}
-                fullWidth={false}
-              />
+            <div className="flex flex-col md:flex-row gap-4">
+              <div className="space-y-2">
+                <Select
+                  value={selectedTag || ''}
+                  onChange={e => setSelectedTag(e.target.value || null)}
+                  options={[
+                    { value: '', label: t('app.tasks.filters.allTags') },
+                    ...uniqueTags.map(tag => ({
+                      value: tag,
+                      label: tag,
+                    })),
+                  ]}
+                  fullWidth={false}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Select
+                  value={sortBy}
+                  onChange={e => setSortBy(e.target.value as 'createdAt' | 'dueDate' | 'priority')}
+                  options={[
+                    { value: 'createdAt', label: t('app.tasks.sortByCreated') },
+                    { value: 'dueDate', label: t('app.tasks.sortByDue') },
+                    { value: 'priority', label: t('app.tasks.sortByPriority') },
+                  ]}
+                  fullWidth={false}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Select
+                  value={sortOrder}
+                  onChange={e => setSortOrder(e.target.value as 'asc' | 'desc')}
+                  options={[
+                    { value: 'asc', label: t('app.tasks.sortOrderAsc') },
+                    { value: 'desc', label: t('app.tasks.sortOrderDesc') },
+                  ]}
+                  fullWidth={false}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -271,13 +328,13 @@ export default function TasksPage() {
               value={newTaskTitle}
               onChange={e => setNewTaskTitle(e.target.value)}
               placeholder={t('app.tasks.addPlaceholder')}
-              className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-emerald-500 dark:focus:border-emerald-500"
+              className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-emerald-500 dark:focus:border-emerald-500 h-12 px-3"
               fullWidth
             />
             <Button
               type="submit"
               disabled={addingTask || !newTaskTitle.trim()}
-              className="bg-gradient-to-r from-emerald-400 to-teal-400 text-white hover:from-emerald-500 hover:to-teal-500 transition-all duration-200 disabled:from-gray-400 disabled:to-gray-500"
+              className="bg-gradient-to-r from-emerald-400 to-teal-400 text-white hover:from-emerald-500 hover:to-teal-500 transition-all duration-200 disabled:from-gray-400 disabled:to-gray-500 h-12"
             >
               {addingTask ? t('app.tasks.adding') : t('app.tasks.add')}
             </Button>

@@ -329,7 +329,9 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
                 {t('landing.pricing.plans.free.name')}
               </h3>
               <div className="text-4xl font-bold text-gray-900 dark:text-white mb-4">€0</div>
-              <p className="text-gray-600 dark:text-gray-300 mb-6">{t('landing.pricing.free.subtitle')}</p>
+              <p className="text-gray-600 dark:text-gray-300 mb-6">
+                {t('landing.pricing.free.subtitle')}
+              </p>
               <ul className="space-y-3 mb-8">
                 <li className="flex items-center text-gray-600 dark:text-gray-300">
                   <svg
@@ -381,9 +383,11 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
                 </li>
               </ul>
               <div className="mt-8">
-                <Link href={user ? "/profile" : "/register"}>
+                <Link href={user ? '/profile' : '/register'}>
                   <Button className="w-full">
-                    {user ? t('landing.pricing.free.cta.manageSubscription') : t('landing.pricing.free.cta.getStarted')}
+                    {user
+                      ? t('landing.pricing.free.cta.manageSubscription')
+                      : t('landing.pricing.free.cta.getStarted')}
                   </Button>
                 </Link>
               </div>
@@ -391,9 +395,14 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
 
             {/* Pro Plan */}
             <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border-2 border-pineGreen-dark relative">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('landing.pricing.premium.title')}</h3>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                {t('landing.pricing.premium.title')}
+              </h3>
               <div className="text-4xl font-bold text-gray-900 dark:text-white mb-1">
-                {t('landing.pricing.premium.price')}<span className="text-base font-normal text-gray-500">/{t('landing.pricing.premium.period')}</span>
+                {t('landing.pricing.premium.price')}
+                <span className="text-base font-normal text-gray-500">
+                  /{t('landing.pricing.premium.period')}
+                </span>
               </div>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 {t('landing.pricing.premium.subtitle')}
@@ -414,7 +423,8 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
                     />
                   </svg>
                   <span>
-                    <strong>{t('landing.pricing.unlimited')}</strong> {t('landing.pricing.premium.features.journalEntries')}
+                    <strong>{t('landing.pricing.unlimited')}</strong>{' '}
+                    {t('landing.pricing.premium.features.journalEntries')}
                   </span>
                 </li>
                 <li className="flex items-center text-gray-600 dark:text-gray-300">
@@ -432,7 +442,8 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
                     />
                   </svg>
                   <span>
-                    <strong>{t('landing.pricing.unlimited')}</strong> {t('landing.pricing.premium.features.taskItems')}
+                    <strong>{t('landing.pricing.unlimited')}</strong>{' '}
+                    {t('landing.pricing.premium.features.taskItems')}
                   </span>
                 </li>
                 <li className="flex items-center text-gray-600 dark:text-gray-300">
@@ -450,13 +461,16 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
                     />
                   </svg>
                   <span>
-                    <strong>{t('landing.pricing.unlimited')}</strong> {t('landing.pricing.premium.features.tags')}
+                    <strong>{t('landing.pricing.unlimited')}</strong>{' '}
+                    {t('landing.pricing.premium.features.tags')}
                   </span>
                 </li>
               </ul>
-              <Link href={user ? "/profile" : "/register"}>
+              <Link href={user ? '/profile' : '/register'}>
                 <Button variant="primary" className="w-full">
-                  {user ? t('landing.pricing.premium.cta.manageSubscription') : t('landing.pricing.premium.cta.getStarted')}
+                  {user
+                    ? t('landing.pricing.premium.cta.manageSubscription')
+                    : t('landing.pricing.premium.cta.getStarted')}
                 </Button>
               </Link>
             </div>
@@ -508,7 +522,7 @@ export function LandingContent({ user }: { user: User | null | undefined }) {
           <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-600 dark:text-gray-200">
             {t('landing.cta.subtitle')}
           </p>
-          <Link href={user ? "/profile" : "/register"}>
+          <Link href={user ? '/profile' : '/register'}>
             <Button
               variant="primary"
               className="text-lg px-12 py-4 rounded-xl transform transition-transform hover:scale-105 duration-300"

@@ -792,7 +792,9 @@ export default function AnalyticsPage() {
                                 <span className="mr-2">
                                   {moodEmojis[data.mood.toLowerCase()] || '😐'}
                                 </span>
-                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">{data.mood}</span>
+                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">
+                                  {data.mood}
+                                </span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
                                 {date.toLocaleDateString('en-US', {
@@ -869,7 +871,9 @@ export default function AnalyticsPage() {
                             <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
                               <p className="text-lg mb-1">
                                 <span className="mr-2">{data.emoji}</span>
-                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">{data.name}</span>
+                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">
+                                  {data.name}
+                                </span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
                                 {data.value} entries (

@@ -9,6 +9,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Disclosure } from '@/components/ui/Disclosure';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -210,10 +211,54 @@ export default function JournalPage() {
           placeholder={t('app.journal.search.placeholder')}
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
-          className="max-w-md bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-rose-500 dark:focus:border-rose-500 placeholder-gray-700 dark:placeholder-gray-400"
+          className="max-w-md bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-rose-500 dark:focus:border-rose-500 placeholder-gray-700 dark:placeholder-gray-400 h-12 px-3"
         />
 
-        <div className="flex flex-wrap gap-4">
+        {/* Mobile filters */}
+        <div className="md:hidden">
+          <Disclosure title={t('app.journal.filters.title')} defaultOpen={false}>
+            <div className="space-y-4">
+              <Select
+                value={selectedTag || ''}
+                onChange={e => setSelectedTag(e.target.value || null)}
+                options={[
+                  { value: '', label: t('app.journal.filters.allTags') },
+                  ...uniqueTags.map(tag => ({
+                    value: tag,
+                    label: tag,
+                  })),
+                ]}
+                fullWidth
+              />
+
+              <Select
+                value={selectedMood || ''}
+                onChange={e => setSelectedMood(e.target.value || null)}
+                options={[
+                  { value: '', label: t('app.journal.filters.allMoods') },
+                  ...uniqueMoods.map(mood => ({
+                    value: mood,
+                    label: `${moodEmojis[mood.toLowerCase()]} ${t(`app.journal.moods.${mood.toLowerCase()}`)}`,
+                  })),
+                ]}
+                fullWidth
+              />
+
+              <Select
+                value={sortOrder}
+                onChange={e => setSortOrder(e.target.value as 'desc' | 'asc')}
+                options={[
+                  { value: 'desc', label: t('app.journal.filters.sortNewest') },
+                  { value: 'asc', label: t('app.journal.filters.sortOldest') },
+                ]}
+                fullWidth
+              />
+            </div>
+          </Disclosure>
+        </div>
+
+        {/* Desktop filters */}
+        <div className="hidden md:flex flex-wrap gap-4">
           <Select
             value={selectedTag || ''}
             onChange={e => setSelectedTag(e.target.value || null)}
@@ -268,16 +313,14 @@ export default function JournalPage() {
                   >
                     <Link href={`/app/journal/${entry.id}`}>
                       <CardHeader>
-                        <CardTitle className="flex items-center justify-between">
-                          <span>{entry.title}</span>
-                          <div className="flex items-center gap-2">
-                            {entry.mood && (
-                              <span className="text-2xl p-2" title={entry.mood}>
-                                {moodEmojis[entry.mood.toLowerCase()] || '😐'}
-                              </span>
-                            )}
-                          </div>
-                        </CardTitle>
+                        <div className="flex items-center justify-between pr-24">
+                          <CardTitle>{entry.title}</CardTitle>
+                          {entry.mood && (
+                            <span className="text-2xl p-2" title={entry.mood}>
+                              {moodEmojis[entry.mood.toLowerCase()] || '😐'}
+                            </span>
+                          )}
+                        </div>
                       </CardHeader>
                       <CardContent>
                         <p className="text-gray-600 dark:text-gray-300 whitespace-pre-wrap">
