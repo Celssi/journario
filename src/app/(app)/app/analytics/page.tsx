@@ -20,8 +20,11 @@ import { useEffect } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { AnalyticsStore } from '@/stores';
@@ -41,6 +44,7 @@ const MOOD_COLORS: Record<string, string> = {
 
 export default observer(function AnalyticsPage() {
   const [user] = useAuthState(auth);
+  const { t } = useTranslation();
 
   // Add style element for chart labels
   useEffect(() => {
@@ -68,13 +72,14 @@ export default observer(function AnalyticsPage() {
 
   if (AnalyticsStore.loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-emerald-600 dark:border-emerald-300 mx-auto"></div>
-          <p className="mt-4 text-gray-800 dark:text-gray-400">Analyzing your data...</p>
-        </div>
+      <div className="min-h-[60vh]">
+        <LoadingSpinner size="md" color="indigo" />
       </div>
     );
+  }
+
+  if (AnalyticsStore.error) {
+    return <ErrorDisplay message={AnalyticsStore.error} colorScheme="indigo" />;
   }
 
   const { analytics } = AnalyticsStore;
