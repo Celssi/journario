@@ -25,6 +25,7 @@ class TasksStore {
   sortBy: 'createdAt' | 'dueDate' | 'priority' = 'createdAt';
   sortOrder: 'asc' | 'desc' = 'asc';
   uniqueTags: string[] = [];
+  selectedTag: string | null = null;
 
   constructor() {
     makeAutoObservable(this);
@@ -35,6 +36,7 @@ class TasksStore {
     this.addTask = this.addTask.bind(this);
     this.updateTaskStatus = this.updateTaskStatus.bind(this);
     this.deleteTask = this.deleteTask.bind(this);
+    this.getFilteredTasks = this.getFilteredTasks.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -69,6 +71,22 @@ class TasksStore {
   extractUniqueTags() {
     const allTags = this.tasks.flatMap(task => task.tags || []);
     this.uniqueTags = [...new Set(allTags)];
+  }
+
+  setSelectedTag(tag: string | null) {
+    this.selectedTag = tag;
+  }
+
+  // Helper to get filtered and grouped tasks based on current filters
+  getFilteredTasks() {
+    // Filter by tag and completed/skipped status
+    return this.tasks.filter(
+      task =>
+        // Filter by selected tag if any
+        (!this.selectedTag || (task.tags && task.tags.includes(this.selectedTag))) &&
+        // Filter out skipped and completed tasks based on showCompleted
+        (this.showCompleted || (!task.completed && !task.skipped))
+    );
   }
 
   async fetchTasks() {

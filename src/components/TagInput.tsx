@@ -1,6 +1,6 @@
 import { observer } from 'mobx-react-lite';
 
-import { ChangeEvent, KeyboardEvent, useState } from 'react';
+import { ChangeEvent, KeyboardEvent, useEffect, useState } from 'react';
 
 import { TagSuggestions } from '@/components/TagSuggestions';
 import { Input } from '@/components/ui/Input';
@@ -27,6 +27,25 @@ export const TagInput = observer(
     // Handle both tags and value props for backward compatibility
     const inputValue = value !== undefined ? value : tags;
 
+    // Initialize currentInputValue from props
+    const [currentInputValue, setCurrentInputValue] = useState(() => {
+      if (typeof inputValue === 'string') {
+        return inputValue;
+      } else if (Array.isArray(inputValue)) {
+        return inputValue.map(tag => tag.name).join(', ');
+      }
+      return '';
+    });
+
+    // Update currentInputValue when props change
+    useEffect(() => {
+      if (typeof inputValue === 'string') {
+        setCurrentInputValue(inputValue);
+      } else if (Array.isArray(inputValue)) {
+        setCurrentInputValue(inputValue.map(tag => tag.name).join(', '));
+      }
+    }, [inputValue]);
+
     // Convert to Tag[] format if it's a string
     const getTagsArray = (): Tag[] => {
       if (!inputValue) return [];
@@ -41,20 +60,52 @@ export const TagInput = observer(
       return Array.isArray(inputValue) ? inputValue : [];
     };
 
-    // Ensure we have an array of Tag objects
-    const safeTags = getTagsArray();
-
     const handleTagSelect = (selectedTag: string) => {
-      const currentTags = safeTags.map(tag => tag.name).filter(Boolean);
-      if (!currentTags.includes(selectedTag)) {
-        const newTags = [...currentTags, selectedTag].join(', ');
+      // Get current tags
+      const currentTagsArray = getTagsArray()
+        .map(tag => tag.name)
+        .filter(Boolean);
 
-        // Return in the same format as input
-        if (typeof inputValue === 'string') {
-          onChange(newTags);
-        } else {
-          onChange(newTags.split(', ').map(name => ({ name }) as Tag));
-        }
+      // Get the partial tag the user is currently typing (if any)
+      let partialTag: string;
+      if (currentInputValue.includes(',')) {
+        const parts = currentInputValue.split(',');
+        partialTag = parts[parts.length - 1].trim();
+      } else {
+        partialTag = currentInputValue.trim();
+      }
+
+      // If user is typing a partial tag, replace it with the selected tag
+      let newTagsArray;
+      if (partialTag) {
+        // Remove the partial tag from the input value
+        const inputWithoutPartialTag = currentInputValue
+          .substring(0, currentInputValue.length - partialTag.length)
+          .replace(/,\s*$/, '');
+
+        // Create the new input value with the selected tag
+        const newInputValue = inputWithoutPartialTag
+          ? `${inputWithoutPartialTag}, ${selectedTag}`
+          : selectedTag;
+
+        setCurrentInputValue(newInputValue);
+
+        // Split by comma to get all tags
+        newTagsArray = newInputValue
+          .split(',')
+          .map(tag => tag.trim())
+          .filter(Boolean);
+      } else {
+        // If no partial tag, just add the selected tag
+        newTagsArray = [...currentTagsArray, selectedTag];
+        setCurrentInputValue(newTagsArray.join(', '));
+      }
+
+      // Return in the same format as input
+      if (typeof inputValue === 'string') {
+        onChange(newTagsArray.join(', '));
+      } else {
+        onChange(newTagsArray.map(name => ({ name }) as Tag));
       }
     };
 
@@ -63,28 +114,30 @@ export const TagInput = observer(
         // Only prevent default to stop form submission
         e.preventDefault();
 
-        // Get all tags except the last one (which is being typed)
-        const tagsArray = safeTags.map(tag => tag.name).filter(Boolean);
-        const currentTagInput = tagsArray.pop()?.trim() || '';
+        // Get the partial tag the user is currently typing
+        let partialTag = '';
+        if (currentInputValue.includes(',')) {
+          const parts = currentInputValue.split(',');
+          partialTag = parts[parts.length - 1].trim();
+        } else {
+          partialTag = currentInputValue.trim();
+        }
 
         // If there's a current tag being typed, try to find a matching suggestion
-        if (currentTagInput) {
-          const matchingTags = allTags.filter(
-            tag =>
-              tag.name.toLowerCase().includes(currentTagInput.toLowerCase()) &&
-              !tagsArray.includes(tag.name)
+        if (partialTag) {
+          const matchingTags = allTags.filter(tag =>
+            tag.name.toLowerCase().includes(partialTag.toLowerCase())
           );
 
-          if (matchingTags.length === 1) {
-            // If there's exactly one matching tag, use it
-            const newTags = [...tagsArray, matchingTags[0].name].join(', ');
+          // Get tags that are already in the input
+          const existingTags = getTagsArray().map(tag => tag.name);
 
-            // Return in the same format as input
-            if (typeof inputValue === 'string') {
-              onChange(newTags);
-            } else {
-              onChange(newTags.split(', ').map(name => ({ name }) as Tag));
-            }
+          // Filter out tags that are already selected
+          const availableTags = matchingTags.filter(tag => !existingTags.includes(tag.name));
+
+          if (availableTags.length === 1) {
+            // If there's exactly one matching tag, use it
+            handleTagSelect(availableTags[0].name);
           }
         }
       }
@@ -92,23 +145,37 @@ export const TagInput = observer(
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
       const newTagsString = e.target.value;
+      setCurrentInputValue(newTagsString);
 
       // Return in the same format as input
       if (typeof inputValue === 'string') {
         onChange(newTagsString);
       } else {
-        onChange(newTagsString.split(', ').map(name => ({ name }) as Tag));
+        onChange(
+          newTagsString
+            .split(',')
+            .map(name => ({ name: name.trim() }) as Tag)
+            .filter(tag => tag.name)
+        );
       }
     };
 
-    // Get a string representation of tags for display and suggestions
-    const tagsString = safeTags.map(tag => tag.name).join(', ');
+    // Get the current partial tag being typed for search filtering
+    let currentPartialTag = '';
+    if (currentInputValue) {
+      if (currentInputValue.includes(',')) {
+        const parts = currentInputValue.split(',');
+        currentPartialTag = parts[parts.length - 1].trim();
+      } else {
+        currentPartialTag = currentInputValue.trim();
+      }
+    }
 
     return (
       <div className={className}>
         <Input
           type="text"
-          value={tagsString}
+          value={currentInputValue}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
@@ -118,9 +185,10 @@ export const TagInput = observer(
           {placeholder}
         </p>
         <TagSuggestions
-          currentTags={tagsString}
+          currentTags={currentInputValue}
           onTagSelect={handleTagSelect}
           onTagsLoaded={setAllTags}
+          currentPartialTag={currentPartialTag}
         />
       </div>
     );

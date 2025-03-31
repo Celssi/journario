@@ -1,7 +1,7 @@
 'use client';
 
-import { collection, getDocs } from 'firebase/firestore';
 import { BarChart3, Tags } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 import {
   CartesianGrid,
   Cell,
@@ -16,17 +16,15 @@ import {
   YAxis,
 } from 'recharts';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { Analytics } from '@/models/analytics';
-import { JournalEntry } from '@/models/journal';
-import { TaskItem } from '@/models/task';
+import { AnalyticsStore } from '@/stores';
 
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
 const MOOD_COLORS: Record<string, string> = {
@@ -41,26 +39,8 @@ const MOOD_COLORS: Record<string, string> = {
   angry: '#ef4444', // red-500
 };
 
-export default function AnalyticsPage() {
+export default observer(function AnalyticsPage() {
   const [user] = useAuthState(auth);
-  const [loading, setLoading] = useState(true);
-  const [analytics, setAnalytics] = useState<Analytics>({
-    totalJournalEntries: 0,
-    journalEntriesByMonth: {},
-    journalEntriesByMood: {},
-    totalTasks: 0,
-    completedTasks: 0,
-    skippedTasks: 0,
-    tasksByPriority: {},
-    taskCompletionRate: 0,
-    taskSkipRate: 0,
-    tasksByTag: {},
-    journalsByTag: {},
-    journalStreak: 0,
-    averageJournalEntriesPerWeek: 0,
-    moodTrend: [],
-    moodTaskCorrelation: [],
-  });
 
   // Add style element for chart labels
   useEffect(() => {
@@ -80,265 +60,13 @@ export default function AnalyticsPage() {
     };
   }, []);
 
-  // Calculate journal streak (consecutive days with entries)
-  const calculateJournalStreak = useCallback((entries: JournalEntry[]) => {
-    if (entries.length === 0) return 0;
-
-    const dates = entries
-      .filter(entry => entry.createdAt)
-      .map(entry => {
-        const date = entry.createdAt;
-        return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-      });
-
-    // Get unique dates
-    const uniqueDates = [...new Set(dates)].sort((a, b) => b - a); // Descending order
-
-    // Check if there's an entry for today
-    const today = new Date();
-    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-
-    let streak = 0;
-    let currentDate = todayDate;
-
-    if (uniqueDates[0] === todayDate) {
-      streak = 1;
-
-      for (let i = 1; i < uniqueDates.length; i++) {
-        const expectedPreviousDate = currentDate - 86400000; // 86400000 ms = 1 day
-        if (uniqueDates[i] === expectedPreviousDate) {
-          streak++;
-          currentDate = expectedPreviousDate;
-        } else {
-          break;
-        }
-      }
-    }
-
-    return streak;
-  }, []);
-
-  const calculateAverageEntriesPerWeek = useCallback((entries: JournalEntry[]) => {
-    if (entries.length === 0) return 0;
-
-    const firstEntry = entries[entries.length - 1];
-    const lastEntry = entries[0];
-
-    const totalWeeks = Math.ceil(
-      (lastEntry.createdAt.getTime() - firstEntry.createdAt.getTime()) / (7 * 24 * 60 * 60 * 1000)
-    );
-
-    return totalWeeks > 0 ? entries.length / totalWeeks : entries.length;
-  }, []);
-
-  const fetchAnalytics = useCallback(async () => {
-    if (!user) return;
-    setLoading(true);
-    try {
-      const journalRef = collection(db, 'users', user.uid, 'journal');
-      const taskRef = collection(db, 'users', user.uid, 'tasks');
-
-      const [journalSnapshot, taskSnapshot] = await Promise.all([
-        getDocs(journalRef),
-        getDocs(taskRef),
-      ]);
-
-      const journalEntries: JournalEntry[] = [];
-      const tasks: TaskItem[] = [];
-
-      journalSnapshot.forEach(doc => {
-        const data = doc.data();
-        journalEntries.push({
-          id: doc.id,
-          ...data,
-          createdAt: data.createdAt?.toDate() || new Date(),
-          tags: data.tags || [],
-        } as JournalEntry);
-      });
-
-      taskSnapshot.forEach(doc => {
-        const data = doc.data();
-        tasks.push({
-          id: doc.id,
-          ...data,
-          createdAt: data.createdAt?.toDate() || new Date(),
-          completedAt: data.completedAt?.toDate(),
-          tags: data.tags || [],
-        } as TaskItem);
-      });
-
-      // Sort entries by date (newest first)
-      journalEntries.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
-
-      // Calculate entries by month
-      const entriesByMonth: { [key: string]: number } = {};
-      journalEntries.forEach(entry => {
-        const monthYear = entry.createdAt.toLocaleDateString('en-US', {
-          month: 'long',
-          year: 'numeric',
-        });
-        entriesByMonth[monthYear] = (entriesByMonth[monthYear] || 0) + 1;
-      });
-
-      // Calculate entries by mood
-      const entriesByMood: { [key: string]: number } = {};
-      journalEntries.forEach(entry => {
-        if (entry.mood) {
-          entriesByMood[entry.mood] = (entriesByMood[entry.mood] || 0) + 1;
-        }
-      });
-
-      // Calculate tasks by priority
-      const tasksByPriority: { [key: string]: number } = {};
-      tasks.forEach(task => {
-        if (task.priority) {
-          tasksByPriority[task.priority] = (tasksByPriority[task.priority] || 0) + 1;
-        }
-      });
-
-      // Calculate tasks and journals by tag
-      const tasksByTag: { [key: string]: number } = {};
-      const journalsByTag: { [key: string]: number } = {};
-
-      tasks.forEach(task => {
-        task.tags?.forEach(tag => {
-          tasksByTag[tag] = (tasksByTag[tag] || 0) + 1;
-        });
-      });
-
-      journalEntries.forEach(entry => {
-        entry.tags?.forEach(tag => {
-          journalsByTag[tag] = (journalsByTag[tag] || 0) + 1;
-        });
-      });
-
-      const completedTasks = tasks.filter(task => task.completed).length;
-      const skippedTasks = tasks.filter(task => task.skipped).length;
-      const taskCompletionRate = tasks.length > 0 ? (completedTasks / tasks.length) * 100 : 0;
-      const taskSkipRate = tasks.length > 0 ? (skippedTasks / tasks.length) * 100 : 0;
-
-      const streak = calculateJournalStreak(journalEntries);
-      const averageEntriesPerWeek = calculateAverageEntriesPerWeek(journalEntries);
-
-      // Calculate mood trend over time
-      const moodValues = {
-        excited: 8,
-        happy: 7,
-        grateful: 6,
-        calm: 5,
-        neutral: 4,
-        tired: 3,
-        anxious: 2,
-        sad: 1,
-        angry: 0,
-      };
-
-      // Calculate last 30 days mood score
-      const thirtyDaysAgo = new Date();
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-      const moodTrend = journalEntries
-        .filter(entry => entry.mood)
-        .map(entry => ({
-          date: entry.createdAt.toISOString().split('T')[0],
-          mood: entry.mood as string,
-          moodValue: moodValues[entry.mood?.toLowerCase() as keyof typeof moodValues] ?? 4,
-          rawDate: entry.createdAt,
-        }))
-        .sort((a, b) => a.rawDate.getTime() - b.rawDate.getTime())
-        .map(({ date, mood, moodValue }) => ({ date, mood, moodValue }));
-
-      // Calculate mood-task correlation with additional metrics
-      const moodTaskCorrelation = Object.entries(entriesByMood).map(([mood]) => {
-        const moodEntries = journalEntries.filter(entry => entry.mood === mood);
-        const moodDates = moodEntries.map(
-          entry =>
-            new Date(
-              entry.createdAt.getFullYear(),
-              entry.createdAt.getMonth(),
-              entry.createdAt.getDate()
-            )
-        );
-
-        // Tasks completed on mood days (using completedAt)
-        const tasksCompletedOnMoodDays = tasks.filter(task => {
-          if (!task.completedAt) return false;
-          const completionDate = new Date(
-            task.completedAt.getFullYear(),
-            task.completedAt.getMonth(),
-            task.completedAt.getDate()
-          );
-          return moodDates.some(
-            date =>
-              date.getFullYear() === completionDate.getFullYear() &&
-              date.getMonth() === completionDate.getMonth() &&
-              date.getDate() === completionDate.getDate()
-          );
-        }).length;
-
-        // Tasks created on mood days
-        const tasksCreatedOnMoodDays = tasks.filter(task => {
-          if (!task.createdAt) return false;
-          const taskDate = new Date(
-            task.createdAt.getFullYear(),
-            task.createdAt.getMonth(),
-            task.createdAt.getDate()
-          );
-          return moodDates.some(
-            date =>
-              date.getFullYear() === taskDate.getFullYear() &&
-              date.getMonth() === taskDate.getMonth() &&
-              date.getDate() === taskDate.getDate()
-          );
-        });
-
-        // Average tasks created per day with this mood
-        const averageTasksCreated = tasksCreatedOnMoodDays.length / moodDates.length;
-
-        // Average journal entry length for this mood
-        const averageJournalLength =
-          moodEntries.reduce((acc, entry) => acc + (entry.content?.length || 0), 0) /
-          moodEntries.length;
-
-        return {
-          mood,
-          completionRate: tasksCompletedOnMoodDays,
-          averageTasksCreated,
-          averageJournalLength: Math.round(averageJournalLength),
-        };
-      });
-
-      setAnalytics({
-        totalJournalEntries: journalEntries.length,
-        journalEntriesByMonth: entriesByMonth,
-        journalEntriesByMood: entriesByMood,
-        totalTasks: tasks.length,
-        completedTasks,
-        skippedTasks,
-        tasksByPriority,
-        taskCompletionRate,
-        taskSkipRate,
-        tasksByTag,
-        journalsByTag,
-        journalStreak: streak,
-        averageJournalEntriesPerWeek: averageEntriesPerWeek,
-        moodTrend,
-        moodTaskCorrelation,
-      });
-    } catch (error) {
-      console.error('Error fetching analytics:', error);
-    } finally {
-      setLoading(false);
-    }
-  }, [user, calculateJournalStreak, calculateAverageEntriesPerWeek]);
-
   useEffect(() => {
     if (user) {
-      fetchAnalytics();
+      AnalyticsStore.fetchAnalytics();
     }
-  }, [user, fetchAnalytics]);
+  }, [user]);
 
-  if (loading) {
+  if (AnalyticsStore.loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
@@ -348,6 +76,8 @@ export default function AnalyticsPage() {
       </div>
     );
   }
+
+  const { analytics } = AnalyticsStore;
 
   return (
     <div className="flex flex-col gap-8 mt-8 sm:mt-12">
@@ -569,6 +299,7 @@ export default function AnalyticsPage() {
             <CardContent>
               <div className="space-y-4">
                 {Object.entries(analytics.journalEntriesByMonth)
+                  .slice()
                   .sort((a, b) => new Date(b[0]).getTime() - new Date(a[0]).getTime())
                   .map(([month, count]) => (
                     <div key={month} className="flex items-center justify-between">
@@ -678,6 +409,7 @@ export default function AnalyticsPage() {
             <CardContent>
               <div className="space-y-4">
                 {Object.entries({ ...analytics.tasksByTag, ...analytics.journalsByTag })
+                  .slice()
                   .sort((a, b) => b[1] - a[1])
                   .slice(0, 5)
                   .map(([tag, count]) => (
@@ -873,6 +605,7 @@ export default function AnalyticsPage() {
           <CardContent>
             <div className="space-y-6">
               {analytics.moodTaskCorrelation
+                .slice()
                 .sort((a, b) => {
                   const moodValues: Record<string, number> = {
                     excited: 8,
@@ -935,4 +668,4 @@ export default function AnalyticsPage() {
       </div>
     </div>
   );
-}
+});

@@ -22,6 +22,9 @@ class JournalStore {
   sortOrder: 'desc' | 'asc' = 'desc';
   uniqueTags: string[] = [];
   uniqueMoods: string[] = [];
+  selectedTag: string | null = null;
+  selectedMood: string | null = null;
+  searchQuery: string = '';
 
   constructor() {
     makeAutoObservable(this);
@@ -31,6 +34,7 @@ class JournalStore {
     this.fetchEntry = this.fetchEntry.bind(this);
     this.addEntry = this.addEntry.bind(this);
     this.deleteEntry = this.deleteEntry.bind(this);
+    this.getFilteredEntries = this.getFilteredEntries.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -214,6 +218,42 @@ class JournalStore {
       });
       return false;
     }
+  }
+
+  setSelectedTag(tag: string | null) {
+    this.selectedTag = tag;
+  }
+
+  setSelectedMood(mood: string | null) {
+    this.selectedMood = mood;
+  }
+
+  setSearchQuery(query: string) {
+    this.searchQuery = query;
+  }
+
+  getFilteredEntries() {
+    return this.entries.filter(entry => {
+      let matchesSearch = true;
+      let matchesTag = true;
+      let matchesMood = true;
+
+      if (this.searchQuery) {
+        matchesSearch =
+          entry.title?.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+          entry.content.toLowerCase().includes(this.searchQuery.toLowerCase());
+      }
+
+      if (this.selectedTag) {
+        matchesTag = entry.tags?.includes(this.selectedTag) || false;
+      }
+
+      if (this.selectedMood) {
+        matchesMood = entry.mood === this.selectedMood;
+      }
+
+      return matchesSearch && matchesTag && matchesMood;
+    });
   }
 }
 

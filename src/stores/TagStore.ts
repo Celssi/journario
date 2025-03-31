@@ -1,12 +1,12 @@
-import { collection, getDocs, query } from 'firebase/firestore';
+import { collection, getDocs, query, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
 import { JournalEntry } from '@/models/journal';
-import { Tag } from '@/models/tag';
 import { TaskItem } from '@/models/task';
 
-interface TagWithUsage extends Tag {
+export interface Tag {
+  name: string;
   count: number;
   usedIn: {
     journal: number;
@@ -15,12 +15,23 @@ interface TagWithUsage extends Tag {
 }
 
 class TagStore {
-  tags: TagWithUsage[] = [];
+  tags: Tag[] = [];
   loading = false;
   error = '';
+  editingTag: { original: string; new: string } | null = null;
+  isCreating = false;
 
   constructor() {
     makeAutoObservable(this);
+
+    // Bind methods to ensure correct 'this' context
+    this.fetchTags = this.fetchTags.bind(this);
+    this.createTag = this.createTag.bind(this);
+    this.renameTag = this.renameTag.bind(this);
+    this.deleteTag = this.deleteTag.bind(this);
+    this.startEditingTag = this.startEditingTag.bind(this);
+    this.cancelEditingTag = this.cancelEditingTag.bind(this);
+    this.updateEditingTagName = this.updateEditingTagName.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -31,8 +42,26 @@ class TagStore {
     this.error = error;
   }
 
-  setTags(tags: TagWithUsage[]) {
+  setTags(tags: Tag[]) {
     this.tags = tags;
+  }
+
+  setIsCreating(isCreating: boolean) {
+    this.isCreating = isCreating;
+  }
+
+  startEditingTag(tagName: string) {
+    this.editingTag = { original: tagName, new: tagName };
+  }
+
+  cancelEditingTag() {
+    this.editingTag = null;
+  }
+
+  updateEditingTagName(newName: string) {
+    if (this.editingTag) {
+      this.editingTag.new = newName;
+    }
   }
 
   async fetchTags() {
@@ -40,8 +69,10 @@ class TagStore {
     if (!user) return;
 
     try {
-      this.setLoading(true);
-      this.setError('');
+      runInAction(() => {
+        this.setLoading(true);
+        this.setError('');
+      });
 
       // Get all journal entries
       const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
@@ -60,7 +91,7 @@ class TagStore {
       })) as TaskItem[];
 
       // Extract tags and count occurrences
-      const tagsMap: Record<string, TagWithUsage> = {};
+      const tagsMap: Record<string, Tag> = {};
 
       // Process journal tags
       journalEntries.forEach(entry => {
@@ -105,37 +136,245 @@ class TagStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching tags:', error);
-        this.setError('Failed to fetch tags');
+        this.setError('Failed to load tags');
         this.setLoading(false);
       });
     }
   }
 
-  getAvailableTagSuggestions(currentTags: string): Tag[] {
-    // Get the current tag being typed (last word after comma)
-    const currentTagInput = currentTags.split(',').pop()?.trim() || '';
-    const existingTags = currentTags
+  async createTag(newTagName: string) {
+    if (!newTagName.trim()) {
+      return false;
+    }
+
+    const trimmedTagName = newTagName.trim();
+
+    // Check if tag already exists
+    if (this.tags.some(tag => tag.name.toLowerCase() === trimmedTagName.toLowerCase())) {
+      runInAction(() => {
+        this.setError('This tag already exists');
+      });
+      return false;
+    }
+
+    try {
+      runInAction(() => {
+        this.setIsCreating(true);
+        this.setError('');
+      });
+
+      // Add the new tag to the state
+      const newTag: Tag = {
+        name: trimmedTagName,
+        count: 0,
+        usedIn: {
+          journal: 0,
+          tasks: 0,
+        },
+      };
+
+      runInAction(() => {
+        this.tags.push(newTag);
+        this.setIsCreating(false);
+      });
+
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error creating tag:', error);
+        this.setError('Failed to create tag');
+        this.setIsCreating(false);
+      });
+      return false;
+    }
+  }
+
+  async renameTag() {
+    const user = auth.currentUser;
+    if (
+      !user ||
+      !this.editingTag ||
+      this.editingTag.original === this.editingTag.new ||
+      !this.editingTag.new.trim()
+    ) {
+      runInAction(() => {
+        this.editingTag = null;
+      });
+      return false;
+    }
+
+    try {
+      runInAction(() => {
+        this.setIsCreating(true);
+      });
+
+      // Get all documents with the tag and update them
+      // Journal entries
+      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
+      const journalSnapshot = await getDocs(journalQuery);
+
+      // Update journal entries
+      const journalPromises = journalSnapshot.docs
+        .filter(doc => {
+          const data = doc.data();
+          return (
+            data.tags && Array.isArray(data.tags) && data.tags.includes(this.editingTag!.original)
+          );
+        })
+        .map(doc => {
+          const data = doc.data();
+          const updatedTags = data.tags.map((tag: string) =>
+            tag === this.editingTag!.original ? this.editingTag!.new : tag
+          );
+
+          return updateDoc(doc.ref, { tags: updatedTags });
+        });
+
+      // Tasks
+      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
+      const tasksSnapshot = await getDocs(tasksQuery);
+
+      // Update tasks
+      const tasksPromises = tasksSnapshot.docs
+        .filter(doc => {
+          const data = doc.data();
+          return (
+            data.tags && Array.isArray(data.tags) && data.tags.includes(this.editingTag!.original)
+          );
+        })
+        .map(doc => {
+          const data = doc.data();
+          const updatedTags = data.tags.map((tag: string) =>
+            tag === this.editingTag!.original ? this.editingTag!.new : tag
+          );
+
+          return updateDoc(doc.ref, { tags: updatedTags });
+        });
+
+      // Wait for all updates to complete
+      await Promise.all([...journalPromises, ...tasksPromises]);
+
+      // Update local state
+      runInAction(() => {
+        const sourceTagIndex = this.tags.findIndex(t => t.name === this.editingTag!.original);
+        const existingTargetTagIndex = this.tags.findIndex(t => t.name === this.editingTag!.new);
+
+        if (existingTargetTagIndex !== -1) {
+          // Merge the tags if the target tag already exists
+          this.tags[existingTargetTagIndex].count += this.tags[sourceTagIndex].count;
+          this.tags[existingTargetTagIndex].usedIn.journal +=
+            this.tags[sourceTagIndex].usedIn.journal;
+          this.tags[existingTargetTagIndex].usedIn.tasks += this.tags[sourceTagIndex].usedIn.tasks;
+          this.tags.splice(sourceTagIndex, 1);
+        } else {
+          // Just rename the tag
+          this.tags[sourceTagIndex].name = this.editingTag!.new;
+        }
+
+        // Sort tags again
+        this.tags.sort((a, b) => b.count - a.count);
+        this.editingTag = null;
+        this.setIsCreating(false);
+      });
+
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error renaming tag:', error);
+        this.setError('Failed to rename tag');
+        this.setIsCreating(false);
+      });
+      return false;
+    }
+  }
+
+  async deleteTag(tagName: string) {
+    const user = auth.currentUser;
+    if (!user) return false;
+
+    try {
+      runInAction(() => {
+        this.setIsCreating(true);
+      });
+
+      // Get all documents with the tag and update them
+      // Journal entries
+      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
+      const journalSnapshot = await getDocs(journalQuery);
+
+      // Update journal entries
+      const journalPromises = journalSnapshot.docs
+        .filter(doc => {
+          const data = doc.data();
+          return data.tags && Array.isArray(data.tags) && data.tags.includes(tagName);
+        })
+        .map(doc => {
+          const data = doc.data();
+          const updatedTags = data.tags.filter((tag: string) => tag !== tagName);
+          return updateDoc(doc.ref, { tags: updatedTags });
+        });
+
+      // Tasks
+      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
+      const tasksSnapshot = await getDocs(tasksQuery);
+
+      // Update tasks
+      const tasksPromises = tasksSnapshot.docs
+        .filter(doc => {
+          const data = doc.data();
+          return data.tags && Array.isArray(data.tags) && data.tags.includes(tagName);
+        })
+        .map(doc => {
+          const data = doc.data();
+          const updatedTags = data.tags.filter((tag: string) => tag !== tagName);
+          return updateDoc(doc.ref, { tags: updatedTags });
+        });
+
+      // Wait for all updates to complete
+      await Promise.all([...journalPromises, ...tasksPromises]);
+
+      // Update local state
+      runInAction(() => {
+        this.tags = this.tags.filter(t => t.name !== tagName);
+        this.setIsCreating(false);
+      });
+
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error deleting tag:', error);
+        this.setError('Failed to delete tag');
+        this.setIsCreating(false);
+      });
+      return false;
+    }
+  }
+
+  getFilteredTags(searchQuery: string) {
+    if (!searchQuery.trim()) {
+      return this.tags;
+    }
+
+    const lowerQuery = searchQuery.toLowerCase();
+    return this.tags.filter(tag => tag.name.toLowerCase().includes(lowerQuery));
+  }
+
+  getAvailableTagSuggestions(currentTagsStr: string) {
+    // Parse the current tags string into an array, handling multiple commas
+    const currentTags = currentTagsStr
       .split(',')
       .map(tag => tag.trim())
-      .filter(Boolean);
+      .filter(tag => tag.length > 0);
 
-    // Filter tags based on current input
-    return this.tags
-      .filter(tag => {
-        // Don't suggest tags that are already selected
-        if (existingTags.includes(tag.name)) {
-          return false;
-        }
-
-        // If no input, show all tags
-        if (!currentTagInput) {
-          return true;
-        }
-
-        // Filter by input
-        return tag.name.toLowerCase().includes(currentTagInput.toLowerCase());
-      })
-      .slice(0, 3);
+    // Filter out tags that are already selected
+    return (
+      this.tags
+        .filter(tag => !currentTags.includes(tag.name))
+        // Sort by usage count (most used first)
+        .sort((a, b) => b.count - a.count)
+        // Limit to a reasonable number of suggestions
+        .slice(0, 5)
+    );
   }
 }
 

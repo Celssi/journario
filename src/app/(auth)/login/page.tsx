@@ -21,8 +21,7 @@ const LoginPage = observer(() => {
   const { t } = useTranslation();
 
   // Use MobX store
-  const { loginError, authLoading, isAuthenticated, login, loginWithGoogle } =
-    UserStore;
+  const { loginError, authLoading, isAuthenticated, login, loginWithGoogle } = UserStore;
 
   // Redirect if already authenticated
   useEffect(() => {

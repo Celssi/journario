@@ -18,13 +18,19 @@ import { JournalStore } from '@/stores';
 
 const JournalPage = observer(() => {
   const { t } = useTranslation();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
-  const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
   // Use MobX store instead of local state
-  const { entries, loading, sortOrder, uniqueTags, uniqueMoods } = JournalStore;
+  const {
+    entries,
+    loading,
+    sortOrder,
+    uniqueTags,
+    uniqueMoods,
+    selectedTag,
+    selectedMood,
+    searchQuery,
+  } = JournalStore;
 
   // Fetch entries when component mounts or sortOrder changes
   useEffect(() => {
@@ -48,27 +54,8 @@ const JournalPage = observer(() => {
     }
   };
 
-  const filteredEntries = entries.filter(entry => {
-    let matchesSearch = true;
-    let matchesTag = true;
-    let matchesMood = true;
-
-    if (searchQuery) {
-      matchesSearch =
-        entry.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        entry.content.toLowerCase().includes(searchQuery.toLowerCase());
-    }
-
-    if (selectedTag) {
-      matchesTag = entry.tags?.includes(selectedTag) || false;
-    }
-
-    if (selectedMood) {
-      matchesMood = entry.mood === selectedMood;
-    }
-
-    return matchesSearch && matchesTag && matchesMood;
-  });
+  // Get filtered entries from store
+  const filteredEntries = JournalStore.getFilteredEntries();
 
   // Group entries by date for display
   const groupedEntries: Record<string, JournalEntry[]> = {};
@@ -147,7 +134,7 @@ const JournalPage = observer(() => {
           type="text"
           placeholder={t('app.journal.search.placeholder')}
           value={searchQuery}
-          onChange={e => setSearchQuery(e.target.value)}
+          onChange={e => JournalStore.setSearchQuery(e.target.value)}
           className="max-w-md bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-rose-500 dark:focus:border-rose-500 placeholder-gray-700 dark:placeholder-gray-400 h-12 px-3"
         />
 
@@ -157,7 +144,7 @@ const JournalPage = observer(() => {
             <div className="space-y-4">
               <Select
                 value={selectedTag || ''}
-                onChange={e => setSelectedTag(e.target.value || null)}
+                onChange={e => JournalStore.setSelectedTag(e.target.value || null)}
                 options={[
                   { value: '', label: t('app.journal.filters.allTags') },
                   ...uniqueTags.map(tag => ({
@@ -170,7 +157,7 @@ const JournalPage = observer(() => {
 
               <Select
                 value={selectedMood || ''}
-                onChange={e => setSelectedMood(e.target.value || null)}
+                onChange={e => JournalStore.setSelectedMood(e.target.value || null)}
                 options={[
                   { value: '', label: t('app.journal.filters.allMoods') },
                   ...uniqueMoods.map(mood => ({
@@ -198,7 +185,7 @@ const JournalPage = observer(() => {
         <div className="hidden md:flex flex-wrap gap-4">
           <Select
             value={selectedTag || ''}
-            onChange={e => setSelectedTag(e.target.value || null)}
+            onChange={e => JournalStore.setSelectedTag(e.target.value || null)}
             options={[
               { value: '', label: t('app.journal.filters.allTags') },
               ...uniqueTags.map(tag => ({
@@ -210,7 +197,7 @@ const JournalPage = observer(() => {
 
           <Select
             value={selectedMood || ''}
-            onChange={e => setSelectedMood(e.target.value || null)}
+            onChange={e => JournalStore.setSelectedMood(e.target.value || null)}
             options={[
               { value: '', label: t('app.journal.filters.allMoods') },
               ...uniqueMoods.map(mood => ({

@@ -20,13 +20,8 @@ const ForgotPasswordPage = observer(() => {
   const { t } = useTranslation();
 
   // Use MobX store
-  const {
-    resetPasswordError,
-    resetPasswordSuccess,
-    authLoading,
-    isAuthenticated,
-    resetPassword,
-  } = UserStore;
+  const { resetPasswordError, resetPasswordSuccess, authLoading, isAuthenticated, resetPassword } =
+    UserStore;
 
   // Redirect if already authenticated
   useEffect(() => {

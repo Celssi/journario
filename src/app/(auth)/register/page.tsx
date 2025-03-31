@@ -23,13 +23,7 @@ const RegisterPage = observer(() => {
   const { t } = useTranslation();
 
   // Use MobX store
-  const {
-    registerError,
-    authLoading,
-    isAuthenticated,
-    register,
-    registerWithGoogle,
-  } = UserStore;
+  const { registerError, authLoading, isAuthenticated, register, registerWithGoogle } = UserStore;
 
   // Redirect if already authenticated
   useEffect(() => {

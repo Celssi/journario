@@ -1,6 +1,7 @@
 'use client';
 
 import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
+import { observer } from 'mobx-react-lite';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -14,21 +15,15 @@ import { RecentList } from '@/components/ui/RecentList';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { DashboardStats } from '@/models/dashboard';
 import { JournalEntry } from '@/models/journal';
+import { AnalyticsStore } from '@/stores';
 import { Task, groupTasks } from '@/utils/tasks';
 
-export default function DashboardPage() {
+export default observer(function DashboardPage() {
   const [user] = useAuthState(auth);
   const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
   const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
-  const [stats, setStats] = useState<DashboardStats>({
-    totalJournalEntries: 0,
-    completedTasks: 0,
-    pendingTasks: 0,
-    streak: 0,
-  });
   const { t } = useTranslation();
 
   const fetchData = useCallback(async () => {
@@ -97,31 +92,8 @@ export default function DashboardPage() {
       // Combine today's tasks with up to 5 other tasks
       setPendingTasks([...todaysTasks, ...otherTasks.slice(0, 5)]);
 
-      // Fetch stats
-      const statsQuery = query(collection(db, 'users', user.uid, 'journal'));
-      const statsSnapshot = await getDocs(statsQuery);
-      const allEntries = statsSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-      })) as JournalEntry[];
-
-      const tasksStatsQuery = query(collection(db, 'users', user.uid, 'tasks'));
-      const tasksStatsSnapshot = await getDocs(tasksStatsQuery);
-      const allTasks = tasksStatsSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-        dueDate: doc.data().dueDate?.toDate(),
-        skipped: doc.data().skipped || false,
-      })) as Task[];
-
-      setStats({
-        totalJournalEntries: allEntries.length,
-        completedTasks: allTasks.filter(task => task.completed).length,
-        pendingTasks: allTasks.filter(task => !task.completed && !task.skipped).length,
-        streak: calculateStreak(allEntries),
-      });
+      // Fetch analytics data
+      await AnalyticsStore.fetchAnalytics();
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
     } finally {
@@ -133,37 +105,7 @@ export default function DashboardPage() {
     fetchData();
   }, [fetchData]);
 
-  function calculateStreak(entries: JournalEntry[]): number {
-    if (entries.length === 0) return 0;
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const sortedEntries = [...entries].sort(
-      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
-    );
-    let streak = 0;
-    const currentDate = today;
-
-    for (const entry of sortedEntries) {
-      const entryDate = new Date(entry.createdAt);
-      entryDate.setHours(0, 0, 0, 0);
-
-      if (entryDate.getTime() === currentDate.getTime()) {
-        streak++;
-        currentDate.setDate(currentDate.getDate() - 1);
-      } else if (entryDate.getTime() === currentDate.getTime() - 86400000) {
-        streak++;
-        currentDate.setDate(currentDate.getDate() - 1);
-      } else {
-        break;
-      }
-    }
-
-    return streak;
-  }
-
-  if (loading) {
+  if (loading || AnalyticsStore.loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
@@ -173,6 +115,8 @@ export default function DashboardPage() {
       </div>
     );
   }
+
+  const { analytics } = AnalyticsStore;
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
@@ -233,7 +177,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MiniCard
           title={t('app.dashboard.stats.journalEntries')}
-          value={stats.totalJournalEntries}
+          value={analytics.totalJournalEntries}
           color="rose"
           icon={
             <svg
@@ -257,7 +201,7 @@ export default function DashboardPage() {
 
         <MiniCard
           title={t('app.dashboard.stats.pendingTasks')}
-          value={stats.pendingTasks}
+          value={analytics.totalTasks - analytics.completedTasks - analytics.skippedTasks}
           color="amber"
           icon={
             <svg
@@ -279,7 +223,7 @@ export default function DashboardPage() {
 
         <MiniCard
           title={t('app.dashboard.stats.streak')}
-          value={stats.streak}
+          value={analytics.journalStreak}
           color="violet"
           icon={
             <svg
@@ -402,4 +346,4 @@ export default function DashboardPage() {
       </div>
     </div>
   );
-}
+});

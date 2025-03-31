@@ -24,12 +24,10 @@ type TaskGroup = {
 const TasksPage = observer(() => {
   const { t } = useTranslation();
   const [newTaskTitle, setNewTaskTitle] = useState('');
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [addingTask, setAddingTask] = useState(false);
 
   // Use MobX store instead of local state
-  const { tasks, loading, showCompleted, sortBy, sortOrder, uniqueTags } =
-    TasksStore;
+  const { tasks, loading, showCompleted, sortBy, sortOrder, uniqueTags, selectedTag } = TasksStore;
 
   // Fetch tasks when component mounts or when filtering options change
   useEffect(() => {
@@ -58,15 +56,11 @@ const TasksPage = observer(() => {
     }
   };
 
-  const groupTasksByDate = (tasksToGroup: TaskType[]): TaskGroup[] => {
-    const filteredTasks = tasksToGroup.filter(
-      task =>
-        // Filter by selected tag if any
-        (!selectedTag || (task.tags && task.tags.includes(selectedTag))) &&
-        // Filter out skipped tasks when showCompleted is false
-        (showCompleted || !task.skipped)
-    );
+  const groupTasksByDate = (): TaskGroup[] => {
+    // Get filtered tasks from the store
+    const filteredTasks = TasksStore.getFilteredTasks();
 
+    // Group and return the tasks
     const groups = groupTasks(filteredTasks, t);
     return groups.map(group => ({
       title: group.title,
@@ -139,7 +133,7 @@ const TasksPage = observer(() => {
               <div className="space-y-4">
                 <Select
                   value={selectedTag || ''}
-                  onChange={e => setSelectedTag(e.target.value || null)}
+                  onChange={e => TasksStore.setSelectedTag(e.target.value || null)}
                   options={[
                     { value: '', label: t('app.tasks.filters.allTags') },
                     ...uniqueTags.map(tag => ({
@@ -194,7 +188,7 @@ const TasksPage = observer(() => {
               <div className="space-y-2">
                 <Select
                   value={selectedTag || ''}
-                  onChange={e => setSelectedTag(e.target.value || null)}
+                  onChange={e => TasksStore.setSelectedTag(e.target.value || null)}
                   options={[
                     { value: '', label: t('app.tasks.filters.allTags') },
                     ...uniqueTags.map(tag => ({
@@ -249,22 +243,37 @@ const TasksPage = observer(() => {
             <Button
               type="submit"
               disabled={addingTask || !newTaskTitle.trim()}
-              className="bg-gradient-to-r from-emerald-400 to-teal-400 text-white hover:from-emerald-500 hover:to-teal-500 transition-all duration-200 disabled:from-gray-400 disabled:to-gray-500 h-12"
+              className="flex items-center gap-2 bg-teal-200 hover:bg-teal-300 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-800 dark:text-teal-200 h-12 px-5"
             >
-              {addingTask ? t('app.tasks.adding') : t('app.tasks.add')}
+              {addingTask ? (
+                <span className="animate-spin h-4 w-4 border-2 border-teal-700 dark:border-teal-300 border-t-transparent dark:border-t-transparent rounded-full"></span>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 4v16m8-8H4"
+                  />
+                </svg>
+              )}
+              {t('common.add')}
             </Button>
           </div>
         </form>
 
-        {/* Task List */}
+        {/* Task Groups */}
         <div className="space-y-8">
-          {groupTasksByDate(tasks).map(group => (
+          {groupTasksByDate().map(group => (
             <div key={group.title} className="space-y-4">
-              <h2 className="text-lg font-semibold text-teal-800 dark:text-teal-200 flex items-center gap-2">
+              <h2 className="text-2xl font-semibold text-teal-800 dark:text-teal-200">
                 {group.title}
-                <span className="text-sm font-normal text-teal-600 dark:text-teal-400">
-                  ({group.tasks.length})
-                </span>
               </h2>
               <div className="space-y-4">
                 {group.tasks.map(task => (
@@ -273,13 +282,13 @@ const TasksPage = observer(() => {
               </div>
             </div>
           ))}
-          {tasks.filter(
-            task =>
-              (!selectedTag || (task.tags && task.tags.includes(selectedTag))) &&
-              (showCompleted || !task.skipped)
-          ).length === 0 && (
-            <div className="text-center py-8">
-              <p className="text-gray-500 dark:text-gray-400">{t('app.tasks.search.noResults')}</p>
+
+          {groupTasksByDate().length === 0 && (
+            <div className="text-center py-12">
+              <h3 className="text-xl font-medium text-gray-500 dark:text-gray-400 mb-2">
+                {t('app.tasks.noTasks')}
+              </h3>
+              <p className="text-gray-400 dark:text-gray-500">{t('app.tasks.createTaskHint')}</p>
             </div>
           )}
         </div>

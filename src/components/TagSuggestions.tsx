@@ -9,11 +9,18 @@ interface TagSuggestionsProps {
   currentTags: string;
   onTagSelect: (tag: string) => void;
   onTagsLoaded: (tags: Tag[]) => void;
+  currentPartialTag?: string;
   className?: string;
 }
 
 export const TagSuggestions = observer(
-  ({ currentTags = '', onTagSelect, onTagsLoaded, className = '' }: TagSuggestionsProps) => {
+  ({
+    currentTags = '',
+    onTagSelect,
+    onTagsLoaded,
+    currentPartialTag = '',
+    className = '',
+  }: TagSuggestionsProps) => {
     // Use the centralized TagStore
     useEffect(() => {
       const loadTags = async () => {
@@ -29,8 +36,15 @@ export const TagSuggestions = observer(
     // Ensure currentTags is a string
     const safeCurrentTags = currentTags || '';
 
-    // Use TagStore's suggestion method
-    const suggestedTags = TagStore.getAvailableTagSuggestions(safeCurrentTags);
+    // Get suggested tags, filtered by the partial tag if provided
+    let suggestedTags = TagStore.getAvailableTagSuggestions(safeCurrentTags);
+
+    // Further filter by partial tag if provided
+    if (currentPartialTag) {
+      suggestedTags = suggestedTags.filter(tag =>
+        tag.name.toLowerCase().includes(currentPartialTag.toLowerCase())
+      );
+    }
 
     if (suggestedTags.length === 0) return null;
 

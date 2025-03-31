@@ -1,299 +1,60 @@
 'use client';
 
-import { collection, getDocs, query, updateDoc } from 'firebase/firestore';
 import { Pencil, Trash2 } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth, db } from '@/lib/firebase';
-import { JournalEntry } from '@/models/journal';
-import { TaskItem } from '@/models/task';
+import { auth } from '@/lib/firebase';
+import { TagStore } from '@/stores';
 
-interface Tag {
-  name: string;
-  count: number;
-  usedIn: {
-    journal: number;
-    tasks: number;
-  };
-}
-
-export default function TagsPage() {
+export default observer(function TagsPage() {
   const [user] = useAuthState(auth);
-  const [tags, setTags] = useState<Tag[]>([]);
-  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
-  const [editingTag, setEditingTag] = useState<{ original: string; new: string } | null>(null);
   const [newTagName, setNewTagName] = useState('');
-  const [isCreating, setIsCreating] = useState(false);
-  const [error, setError] = useState('');
   const { t } = useTranslation();
-
-  const fetchTags = useCallback(async () => {
-    if (!user) return;
-
-    try {
-      setLoading(true);
-
-      // Get all journal entries
-      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
-      const journalSnapshot = await getDocs(journalQuery);
-      const journalEntries = journalSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-      })) as JournalEntry[];
-
-      // Get all tasks
-      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
-      const tasksSnapshot = await getDocs(tasksQuery);
-      const tasks = tasksSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-      })) as TaskItem[];
-
-      // Extract tags and count occurrences
-      const tagsMap: Record<string, Tag> = {};
-
-      // Process journal tags
-      journalEntries.forEach(entry => {
-        if (entry.tags && Array.isArray(entry.tags)) {
-          entry.tags.forEach((tag: string) => {
-            if (!tagsMap[tag]) {
-              tagsMap[tag] = {
-                name: tag,
-                count: 0,
-                usedIn: { journal: 0, tasks: 0 },
-              };
-            }
-            tagsMap[tag].count++;
-            tagsMap[tag].usedIn.journal++;
-          });
-        }
-      });
-
-      // Process task tags
-      tasks.forEach(task => {
-        if (task.tags && Array.isArray(task.tags)) {
-          task.tags.forEach((tag: string) => {
-            if (!tagsMap[tag]) {
-              tagsMap[tag] = {
-                name: tag,
-                count: 0,
-                usedIn: { journal: 0, tasks: 0 },
-              };
-            }
-            tagsMap[tag].count++;
-            tagsMap[tag].usedIn.tasks++;
-          });
-        }
-      });
-
-      const tagList = Object.values(tagsMap).sort((a, b) => b.count - a.count);
-      setTags(tagList);
-    } catch (error) {
-      console.error('Error fetching tags:', error);
-      setError(t('errors.fetchFailed'));
-    } finally {
-      setLoading(false);
-    }
-  }, [user, t]);
 
   useEffect(() => {
     if (user) {
-      fetchTags();
+      TagStore.fetchTags();
     }
-  }, [user, fetchTags]);
+  }, [user]);
 
   const startRenameTag = (tagName: string) => {
-    setEditingTag({ original: tagName, new: tagName });
+    TagStore.startEditingTag(tagName);
   };
 
   const cancelRenameTag = () => {
-    setEditingTag(null);
+    TagStore.cancelEditingTag();
   };
 
   const saveRenameTag = async () => {
-    if (!user || !editingTag || editingTag.original === editingTag.new || !editingTag.new.trim()) {
-      setEditingTag(null);
-      return;
-    }
-
-    try {
-      setIsCreating(true);
-
-      // Get all documents with the tag and update them
-      // Journal entries
-      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
-      const journalSnapshot = await getDocs(journalQuery);
-
-      // Update journal entries
-      const journalPromises = journalSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return data.tags && Array.isArray(data.tags) && data.tags.includes(editingTag.original);
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.map((tag: string) =>
-            tag === editingTag.original ? editingTag.new : tag
-          );
-
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
-
-      // Tasks
-      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
-      const tasksSnapshot = await getDocs(tasksQuery);
-
-      // Update tasks
-      const tasksPromises = tasksSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return data.tags && Array.isArray(data.tags) && data.tags.includes(editingTag.original);
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.map((tag: string) =>
-            tag === editingTag.original ? editingTag.new : tag
-          );
-
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
-
-      // Wait for all updates to complete
-      await Promise.all([...journalPromises, ...tasksPromises]);
-
-      // Update local state
-      setTags(prevTags => {
-        const newTags = [...prevTags];
-        const existingTargetTagIndex = newTags.findIndex(t => t.name === editingTag.new);
-        const sourceTagIndex = newTags.findIndex(t => t.name === editingTag.original);
-
-        if (existingTargetTagIndex !== -1) {
-          // Merge the tags if the target tag already exists
-          newTags[existingTargetTagIndex].count += newTags[sourceTagIndex].count;
-          newTags[existingTargetTagIndex].usedIn.journal += newTags[sourceTagIndex].usedIn.journal;
-          newTags[existingTargetTagIndex].usedIn.tasks += newTags[sourceTagIndex].usedIn.tasks;
-          newTags.splice(sourceTagIndex, 1);
-        } else {
-          // Just rename the tag
-          newTags[sourceTagIndex].name = editingTag.new;
-        }
-
-        return newTags.sort((a, b) => b.count - a.count);
-      });
-
-      setEditingTag(null);
-      setIsCreating(false);
-    } catch (error) {
-      console.error('Error renaming tag:', error);
-      setIsCreating(false);
-    }
+    await TagStore.renameTag();
   };
 
   const createNewTag = async () => {
-    if (!user || !newTagName.trim()) {
-      return;
-    }
-
-    const trimmedTagName = newTagName.trim();
-
-    // Check if tag already exists
-    if (tags.some(tag => tag.name.toLowerCase() === trimmedTagName.toLowerCase())) {
-      setError(t('app.tags.error.tagExists'));
-      return;
-    }
-
-    try {
-      setIsCreating(true);
-      setError('');
-
-      // Add the new tag to the state
-      setTags(prevTags => [
-        ...prevTags,
-        {
-          name: trimmedTagName,
-          count: 0,
-          usedIn: {
-            journal: 0,
-            tasks: 0,
-          },
-        },
-      ]);
-
+    if (await TagStore.createTag(newTagName)) {
       setNewTagName('');
-      setIsCreating(false);
-    } catch (error) {
-      console.error('Error creating tag:', error);
-      setError(t('app.tags.error.createFailed'));
-      setIsCreating(false);
+      TagStore.setIsCreating(false);
     }
   };
 
   const deleteTag = async (tagName: string) => {
-    if (!user || !window.confirm(t('app.tags.deleteConfirm'))) {
+    if (!window.confirm(t('app.tags.deleteConfirm'))) {
       return;
     }
 
-    try {
-      setIsCreating(true);
-
-      // Get all documents with the tag and update them
-      // Journal entries
-      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
-      const journalSnapshot = await getDocs(journalQuery);
-
-      // Update journal entries
-      const journalPromises = journalSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return data.tags && Array.isArray(data.tags) && data.tags.includes(tagName);
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.filter((tag: string) => tag !== tagName);
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
-
-      // Tasks
-      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
-      const tasksSnapshot = await getDocs(tasksQuery);
-
-      // Update tasks
-      const tasksPromises = tasksSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return data.tags && Array.isArray(data.tags) && data.tags.includes(tagName);
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.filter((tag: string) => tag !== tagName);
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
-
-      // Wait for all updates to complete
-      await Promise.all([...journalPromises, ...tasksPromises]);
-
-      // Update local state
-      setTags(prevTags => prevTags.filter(t => t.name !== tagName));
-    } catch (error) {
-      console.error('Error deleting tag:', error);
-      alert(t('app.tags.deleteError'));
-    } finally {
-      setIsCreating(false);
-    }
+    await TagStore.deleteTag(tagName);
   };
 
-  const filteredTags = tags.filter(tag =>
-    tag.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredTags = TagStore.getFilteredTags(searchQuery);
 
-  if (loading) {
+  if (TagStore.loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
@@ -313,7 +74,7 @@ export default function TagsPage() {
         <Button
           variant="primary"
           className="flex items-center gap-2 bg-teal-100 hover:bg-teal-200 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-700 dark:text-teal-200"
-          onClick={() => setIsCreating(true)}
+          onClick={() => TagStore.setIsCreating(true)}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -341,7 +102,7 @@ export default function TagsPage() {
           </div>
         </div>
 
-        {isCreating && (
+        {TagStore.isCreating && (
           <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border border-indigo-100/20 dark:border-indigo-700/20">
             <CardHeader className="pb-2">
               <CardTitle className="text-xl font-medium text-indigo-700 dark:text-indigo-200">
@@ -367,7 +128,7 @@ export default function TagsPage() {
                   </Button>
                   <Button
                     variant="outline"
-                    onClick={() => setIsCreating(false)}
+                    onClick={() => TagStore.setIsCreating(false)}
                     className="border-indigo-200 hover:border-indigo-300 text-indigo-700 dark:text-indigo-200"
                   >
                     {t('common.cancel')}
@@ -378,9 +139,9 @@ export default function TagsPage() {
           </Card>
         )}
 
-        {error && (
+        {TagStore.error && (
           <div className="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-200 p-4 rounded-lg">
-            {error}
+            {TagStore.error}
           </div>
         )}
 
@@ -398,11 +159,11 @@ export default function TagsPage() {
                 <CardContent className="p-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      {editingTag?.original === tag.name ? (
+                      {TagStore.editingTag?.original === tag.name ? (
                         <Input
                           type="text"
-                          value={editingTag.new}
-                          onChange={e => setEditingTag({ ...editingTag, new: e.target.value })}
+                          value={TagStore.editingTag.new}
+                          onChange={e => TagStore.updateEditingTagName(e.target.value)}
                           className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-violet-500 dark:focus:border-violet-500 text-gray-800 dark:text-gray-100 placeholder-gray-700 dark:placeholder-gray-400"
                         />
                       ) : (
@@ -410,7 +171,7 @@ export default function TagsPage() {
                           {tag.name}
                         </h3>
                       )}
-                      {editingTag?.original !== tag.name && (
+                      {TagStore.editingTag?.original !== tag.name && (
                         <div className="text-xs text-indigo-600/70 dark:text-indigo-300/70 mt-0.5 space-x-2">
                           <span>{t('app.tags.usedIn.journal', { count: tag.usedIn.journal })}</span>
                           <span>·</span>
@@ -419,13 +180,13 @@ export default function TagsPage() {
                       )}
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
-                      {editingTag?.original === tag.name ? (
+                      {TagStore.editingTag?.original === tag.name ? (
                         <>
                           <Button
                             variant="text"
                             size="sm"
                             onClick={saveRenameTag}
-                            disabled={isCreating}
+                            disabled={TagStore.isCreating}
                             className="h-7 px-2 text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
                           >
                             {t('common.save')}
@@ -453,7 +214,7 @@ export default function TagsPage() {
                             variant="text"
                             size="sm"
                             onClick={() => deleteTag(tag.name)}
-                            disabled={isCreating}
+                            disabled={TagStore.isCreating}
                             className="h-10 w-10 text-indigo-500/70 hover:text-rose-500 dark:text-indigo-400 dark:hover:text-rose-400"
                           >
                             <Trash2 className="h-5 w-5" />
@@ -470,4 +231,4 @@ export default function TagsPage() {
       </div>
     </div>
   );
-}
+});
