@@ -7,12 +7,12 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
-import { Task } from '@/components/Task';
 import { Button } from '@/components/ui/Button';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { RecentList } from '@/components/ui/RecentList';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+import { Task as TaskType, groupTasks } from '@/utils/tasks';
 
 interface JournalEntry {
   id: string;
@@ -20,16 +20,6 @@ interface JournalEntry {
   content: string;
   createdAt: Date;
   mood?: string;
-  tags?: string[];
-}
-
-interface Task {
-  id: string;
-  title: string;
-  completed: boolean;
-  createdAt: Date;
-  dueDate?: Date;
-  priority?: 'low' | 'medium' | 'high';
   tags?: string[];
 }
 
@@ -56,7 +46,7 @@ const moodEmojis: Record<string, string> = {
 export default function DashboardPage() {
   const [user] = useAuthState(auth);
   const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
-  const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
+  const [pendingTasks, setPendingTasks] = useState<TaskType[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DashboardStats>({
     totalJournalEntries: 0,
@@ -98,7 +88,7 @@ export default function DashboardPage() {
           ...doc.data(),
           createdAt: doc.data().createdAt?.toDate(),
           dueDate: doc.data().dueDate?.toDate(),
-        })) as Task[];
+        })) as TaskType[];
         setPendingTasks(tasks);
 
         // Fetch stats
@@ -117,7 +107,7 @@ export default function DashboardPage() {
           ...doc.data(),
           createdAt: doc.data().createdAt?.toDate(),
           dueDate: doc.data().dueDate?.toDate(),
-        })) as Task[];
+        })) as TaskType[];
 
         setStats({
           totalJournalEntries: allEntries.length,
@@ -368,15 +358,7 @@ export default function DashboardPage() {
           title={t('app.dashboard.pendingTasks.title')}
           viewAllText={t('app.dashboard.pendingTasks.viewAll')}
           viewAllHref="/app/tasks"
-          items={pendingTasks.map(task => ({
-            id: task.id,
-            title: task.title,
-            subtitle: task.dueDate
-              ? `Due: ${new Date(task.dueDate).toLocaleDateString()}`
-              : undefined,
-            tags: task.tags,
-            href: `/app/tasks/${task.id}`,
-          }))}
+          items={groupTasks(pendingTasks, t)}
           emptyText={t('app.dashboard.pendingTasks.noTasks')}
           createFirstText={t('app.dashboard.pendingTasks.createFirst')}
           createFirstHref="/app/tasks/new"

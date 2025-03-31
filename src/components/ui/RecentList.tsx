@@ -18,6 +18,16 @@ interface RecentListProps {
     icon?: ReactNode;
     tags?: string[];
     href: string;
+  }> | Array<{
+    title: string;
+    items: Array<{
+      id: string;
+      title: string;
+      subtitle?: string;
+      icon?: ReactNode;
+      tags?: string[];
+      href: string;
+    }>;
   }>;
   emptyText: string;
   createFirstText: string;
@@ -117,44 +127,110 @@ export function RecentList({
       </CardHeader>
       <CardContent>
         {items.length > 0 ? (
-          <div className="space-y-4">
-            {items.map(item => (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`block p-4 rounded-xl ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-all duration-200 shadow-sm hover:shadow-md`}
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className={`font-semibold ${theme.itemTitle}`}>{item.title}</h3>
-                  {item.icon}
+          <div className="space-y-6">
+            {'items' in items[0] ? (
+              // Grouped items
+              (items as Array<{ title: string; items: Array<{
+                id: string;
+                title: string;
+                subtitle?: string;
+                icon?: ReactNode;
+                tags?: string[];
+                href: string;
+              }> }>).map(group => (
+                <div key={group.title} className="space-y-4">
+                  <h3 className={`text-sm font-semibold ${theme.itemSubtitle}`}>
+                    {group.title}
+                    <span className="ml-2 text-xs opacity-70">({group.items.length})</span>
+                  </h3>
+                  <div className="space-y-4">
+                    {group.items.map(item => (
+                      <Link
+                        key={item.id}
+                        href={item.href}
+                        className={`block p-4 rounded-xl ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-all duration-200 shadow-sm hover:shadow-md`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <h3 className={`font-semibold ${theme.itemTitle}`}>{item.title}</h3>
+                          {item.icon}
+                        </div>
+                        <div className="flex items-center justify-between mt-2">
+                          {item.subtitle && (
+                            <p className={`text-sm ${theme.itemSubtitle}`}>{item.subtitle}</p>
+                          )}
+                          {item.tags && item.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1">
+                              {item.tags.map((tag: string, index: number) => {
+                                const colors = [
+                                  'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
+                                  'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
+                                  'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
+                                  'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+                                ];
+                                return (
+                                  <span
+                                    key={tag}
+                                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
+                                  >
+                                    {tag}
+                                  </span>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex items-center justify-between mt-2">
-                  {item.subtitle && (
-                    <p className={`text-sm ${theme.itemSubtitle}`}>{item.subtitle}</p>
-                  )}
-                  {item.tags && item.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1">
-                      {item.tags.map((tag: string, index: number) => {
-                        const colors = [
-                          'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
-                          'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
-                          'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
-                          'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
-                        ];
-                        return (
-                          <span
-                            key={tag}
-                            className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
-                          >
-                            {tag}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              </Link>
-            ))}
+              ))
+            ) : (
+              // Regular items
+              (items as Array<{
+                id: string;
+                title: string;
+                subtitle?: string;
+                icon?: ReactNode;
+                tags?: string[];
+                href: string;
+              }>).map(item => (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`block p-4 rounded-xl ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-all duration-200 shadow-sm hover:shadow-md`}
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className={`font-semibold ${theme.itemTitle}`}>{item.title}</h3>
+                    {item.icon}
+                  </div>
+                  <div className="flex items-center justify-between mt-2">
+                    {item.subtitle && (
+                      <p className={`text-sm ${theme.itemSubtitle}`}>{item.subtitle}</p>
+                    )}
+                    {item.tags && item.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {item.tags.map((tag: string, index: number) => {
+                          const colors = [
+                            'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
+                            'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
+                            'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
+                            'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+                          ];
+                          return (
+                            <span
+                              key={tag}
+                              className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
+                            >
+                              {tag}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </Link>
+              ))
+            )}
           </div>
         ) : (
           <div className={`text-center py-8 ${theme.itemSubtitle}`}>
