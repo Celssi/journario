@@ -175,6 +175,7 @@
     "save": "Save",
     "cancel": "Cancel",
     "newName": "New name",
+    "newTagPlaceholder": "Enter new tag name",
     "search": {
       "placeholder": "Search tags...",
       "noResults": "No tags found"
@@ -187,7 +188,11 @@
       "tasks": "{{count}} in tasks"
     },
     "deleteConfirm": "Are you sure you want to delete this tag? It will be removed from all journal entries and tasks.",
-    "deleteError": "Failed to delete tag. Please try again."
+    "deleteError": "Failed to delete tag. Please try again.",
+    "error": {
+      "tagExists": "This tag already exists",
+      "createFailed": "Failed to create tag. Please try again."
+    }
   },
   "analytics": {
     "title": "Analytics",

@@ -205,7 +205,7 @@ export default function TagsPage() {
 
     // Check if tag already exists
     if (tags.some(tag => tag.name.toLowerCase() === trimmedTagName.toLowerCase())) {
-      setError('This tag already exists');
+      setError(t('app.tags.error.tagExists'));
       return;
     }
 
@@ -230,7 +230,7 @@ export default function TagsPage() {
       setIsCreating(false);
     } catch (error) {
       console.error('Error creating tag:', error);
-      setError('Failed to create tag. Please try again.');
+      setError(t('app.tags.error.createFailed'));
       setIsCreating(false);
     }
   };
@@ -342,35 +342,37 @@ export default function TagsPage() {
         </div>
 
         {isCreating && (
-          <Card className="bg-white/80 dark:bg-white/10 border-teal-200/50 dark:border-teal-200/10">
-            <CardHeader>
-              <CardTitle className="text-teal-700 dark:text-teal-200">
+          <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border border-indigo-100/20 dark:border-indigo-700/20">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xl font-medium text-indigo-700 dark:text-indigo-200">
                 {t('app.tags.newTag')}
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="flex gap-2">
+            <CardContent className="p-4">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Input
                   type="text"
                   placeholder={t('app.tags.newTagPlaceholder')}
                   value={newTagName}
                   onChange={e => setNewTagName(e.target.value)}
-                  className="flex-1 bg-white/80 dark:bg-white/10 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
+                  className="flex-1 bg-white/90 dark:bg-white/5 border-indigo-200/50 dark:border-indigo-200/10 focus:border-indigo-300 dark:focus:border-indigo-300/20 text-indigo-800 dark:text-indigo-200 placeholder-indigo-600/70 dark:placeholder-indigo-300/50"
                 />
-                <Button
-                  onClick={createNewTag}
-                  disabled={!newTagName.trim()}
-                  className="bg-teal-100 hover:bg-teal-200 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-700 dark:text-teal-200"
-                >
-                  {t('app.tags.create')}
-                </Button>
-                <Button
-                  variant="text"
-                  onClick={() => setIsCreating(false)}
-                  className="text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
-                >
-                  {t('common.cancel')}
-                </Button>
+                <div className="flex gap-2">
+                  <Button
+                    onClick={createNewTag}
+                    disabled={!newTagName.trim()}
+                    className="bg-indigo-100 hover:bg-indigo-200 dark:bg-indigo-200/10 dark:hover:bg-indigo-200/20 text-indigo-700 dark:text-indigo-200 px-6"
+                  >
+                    {t('app.tags.create')}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsCreating(false)}
+                    className="border-indigo-200 hover:border-indigo-300 text-indigo-700 dark:text-indigo-200"
+                  >
+                    {t('common.cancel')}
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>

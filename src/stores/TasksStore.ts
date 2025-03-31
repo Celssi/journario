@@ -1,0 +1,273 @@
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
+import { makeAutoObservable, runInAction } from 'mobx';
+
+import { auth, db } from '@/lib/firebase';
+import { Task } from '@/models/task';
+
+class TasksStore {
+  tasks: Task[] = [];
+  currentTask: Task | null = null;
+  loading = false;
+  error = '';
+  showCompleted = false;
+  sortBy: 'createdAt' | 'dueDate' | 'priority' = 'createdAt';
+  sortOrder: 'asc' | 'desc' = 'asc';
+  uniqueTags: string[] = [];
+
+  constructor() {
+    makeAutoObservable(this);
+  }
+
+  setLoading(loading: boolean) {
+    this.loading = loading;
+  }
+
+  setError(error: string) {
+    this.error = error;
+  }
+
+  setShowCompleted(showCompleted: boolean) {
+    this.showCompleted = showCompleted;
+  }
+
+  setSortBy(sortBy: 'createdAt' | 'dueDate' | 'priority') {
+    this.sortBy = sortBy;
+  }
+
+  setSortOrder(sortOrder: 'asc' | 'desc') {
+    this.sortOrder = sortOrder;
+  }
+
+  setTasks(tasks: Task[]) {
+    this.tasks = tasks;
+    this.extractUniqueTags();
+  }
+
+  setCurrentTask(task: Task | null) {
+    this.currentTask = task;
+  }
+
+  extractUniqueTags() {
+    const allTags = this.tasks.flatMap(task => task.tags || []);
+    this.uniqueTags = [...new Set(allTags)];
+  }
+
+  async fetchTasks() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    try {
+      this.setLoading(true);
+      this.setError('');
+
+      let taskQuery;
+
+      if (this.showCompleted) {
+        taskQuery = query(
+          collection(db, 'users', user.uid, 'tasks'),
+          orderBy(this.sortBy === 'priority' ? 'priority' : this.sortBy, this.sortOrder)
+        );
+      } else {
+        taskQuery = query(
+          collection(db, 'users', user.uid, 'tasks'),
+          where('completed', '==', false),
+          orderBy(this.sortBy === 'priority' ? 'priority' : this.sortBy, this.sortOrder)
+        );
+      }
+
+      const snapshot = await getDocs(taskQuery);
+      const fetchedTasks = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+        createdAt: doc.data().createdAt?.toDate(),
+        dueDate: doc.data().dueDate?.toDate(),
+        skipped: doc.data().skipped || false,
+      })) as Task[];
+
+      runInAction(() => {
+        this.setTasks(fetchedTasks);
+        this.setLoading(false);
+      });
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error fetching tasks:', error);
+        this.setError('Failed to load tasks');
+        this.setLoading(false);
+      });
+    }
+  }
+
+  async fetchTask(id: string) {
+    const user = auth.currentUser;
+    if (!user || !id) return;
+
+    try {
+      this.setLoading(true);
+      this.setError('');
+
+      const taskRef = doc(db, 'users', user.uid, 'tasks', id);
+      const taskSnap = await getDoc(taskRef);
+
+      if (!taskSnap.exists()) {
+        runInAction(() => {
+          this.setError('Task not found');
+          this.setLoading(false);
+        });
+        return;
+      }
+
+      const data = taskSnap.data();
+      const task = {
+        id: taskSnap.id,
+        title: data.title,
+        description: data.description,
+        completed: data.completed,
+        skipped: data.skipped,
+        dueDate: data.dueDate?.toDate(),
+        priority: data.priority,
+        tags: data.tags,
+        createdAt: data.createdAt?.toDate(),
+        updatedAt: data.updatedAt?.toDate(),
+        recurrence: data.recurrence
+          ? {
+              ...data.recurrence,
+              endDate: data.recurrence.endDate?.toDate(),
+            }
+          : undefined,
+      } as Task;
+
+      runInAction(() => {
+        this.setCurrentTask(task);
+        this.setLoading(false);
+      });
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error fetching task:', error);
+        this.setError('Failed to load task');
+        this.setLoading(false);
+      });
+    }
+  }
+
+  async addTask(taskData: Partial<Task>) {
+    const user = auth.currentUser;
+    if (!user) {
+      this.setError('You must be logged in to create a task');
+      return null;
+    }
+
+    if (!taskData.title?.trim()) {
+      this.setError('Task title is required');
+      return null;
+    }
+
+    try {
+      this.setLoading(true);
+      this.setError('');
+
+      const newTask = {
+        ...taskData,
+        completed: false,
+        skipped: false,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+
+      const docRef = await addDoc(collection(db, 'users', user.uid, 'tasks'), newTask);
+
+      // Refresh tasks
+      await this.fetchTasks();
+      return docRef.id;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error adding task:', error);
+        this.setError('Failed to save task');
+      });
+      return null;
+    } finally {
+      runInAction(() => {
+        this.setLoading(false);
+      });
+    }
+  }
+
+  async updateTaskStatus(taskId: string, completed: boolean) {
+    const user = auth.currentUser;
+    if (!user) {
+      this.setError('You must be logged in to update a task');
+      return false;
+    }
+
+    try {
+      this.setLoading(true);
+      const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
+      await updateDoc(taskRef, {
+        completed,
+        updatedAt: serverTimestamp(),
+        ...(completed ? { completedAt: serverTimestamp() } : {}),
+      });
+
+      runInAction(() => {
+        const updatedTasks = this.tasks.map(task => {
+          if (task.id === taskId) {
+            return { ...task, completed };
+          }
+          return task;
+        });
+        this.setTasks(updatedTasks);
+        this.setLoading(false);
+      });
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error updating task:', error);
+        this.setError('Failed to update task');
+        this.setLoading(false);
+      });
+      return false;
+    }
+  }
+
+  async deleteTask(taskId: string) {
+    const user = auth.currentUser;
+    if (!user) {
+      this.setError('You must be logged in to delete a task');
+      return false;
+    }
+
+    try {
+      this.setLoading(true);
+      const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
+      await deleteDoc(taskRef);
+
+      runInAction(() => {
+        this.tasks = this.tasks.filter(task => task.id !== taskId);
+        this.extractUniqueTags();
+        this.setLoading(false);
+      });
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error deleting task:', error);
+        this.setError('Failed to delete task');
+        this.setLoading(false);
+      });
+      return false;
+    }
+  }
+}
+
+const tasksStore = new TasksStore();
+export default tasksStore;

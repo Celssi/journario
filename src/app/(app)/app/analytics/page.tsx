@@ -28,6 +28,9 @@ import { Analytics } from '@/models/analytics';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
 
+// Add styles for chart labels in dark mode
+import './analytics.css';
+
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
 const MOOD_COLORS: Record<string, string> = {
   happy: '#10b981', // emerald-500
@@ -61,6 +64,24 @@ export default function AnalyticsPage() {
     moodTrend: [],
     moodTaskCorrelation: [],
   });
+
+  // Add style element for chart labels
+  useEffect(() => {
+    // Add a style element to force chart labels to be visible in dark mode
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `
+      @media (prefers-color-scheme: dark) {
+        .recharts-text.recharts-cartesian-axis-tick-value {
+          fill: white !important;
+        }
+      }
+    `;
+    document.head.appendChild(styleEl);
+
+    return () => {
+      document.head.removeChild(styleEl);
+    };
+  }, []);
 
   // Calculate journal streak (consecutive days with entries)
   const calculateJournalStreak = useCallback((entries: JournalEntry[]) => {
@@ -693,8 +714,8 @@ export default function AnalyticsPage() {
                     <CartesianGrid strokeDasharray="3 3" className="opacity-50" />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:text-gray-200' }}
-                      tickLine={{ stroke: '#374151', className: 'dark:stroke-gray-200' }}
+                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:fill-white' }}
+                      tickLine={{ stroke: '#374151', className: 'dark:stroke-white' }}
                       tickFormatter={value => {
                         const date = new Date(value);
                         return date.toLocaleDateString('en-US', {
@@ -706,8 +727,8 @@ export default function AnalyticsPage() {
                       tickMargin={8}
                     />
                     <YAxis
-                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:text-gray-200' }}
-                      tickLine={{ stroke: '#374151', className: 'dark:stroke-gray-200' }}
+                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:fill-white' }}
+                      tickLine={{ stroke: '#374151', className: 'dark:stroke-white' }}
                       domain={[0, 8]}
                       ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8]}
                       width={80}
@@ -738,7 +759,7 @@ export default function AnalyticsPage() {
                                 <span className="mr-2">
                                   {moodEmojis[data.mood.toLowerCase()] || '😐'}
                                 </span>
-                                <span className="font-medium capitalize text-gray-900 dark:text-gray-200">
+                                <span className="font-medium capitalize text-gray-900 dark:text-gray-600">
                                   {data.mood}
                                 </span>
                               </p>
