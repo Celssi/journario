@@ -17,6 +17,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 import { auth, db } from '@/lib/firebase';
 import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
 import { User } from '@/models/user';
+import ErrorStore from './ErrorStore';
 
 class UserStore {
   currentUser: User | null = null;
@@ -66,7 +67,7 @@ class UserStore {
         } catch (err) {
           console.error('Error in auth state listener:', err);
           runInAction(() => {
-            this.error = 'Failed to load user data';
+            this.setError('Failed to load user data');
             this.loading = false;
           });
         }
@@ -154,7 +155,7 @@ class UserStore {
     } catch (error) {
       console.error('Error updating profile:', error);
       runInAction(() => {
-        this.error = 'Failed to update profile. Please try again.';
+        this.setError('Failed to update profile. Please try again.');
         this.isSaving = false;
       });
     }
@@ -174,7 +175,7 @@ class UserStore {
     try {
       if (newPassword !== confirmPassword) {
         runInAction(() => {
-          this.passwordError = 'Passwords do not match';
+          this.setPasswordError('Passwords do not match');
           this.isChangingPassword = false;
         });
         return;
@@ -197,9 +198,9 @@ class UserStore {
 
       runInAction(() => {
         if (firebaseError.code === 'auth/wrong-password') {
-          this.passwordError = 'Current password is incorrect';
+          this.setPasswordError('Current password is incorrect');
         } else {
-          this.passwordError = 'Failed to update password. Please try again.';
+          this.setPasswordError('Failed to update password. Please try again.');
         }
         this.isChangingPassword = false;
       });
@@ -210,7 +211,7 @@ class UserStore {
     if (!this.currentUser) return;
 
     if (!('Notification' in window)) {
-      this.notificationError = 'Notifications are not supported in this browser';
+      this.setNotificationError('Notifications are not supported in this browser');
       return;
     }
 
@@ -232,14 +233,14 @@ class UserStore {
         });
       } else {
         runInAction(() => {
-          this.notificationError = 'Permission denied for notifications';
+          this.setNotificationError('Permission denied for notifications');
           this.isRequestingPermission = false;
         });
       }
     } catch (error) {
       console.error('Error requesting notification permission:', error);
       runInAction(() => {
-        this.notificationError = 'Error enabling notifications';
+        this.setNotificationError('Error enabling notifications');
         this.isRequestingPermission = false;
       });
     }
@@ -396,19 +397,23 @@ class UserStore {
       const firebaseError = error as FirebaseError;
 
       runInAction(() => {
-        if (
-          firebaseError.code === 'auth/user-not-found' ||
-          firebaseError.code === 'auth/wrong-password'
-        ) {
-          this.loginError = 'Invalid email or password';
-        } else if (firebaseError.code === 'auth/too-many-requests') {
-          this.loginError = 'Too many failed login attempts. Please try again later.';
-        } else {
-          this.loginError = 'An error occurred during login. Please try again.';
-        }
         this.authLoading = false;
+        
+        switch (firebaseError.code) {
+          case 'auth/invalid-email':
+            this.setLoginError('Invalid email address');
+            break;
+          case 'auth/user-disabled':
+            this.setLoginError('This account has been disabled');
+            break;
+          case 'auth/user-not-found':
+          case 'auth/wrong-password':
+            this.setLoginError('Invalid email or password');
+            break;
+          default:
+            this.setLoginError('An error occurred during login. Please try again.');
+        }
       });
-
       return false;
     }
   };
@@ -441,53 +446,51 @@ class UserStore {
     this.registerError = '';
 
     try {
-      const result = await createUserWithEmailAndPassword(auth, email, password);
-      const user = result.user;
+      // Create user
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
 
-      // Request notification permission and get FCM token
-      const deviceInfo = await requestNotificationPermission();
+      // Update profile with name
+      await updateProfile(user, {
+        displayName: name,
+      });
 
       // Create user document in Firestore
       await setDoc(doc(db, 'users', user.uid), {
         displayName: name,
-        email: user.email,
-        createdAt: new Date(),
+        email: email,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         isPremium: false,
         subscriptionStatus: 'free',
-        subscriptionUpdatedAt: Date.now(),
-        subscriptionId: null,
-        customerId: null,
-        subscriptionCurrentPeriodEnd: null,
-        subscriptionCancelAtPeriodEnd: false,
-        fcmTokens: deviceInfo ? [deviceInfo] : [],
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      });
-
-      // Update display name in Firebase Auth
-      await updateProfile(user, {
-        displayName: name,
       });
 
       runInAction(() => {
         this.authLoading = false;
       });
-
       return true;
     } catch (error) {
       console.error('Registration error:', error);
       const firebaseError = error as FirebaseError;
 
       runInAction(() => {
-        if (firebaseError.code === 'auth/email-already-in-use') {
-          this.registerError = 'This email is already registered. Please sign in instead.';
-        } else if (firebaseError.code === 'auth/invalid-email') {
-          this.registerError = 'Invalid email address';
-        } else {
-          this.registerError = 'An error occurred during registration. Please try again.';
-        }
         this.authLoading = false;
+        
+        switch (firebaseError.code) {
+          case 'auth/email-already-in-use':
+            this.setRegisterError('This email is already in use');
+            break;
+          case 'auth/invalid-email':
+            this.setRegisterError('Invalid email address');
+            break;
+          case 'auth/weak-password':
+            this.setRegisterError('Password is too weak');
+            break;
+          default:
+            this.setRegisterError('Failed to create account');
+        }
       });
-
       return false;
     }
   };
@@ -549,31 +552,76 @@ class UserStore {
 
     try {
       await sendPasswordResetEmail(auth, email);
-
       runInAction(() => {
-        this.authLoading = false;
         this.resetPasswordSuccess = true;
+        this.authLoading = false;
       });
-
       return true;
     } catch (error) {
       console.error('Password reset error:', error);
       const firebaseError = error as FirebaseError;
 
       runInAction(() => {
-        if (firebaseError.code === 'auth/user-not-found') {
-          this.resetPasswordError = 'No user found with this email address';
-        } else if (firebaseError.code === 'auth/invalid-email') {
-          this.resetPasswordError = 'Invalid email address';
-        } else {
-          this.resetPasswordError = 'An error occurred. Please try again.';
-        }
         this.authLoading = false;
+        
+        switch (firebaseError.code) {
+          case 'auth/invalid-email':
+            this.setResetPasswordError('Invalid email address');
+            break;
+          case 'auth/user-not-found':
+            this.setResetPasswordError('No account found with this email');
+            break;
+          default:
+            this.setResetPasswordError('Failed to send reset link');
+        }
       });
-
       return false;
     }
   };
+
+  setError(error: string, context: string = 'UserStore') {
+    this.error = error;
+    // Also add to ErrorStore
+    if (error) {
+      ErrorStore.addError(error, context, 'error');
+    }
+  }
+
+  // Add similar methods for other error fields
+  setLoginError(error: string) {
+    this.loginError = error;
+    if (error) {
+      ErrorStore.addError(error, 'Login', 'error');
+    }
+  }
+
+  setRegisterError(error: string) {
+    this.registerError = error;
+    if (error) {
+      ErrorStore.addError(error, 'Registration', 'error');
+    }
+  }
+
+  setResetPasswordError(error: string) {
+    this.resetPasswordError = error;
+    if (error) {
+      ErrorStore.addError(error, 'PasswordReset', 'error');
+    }
+  }
+
+  setPasswordError(error: string) {
+    this.passwordError = error;
+    if (error) {
+      ErrorStore.addError(error, 'PasswordChange', 'error');
+    }
+  }
+
+  setNotificationError(error: string) {
+    this.notificationError = error;
+    if (error) {
+      ErrorStore.addError(error, 'Notifications', 'error');
+    }
+  }
 }
 
 const userStore = new UserStore();

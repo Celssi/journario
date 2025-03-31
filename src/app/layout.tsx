@@ -8,7 +8,10 @@ import { I18nProvider } from '@/components/I18nProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
 import { TopNav } from '@/components/layout/TopNav';
+import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
+import { LoadingIndicator } from '@/components/ui/LoadingIndicator';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { StoreProvider } from '@/providers/StoreProvider';
 
 import './globals.css';
 
@@ -74,15 +77,19 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col`}
       >
-        <I18nProvider>
-          <ThemeProvider>
-            <FirebaseMessaging />
-            <TopNav />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-            <CookieConsent />
-          </ThemeProvider>
-        </I18nProvider>
+        <StoreProvider>
+          <I18nProvider>
+            <ThemeProvider>
+              <FirebaseMessaging />
+              <TopNav />
+              <main className="flex-grow">{children}</main>
+              <Footer />
+              <CookieConsent />
+              <ErrorDisplay />
+              <LoadingIndicator fullScreen />
+            </ThemeProvider>
+          </I18nProvider>
+        </StoreProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `

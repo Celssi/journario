@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader } from '@/components/ui/Card';
-import { TasksStore } from '@/stores';
+import { ErrorStore, TasksStore, UIStore } from '@/stores';
 
 interface TaskProps {
   task: {
@@ -33,7 +33,9 @@ interface TaskProps {
 export function Task({ task, onUpdate }: TaskProps) {
   const [isCompleted, setIsCompleted] = useState(task.completed);
   const [isSkipped, setIsSkipped] = useState(task.skipped);
-  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Get loading state from UIStore instead of local state
+  const isDeleting = UIStore.isLoading(`deleteTask_${task.id}`);
 
   const calculateNextDueDate = (
     currentDueDate: Date,
@@ -64,6 +66,7 @@ export function Task({ task, onUpdate }: TaskProps) {
 
   const skipTask = async () => {
     setIsSkipped(true);
+    UIStore.setLoading(`skipTask_${task.id}`, true);
 
     try {
       if (task.recurrence) {
@@ -111,12 +114,18 @@ export function Task({ task, onUpdate }: TaskProps) {
     } catch (error) {
       console.error('Error skipping task:', error);
       setIsSkipped(false); // Revert back on error
+
+      // Use ErrorStore to handle errors
+      ErrorStore.addError('Failed to skip task', 'TaskComponent', 'error');
+    } finally {
+      UIStore.setLoading(`skipTask_${task.id}`, false);
     }
   };
 
   const toggleComplete = async () => {
     const newStatus = !isCompleted;
     setIsCompleted(newStatus);
+    UIStore.setLoading(`completeTask_${task.id}`, true);
 
     try {
       if (newStatus && task.recurrence) {
@@ -161,11 +170,16 @@ export function Task({ task, onUpdate }: TaskProps) {
     } catch (error) {
       console.error('Error updating task:', error);
       setIsCompleted(!newStatus); // Revert back on error
+
+      // Use ErrorStore to handle errors
+      ErrorStore.addError('Failed to update task', 'TaskComponent', 'error');
+    } finally {
+      UIStore.setLoading(`completeTask_${task.id}`, false);
     }
   };
 
   const deleteTask = async () => {
-    setIsDeleting(true);
+    UIStore.setLoading(`deleteTask_${task.id}`, true);
 
     try {
       await TasksStore.deleteTask(task.id);
@@ -177,7 +191,11 @@ export function Task({ task, onUpdate }: TaskProps) {
       }
     } catch (error) {
       console.error('Error deleting task:', error);
-      setIsDeleting(false);
+
+      // Use ErrorStore to handle errors
+      ErrorStore.addError('Failed to delete task', 'TaskComponent', 'error');
+    } finally {
+      UIStore.setLoading(`deleteTask_${task.id}`, false);
     }
   };
 

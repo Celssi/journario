@@ -24,19 +24,23 @@ export const TagSuggestions = observer(
     // Use the centralized TagStore
     useEffect(() => {
       const loadTags = async () => {
-        await TagStore.fetchTags();
+        // Only fetch tags if they haven't been loaded yet
+        if (TagStore.tags.length === 0 && !TagStore.loading) {
+          await TagStore.fetchTags();
+        }
         onTagsLoaded(TagStore.tags);
       };
 
       loadTags();
     }, [onTagsLoaded]);
 
+    // Show nothing while loading tags
     if (TagStore.loading) return null;
 
     // Ensure currentTags is a string
     const safeCurrentTags = currentTags || '';
 
-    // Get suggested tags, filtered by the partial tag if provided
+    // Get suggested tags directly from TagStore
     let suggestedTags = TagStore.getAvailableTagSuggestions(safeCurrentTags);
 
     // Further filter by partial tag if provided

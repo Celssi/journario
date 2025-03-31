@@ -5,6 +5,7 @@ import { auth, db } from '@/lib/firebase';
 import { Analytics } from '@/models/analytics';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
+import ErrorStore from './ErrorStore';
 
 class AnalyticsStore {
   analytics: Analytics = {
@@ -42,6 +43,10 @@ class AnalyticsStore {
 
   setError(error: string) {
     this.error = error;
+    // Also add to ErrorStore
+    if (error) {
+      ErrorStore.addError(error, 'AnalyticsStore', 'error');
+    }
   }
 
   setAnalytics(analytics: Analytics) {

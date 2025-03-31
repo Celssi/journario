@@ -5,6 +5,7 @@ import { ChangeEvent, KeyboardEvent, useEffect, useState } from 'react';
 import { TagSuggestions } from '@/components/TagSuggestions';
 import { Input } from '@/components/ui/Input';
 import { Tag } from '@/models/tag';
+import { FormStore, TagStore } from '@/stores';
 
 interface TagInputProps {
   tags?: Tag[] | string;
@@ -12,6 +13,8 @@ interface TagInputProps {
   onChange: (tags: Tag[] | string) => void;
   placeholder?: string;
   className?: string;
+  formId?: string;
+  fieldName?: string;
 }
 
 export const TagInput = observer(
@@ -21,9 +24,9 @@ export const TagInput = observer(
     onChange,
     placeholder = 'Separate tags with commas',
     className = '',
+    formId,
+    fieldName,
   }: TagInputProps) => {
-    const [allTags, setAllTags] = useState<Tag[]>([]);
-
     // Handle both tags and value props for backward compatibility
     const inputValue = value !== undefined ? value : tags;
 
@@ -101,6 +104,19 @@ export const TagInput = observer(
         setCurrentInputValue(newTagsArray.join(', '));
       }
 
+      // Update form store if formId and fieldName are provided
+      if (formId && fieldName) {
+        if (typeof inputValue === 'string') {
+          FormStore.updateField(formId, fieldName, newTagsArray.join(', '));
+        } else {
+          FormStore.updateField(
+            formId,
+            fieldName,
+            newTagsArray.map(name => ({ name }) as Tag)
+          );
+        }
+      }
+
       // Return in the same format as input
       if (typeof inputValue === 'string') {
         onChange(newTagsArray.join(', '));
@@ -125,7 +141,8 @@ export const TagInput = observer(
 
         // If there's a current tag being typed, try to find a matching suggestion
         if (partialTag) {
-          const matchingTags = allTags.filter(tag =>
+          // Use TagStore directly instead of relying on allTags state
+          const matchingTags = TagStore.tags.filter(tag =>
             tag.name.toLowerCase().includes(partialTag.toLowerCase())
           );
 
@@ -146,6 +163,22 @@ export const TagInput = observer(
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
       const newTagsString = e.target.value;
       setCurrentInputValue(newTagsString);
+
+      // Update form store if formId and fieldName are provided
+      if (formId && fieldName) {
+        if (typeof inputValue === 'string') {
+          FormStore.updateField(formId, fieldName, newTagsString);
+        } else {
+          FormStore.updateField(
+            formId,
+            fieldName,
+            newTagsString
+              .split(',')
+              .map(name => ({ name: name.trim() }) as Tag)
+              .filter(tag => tag.name)
+          );
+        }
+      }
 
       // Return in the same format as input
       if (typeof inputValue === 'string') {
@@ -187,7 +220,7 @@ export const TagInput = observer(
         <TagSuggestions
           currentTags={currentInputValue}
           onTagSelect={handleTagSelect}
-          onTagsLoaded={setAllTags}
+          onTagsLoaded={() => {}}
           currentPartialTag={currentPartialTag}
         />
       </div>

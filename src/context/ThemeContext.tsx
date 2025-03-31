@@ -1,25 +1,37 @@
 'use client';
 
+import { observer } from 'mobx-react-lite';
+
 import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
 
 import { Theme } from '@/models/theme';
+import { SettingsStore } from '@/stores';
 
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
 // Create a default value for the context
 const defaultThemeContext: ThemeContextType = {
   theme: 'light',
   toggleTheme: () => {}, // No-op function as default
+  setTheme: () => {}, // No-op function as default
 };
 
 const ThemeContext = createContext<ThemeContextType>(defaultThemeContext);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('light');
+export const ThemeProvider = observer(({ children }: { children: ReactNode }) => {
   const [mounted, setMounted] = useState(false);
+
+  // Get theme from SettingsStore
+  const theme =
+    SettingsStore.theme === 'system'
+      ? typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
+      : (SettingsStore.theme as Theme);
 
   // Function to apply theme to DOM
   const applyTheme = (newTheme: Theme) => {
@@ -35,42 +47,54 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  // Apply the theme when it changes
+  useEffect(() => {
+    if (mounted) {
+      applyTheme(theme);
+    }
+  }, [theme, mounted]);
+
+  // Listen to system theme changes if theme is set to 'system'
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const handleChange = () => {
+      if (SettingsStore.theme === 'system') {
+        const systemTheme = mediaQuery.matches ? 'dark' : 'light';
+        applyTheme(systemTheme);
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleChange);
+
+    // Initial check
+    if (SettingsStore.theme === 'system') {
+      const systemTheme = mediaQuery.matches ? 'dark' : 'light';
+      applyTheme(systemTheme);
+    }
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
   // Only run once the component is mounted to avoid hydration mismatch
   useEffect(() => {
     setMounted(true);
-
-    try {
-      // Check if user has a theme preference in localStorage
-      const storedTheme = localStorage.getItem('theme') as Theme | null;
-
-      // If they have a preference, use that
-      if (storedTheme && (storedTheme === 'light' || storedTheme === 'dark')) {
-        setTheme(storedTheme);
-        applyTheme(storedTheme);
-      }
-      // Otherwise, use their system preference
-      else {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const systemTheme = prefersDark ? 'dark' : 'light';
-        setTheme(systemTheme);
-        applyTheme(systemTheme);
-      }
-    } catch (error) {
-      console.error('Error accessing localStorage:', error);
-    }
-  }, []);
+    applyTheme(theme);
+  }, [theme]);
 
   const toggleTheme = () => {
     if (!mounted) return;
+    const newTheme = theme === 'light' ? 'dark' : 'light';
+    SettingsStore.setTheme(newTheme);
+  };
 
-    try {
-      const newTheme = theme === 'light' ? 'dark' : 'light';
-      setTheme(newTheme);
-      applyTheme(newTheme);
-      localStorage.setItem('theme', newTheme);
-    } catch (error) {
-      console.error('Error accessing localStorage:', error);
-    }
+  const setTheme = (newTheme: Theme | 'system') => {
+    if (!mounted) return;
+    SettingsStore.setTheme(newTheme);
   };
 
   // Avoid rendering with incorrect theme to prevent hydration mismatch
@@ -78,8 +102,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
-  return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;
-}
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+});
 
 export function useTheme() {
   return useContext(ThemeContext);

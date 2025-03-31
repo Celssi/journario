@@ -15,6 +15,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
 import { Task } from '@/models/task';
+import ErrorStore from './ErrorStore';
 
 class TasksStore {
   tasks: Task[] = [];
@@ -45,6 +46,10 @@ class TasksStore {
 
   setError(error: string) {
     this.error = error;
+    // Also add to ErrorStore
+    if (error) {
+      ErrorStore.addError(error, 'TasksStore', 'error');
+    }
   }
 
   setShowCompleted(showCompleted: boolean) {
