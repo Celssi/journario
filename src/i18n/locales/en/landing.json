@@ -4,7 +4,8 @@
     "subtitle": "Capture your thoughts, track your mood, and organize your tasks in one peaceful space designed for mindfulness and productivity.",
     "cta": {
       "getStarted": "Get Started Free",
-      "signIn": "Sign In"
+      "signIn": "Sign In",
+      "manageSubscription": "Manage your subscription"
     }
   },
   "journalPreview": {
@@ -86,6 +87,7 @@
   "pricing": {
     "title": "Simple, Transparent Pricing",
     "subtitle": "Choose the plan that's right for you",
+    "unlimited": "Unlimited",
     "free": {
       "title": "Free",
       "subtitle": "For casual journaling",
@@ -93,7 +95,13 @@
       "period": "Forever free",
       "cta": {
         "currentPlan": "Current Plan",
-        "getStarted": "Get Started"
+        "getStarted": "Get Started",
+        "manageSubscription": "Manage your subscription"
+      },
+      "features": {
+        "journalEntries": "5 Journal entries",
+        "taskItems": "10 Task items",
+        "tags": "5 tags"
       }
     },
     "premium": {
@@ -105,7 +113,13 @@
       "cta": {
         "upgrade": "Upgrade Now",
         "loading": "Loading...",
-        "getStarted": "Get Started"
+        "getStarted": "Get Started",
+        "manageSubscription": "Manage your subscription"
+      },
+      "features": {
+        "journalEntries": "Unlimited Journal entries",
+        "taskItems": "Unlimited Todo items",
+        "tags": "Unlimited tags"
       }
     },
     "faq": {
@@ -146,6 +160,7 @@
     "title": "Ready to Start Your Journey?",
     "subtitle": "Join thousands of users who have found their perfect digital companion for journaling and task management.",
     "button": "Get Started Free",
+    "manageSubscription": "Manage your subscription",
     "note": "No credit card required. Cancel anytime."
   }
 }

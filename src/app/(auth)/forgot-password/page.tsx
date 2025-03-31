@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 
 interface FirebaseAuthError {
@@ -21,6 +22,7 @@ export default function ForgotPasswordPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const handleResetPassword = async (e: FormEvent) => {
     e.preventDefault();
@@ -36,11 +38,11 @@ export default function ForgotPasswordPage() {
       console.error('Password reset error:', err);
       const firebaseError = err as FirebaseAuthError;
       if (firebaseError.code === 'auth/user-not-found') {
-        setError('No account found with this email address.');
+        setError(t('auth.resetPassword.errors.userNotFound'));
       } else if (firebaseError.code === 'auth/invalid-email') {
-        setError('Please enter a valid email address.');
+        setError(t('auth.resetPassword.errors.invalidEmail'));
       } else {
-        setError('Something went wrong. Please try again.');
+        setError(t('auth.resetPassword.errors.generic'));
       }
     }
     setLoading(false);
@@ -67,11 +69,11 @@ export default function ForgotPasswordPage() {
           <div className="flex items-center gap-3">
             <Key className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
             <h1 className="text-4xl font-bold text-center text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-              Reset Password
+              {t('auth.resetPassword.title')}
             </h1>
           </div>
           <h2 className="text-2xl text-gray-600 dark:text-gray-300 text-center">
-            Enter your email to reset your password
+            {t('auth.resetPassword.subtitle')}
           </h2>
         </div>
 
@@ -85,30 +87,30 @@ export default function ForgotPasswordPage() {
 
             {success && (
               <div className="p-3 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm">
-                Password reset email sent! Please check your inbox.
+                {t('auth.resetPassword.success')}
               </div>
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('auth.resetPassword.email')}</Label>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="Enter your email"
+                placeholder={t('auth.resetPassword.emailPlaceholder')}
                 className="w-full"
               />
             </div>
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Sending...' : 'Send Reset Link'}
+              {loading ? t('auth.resetPassword.sending') : t('auth.resetPassword.sendResetLink')}
             </Button>
 
             <p className="text-center text-gray-600 dark:text-gray-400">
-              Remember your password?{' '}
+              {t('auth.resetPassword.rememberPassword')}{' '}
               <a href="/login" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                Sign in
+                {t('auth.resetPassword.signIn')}
               </a>
             </p>
           </form>
