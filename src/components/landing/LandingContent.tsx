@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { Heading } from '@/components/ui/Heading';
 import { useTranslation } from '@/hooks/useTranslation';
 
-export function LandingContent({ user }: { user: User | null | undefined }) {
+export function LandingContent({ user }: { user?: User | null | undefined }) {
   const { t } = useTranslation();
 
   return (
