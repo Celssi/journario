@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { auth, db } from '@/lib/firebase';
+import { Tag } from '@/models/tag';
 
 export default function NewJournalEntryPage() {
   const [user] = useAuthState(auth);
@@ -20,6 +21,16 @@ export default function NewJournalEntryPage() {
   const [content, setContent] = useState('');
   const [mood, setMood] = useState('');
   const [tags, setTags] = useState('');
+
+  // Handle Tag[] or string input for tags
+  const handleTagChange = (value: string | Tag[]) => {
+    if (typeof value === 'string') {
+      setTags(value);
+    } else {
+      // If it's an array of Tag objects, convert to comma-separated string
+      setTags(value.map(tag => tag.name).join(', '));
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -76,7 +87,7 @@ export default function NewJournalEntryPage() {
         onTitleChangeAction={setTitle}
         onContentChangeAction={setContent}
         onMoodChangeAction={setMood}
-        onTagsChangeAction={setTags}
+        onTagsChangeAction={handleTagChange}
         submitButtonText="Save Entry"
         cancelButtonText="Cancel"
         cancelButtonHref="/app/journal"

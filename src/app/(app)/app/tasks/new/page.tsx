@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation';
 import { TaskForm } from '@/components/tasks/TaskForm';
 import { Button } from '@/components/ui/Button';
 import { auth, db } from '@/lib/firebase';
+import { Tag } from '@/models/tag';
 
 type Priority = 'low' | 'medium' | 'high';
 
@@ -32,6 +33,16 @@ export default function NewTaskPage() {
     endDate?: string;
     scheduleType?: 'fromDueDate' | 'fromCompletion';
   }>({ frequency: 'none', scheduleType: 'fromDueDate' });
+
+  // Handle Tag[] or string input for tags
+  const handleTagsChange = (value: string | Tag[]) => {
+    if (typeof value === 'string') {
+      setTags(value);
+    } else {
+      // If it's an array of Tag objects, convert to comma-separated string
+      setTags(value.map(tag => tag.name).join(', '));
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -112,7 +123,7 @@ export default function NewTaskPage() {
         onDescriptionChange={setDescription}
         onDueDateChange={setDueDate}
         onPriorityChange={setPriority}
-        onTagsChange={setTags}
+        onTagsChange={handleTagsChange}
         onNotificationTimeChange={setNotificationTime}
         submitButtonText="Create Task"
         recurrence={recurrence}

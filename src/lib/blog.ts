@@ -4,6 +4,8 @@ import path from 'path';
 
 import { BlogPost } from '@/models/blog';
 
+export type { BlogPost };
+
 export async function getAllPosts(): Promise<BlogPost[]> {
   const postsDirectory = path.join(process.cwd(), 'src/content/blog');
   const filenames = fs.readdirSync(postsDirectory);

@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Tag } from '@/models/tag';
 
 type Priority = 'low' | 'medium' | 'high';
 
@@ -26,7 +27,7 @@ interface TaskFormProps {
   onDescriptionChange: (value: string) => void;
   onDueDateChange: (value: string) => void;
   onPriorityChange: (value: Priority) => void;
-  onTagsChange: (value: string) => void;
+  onTagsChange: (value: string | Tag[]) => void;
   onNotificationTimeChange?: (value: string) => void;
   submitButtonText: string;
   showCancelButton?: boolean;

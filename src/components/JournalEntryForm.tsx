@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
+import { Tag } from '@/models/tag';
 
 // Define mood options with emojis
 export const moods = [
@@ -32,7 +33,7 @@ interface JournalEntryFormProps {
   onTitleChangeAction: (value: string) => void;
   onContentChangeAction: (value: string) => void;
   onMoodChangeAction: (value: string) => void;
-  onTagsChangeAction: (value: string) => void;
+  onTagsChangeAction: (value: string | Tag[]) => void;
   submitButtonText: string;
   cancelButtonText: string;
   cancelButtonHref: string;

@@ -3,6 +3,8 @@ import { isBefore, isToday, isTomorrow, startOfDay } from 'date-fns';
 import { Group } from '@/models/group';
 import { Task } from '@/models/task';
 
+export type { Task };
+
 export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
   const today = startOfDay(new Date());
   const groups: Group[] = [

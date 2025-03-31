@@ -13,6 +13,7 @@ import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
+import { Tag } from '@/models/tag';
 
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
@@ -26,6 +27,16 @@ export default function EditJournalEntryPage() {
   const [content, setContent] = useState('');
   const [mood, setMood] = useState('');
   const [tags, setTags] = useState('');
+
+  // Handle Tag[] or string input for tags
+  const handleTagChange = (value: string | Tag[]) => {
+    if (typeof value === 'string') {
+      setTags(value);
+    } else {
+      // If it's an array of Tag objects, convert to comma-separated string
+      setTags(value.map(tag => tag.name).join(', '));
+    }
+  };
 
   useEffect(() => {
     const fetchEntry = async () => {
@@ -164,7 +175,7 @@ export default function EditJournalEntryPage() {
         onTitleChangeAction={setTitle}
         onContentChangeAction={setContent}
         onMoodChangeAction={setMood}
-        onTagsChangeAction={setTags}
+        onTagsChangeAction={handleTagChange}
         submitButtonText="Save Changes"
         cancelButtonText="Cancel"
         cancelButtonHref={`/app/journal/${params.id}`}

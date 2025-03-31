@@ -16,12 +16,12 @@ import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { DashboardStats } from '@/models/dashboard';
 import { JournalEntry } from '@/models/journal';
-import { Task as TaskType, groupTasks } from '@/utils/tasks';
+import { Task, groupTasks } from '@/utils/tasks';
 
 export default function DashboardPage() {
   const [user] = useAuthState(auth);
   const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
-  const [pendingTasks, setPendingTasks] = useState<TaskType[]>([]);
+  const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<DashboardStats>({
     totalJournalEntries: 0,
@@ -62,7 +62,7 @@ export default function DashboardPage() {
         createdAt: doc.data().createdAt?.toDate(),
         dueDate: doc.data().dueDate?.toDate(),
         skipped: doc.data().skipped || false,
-      })) as TaskType[];
+      })) as Task[];
 
       // Filter out skipped tasks and sort by priority
       const nonSkippedTasks = tasks.filter(task => !task.skipped);
@@ -114,7 +114,7 @@ export default function DashboardPage() {
         createdAt: doc.data().createdAt?.toDate(),
         dueDate: doc.data().dueDate?.toDate(),
         skipped: doc.data().skipped || false,
-      })) as TaskType[];
+      })) as Task[];
 
       setStats({
         totalJournalEntries: allEntries.length,

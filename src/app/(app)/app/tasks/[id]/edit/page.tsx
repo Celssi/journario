@@ -13,6 +13,7 @@ import { TaskForm } from '@/components/tasks/TaskForm';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
+import { Tag } from '@/models/tag';
 
 type Priority = 'low' | 'medium' | 'high';
 
@@ -35,6 +36,16 @@ export default function EditTaskPage() {
     interval?: number;
     endDate?: string;
   }>({ frequency: 'none' });
+
+  // Handle Tag[] or string input for tags
+  const handleTagsChange = (value: string | Tag[]) => {
+    if (typeof value === 'string') {
+      setTags(value);
+    } else {
+      // If it's an array of Tag objects, convert to comma-separated string
+      setTags(value.map(tag => tag.name).join(', '));
+    }
+  };
 
   useEffect(() => {
     const fetchTask = async () => {
@@ -197,10 +208,9 @@ export default function EditTaskPage() {
         onDescriptionChange={setDescription}
         onDueDateChange={setDueDate}
         onPriorityChange={setPriority}
-        onTagsChange={setTags}
+        onTagsChange={handleTagsChange}
         onNotificationTimeChange={setNotificationTime}
-        submitButtonText="Save Changes"
-        showCancelButton
+        submitButtonText="Update Task"
         recurrence={recurrence}
         onRecurrenceChange={setRecurrence}
       />
