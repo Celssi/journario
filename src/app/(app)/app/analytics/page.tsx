@@ -23,6 +23,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
+import { useTheme } from '@/context/ThemeContext';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { AnalyticsStore, ErrorStore } from '@/stores';
@@ -42,24 +43,12 @@ const MOOD_COLORS: Record<string, string> = {
 
 export default observer(function AnalyticsPage() {
   const [user] = useAuthState(auth);
+  const { theme } = useTheme();
 
-  // Add style element for chart labels
-  useEffect(() => {
-    // Add a style element to force chart labels to be visible in dark mode
-    const styleEl = document.createElement('style');
-    styleEl.textContent = `
-      @media (prefers-color-scheme: dark) {
-        .recharts-text.recharts-cartesian-axis-tick-value {
-          fill: white !important;
-        }
-      }
-    `;
-    document.head.appendChild(styleEl);
-
-    return () => {
-      document.head.removeChild(styleEl);
-    };
-  }, []);
+  // Determine colors based on theme
+  const tickFillColor = theme === 'dark' ? '#e5e7eb' : '#111827'; // gray-200 : gray-900
+  const tickLineColor = theme === 'dark' ? '#e5e7eb' : '#111827';
+  const gridColor = theme === 'dark' ? '#4b5563' : '#9ca3af'; // gray-600 : gray-400
 
   useEffect(() => {
     if (user) {
@@ -460,11 +449,15 @@ export default observer(function AnalyticsPage() {
                     data={analytics.moodTrend}
                     margin={{ left: 5, right: 5, top: 5, bottom: 25 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" className="opacity-50" />
+                    <CartesianGrid
+                      strokeDasharray="3 3"
+                      className="opacity-50"
+                      stroke={gridColor}
+                    />
                     <XAxis
                       dataKey="date"
-                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:fill-white' }}
-                      tickLine={{ stroke: '#374151', className: 'dark:stroke-white' }}
+                      tick={{ fill: tickFillColor, fontSize: 12 }}
+                      tickLine={{ stroke: tickLineColor }}
                       tickFormatter={value => {
                         const date = new Date(value);
                         return date.toLocaleDateString('en-US', {
@@ -476,8 +469,11 @@ export default observer(function AnalyticsPage() {
                       tickMargin={8}
                     />
                     <YAxis
-                      tick={{ fill: '#374151', fontSize: 12, className: 'dark:fill-white' }}
-                      tickLine={{ stroke: '#374151', className: 'dark:stroke-white' }}
+                      tick={{
+                        fill: tickFillColor,
+                        fontSize: 12,
+                      }}
+                      tickLine={{ stroke: tickLineColor }}
                       domain={[0, 8]}
                       ticks={[0, 1, 2, 3, 4, 5, 6, 7, 8]}
                       width={80}

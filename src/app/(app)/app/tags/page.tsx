@@ -10,13 +10,16 @@ import { TagCreateForm } from '@/components/tags/TagCreateForm';
 import { TagHeader } from '@/components/tags/TagHeader';
 import { Input } from '@/components/ui/Input';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
-import { ErrorStore, TagStore } from '@/stores';
+import { ErrorStore, TagStore, UserStore } from '@/stores';
+import { hasReachedTagLimit } from '@/utils/subscriptionLimits';
 
 export default observer(function TagsPage() {
   const [user] = useAuthState(auth);
   const [searchQuery, setSearchQuery] = useState('');
+  const [showLimitDialog, setShowLimitDialog] = useState(false);
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -34,6 +37,14 @@ export default observer(function TagsPage() {
 
   const filteredTags = TagStore.getFilteredTags(searchQuery);
 
+  const handleCreateTagClick = () => {
+    if (hasReachedTagLimit(TagStore.tags.length, UserStore.currentUser?.isPremium)) {
+      setShowLimitDialog(true);
+    } else {
+      TagStore.setIsCreating(true);
+    }
+  };
+
   if (TagStore.loading) {
     return (
       <div className="min-h-[60vh]">
@@ -44,7 +55,12 @@ export default observer(function TagsPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <TagHeader />
+      <SubscriptionLimitDialog
+        isOpen={showLimitDialog}
+        onClose={() => setShowLimitDialog(false)}
+        limitType="tag"
+      />
+      <TagHeader onCreateTag={handleCreateTagClick} />
 
       <div className="space-y-6 mt-4">
         <div className="flex flex-col md:flex-row gap-4">

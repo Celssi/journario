@@ -6,10 +6,19 @@ import { TagStore } from '@/stores';
 
 interface TagHeaderProps {
   className?: string;
+  onCreateTag?: () => void;
 }
 
-export const TagHeader: React.FC<TagHeaderProps> = ({ className }) => {
+export const TagHeader: React.FC<TagHeaderProps> = ({ className, onCreateTag }) => {
   const { t } = useTranslation();
+
+  const handleCreateClick = () => {
+    if (onCreateTag) {
+      onCreateTag();
+    } else {
+      TagStore.setIsCreating(true);
+    }
+  };
 
   return (
     <div className={`flex items-center justify-between ${className || ''}`}>
@@ -19,7 +28,7 @@ export const TagHeader: React.FC<TagHeaderProps> = ({ className }) => {
       <Button
         variant="primary"
         className="flex items-center gap-2 bg-teal-100 hover:bg-teal-200 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-700 dark:text-teal-200"
-        onClick={() => TagStore.setIsCreating(true)}
+        onClick={handleCreateClick}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

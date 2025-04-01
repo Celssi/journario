@@ -210,7 +210,6 @@ class TasksStore {
 
     // Check for free tier limits
     if (hasReachedTaskLimit(this.tasks.length, UserStore.currentUser?.isPremium)) {
-      showError('You have reached the task limit for the free tier.');
       return 'limit-reached';
     }
 
@@ -218,6 +217,7 @@ class TasksStore {
       this.setLoading(true);
       this.setError('');
 
+      // Create a new task object from the provided data
       const newTask = {
         ...taskData,
         completed: false,

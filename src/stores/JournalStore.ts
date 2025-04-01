@@ -171,7 +171,6 @@ class JournalStore {
 
     // Check for free tier limits
     if (hasReachedJournalLimit(this.entries.length, UserStore.currentUser?.isPremium)) {
-      showError('You have reached the journal entry limit for the free tier.');
       return 'limit-reached';
     }
 

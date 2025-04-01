@@ -1,7 +1,5 @@
 'use client';
 
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-
 import { FormEvent, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
@@ -9,16 +7,18 @@ import { useRouter } from 'next/navigation';
 
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
-import { auth, db } from '@/lib/firebase';
-import { showSuccess } from '@/lib/toast';
+import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
+import { auth } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
 import { Priority, RecurrenceFrequency } from '@/models/task';
+import { TasksStore } from '@/stores';
 
 export default function NewTaskPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [showLimitDialog, setShowLimitDialog] = useState(false);
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -60,32 +60,30 @@ export default function NewTaskPage() {
       setIsSubmitting(true);
       setError('');
 
-      const taskData = {
+      // Use TasksStore.addTask instead of direct Firestore call to benefit from the limit check
+      const result = await TasksStore.addTask({
         title: title.trim(),
-        description: description.trim() || null,
-        completed: false,
-        skipped: false,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        description: description.trim() || undefined,
         priority,
         tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
-        dueDate: dueDate ? new Date(dueDate) : null,
+        dueDate: dueDate ? new Date(dueDate) : undefined,
         notificationTime,
         recurrence:
           recurrence.frequency !== 'none'
             ? {
                 frequency: recurrence.frequency,
                 interval: recurrence.interval || 1,
-                endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
-                scheduleType: recurrence.scheduleType || 'fromDueDate',
+                endDate: recurrence.endDate ? new Date(recurrence.endDate) : undefined,
+                scheduleType: recurrence.scheduleType,
               }
-            : null,
-      };
+            : undefined,
+      });
 
-      await addDoc(collection(db, 'users', user.uid, 'tasks'), taskData);
-
-      // Show success notification
-      showSuccess(`Task "${title}" created successfully!`);
+      if (result === 'limit-reached') {
+        setShowLimitDialog(true);
+        setIsSubmitting(false);
+        return;
+      }
 
       router.push('/app/tasks');
     } catch (error) {
@@ -97,6 +95,11 @@ export default function NewTaskPage() {
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
+      <SubscriptionLimitDialog
+        isOpen={showLimitDialog}
+        onClose={() => setShowLimitDialog(false)}
+        limitType="task"
+      />
       <TaskDetailHeader title="New Task" />
 
       <TaskForm

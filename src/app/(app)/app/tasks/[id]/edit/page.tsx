@@ -123,10 +123,10 @@ export default function EditTaskPage() {
       const taskRef = doc(db, 'users', user.uid, 'tasks', params.id as string);
       await updateDoc(taskRef, {
         title: title.trim(),
-        description: description.trim() || null,
+        description: description.trim() || undefined,
         priority,
         tags,
-        dueDate: dueDate ? new Date(dueDate) : null,
+        dueDate: dueDate ? new Date(dueDate) : undefined,
         notificationTime,
         updatedAt: new Date(),
         recurrence:
@@ -134,10 +134,10 @@ export default function EditTaskPage() {
             ? {
                 frequency: recurrence.frequency,
                 interval: recurrence.interval || 1,
-                endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
+                endDate: recurrence.endDate ? new Date(recurrence.endDate) : undefined,
                 scheduleType: recurrence.scheduleType,
               }
-            : null,
+            : undefined,
       });
 
       // Show success notification
@@ -206,9 +206,9 @@ export default function EditTaskPage() {
           frequency: recurrence.frequency,
           interval: recurrence.interval,
           endDate: recurrence.endDate ? recurrence.endDate.toISOString().split('T')[0] : undefined,
-          scheduleType: recurrence.scheduleType
+          scheduleType: recurrence.scheduleType,
         }}
-        onRecurrenceChange={(newRecurrence) => {
+        onRecurrenceChange={newRecurrence => {
           setRecurrence({
             ...recurrence,
             ...newRecurrence,

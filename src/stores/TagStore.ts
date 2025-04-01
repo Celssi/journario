@@ -173,7 +173,6 @@ class TagStore {
       runInAction(() => {
         this.setError('You have reached the tag limit for the free tier.');
       });
-      showError('You have reached the tag limit for the free tier.');
       return 'limit-reached';
     }
 

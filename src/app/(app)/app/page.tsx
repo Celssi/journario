@@ -6,24 +6,29 @@ import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { RecentList } from '@/components/ui/RecentList';
+import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { JournalEntry } from '@/models/journal';
-import { AnalyticsStore } from '@/stores';
+import { AnalyticsStore, JournalStore, TasksStore, UserStore } from '@/stores';
+import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 import { Task, groupTasks } from '@/utils/tasks';
 
 export default observer(function DashboardPage() {
   const [user] = useAuthState(auth);
+  const router = useRouter();
   const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
   const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showJournalLimitDialog, setShowJournalLimitDialog] = useState(false);
+  const [showTaskLimitDialog, setShowTaskLimitDialog] = useState(false);
   const { t } = useTranslation();
 
   const fetchData = useCallback(async () => {
@@ -94,6 +99,10 @@ export default observer(function DashboardPage() {
 
       // Fetch analytics data
       await AnalyticsStore.fetchAnalytics();
+
+      // Also fetch all journal entries and tasks for limit checking
+      await JournalStore.fetchEntries();
+      await TasksStore.fetchTasks();
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
     } finally {
@@ -104,6 +113,22 @@ export default observer(function DashboardPage() {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  const handleCreateJournalEntry = () => {
+    if (hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
+      setShowJournalLimitDialog(true);
+    } else {
+      router.push('/app/journal/new');
+    }
+  };
+
+  const handleCreateTask = () => {
+    if (hasReachedTaskLimit(TasksStore.tasks.length, UserStore.currentUser?.isPremium)) {
+      setShowTaskLimitDialog(true);
+    } else {
+      router.push('/app/tasks/new');
+    }
+  };
 
   if (loading || AnalyticsStore.loading) {
     return (
@@ -120,56 +145,64 @@ export default observer(function DashboardPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8">
+      <SubscriptionLimitDialog
+        isOpen={showJournalLimitDialog}
+        onClose={() => setShowJournalLimitDialog(false)}
+        limitType="journal"
+      />
+      <SubscriptionLimitDialog
+        isOpen={showTaskLimitDialog}
+        onClose={() => setShowTaskLimitDialog(false)}
+        limitType="task"
+      />
       <div className="flex items-center justify-between flex-col sm:flex-row gap-8 sm:gap-4 py-4 sm:py-0">
         <h1 className="text-4xl sm:text-3xl font-bold bg-gradient-to-r from-rose-500 to-teal-500 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
           {t('app.dashboard.title')}
           {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
         </h1>
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-4 w-full sm:w-auto">
-          <Link href="/app/journal/new" className="w-full sm:w-auto">
-            <Button
-              variant="primary"
-              className="flex items-center gap-2 bg-rose-500 hover:bg-rose-600 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-white dark:text-rose-200 w-full shadow-sm"
+          <Button
+            variant="primary"
+            className="flex min-w-35 items-center gap-2 bg-rose-500 hover:bg-rose-600 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-white dark:text-rose-200 w-full shadow-sm"
+            onClick={handleCreateJournalEntry}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-              {t('app.dashboard.newEntry')}
-            </Button>
-          </Link>
-          <Link href="/app/tasks/new" className="w-full sm:w-auto">
-            <Button
-              variant="outline"
-              className="flex items-center gap-2 border-2 border-teal-500 hover:border-teal-600 text-teal-700 dark:text-teal-200 w-full shadow-sm"
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            {t('app.dashboard.newEntry')}
+          </Button>
+          <Button
+            variant="outline"
+            className="flex items-center gap-2 border-2 border-teal-500 hover:border-teal-600 text-teal-700 dark:text-teal-200 w-full shadow-sm"
+            onClick={handleCreateTask}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 4v16m8-8H4"
-                />
-              </svg>
-              {t('app.dashboard.newTask')}
-            </Button>
-          </Link>
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            {t('app.dashboard.newTask')}
+          </Button>
         </div>
       </div>
 

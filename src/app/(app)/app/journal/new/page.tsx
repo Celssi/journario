@@ -1,7 +1,5 @@
 'use client';
 
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
-
 import { FormEvent, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
@@ -9,15 +7,17 @@ import { useRouter } from 'next/navigation';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
-import { auth, db } from '@/lib/firebase';
-import { showSuccess } from '@/lib/toast';
+import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
+import { auth } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
+import { JournalStore } from '@/stores';
 
 export default function NewJournalEntryPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [showLimitDialog, setShowLimitDialog] = useState(false);
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
@@ -51,20 +51,13 @@ export default function NewJournalEntryPage() {
       setIsSubmitting(true);
       setError('');
 
-      const entryData = {
-        title: title.trim() || `Journal Entry - ${new Date().toLocaleDateString()}`,
-        content: content.trim(),
-        mood: mood || null,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-        tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
-      };
+      const result = await JournalStore.addEntry(title, content, mood, tags);
 
-      await addDoc(collection(db, 'users', user.uid, 'journal'), entryData);
-
-      // Show success notification
-      const entryTitle = title.trim() || `Journal Entry - ${new Date().toLocaleDateString()}`;
-      showSuccess(`Journal entry "${entryTitle}" created successfully!`);
+      if (result === 'limit-reached') {
+        setShowLimitDialog(true);
+        setIsSubmitting(false);
+        return;
+      }
 
       router.push('/app/journal');
     } catch (error) {
@@ -76,6 +69,11 @@ export default function NewJournalEntryPage() {
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
+      <SubscriptionLimitDialog
+        isOpen={showLimitDialog}
+        onClose={() => setShowLimitDialog(false)}
+        limitType="journal"
+      />
       <JournalDetailHeader title="New Journal Entry" />
 
       <JournalEntryForm
