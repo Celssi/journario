@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { moodEmojis } from '@/lib/moods';
+import { showError } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { JournalStore } from '@/stores';
 
@@ -73,7 +74,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(({ cla
       await JournalStore.deleteEntry(entryId);
     } catch (error) {
       console.error('Error deleting journal entry:', error);
-      alert(t('app.journal.entry.deleteError'));
+      showError(t('app.journal.entry.deleteError'));
     } finally {
       setIsDeleting(false);
     }

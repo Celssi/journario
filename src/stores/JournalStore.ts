@@ -12,6 +12,7 @@ import {
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
+import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 
 import ErrorStore from './ErrorStore';
@@ -207,7 +208,17 @@ class JournalStore {
     try {
       this.setLoading(true);
       const entryRef = doc(db, 'users', user.uid, 'journal', entryId);
+
+      // Get the entry data to retrieve the title before deleting
+      const entrySnap = await getDoc(entryRef);
+      const entryData = entrySnap.data();
+      const entryTitle = entryData?.title || 'Journal entry';
+
+      // Delete the entry
       await deleteDoc(entryRef);
+
+      // Show success notification
+      showSuccess(`Journal entry "${entryTitle}" deleted successfully!`);
 
       runInAction(() => {
         this.entries = this.entries.filter(entry => entry.id !== entryId);
@@ -220,6 +231,7 @@ class JournalStore {
       runInAction(() => {
         console.error('Error deleting journal entry:', error);
         this.setError('Failed to delete journal entry');
+        showError('Failed to delete journal entry');
         this.setLoading(false);
       });
       return false;

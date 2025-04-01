@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
+import { showError } from '@/lib/toast';
 
 type ColorTheme = 'rose' | 'teal' | 'amber' | 'violet';
 
@@ -137,6 +138,7 @@ export function RecentList({
       }
     } catch (error) {
       console.error('Error updating task:', error);
+      showError('Failed to update task status');
     }
   };
 

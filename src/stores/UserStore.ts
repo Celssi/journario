@@ -16,6 +16,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
 import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
+import { showError, showSuccess } from '@/lib/toast';
 import { User } from '@/models/user';
 
 import ErrorStore from './ErrorStore';
@@ -126,7 +127,7 @@ class UserStore {
   }
 
   updateProfile = async (displayName: string, timezone: string) => {
-    if (!this.currentUser || !auth.currentUser) return;
+    if (!auth.currentUser) return false;
 
     this.isSaving = true;
     this.error = '';
@@ -135,15 +136,18 @@ class UserStore {
     try {
       // Update display name in Firebase Auth
       await updateProfile(auth.currentUser, {
-        displayName: displayName,
+        displayName,
       });
 
-      // Update Firestore document
-      await updateDoc(doc(db, 'users', this.currentUser.uid), {
+      // Update user document in Firestore
+      await updateDoc(doc(db, 'users', auth.currentUser.uid), {
         displayName,
         timezone,
         updatedAt: serverTimestamp(),
       });
+
+      // Show success toast
+      showSuccess('Profile updated successfully!');
 
       runInAction(() => {
         if (this.currentUser) {
@@ -153,12 +157,21 @@ class UserStore {
         this.saveSuccess = 'Profile updated successfully';
         this.isSaving = false;
       });
+      return true;
     } catch (error) {
       console.error('Error updating profile:', error);
+
+      const errorMessage = 'Failed to update profile';
+
       runInAction(() => {
-        this.setError('Failed to update profile. Please try again.');
+        this.setError(errorMessage);
         this.isSaving = false;
       });
+
+      // Show error toast
+      showError(errorMessage);
+
+      return false;
     }
   };
 
@@ -167,44 +180,49 @@ class UserStore {
     newPassword: string,
     confirmPassword: string
   ) => {
-    if (!this.currentUser || !auth.currentUser || !auth.currentUser.email) return;
+    if (!auth.currentUser || !auth.currentUser.email) return false;
+
+    if (newPassword !== confirmPassword) {
+      this.setPasswordError('New passwords do not match');
+      showError('New passwords do not match');
+      return false;
+    }
 
     this.isChangingPassword = true;
     this.passwordError = '';
     this.passwordSuccess = '';
 
     try {
-      if (newPassword !== confirmPassword) {
-        runInAction(() => {
-          this.setPasswordError('Passwords do not match');
-          this.isChangingPassword = false;
-        });
-        return;
-      }
-
-      // Reauthenticate user
       const credential = EmailAuthProvider.credential(auth.currentUser.email, currentPassword);
       await reauthenticateWithCredential(auth.currentUser, credential);
-
-      // Update password
       await updatePassword(auth.currentUser, newPassword);
 
+      // Show success toast
+      showSuccess('Password changed successfully!');
+
       runInAction(() => {
-        this.passwordSuccess = 'Password updated successfully';
+        this.passwordSuccess = 'Password changed successfully';
         this.isChangingPassword = false;
       });
+      return true;
     } catch (error) {
       console.error('Error changing password:', error);
       const firebaseError = error as FirebaseError;
 
+      let errorMessage = 'Failed to change password';
+      if (firebaseError.code === 'auth/wrong-password') {
+        errorMessage = 'Current password is incorrect';
+      }
+
       runInAction(() => {
-        if (firebaseError.code === 'auth/wrong-password') {
-          this.setPasswordError('Current password is incorrect');
-        } else {
-          this.setPasswordError('Failed to update password. Please try again.');
-        }
+        this.setPasswordError(errorMessage);
         this.isChangingPassword = false;
       });
+
+      // Show error toast
+      showError(errorMessage);
+
+      return false;
     }
   };
 
@@ -286,35 +304,36 @@ class UserStore {
   };
 
   deleteAccount = async (currentPassword: string) => {
-    if (!this.currentUser || !auth.currentUser || !auth.currentUser.email) return false;
+    if (!auth.currentUser || !auth.currentUser.email) return false;
 
     try {
-      // Reauthenticate user
+      // Re-authenticate user with current password
       const credential = EmailAuthProvider.credential(auth.currentUser.email, currentPassword);
       await reauthenticateWithCredential(auth.currentUser, credential);
 
-      // Delete user document from Firestore
-      await deleteDoc(doc(db, 'users', this.currentUser.uid));
+      const userId = auth.currentUser.uid;
 
-      // Delete user account
+      // Delete the user's data from Firestore
+      await deleteDoc(doc(db, 'users', userId));
+
+      // Delete the user from Firebase Auth
       await deleteUser(auth.currentUser);
 
-      runInAction(() => {
-        this.currentUser = null;
-      });
+      // Show success toast
+      showSuccess('Account deleted successfully');
 
       return true;
     } catch (error) {
       console.error('Error deleting account:', error);
       const firebaseError = error as FirebaseError;
 
-      runInAction(() => {
-        if (firebaseError.code === 'auth/wrong-password') {
-          this.passwordError = 'Current password is incorrect';
-        } else {
-          this.passwordError = 'Failed to delete account. Please try again.';
-        }
-      });
+      let errorMessage = 'Failed to delete account. Please try again.';
+      if (firebaseError.code === 'auth/wrong-password') {
+        errorMessage = 'Current password is incorrect';
+      }
+
+      // Show error toast
+      showError(errorMessage);
 
       return false;
     }
@@ -388,7 +407,12 @@ class UserStore {
     this.loginError = '';
 
     try {
+      // Login with Firebase
       await signInWithEmailAndPassword(auth, email, password);
+
+      // Show success toast
+      showSuccess('Login successful!');
+
       runInAction(() => {
         this.authLoading = false;
       });
@@ -397,24 +421,29 @@ class UserStore {
       console.error('Login error:', error);
       const firebaseError = error as FirebaseError;
 
-      runInAction(() => {
-        this.authLoading = false;
+      let errorMessage = 'Failed to login';
+      switch (firebaseError.code) {
+        case 'auth/invalid-email':
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+          errorMessage = 'Invalid email or password';
+          break;
+        case 'auth/too-many-requests':
+          errorMessage = 'Too many failed login attempts, please try again later';
+          break;
+        case 'auth/user-disabled':
+          errorMessage = 'This account has been disabled';
+          break;
+      }
 
-        switch (firebaseError.code) {
-          case 'auth/invalid-email':
-            this.setLoginError('Invalid email address');
-            break;
-          case 'auth/user-disabled':
-            this.setLoginError('This account has been disabled');
-            break;
-          case 'auth/user-not-found':
-          case 'auth/wrong-password':
-            this.setLoginError('Invalid email or password');
-            break;
-          default:
-            this.setLoginError('An error occurred during login. Please try again.');
-        }
+      runInAction(() => {
+        this.setLoginError(errorMessage);
+        this.authLoading = false;
       });
+
+      // Show error toast
+      showError(errorMessage);
+
       return false;
     }
   };
@@ -426,6 +455,10 @@ class UserStore {
     try {
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
+
+      // Show success toast
+      showSuccess('Login successful!');
+
       runInAction(() => {
         this.authLoading = false;
       });
@@ -433,10 +466,15 @@ class UserStore {
     } catch (error) {
       console.error('Google login error:', error);
 
+      const errorMessage = 'An error occurred during Google login. Please try again.';
+
       runInAction(() => {
-        this.loginError = 'An error occurred during Google login. Please try again.';
+        this.loginError = errorMessage;
         this.authLoading = false;
       });
+
+      // Show error toast
+      showError(errorMessage);
 
       return false;
     }
@@ -467,6 +505,9 @@ class UserStore {
         subscriptionStatus: 'free',
       });
 
+      // Show success toast
+      showSuccess('Account created successfully!');
+
       runInAction(() => {
         this.authLoading = false;
       });
@@ -475,23 +516,27 @@ class UserStore {
       console.error('Registration error:', error);
       const firebaseError = error as FirebaseError;
 
+      let errorMessage = 'Failed to create account';
+      switch (firebaseError.code) {
+        case 'auth/email-already-in-use':
+          errorMessage = 'This email is already in use';
+          break;
+        case 'auth/invalid-email':
+          errorMessage = 'Invalid email address';
+          break;
+        case 'auth/weak-password':
+          errorMessage = 'Password is too weak';
+          break;
+      }
+
       runInAction(() => {
         this.authLoading = false;
-
-        switch (firebaseError.code) {
-          case 'auth/email-already-in-use':
-            this.setRegisterError('This email is already in use');
-            break;
-          case 'auth/invalid-email':
-            this.setRegisterError('Invalid email address');
-            break;
-          case 'auth/weak-password':
-            this.setRegisterError('Password is too weak');
-            break;
-          default:
-            this.setRegisterError('Failed to create account');
-        }
+        this.setRegisterError(errorMessage);
       });
+
+      // Show error toast
+      showError(errorMessage);
+
       return false;
     }
   };
@@ -527,6 +572,12 @@ class UserStore {
           fcmTokens: deviceInfo ? [deviceInfo] : [],
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         });
+
+        // Show success toast for new account
+        showSuccess('Account created successfully!');
+      } else {
+        // Show success toast for login
+        showSuccess('Login successful!');
       }
 
       runInAction(() => {
@@ -537,10 +588,15 @@ class UserStore {
     } catch (error) {
       console.error('Google registration error:', error);
 
+      const errorMessage = 'An error occurred during registration. Please try again.';
+
       runInAction(() => {
-        this.registerError = 'An error occurred during registration. Please try again.';
+        this.registerError = errorMessage;
         this.authLoading = false;
       });
+
+      // Show error toast
+      showError(errorMessage);
 
       return false;
     }
@@ -553,6 +609,10 @@ class UserStore {
 
     try {
       await sendPasswordResetEmail(auth, email);
+
+      // Show success toast
+      showSuccess('Password reset email sent. Please check your inbox.');
+
       runInAction(() => {
         this.resetPasswordSuccess = true;
         this.authLoading = false;
@@ -562,20 +622,24 @@ class UserStore {
       console.error('Password reset error:', error);
       const firebaseError = error as FirebaseError;
 
+      let errorMessage = 'Failed to send reset link';
+      switch (firebaseError.code) {
+        case 'auth/invalid-email':
+          errorMessage = 'Invalid email address';
+          break;
+        case 'auth/user-not-found':
+          errorMessage = 'No account found with this email';
+          break;
+      }
+
       runInAction(() => {
         this.authLoading = false;
-
-        switch (firebaseError.code) {
-          case 'auth/invalid-email':
-            this.setResetPasswordError('Invalid email address');
-            break;
-          case 'auth/user-not-found':
-            this.setResetPasswordError('No account found with this email');
-            break;
-          default:
-            this.setResetPasswordError('Failed to send reset link');
-        }
+        this.setResetPasswordError(errorMessage);
       });
+
+      // Show error toast
+      showError(errorMessage);
+
       return false;
     }
   };

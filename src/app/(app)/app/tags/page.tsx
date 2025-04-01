@@ -8,12 +8,11 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { TagCard } from '@/components/tags/TagCard';
 import { TagCreateForm } from '@/components/tags/TagCreateForm';
 import { TagHeader } from '@/components/tags/TagHeader';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { Input } from '@/components/ui/Input';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
-import { TagStore } from '@/stores';
+import { ErrorStore, TagStore } from '@/stores';
 
 export default observer(function TagsPage() {
   const [user] = useAuthState(auth);
@@ -25,6 +24,13 @@ export default observer(function TagsPage() {
       TagStore.fetchTags();
     }
   }, [user]);
+
+  // Add the error to ErrorStore if it exists
+  useEffect(() => {
+    if (TagStore.error) {
+      ErrorStore.addError(TagStore.error, 'TagsPage', 'error');
+    }
+  }, []);
 
   const filteredTags = TagStore.getFilteredTags(searchQuery);
 
@@ -54,8 +60,6 @@ export default observer(function TagsPage() {
         </div>
 
         <TagCreateForm />
-
-        {TagStore.error && <ErrorDisplay message={TagStore.error} colorScheme="indigo" />}
 
         {filteredTags.length === 0 ? (
           <div className="text-center py-8">

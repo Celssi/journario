@@ -6,16 +6,18 @@ import { Calendar, Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
+import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { JournalEntry } from '@/models/journal';
+import { ErrorStore } from '@/stores';
 import { formatJournalDate } from '@/utils/journalUtils';
 
 export default function JournalEntryPage() {
@@ -63,22 +65,40 @@ export default function JournalEntryPage() {
     fetchEntry();
   }, [user, params?.id]);
 
+  // Add error to ErrorStore if it exists
+  useEffect(() => {
+    if (error) {
+      ErrorStore.addError(error, 'JournalDetail', 'error');
+    }
+  }, [error]);
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="rose" text="Loading journal entry..." />
+        <LoadingSpinner size="lg" color="rose" showText={true} />
       </div>
     );
   }
 
   if (error) {
     return (
-      <ErrorDisplay
-        message={error}
-        returnUrl="/app/journal"
-        returnLabel="Return to Journal"
-        colorScheme="rose"
-      />
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg rounded-2xl border-none">
+          <CardContent className="p-6">
+            <div className="text-center py-8">
+              <p className="text-rose-600/70 dark:text-rose-200/70">{error}</p>
+              <Link href="/app/journal">
+                <Button
+                  variant="text"
+                  className="mt-4 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
+                >
+                  Return to Journal
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 

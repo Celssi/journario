@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
 import { auth, db } from '@/lib/firebase';
+import { showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
 import { Priority, RecurrenceFrequency } from '@/models/task';
 
@@ -82,6 +83,9 @@ export default function NewTaskPage() {
       };
 
       await addDoc(collection(db, 'users', user.uid, 'tasks'), taskData);
+
+      // Show success notification
+      showSuccess(`Task "${title}" created successfully!`);
 
       router.push('/app/tasks');
     } catch (error) {

@@ -5,19 +5,21 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { FormEvent, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
-import { Tag } from '@/models/tag';
+import { showError, showSuccess } from '@/lib/toast';
 
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
-  const params = useParams() as { id: string };
+  const params = useParams();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -27,14 +29,8 @@ export default function EditJournalEntryPage() {
   const [mood, setMood] = useState('');
   const [tags, setTags] = useState('');
 
-  // Handle Tag[] or string input for tags
-  const handleTagChange = (value: string | Tag[]) => {
-    if (typeof value === 'string') {
-      setTags(value);
-    } else {
-      // If it's an array of Tag objects, convert to comma-separated string
-      setTags(value.map(tag => tag.name).join(', '));
-    }
+  const handleTagChange = (newTags: string) => {
+    setTags(newTags);
   };
 
   useEffect(() => {
@@ -45,11 +41,12 @@ export default function EditJournalEntryPage() {
         setLoading(true);
         setError('');
 
-        const entryRef = doc(db, 'users', user.uid, 'journal', params.id);
+        const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
         const entrySnap = await getDoc(entryRef);
 
         if (!entrySnap.exists()) {
           setError('Journal entry not found');
+          showError('Journal entry not found');
           setLoading(false);
           return;
         }
@@ -62,24 +59,30 @@ export default function EditJournalEntryPage() {
       } catch (error) {
         console.error('Error fetching journal entry:', error);
         setError('Failed to load journal entry');
+        showError('Failed to load journal entry');
       } finally {
         setLoading(false);
       }
     };
 
     fetchEntry();
-  }, [user, params.id]);
+  }, [user, params?.id]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (!user || !params.id) {
+    if (!user || !params?.id) {
       setError('You must be logged in to edit an entry');
       return;
     }
 
-    if (!title.trim() || !content.trim()) {
-      setError('Title and content are required');
+    if (!title.trim()) {
+      setError('Title is required');
+      return;
+    }
+
+    if (!content.trim()) {
+      setError('Content is required');
       return;
     }
 
@@ -87,19 +90,30 @@ export default function EditJournalEntryPage() {
       setSaving(true);
       setError('');
 
-      const entryRef = doc(db, 'users', user.uid, 'journal', params.id);
+      const formattedTags = tags
+        ? tags
+            .split(',')
+            .map(tag => tag.trim())
+            .filter(tag => tag.length > 0)
+        : [];
+
+      const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
       await updateDoc(entryRef, {
         title: title.trim(),
         content: content.trim(),
         mood: mood || null,
-        tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
+        tags: formattedTags,
         updatedAt: new Date(),
       });
+
+      // Show success notification
+      showSuccess(`Journal entry "${title.trim()}" updated successfully!`);
 
       router.push(`/app/journal/${params.id}`);
     } catch (error) {
       console.error('Error updating journal entry:', error);
       setError('Failed to update entry. Please try again.');
+      showError('Failed to update entry. Please try again.');
       setSaving(false);
     }
   };
@@ -107,19 +121,30 @@ export default function EditJournalEntryPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="rose" text="Loading journal entry..." />
+        <LoadingSpinner size="lg" color="rose" showText={true} />
       </div>
     );
   }
 
   if (error) {
     return (
-      <ErrorDisplay
-        message={error}
-        returnUrl={params?.id ? `/app/journal/${params.id}` : '/app/journal'}
-        returnLabel="Return to Entry"
-        colorScheme="rose"
-      />
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg rounded-2xl border-none">
+          <CardContent className="p-6">
+            <div className="text-center py-8">
+              <p className="text-rose-600/70 dark:text-rose-200/70">{error}</p>
+              <Link href={params?.id ? `/app/journal/${params.id}` : '/app/journal'}>
+                <Button
+                  variant="text"
+                  className="mt-4 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
+                >
+                  Return to Entry
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 

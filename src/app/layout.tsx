@@ -1,14 +1,16 @@
 import { ReactNode } from 'react';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
+import { ErrorHandler } from '@/components/ErrorHandler';
 import { FirebaseMessaging } from '@/components/FirebaseMessaging';
 import { I18nProvider } from '@/components/I18nProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
 import { TopNav } from '@/components/layout/TopNav';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { LoadingIndicator } from '@/components/ui/LoadingIndicator';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ConfirmProvider } from '@/hooks/useConfirm';
@@ -83,11 +85,23 @@ export default function RootLayout({
             <ThemeProvider>
               <ConfirmProvider>
                 <FirebaseMessaging />
+                <ErrorHandler />
                 <TopNav />
                 <main className="flex-grow">{children}</main>
                 <Footer />
                 <CookieConsent />
-                <ErrorDisplay message="" />
+                <ToastContainer
+                  position="bottom-right"
+                  autoClose={5000}
+                  hideProgressBar={false}
+                  newestOnTop={false}
+                  closeOnClick
+                  rtl={false}
+                  pauseOnFocusLoss
+                  draggable
+                  pauseOnHover
+                  theme="light"
+                />
                 <LoadingIndicator fullScreen />
               </ConfirmProvider>
             </ThemeProvider>

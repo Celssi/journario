@@ -5,15 +5,17 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { FormEvent, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
-import { Tag } from '@/models/tag';
-import { Priority } from '@/models/task';
+import { showError, showSuccess } from '@/lib/toast';
+import { Priority, TaskRecurrence } from '@/models/task';
 
 export default function EditTaskPage() {
   const [user] = useAuthState(auth);
@@ -25,25 +27,23 @@ export default function EditTaskPage() {
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [dueDate, setDueDate] = useState('');
+  const [dueDate, setDueDate] = useState<Date | null>(null);
   const [priority, setPriority] = useState<Priority>('medium');
-  const [tags, setTags] = useState('');
-  const [notificationTime, setNotificationTime] = useState('');
-  const [recurrence, setRecurrence] = useState<{
-    frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
-    interval?: number;
-    endDate?: string;
-    scheduleType?: 'fromDueDate' | 'fromCompletion';
-  }>({ frequency: 'none', scheduleType: 'fromDueDate' });
+  const [tags, setTags] = useState<string[]>([]);
+  const [notificationTime, setNotificationTime] = useState<string>('');
+  const [recurrence, setRecurrence] = useState<TaskRecurrence>({
+    frequency: 'none',
+    interval: 1,
+  });
 
-  // Handle Tag[] or string input for tags
-  const handleTagsChange = (value: string | Tag[]) => {
-    if (typeof value === 'string') {
-      setTags(value);
-    } else {
-      // If it's an array of Tag objects, convert to comma-separated string
-      setTags(value.map(tag => tag.name).join(', '));
-    }
+  // Handle tags input
+  const handleTagsChange = (value: string) => {
+    setTags(value.split(',').map(tag => tag.trim()));
+  };
+
+  // Convert date string to Date object for dueDate field
+  const handleDueDateChange = (value: string) => {
+    setDueDate(value ? new Date(value) : null);
   };
 
   useEffect(() => {
@@ -66,23 +66,22 @@ export default function EditTaskPage() {
         const data = taskSnap.data();
         setTitle(data.title);
         setDescription(data.description || '');
-        setDueDate(data.dueDate ? new Date(data.dueDate.toDate()).toISOString().split('T')[0] : '');
+        setDueDate(data.dueDate ? data.dueDate.toDate() : null);
         setPriority(data.priority || 'medium');
-        setTags(data.tags?.join(', ') || '');
+        setTags(data.tags || []);
         setNotificationTime(data.notificationTime || '');
         if (data.recurrence) {
           setRecurrence({
             frequency: data.recurrence.frequency,
             interval: data.recurrence.interval,
-            endDate: data.recurrence.endDate
-              ? new Date(data.recurrence.endDate.toDate()).toISOString().split('T')[0]
-              : undefined,
-            scheduleType: data.recurrence.scheduleType || 'fromDueDate',
+            endDate: data.recurrence.endDate ? data.recurrence.endDate.toDate() : undefined,
+            scheduleType: data.recurrence.scheduleType,
           });
         }
       } catch (error) {
         console.error('Error fetching task:', error);
         setError('Failed to load task');
+        showError('Failed to load task');
       } finally {
         setLoading(false);
       }
@@ -113,7 +112,7 @@ export default function EditTaskPage() {
         title: title.trim(),
         description: description.trim() || null,
         priority,
-        tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
+        tags,
         dueDate: dueDate ? new Date(dueDate) : null,
         notificationTime,
         updatedAt: new Date(),
@@ -123,15 +122,19 @@ export default function EditTaskPage() {
                 frequency: recurrence.frequency,
                 interval: recurrence.interval || 1,
                 endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
-                scheduleType: recurrence.scheduleType || 'fromDueDate',
+                scheduleType: recurrence.scheduleType,
               }
             : null,
       });
+
+      // Show success notification
+      showSuccess(`Task "${title}" updated successfully!`);
 
       router.push('/app/tasks');
     } catch (error) {
       console.error('Error updating task:', error);
       setError('Failed to update task. Please try again.');
+      showError('Failed to update task. Please try again.');
       setSaving(false);
     }
   };
@@ -139,19 +142,30 @@ export default function EditTaskPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh] max-w-3xl mx-auto">
-        <LoadingSpinner size="lg" text="Loading task..." />
+        <LoadingSpinner size="lg" showText={true} />
       </div>
     );
   }
 
   if (error && !saving) {
     return (
-      <ErrorDisplay
-        message={error}
-        returnUrl={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}
-        returnLabel="Return to Task"
-        colorScheme="teal"
-      />
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg rounded-2xl border-none">
+          <CardContent className="p-6">
+            <div className="text-center py-8">
+              <p className="text-teal-600/70 dark:text-teal-200/70">{error}</p>
+              <Link href={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}>
+                <Button
+                  variant="text"
+                  className="mt-4 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
+                >
+                  Return to Task
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 
@@ -162,16 +176,16 @@ export default function EditTaskPage() {
       <TaskForm
         title={title}
         description={description}
-        dueDate={dueDate}
+        dueDate={dueDate ? dueDate.toISOString().split('T')[0] : ''}
         priority={priority}
-        tags={tags}
+        tags={tags.join(', ')}
         notificationTime={notificationTime}
         error={error}
         isSubmitting={saving}
         onSubmit={handleSubmit}
         onTitleChange={setTitle}
         onDescriptionChange={setDescription}
-        onDueDateChange={setDueDate}
+        onDueDateChange={handleDueDateChange}
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
         onNotificationTimeChange={setNotificationTime}

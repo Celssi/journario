@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { useTranslation } from '@/hooks/useTranslation';
+import { showSuccess } from '@/lib/toast';
 import { TagStore } from '@/stores';
 
 interface TagCreateFormProps {
@@ -18,6 +19,9 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
 
   const createNewTag = async () => {
     if (await TagStore.createTag(newTagName)) {
+      // Show success notification
+      showSuccess(`Tag "${newTagName}" created successfully!`);
+
       setNewTagName('');
       TagStore.setIsCreating(false);
     }

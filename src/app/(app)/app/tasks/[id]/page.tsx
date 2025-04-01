@@ -6,15 +6,17 @@ import { Calendar, Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
+import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { Task } from '@/models/task';
+import { ErrorStore } from '@/stores';
 import { formatDueDate, formatTime } from '@/utils/taskUtils';
 
 export default function TaskPage() {
@@ -72,22 +74,40 @@ export default function TaskPage() {
     fetchTask();
   }, [user, params?.id]);
 
+  // Add error to ErrorStore if it exists
+  useEffect(() => {
+    if (error) {
+      ErrorStore.addError(error, 'TaskDetail', 'error');
+    }
+  }, [error]);
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" text="Loading task..." />
+        <LoadingSpinner size="lg" color="teal" showText={true} />
       </div>
     );
   }
 
   if (error) {
     return (
-      <ErrorDisplay
-        message={error}
-        returnUrl="/app/tasks"
-        returnLabel="Return to Tasks"
-        colorScheme="teal"
-      />
+      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg rounded-2xl border-none">
+          <CardContent className="p-6">
+            <div className="text-center py-8">
+              <p className="text-teal-600/70 dark:text-teal-200/70">{error}</p>
+              <Link href="/app/tasks">
+                <Button
+                  variant="text"
+                  className="mt-4 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
+                >
+                  Return to Tasks
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 

@@ -20,13 +20,12 @@ import { useEffect } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { ErrorDisplay } from '@/components/ui/ErrorDisplay';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { AnalyticsStore } from '@/stores';
+import { AnalyticsStore, ErrorStore } from '@/stores';
 
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
 const MOOD_COLORS: Record<string, string> = {
@@ -68,6 +67,13 @@ export default observer(function AnalyticsPage() {
     }
   }, [user]);
 
+  // Add error to ErrorStore if it exists
+  useEffect(() => {
+    if (AnalyticsStore.error) {
+      ErrorStore.addError(AnalyticsStore.error, 'AnalyticsPage', 'error');
+    }
+  }, []);
+
   if (AnalyticsStore.loading) {
     return (
       <div className="min-h-[60vh]">
@@ -77,7 +83,18 @@ export default observer(function AnalyticsPage() {
   }
 
   if (AnalyticsStore.error) {
-    return <ErrorDisplay message={AnalyticsStore.error} colorScheme="indigo" />;
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <div className="text-center p-8">
+          <h2 className="text-xl text-gray-700 dark:text-gray-300 mb-4">
+            Unable to load analytics
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400">
+            Please try again later or contact support if the issue persists.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   const { analytics } = AnalyticsStore;

@@ -2,10 +2,9 @@ import { collection, getDocs, query, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
+import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
-import { TaskItem } from '@/models/task';
-
-import ErrorStore from './ErrorStore';
+import { Task } from '@/models/task';
 
 export interface Tag {
   name: string;
@@ -44,7 +43,7 @@ class TagStore {
     this.error = error;
     // Also add to ErrorStore
     if (error) {
-      ErrorStore.addError(error, 'TagStore', 'error');
+      showError(error);
     }
   }
 
@@ -94,7 +93,10 @@ class TagStore {
       const tasks = tasksSnapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data(),
-      })) as TaskItem[];
+        createdAt: doc.data().createdAt?.toDate(),
+        updatedAt: doc.data().updatedAt?.toDate(),
+        dueDate: doc.data().dueDate?.toDate(),
+      })) as Task[];
 
       // Extract tags and count occurrences
       const tagsMap: Record<string, Tag> = {};
@@ -260,6 +262,11 @@ class TagStore {
       // Wait for all updates to complete
       await Promise.all([...journalPromises, ...tasksPromises]);
 
+      // Show success notification
+      const originalTagName = this.editingTag.original;
+      const newTagName = this.editingTag.new;
+      showSuccess(`Tag "${originalTagName}" renamed to "${newTagName}" successfully!`);
+
       // Update local state
       runInAction(() => {
         const sourceTagIndex = this.tags.findIndex(t => t.name === this.editingTag!.original);
@@ -338,6 +345,9 @@ class TagStore {
 
       // Wait for all updates to complete
       await Promise.all([...journalPromises, ...tasksPromises]);
+
+      // Show success notification
+      showSuccess(`Tag "${tagName}" deleted successfully!`);
 
       // Update local state
       runInAction(() => {

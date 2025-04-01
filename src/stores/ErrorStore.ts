@@ -17,6 +17,7 @@ class ErrorStoreClass {
   }
 
   addError(message: string, context?: string, severity: 'error' | 'warning' | 'info' = 'error') {
+    console.log(`Adding ${severity} message: ${message} (${context})`); // Debug log
     const id = `error_${Date.now()}_${Math.random().toString(36).substring(2, 5)}`;
     this.errors.push({
       id,

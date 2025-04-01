@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { auth, db } from '@/lib/firebase';
+import { showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
 
 export default function NewJournalEntryPage() {
@@ -60,6 +61,10 @@ export default function NewJournalEntryPage() {
       };
 
       await addDoc(collection(db, 'users', user.uid, 'journal'), entryData);
+
+      // Show success notification
+      const entryTitle = title.trim() || `Journal Entry - ${new Date().toLocaleDateString()}`;
+      showSuccess(`Journal entry "${entryTitle}" created successfully!`);
 
       router.push('/app/journal');
     } catch (error) {

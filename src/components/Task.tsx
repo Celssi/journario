@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader } from '@/components/ui/Card';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
+import { showError, showSuccess } from '@/lib/toast';
 import { ErrorStore, TasksStore, UIStore } from '@/stores';
 
 interface TaskProps {
@@ -110,6 +111,9 @@ export function Task({ task, onUpdate }: TaskProps) {
         await TasksStore.fetchTasks();
       }
 
+      // Show success notification for skipped task
+      showSuccess(`Task "${task.title}" skipped successfully!`);
+
       if (onUpdate) {
         onUpdate();
       } else {
@@ -119,8 +123,9 @@ export function Task({ task, onUpdate }: TaskProps) {
       console.error('Error skipping task:', error);
       setIsSkipped(false); // Revert back on error
 
-      // Use ErrorStore to handle errors
+      // Use ErrorStore and show toast notification for error
       ErrorStore.addError('Failed to skip task', 'TaskComponent', 'error');
+      showError('Failed to skip task');
     } finally {
       UIStore.setLoading(`skipTask_${task.id}`, false);
     }

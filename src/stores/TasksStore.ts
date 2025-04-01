@@ -14,6 +14,7 @@ import {
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
+import { showError, showSuccess } from '@/lib/toast';
 import { Task } from '@/models/task';
 
 import ErrorStore from './ErrorStore';
@@ -245,11 +246,24 @@ class TasksStore {
     try {
       this.setLoading(true);
       const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
+
+      // Get the task data to retrieve the title for the toast message
+      const taskSnap = await getDoc(taskRef);
+      const taskData = taskSnap.data();
+      const taskTitle = taskData?.title || 'Task';
+
       await updateDoc(taskRef, {
         completed,
         updatedAt: serverTimestamp(),
         ...(completed ? { completedAt: serverTimestamp() } : {}),
       });
+
+      // Show success notification
+      if (completed) {
+        showSuccess(`Task "${taskTitle}" marked as completed!`);
+      } else {
+        showSuccess(`Task "${taskTitle}" marked as not completed.`);
+      }
 
       runInAction(() => {
         const updatedTasks = this.tasks.map(task => {
@@ -266,6 +280,7 @@ class TasksStore {
       runInAction(() => {
         console.error('Error updating task:', error);
         this.setError('Failed to update task');
+        showError('Failed to update task status');
         this.setLoading(false);
       });
       return false;
@@ -282,7 +297,17 @@ class TasksStore {
     try {
       this.setLoading(true);
       const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
+
+      // Get the task data to retrieve the title before deleting
+      const taskSnap = await getDoc(taskRef);
+      const taskData = taskSnap.data();
+      const taskTitle = taskData?.title || 'Task';
+
+      // Delete the task
       await deleteDoc(taskRef);
+
+      // Show success notification
+      showSuccess(`Task "${taskTitle}" deleted successfully!`);
 
       runInAction(() => {
         this.tasks = this.tasks.filter(task => task.id !== taskId);
@@ -294,6 +319,7 @@ class TasksStore {
       runInAction(() => {
         console.error('Error deleting task:', error);
         this.setError('Failed to delete task');
+        showError('Failed to delete task');
         this.setLoading(false);
       });
       return false;
