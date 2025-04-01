@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
-import { useRouter } from 'next/navigation';
 
 import Link from 'next/link';
 
@@ -11,13 +10,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Heading } from '@/components/ui/Heading';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
-import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 
 export default function PricingPage() {
   const [user] = useAuthState(auth);
   const [loading, setLoading] = useState(false);
   const { t } = useTranslation();
-  const router = useRouter();
 
   const handleUpgrade = async () => {
     if (!user) return;
@@ -49,8 +46,6 @@ export default function PricingPage() {
 
   return (
     <div className="relative min-h-screen">
-      <BackgroundOverlay blur />
-
       {/* Content */}
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-5xl">
         <div className="flex flex-col items-center justify-center gap-4 mb-12">
@@ -80,13 +75,19 @@ export default function PricingPage() {
           {/* Free Plan */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800 flex flex-col">
             <CardHeader className="pb-0">
-              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">{t('pricing.free.title')}</CardTitle>
+              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+                {t('pricing.free.title')}
+              </CardTitle>
               <p className="text-gray-700 dark:text-gray-300 mt-2">{t('pricing.free.subtitle')}</p>
             </CardHeader>
             <CardContent className="pt-6 flex-grow">
               <div className="mb-6">
-                <p className="text-4xl font-bold text-gray-900 dark:text-white">{t('pricing.free.price')}</p>
-                <p className="text-gray-700 dark:text-gray-300 text-sm">{t('pricing.free.period')}</p>
+                <p className="text-4xl font-bold text-gray-900 dark:text-white">
+                  {t('pricing.free.price')}
+                </p>
+                <p className="text-gray-700 dark:text-gray-300 text-sm">
+                  {t('pricing.free.period')}
+                </p>
               </div>
 
               <ul className="space-y-3 mb-8">
@@ -161,8 +162,12 @@ export default function PricingPage() {
               {t('pricing.premium.badge')}
             </div>
             <CardHeader className="pb-0">
-              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">{t('pricing.premium.title')}</CardTitle>
-              <p className="text-gray-700 dark:text-gray-300 mt-2">{t('pricing.premium.subtitle')}</p>
+              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+                {t('pricing.premium.title')}
+              </CardTitle>
+              <p className="text-gray-700 dark:text-gray-300 mt-2">
+                {t('pricing.premium.subtitle')}
+              </p>
             </CardHeader>
             <CardContent className="pt-6 flex-grow">
               <div className="mb-6">
@@ -287,7 +292,9 @@ export default function PricingPage() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">{t('pricing.faq.cancel.question')}</h3>
+                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">
+                    {t('pricing.faq.cancel.question')}
+                  </h3>
                   <p className="text-gray-700 dark:text-gray-400">
                     {t('pricing.faq.cancel.answer')}
                   </p>

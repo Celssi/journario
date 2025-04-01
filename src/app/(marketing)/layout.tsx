@@ -9,7 +9,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <ThemeProvider>
       <div className="relative min-h-screen">
-        <BackgroundOverlay blur />
+        <BackgroundOverlay />
         {children}
       </div>
     </ThemeProvider>

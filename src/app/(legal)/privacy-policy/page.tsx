@@ -4,7 +4,6 @@ import { Shield } from 'lucide-react';
 
 import React from 'react';
 
-import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 import { useTranslation } from '@/hooks/useTranslation';
 
 export default function PrivacyPolicy() {
@@ -12,8 +11,6 @@ export default function PrivacyPolicy() {
 
   return (
     <div className="relative min-h-screen">
-      <BackgroundOverlay blur />
-
       {/* Content */}
       <div className="relative z-0 container mx-auto px-4 py-4 max-w-4xl">
         <div className="flex flex-col gap-8 mt-4 md:mt-8 mb-8">

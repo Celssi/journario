@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <ThemeProvider>
       <div className="relative min-h-screen">
-        <BackgroundOverlay blur />
+        <BackgroundOverlay />
         {children}
       </div>
     </ThemeProvider>

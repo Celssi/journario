@@ -13,7 +13,6 @@ import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
 import { UserStore } from '@/stores';
-import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 
 const RegisterPage = observer(() => {
   const [name, setName] = useState('');
@@ -73,8 +72,6 @@ const RegisterPage = observer(() => {
 
   return (
     <div className="relative min-h-screen">
-      <BackgroundOverlay blur />
-
       {/* Content */}
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-md">
         <div className="flex flex-col items-center justify-center gap-4 mb-8">
