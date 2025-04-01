@@ -162,7 +162,7 @@ export default function TaskPage() {
             </div>
 
             <div className="space-y-4">
-              {task.description && (
+              {task.description && task.description.trim() !== '<p></p>' && (
                 <div className="py-2 px-3 bg-white/70 dark:bg-white/5 rounded-lg">
                   <div
                     className="text-gray-700 dark:text-gray-300 prose prose-sm dark:prose-invert prose-detail"

@@ -143,7 +143,9 @@ export default function JournalEntryPage() {
           </div>
 
           <div className="prose prose-rose dark:prose-invert max-w-none prose-detail">
-            <div dangerouslySetInnerHTML={{ __html: entry.content }}></div>
+            {entry.content && entry.content.trim() !== '<p></p>' ? (
+              <div dangerouslySetInnerHTML={{ __html: entry.content }}></div>
+            ) : null}
           </div>
 
           {entry.tags && entry.tags.length > 0 && (

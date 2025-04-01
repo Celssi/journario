@@ -371,7 +371,7 @@ export function Task({ task, onUpdate }: TaskProps) {
         </div>
       </CardHeader>
       <CardContent>
-        {task.description && (
+        {task.description && task.description.trim() !== '<p></p>' && (
           <CollapsibleContent
             content={task.description}
             className="text-teal-600/70 dark:text-teal-200/70 text-sm prose prose-sm dark:prose-invert"
