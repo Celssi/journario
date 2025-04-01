@@ -4,7 +4,7 @@ description: 'Discover effective journaling techniques to help reduce anxiety an
 date: '2025-04-12'
 author: 'Journario Team'
 image: '/blog/anxiety.jpg'
-tags: ['anxiety', 'mental health', 'self-care', 'wellbeing']
+tags: ['anxiety', 'mental health']
 ---
 
 # Journaling as a Tool for Anxiety Management

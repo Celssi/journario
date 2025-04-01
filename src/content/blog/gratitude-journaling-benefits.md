@@ -4,7 +4,7 @@ description: 'Discover how a daily gratitude practice can transform your mental 
 date: '2025-04-05'
 author: 'Journario Team'
 image: '/blog/gratitude.jpg'
-tags: ['gratitude', 'mental health', 'wellbeing']
+tags: ['gratitude', 'mental health']
 ---
 
 # The Life-Changing Benefits of Gratitude Journaling

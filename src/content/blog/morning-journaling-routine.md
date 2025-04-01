@@ -4,7 +4,7 @@ description: 'How to design a morning journaling practice that sets you up for a
 date: '2025-04-08'
 author: 'Journario Team'
 image: '/blog/morning-routine.jpg'
-tags: ['morning routine', 'productivity', 'habits']
+tags: ['morning routine', 'productivity']
 ---
 
 # Create Your Perfect Morning Journaling Routine

@@ -4,7 +4,7 @@ description: 'Learn how to use your journal to set, track, and achieve meaningfu
 date: '2025-04-10'
 author: 'Journario Team'
 image: '/blog/goals.jpg'
-tags: ['goals', 'productivity', 'personal development']
+tags: ['goals', 'productivity']
 ---
 
 # Effective Goal Setting Through Journaling

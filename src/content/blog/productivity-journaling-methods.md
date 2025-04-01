@@ -4,7 +4,7 @@ description: 'Discover how different productivity journaling techniques can help
 date: '2025-04-15'
 author: 'Journario Team'
 image: '/blog/productivity.jpg'
-tags: ['productivity', 'time management', 'focus', 'organization']
+tags: ['productivity', 'time management']
 ---
 
 # 5 Powerful Productivity Journaling Methods to Maximize Your Efficiency
