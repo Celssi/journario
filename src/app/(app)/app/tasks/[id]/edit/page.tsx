@@ -15,7 +15,16 @@ import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
-import { Priority, TaskRecurrence } from '@/models/task';
+import { Tag } from '@/models/tag';
+
+type Priority = 'low' | 'medium' | 'high';
+
+interface TaskRecurrence {
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+  interval: number;
+  endDate?: Date;
+  scheduleType?: 'fromDueDate' | 'fromCompletion';
+}
 
 export default function EditTaskPage() {
   const [user] = useAuthState(auth);
@@ -37,8 +46,12 @@ export default function EditTaskPage() {
   });
 
   // Handle tags input
-  const handleTagsChange = (value: string) => {
-    setTags(value.split(',').map(tag => tag.trim()));
+  const handleTagsChange = (value: string | Tag[]) => {
+    if (typeof value === 'string') {
+      setTags(value.split(',').map(tag => tag.trim()));
+    } else {
+      setTags(value.map(tag => tag.name));
+    }
   };
 
   // Convert date string to Date object for dueDate field
@@ -189,8 +202,19 @@ export default function EditTaskPage() {
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
         onNotificationTimeChange={setNotificationTime}
-        recurrence={recurrence}
-        onRecurrenceChange={setRecurrence}
+        recurrence={{
+          frequency: recurrence.frequency,
+          interval: recurrence.interval,
+          endDate: recurrence.endDate ? recurrence.endDate.toISOString().split('T')[0] : undefined,
+          scheduleType: recurrence.scheduleType
+        }}
+        onRecurrenceChange={(newRecurrence) => {
+          setRecurrence({
+            ...recurrence,
+            ...newRecurrence,
+            endDate: newRecurrence.endDate ? new Date(newRecurrence.endDate) : undefined,
+          });
+        }}
         submitButtonText="Update Task"
       />
     </div>

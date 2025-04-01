@@ -14,8 +14,10 @@ import { makeAutoObservable, runInAction } from 'mobx';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
+import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 
 import ErrorStore from './ErrorStore';
+import UserStore from './UserStore';
 
 class JournalStore {
   entries: JournalEntry[] = [];
@@ -165,6 +167,12 @@ class JournalStore {
     if (!content.trim()) {
       this.setError('Journal content is required');
       return null;
+    }
+
+    // Check for free tier limits
+    if (hasReachedJournalLimit(this.entries.length, UserStore.currentUser?.isPremium)) {
+      showError('You have reached the journal entry limit for the free tier.');
+      return 'limit-reached';
     }
 
     try {

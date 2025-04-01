@@ -16,8 +16,10 @@ import { makeAutoObservable, runInAction } from 'mobx';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { Task } from '@/models/task';
+import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 
 import ErrorStore from './ErrorStore';
+import UserStore from './UserStore';
 
 class TasksStore {
   tasks: Task[] = [];
@@ -201,9 +203,15 @@ class TasksStore {
       return null;
     }
 
-    if (!taskData.title?.trim()) {
+    if (!taskData.title || !taskData.title.trim()) {
       this.setError('Task title is required');
       return null;
+    }
+
+    // Check for free tier limits
+    if (hasReachedTaskLimit(this.tasks.length, UserStore.currentUser?.isPremium)) {
+      showError('You have reached the task limit for the free tier.');
+      return 'limit-reached';
     }
 
     try {

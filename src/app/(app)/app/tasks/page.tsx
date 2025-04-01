@@ -27,7 +27,7 @@ const TasksPage = observer(() => {
   if (loading && !tasks.length) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" text={t('common.loading')} />
+        <LoadingSpinner size="lg" showText={true} />
       </div>
     );
   }

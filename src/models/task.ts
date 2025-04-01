@@ -1,22 +1,29 @@
-export interface TaskItem {
-  id: string;
-  createdAt: Date;
-  completed: boolean;
-  completedAt?: Date;
-  priority?: 'low' | 'medium' | 'high';
-  tags?: string[];
-  title?: string;
-  description?: string;
-  [key: string]: string | Date | boolean | 'low' | 'medium' | 'high' | string[] | undefined;
+export type Priority = 'low' | 'medium' | 'high';
+export type RecurrenceFrequency = 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+export type ScheduleType = 'fromDueDate' | 'fromCompletion';
+
+export interface TaskRecurrence {
+  frequency: RecurrenceFrequency;
+  interval: number;
+  endDate?: Date;
+  scheduleType?: ScheduleType;
 }
 
 export interface Task {
   id: string;
   title: string;
+  description?: string;
   completed: boolean;
   skipped: boolean;
-  createdAt: Date;
   dueDate?: Date;
-  priority?: 'low' | 'medium' | 'high';
+  priority?: Priority;
   tags?: string[];
+  createdAt: Date;
+  updatedAt: Date;
+  notificationTime?: string;
+  recurrence?: TaskRecurrence;
+}
+
+export interface TaskItem extends Task {
+  completedAt?: Date;
 }

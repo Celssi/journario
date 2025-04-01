@@ -15,6 +15,7 @@ import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
+import { Tag } from '@/models/tag';
 
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
@@ -29,8 +30,12 @@ export default function EditJournalEntryPage() {
   const [mood, setMood] = useState('');
   const [tags, setTags] = useState('');
 
-  const handleTagChange = (newTags: string) => {
-    setTags(newTags);
+  const handleTagChange = (newTags: string | Tag[]) => {
+    if (typeof newTags === 'string') {
+      setTags(newTags);
+    } else {
+      setTags(newTags.map(tag => tag.name).join(', '));
+    }
   };
 
   useEffect(() => {
@@ -150,7 +155,7 @@ export default function EditJournalEntryPage() {
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
-      <JournalDetailHeader title="Edit Journal Entry" backUrl={`/app/journal/${params.id}`} />
+      <JournalDetailHeader title="Edit Journal Entry" backUrl={`/app/journal/${params?.id}`} />
 
       <JournalEntryForm
         title={title}
@@ -166,7 +171,7 @@ export default function EditJournalEntryPage() {
         onTagsChangeAction={handleTagChange}
         submitButtonText="Save Changes"
         cancelButtonText="Cancel"
-        cancelButtonHref={`/app/journal/${params.id}`}
+        cancelButtonHref={`/app/journal/${params?.id}`}
         isEdit
       />
     </div>

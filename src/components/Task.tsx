@@ -24,7 +24,7 @@ interface TaskProps {
     priority?: 'low' | 'medium' | 'high';
     userId?: string;
     recurrence?: {
-      frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
+      frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
       interval: number;
       endDate?: Date;
       scheduleType?: 'fromDueDate' | 'fromCompletion';

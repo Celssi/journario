@@ -5,6 +5,9 @@ import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { Task } from '@/models/task';
+import { hasReachedTagLimit } from '@/utils/subscriptionLimits';
+
+import UserStore from './UserStore';
 
 export interface Tag {
   name: string;
@@ -163,6 +166,15 @@ class TagStore {
         this.setError('This tag already exists');
       });
       return false;
+    }
+
+    // Check for free tier limits
+    if (hasReachedTagLimit(this.tags.length, UserStore.currentUser?.isPremium)) {
+      runInAction(() => {
+        this.setError('You have reached the tag limit for the free tier.');
+      });
+      showError('You have reached the tag limit for the free tier.');
+      return 'limit-reached';
     }
 
     try {

@@ -26,7 +26,7 @@ const JournalPage = observer(() => {
   if (loading && !entries.length) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="teal" text={t('common.loading')} />
+        <LoadingSpinner size="lg" color="teal" showText={true} />
       </div>
     );
   }
