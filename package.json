@@ -22,7 +22,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
-    "firebase": "^11.5.0",
+    "firebase": "^11.6.0",
     "firebase-admin": "^13.2.0",
     "firebase-functions": "^6.3.2",
     "gray-matter": "^4.0.3",
@@ -30,7 +30,7 @@
     "i18next-browser-languagedetector": "^8.0.4",
     "i18next-http-backend": "^3.0.2",
     "i18next-resources-to-backend": "^1.2.1",
-    "lucide-react": "^0.485.0",
+    "lucide-react": "^0.486.0",
     "mobx": "^6.13.7",
     "mobx-react-lite": "^4.1.0",
     "next": "15.2.4",
@@ -46,9 +46,9 @@
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-html": "^16.0.1",
-    "sonner": "^2.0.2",
+    "sonner": "^2.0.3",
     "stripe": "^17.7.0",
-    "tailwind-merge": "^3.0.2"
+    "tailwind-merge": "^3.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
