@@ -164,9 +164,10 @@ export default function TaskPage() {
             <div className="space-y-4">
               {task.description && (
                 <div className="py-2 px-3 bg-white/70 dark:bg-white/5 rounded-lg">
-                  <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
-                    {task.description}
-                  </p>
+                  <div
+                    className="text-gray-700 dark:text-gray-300 prose prose-sm dark:prose-invert prose-detail"
+                    dangerouslySetInnerHTML={{ __html: task.description }}
+                  ></div>
                 </div>
               )}
 

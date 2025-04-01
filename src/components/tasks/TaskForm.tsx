@@ -3,12 +3,12 @@ import { FormEvent, useState } from 'react';
 import Link from 'next/link';
 
 import { TagInput } from '@/components/TagInput';
+import { TiptapEditor } from '@/components/TiptapEditor';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
-import { Textarea } from '@/components/ui/Textarea';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Tag } from '@/models/tag';
 
@@ -35,14 +35,14 @@ interface TaskFormProps {
   recurrence?: {
     frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
     interval?: number;
-    endDate?: string;
-    scheduleType?: 'fromDueDate' | 'fromCompletion';
+    endDate?: string | null;
+    scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
   };
   onRecurrenceChange?: (value: {
     frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
     interval?: number;
-    endDate?: string;
-    scheduleType?: 'fromDueDate' | 'fromCompletion';
+    endDate?: string | null;
+    scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
   }) => void;
 }
 
@@ -144,13 +144,10 @@ export function TaskForm({
               >
                 {t('app.tasks.form.description')}
               </label>
-              <Textarea
-                id="description"
+              <TiptapEditor
                 value={description}
-                onChange={e => onDescriptionChange(e.target.value)}
-                placeholder={t('app.tasks.form.descriptionPlaceholder')}
-                rows={3}
-                className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 px-3 py-2"
+                onChange={onDescriptionChange}
+                className="bg-white/90 dark:bg-white/5 border border-teal-300 dark:border-teal-200/10 focus-within:border-teal-400 dark:focus-within:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 rounded-md min-h-[100px]"
               />
             </div>
 
@@ -289,7 +286,12 @@ export function TaskForm({
                   id="endDate"
                   type="date"
                   value={recurrence.endDate || ''}
-                  onChange={e => onRecurrenceChange?.({ ...recurrence, endDate: e.target.value })}
+                  onChange={e =>
+                    onRecurrenceChange?.({
+                      ...recurrence,
+                      endDate: e.target.value ? e.target.value : null,
+                    })
+                  }
                   min={dueDate}
                   className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 [color-scheme:light_dark]"
                 />

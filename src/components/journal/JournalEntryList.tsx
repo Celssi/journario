@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { moodEmojis } from '@/lib/moods';
@@ -98,7 +99,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(({ cla
                   key={entry.id}
                   className="group bg-gradient-to-br from-rose-100 to-rose-50/80 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-200/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-200/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl"
                 >
-                  <CardHeader className="p-4">
+                  <CardHeader>
                     <div className="flex items-center justify-between gap-4">
                       <CardTitle className="text-lg text-rose-700 dark:text-rose-200">
                         {entry.title || t('app.journal.untitled')}
@@ -159,10 +160,12 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(({ cla
                     </div>
                   </CardHeader>
                   <Link href={`/app/journal/${entry.id}`} className="block">
-                    <CardContent className="p-4 pt-0">
-                      <p className="text-gray-600 dark:text-gray-300 whitespace-pre-wrap line-clamp-2">
-                        {entry.content}
-                      </p>
+                    <CardContent>
+                      <CollapsibleContent
+                        content={entry.content}
+                        className="text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert"
+                        buttonClassName="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300 hover:underline"
+                      />
                       {entry.tags && entry.tags.length > 0 && (
                         <div className="mt-4 flex flex-wrap gap-1">
                           {entry.tags.map((tag, index) => (

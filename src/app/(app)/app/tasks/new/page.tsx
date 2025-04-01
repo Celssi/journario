@@ -9,6 +9,7 @@ import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { auth } from '@/lib/firebase';
+import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { Tag } from '@/models/tag';
 import { Priority, RecurrenceFrequency } from '@/models/task';
 import { TasksStore } from '@/stores';
@@ -29,8 +30,8 @@ export default function NewTaskPage() {
   const [recurrence, setRecurrence] = useState<{
     frequency: RecurrenceFrequency;
     interval?: number;
-    endDate?: string;
-    scheduleType?: 'fromDueDate' | 'fromCompletion';
+    endDate?: string | null;
+    scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
   }>({ frequency: 'none', scheduleType: 'fromDueDate' });
 
   // Handle Tag[] or string input for tags
@@ -41,6 +42,25 @@ export default function NewTaskPage() {
       // If it's an array of Tag objects, convert to comma-separated string
       setTags(value.map(tag => tag.name).join(', '));
     }
+  };
+
+  // Helper function to convert recurrence data for Firestore
+  const convertToFirestoreRecurrence = (recurrence: {
+    frequency: RecurrenceFrequency;
+    interval?: number;
+    endDate?: string | null;
+    scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
+  }) => {
+    if (recurrence.frequency === 'none') {
+      return null;
+    }
+
+    return {
+      frequency: recurrence.frequency,
+      interval: recurrence.interval || 1,
+      endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
+      scheduleType: recurrence.scheduleType || null,
+    };
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -61,23 +81,17 @@ export default function NewTaskPage() {
       setError('');
 
       // Use TasksStore.addTask instead of direct Firestore call to benefit from the limit check
-      const result = await TasksStore.addTask({
-        title: title.trim(),
-        description: description.trim() || undefined,
-        priority,
-        tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
-        dueDate: dueDate ? new Date(dueDate) : undefined,
-        notificationTime,
-        recurrence:
-          recurrence.frequency !== 'none'
-            ? {
-                frequency: recurrence.frequency,
-                interval: recurrence.interval || 1,
-                endDate: recurrence.endDate ? new Date(recurrence.endDate) : undefined,
-                scheduleType: recurrence.scheduleType,
-              }
-            : undefined,
-      });
+      const result = await TasksStore.addTask(
+        sanitizeForFirebase({
+          title: title.trim(),
+          description: description.trim() || '',
+          priority,
+          tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
+          dueDate: dueDate ? new Date(dueDate) : null,
+          notificationTime,
+          recurrence: convertToFirestoreRecurrence(recurrence),
+        })
+      );
 
       if (result === 'limit-reached') {
         setShowLimitDialog(true);

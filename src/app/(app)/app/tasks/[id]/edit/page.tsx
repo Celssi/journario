@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
+import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { showError, showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
 
@@ -22,7 +23,7 @@ type Priority = 'low' | 'medium' | 'high';
 interface TaskRecurrence {
   frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
   interval: number;
-  endDate?: Date;
+  endDate?: Date | null;
   scheduleType?: 'fromDueDate' | 'fromCompletion';
 }
 
@@ -43,6 +44,7 @@ export default function EditTaskPage() {
   const [recurrence, setRecurrence] = useState<TaskRecurrence>({
     frequency: 'none',
     interval: 1,
+    scheduleType: 'fromDueDate',
   });
 
   // Handle tags input
@@ -87,8 +89,8 @@ export default function EditTaskPage() {
           setRecurrence({
             frequency: data.recurrence.frequency,
             interval: data.recurrence.interval,
-            endDate: data.recurrence.endDate ? data.recurrence.endDate.toDate() : undefined,
-            scheduleType: data.recurrence.scheduleType,
+            endDate: data.recurrence.endDate ? data.recurrence.endDate.toDate() : null,
+            scheduleType: data.recurrence.scheduleType || null,
           });
         }
       } catch (error) {
@@ -102,6 +104,20 @@ export default function EditTaskPage() {
 
     fetchTask();
   }, [user, params?.id]);
+
+  // Add this helper function to convert recurrence data
+  const convertToFirestoreRecurrence = (recurrence: TaskRecurrence) => {
+    if (recurrence.frequency === 'none') {
+      return null;
+    }
+
+    return {
+      frequency: recurrence.frequency,
+      interval: recurrence.interval || 1,
+      endDate: recurrence.endDate ? new Date(recurrence.endDate) : null,
+      scheduleType: recurrence.scheduleType || null,
+    };
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -121,24 +137,19 @@ export default function EditTaskPage() {
       setError('');
 
       const taskRef = doc(db, 'users', user.uid, 'tasks', params.id as string);
-      await updateDoc(taskRef, {
-        title: title.trim(),
-        description: description.trim() || undefined,
-        priority,
-        tags,
-        dueDate: dueDate ? new Date(dueDate) : undefined,
-        notificationTime,
-        updatedAt: new Date(),
-        recurrence:
-          recurrence.frequency !== 'none'
-            ? {
-                frequency: recurrence.frequency,
-                interval: recurrence.interval || 1,
-                endDate: recurrence.endDate ? new Date(recurrence.endDate) : undefined,
-                scheduleType: recurrence.scheduleType,
-              }
-            : undefined,
-      });
+      await updateDoc(
+        taskRef,
+        sanitizeForFirebase({
+          title: title.trim(),
+          description: description.trim() || '',
+          priority,
+          tags,
+          dueDate: dueDate ? new Date(dueDate) : null,
+          notificationTime,
+          updatedAt: new Date(),
+          recurrence: convertToFirestoreRecurrence(recurrence),
+        })
+      );
 
       // Show success notification
       showSuccess(`Task "${title}" updated successfully!`);
@@ -205,14 +216,15 @@ export default function EditTaskPage() {
         recurrence={{
           frequency: recurrence.frequency,
           interval: recurrence.interval,
-          endDate: recurrence.endDate ? recurrence.endDate.toISOString().split('T')[0] : undefined,
-          scheduleType: recurrence.scheduleType,
+          endDate: recurrence.endDate ? recurrence.endDate.toISOString().split('T')[0] : null,
+          scheduleType: recurrence.scheduleType || 'fromDueDate',
         }}
         onRecurrenceChange={newRecurrence => {
           setRecurrence({
             ...recurrence,
             ...newRecurrence,
-            endDate: newRecurrence.endDate ? new Date(newRecurrence.endDate) : undefined,
+            endDate: newRecurrence.endDate ? new Date(newRecurrence.endDate) : null,
+            scheduleType: newRecurrence.scheduleType || 'fromDueDate',
           });
         }}
         submitButtonText="Update Task"

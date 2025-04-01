@@ -37,4 +37,4 @@ export function BlogSchema({ post }: BlogSchemaProps) {
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );
-} 
+}

@@ -6,6 +6,7 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader } from '@/components/ui/Card';
+import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError, showSuccess } from '@/lib/toast';
@@ -18,7 +19,7 @@ interface TaskProps {
     completed: boolean;
     completedAt?: Date;
     skipped: boolean;
-    dueDate?: string | Date;
+    dueDate?: string | Date | null;
     description?: string;
     tags?: string[];
     priority?: 'low' | 'medium' | 'high';
@@ -26,9 +27,9 @@ interface TaskProps {
     recurrence?: {
       frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
       interval: number;
-      endDate?: Date;
-      scheduleType?: 'fromDueDate' | 'fromCompletion';
-    };
+      endDate?: Date | null;
+      scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
+    } | null;
   };
   onUpdate?: () => void;
 }
@@ -46,7 +47,7 @@ export function Task({ task, onUpdate }: TaskProps) {
     currentDueDate: Date,
     frequency: string,
     interval: number,
-    scheduleType: 'fromDueDate' | 'fromCompletion' = 'fromDueDate'
+    scheduleType?: 'fromDueDate' | 'fromCompletion' | null
   ): Date => {
     // If scheduling from completion, use current date as base
     const baseDate = scheduleType === 'fromCompletion' ? new Date() : new Date(currentDueDate);
@@ -82,7 +83,7 @@ export function Task({ task, onUpdate }: TaskProps) {
           currentDueDate,
           task.recurrence.frequency,
           task.recurrence.interval,
-          task.recurrence.scheduleType
+          task.recurrence.scheduleType || 'fromDueDate'
         );
 
         // Check if we've reached the end date
@@ -145,7 +146,7 @@ export function Task({ task, onUpdate }: TaskProps) {
           currentDueDate,
           task.recurrence.frequency,
           task.recurrence.interval,
-          task.recurrence.scheduleType
+          task.recurrence.scheduleType || 'fromDueDate'
         );
 
         // Check if we've reached the end date
@@ -254,7 +255,7 @@ export function Task({ task, onUpdate }: TaskProps) {
         isCompleted || isSkipped ? 'opacity-60' : ''
       }`}
     >
-      <CardHeader className="pb-2">
+      <CardHeader>
         <div className="flex w-full items-center justify-between">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
@@ -369,9 +370,13 @@ export function Task({ task, onUpdate }: TaskProps) {
           </div>
         </div>
       </CardHeader>
-      <CardContent className="pt-2">
+      <CardContent>
         {task.description && (
-          <div className="text-teal-600/70 dark:text-teal-200/70 text-sm">{task.description}</div>
+          <CollapsibleContent
+            content={task.description}
+            className="text-teal-600/70 dark:text-teal-200/70 text-sm prose prose-sm dark:prose-invert"
+            buttonClassName="mt-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline"
+          />
         )}
         <div className="flex flex-col gap-4 mt-4">
           <div className="flex items-center justify-between">

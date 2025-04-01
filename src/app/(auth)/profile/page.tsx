@@ -17,7 +17,6 @@ import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { UserStore } from '@/stores';
-import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 
 const ProfilePage = observer(() => {
   const [authUser, loading] = useAuthState(auth);

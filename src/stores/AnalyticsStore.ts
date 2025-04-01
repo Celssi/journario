@@ -2,6 +2,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
+import { stripHtml } from '@/lib/utils';
 import { Analytics } from '@/models/analytics';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
@@ -273,8 +274,10 @@ class AnalyticsStore {
 
         // Average journal entry length for this mood
         const averageJournalLength =
-          moodEntries.reduce((acc, entry) => acc + (entry.content?.length || 0), 0) /
-          moodEntries.length;
+          moodEntries.reduce(
+            (acc, entry) => acc + (stripHtml(entry.content || '').length || 0),
+            0
+          ) / moodEntries.length;
 
         return {
           mood,

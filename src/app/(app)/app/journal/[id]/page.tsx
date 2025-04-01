@@ -142,12 +142,8 @@ export default function JournalEntryPage() {
             </div>
           </div>
 
-          <div className="prose prose-rose dark:prose-invert max-w-none">
-            {entry.content.split('\n').map((paragraph, index) => (
-              <p key={index} className="text-rose-700 dark:text-rose-200">
-                {paragraph}
-              </p>
-            ))}
+          <div className="prose prose-rose dark:prose-invert max-w-none prose-detail">
+            <div dangerouslySetInnerHTML={{ __html: entry.content }}></div>
           </div>
 
           {entry.tags && entry.tags.length > 0 && (

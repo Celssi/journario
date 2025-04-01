@@ -1,5 +1,6 @@
 import { format } from 'date-fns';
 
+
 /**
  * Formats a date to a user-friendly format
  * @param date The date to format

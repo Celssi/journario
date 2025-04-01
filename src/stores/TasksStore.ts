@@ -14,6 +14,7 @@ import {
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
+import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { showError, showSuccess } from '@/lib/toast';
 import { Task } from '@/models/task';
 import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
@@ -219,20 +220,26 @@ class TasksStore {
 
       // Filter out empty strings and undefined values
       const cleanTaskData = Object.entries(taskData).reduce<Partial<Task>>((acc, [key, value]) => {
-        if (value !== undefined && value !== '') {
-          (acc[key as keyof Task] as unknown) = value;
+        // Skip empty strings, null, or undefined
+        if (value !== undefined && value !== null && value !== '') {
+          // Handle string dueDate vs Date
+          if (key === 'dueDate' && typeof value === 'string') {
+            acc.dueDate = new Date(value);
+          } else {
+            (acc[key as keyof Task] as unknown) = value;
+          }
         }
         return acc;
       }, {});
 
       // Create a new task object from the cleaned data
-      const newTask = {
+      const newTask = sanitizeForFirebase({
         ...cleanTaskData,
         completed: false,
         skipped: false,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
-      };
+      });
 
       const docRef = await addDoc(collection(db, 'users', user.uid, 'tasks'), newTask);
 
@@ -268,11 +275,14 @@ class TasksStore {
       const taskData = taskSnap.data();
       const taskTitle = taskData?.title || 'Task';
 
-      await updateDoc(taskRef, {
-        completed,
-        updatedAt: serverTimestamp(),
-        ...(completed ? { completedAt: serverTimestamp() } : {}),
-      });
+      await updateDoc(
+        taskRef,
+        sanitizeForFirebase({
+          completed,
+          updatedAt: serverTimestamp(),
+          ...(completed ? { completedAt: serverTimestamp() } : {}),
+        })
+      );
 
       // Show success notification
       if (completed) {

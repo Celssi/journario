@@ -8,10 +8,10 @@ import ReactMarkdown from 'react-markdown';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { BlogSchema } from '@/components/blog/BlogSchema';
+import { Breadcrumbs } from '@/components/blog/Breadcrumbs';
 import { useTranslation } from '@/hooks/useTranslation';
 import { BlogPost } from '@/lib/blog';
-import { Breadcrumbs } from '@/components/blog/Breadcrumbs';
-import { BlogSchema } from '@/components/blog/BlogSchema';
 
 interface BlogPostClientProps {
   post: BlogPost;

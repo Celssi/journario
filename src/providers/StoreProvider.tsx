@@ -2,17 +2,10 @@
 
 import { ReactNode, createContext } from 'react';
 
-import {
-  AnalyticsStore,
-  ErrorStore,
-  FormStore,
-  JournalStore,
-  SettingsStore,
-  TagStore,
-  TasksStore,
-  UIStore,
-  UserStore,
-} from '@/stores';
+
+
+import { AnalyticsStore, ErrorStore, FormStore, JournalStore, SettingsStore, TagStore, TasksStore, UIStore, UserStore } from '@/stores';
+
 
 // Create a type for the store context
 interface StoreContextValue {

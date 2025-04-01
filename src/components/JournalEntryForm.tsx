@@ -5,11 +5,11 @@ import { observer } from 'mobx-react-lite';
 import { FormEvent, useEffect, useState } from 'react';
 
 import { TagInput } from '@/components/TagInput';
+import { TiptapEditor } from '@/components/TiptapEditor';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
-import { Textarea } from '@/components/ui/Textarea';
 import { Tag } from '@/models/tag';
 import { ErrorStore, FormStore, UIStore } from '@/stores';
 
@@ -202,14 +202,10 @@ export const JournalEntryForm = observer(
                 >
                   Content <span className="text-rose-500">*</span>
                 </label>
-                <Textarea
-                  id="content"
+                <TiptapEditor
                   value={formContent}
-                  onChange={e => handleContentChange(e.target.value)}
-                  placeholder="Write your thoughts..."
-                  rows={10}
-                  className="bg-white/90 dark:bg-white/5 border-rose-300 dark:border-rose-200/10 focus:border-rose-400 dark:focus:border-rose-300/20 text-rose-800 dark:text-rose-200 placeholder-rose-600 dark:placeholder-rose-300/50 px-3 py-2"
-                  required
+                  onChange={handleContentChange}
+                  className="bg-white/90 dark:bg-white/5 border border-rose-300 dark:border-rose-200/10 focus-within:border-rose-400 dark:focus-within:border-rose-300/20 text-rose-800 dark:text-rose-200 rounded-md min-h-[250px]"
                 />
               </div>
 

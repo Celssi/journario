@@ -5,8 +5,8 @@ export type ScheduleType = 'fromDueDate' | 'fromCompletion';
 export interface TaskRecurrence {
   frequency: RecurrenceFrequency;
   interval: number;
-  endDate?: Date;
-  scheduleType?: ScheduleType;
+  endDate?: Date | null;
+  scheduleType?: ScheduleType | null;
 }
 
 export interface Task {
@@ -15,13 +15,13 @@ export interface Task {
   description?: string;
   completed: boolean;
   skipped: boolean;
-  dueDate?: Date;
+  dueDate?: Date | null;
   priority?: Priority;
   tags?: string[];
   createdAt: Date;
   updatedAt: Date;
   notificationTime?: string;
-  recurrence?: TaskRecurrence;
+  recurrence?: TaskRecurrence | null;
 }
 
 export interface TaskItem extends Task {
