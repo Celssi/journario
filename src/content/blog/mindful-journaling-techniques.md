@@ -7,7 +7,7 @@ image: '/blog/mindful.jpg'
 tags: ['mindfulness', 'self-care']
 ---
 
-I remember the exact moment when journaling changed for me. I was sitting at my desk, rushing through my daily entry, mentally already moving on to the next item on my to-do list. Then it hit me – I was journaling on autopilot. I was writing, but I wasn't really *present*. That realization sparked a journey into mindful journaling that has completely transformed my practice.
+I remember the exact moment when journaling changed for me. I was sitting at my desk, rushing through my daily entry, mentally already moving on to the next item on my to-do list. Then it hit me – I was journaling on autopilot. I was writing, but I wasn't really _present_. That realization sparked a journey into mindful journaling that has completely transformed my practice.
 
 For years, I'd been a dedicated journaler, filling notebooks with thoughts, ideas, and daily happenings. But something was missing. My entries often felt mechanical, like I was just going through the motions. I would look back at what I'd written and barely recognize myself in those pages. The words were mine, but the deeper essence—the meaning, the emotion, the true reflection of my inner state—wasn't there.
 
@@ -21,7 +21,7 @@ Unlike regular journaling, which can sometimes become a hasty brain dump, mindfu
 
 I discovered that mindful journaling isn't just about what you write, but how you write. It's about creating a sacred space between you and the page where your everyday consciousness can slow down enough to access deeper insights. It's about treating the journaling process itself as a meditation—where the scratch of pen on paper becomes your anchor, similar to how the breath serves as an anchor in traditional meditation practice.
 
-When I first began shifting from conventional journaling to this more conscious practice, I noticed an immediate difference in how it felt. There was a richness, a depth to the experience that had been missing before. My writing became less about documenting and more about discovering. 
+When I first began shifting from conventional journaling to this more conscious practice, I noticed an immediate difference in how it felt. There was a richness, a depth to the experience that had been missing before. My writing became less about documenting and more about discovering.
 
 ## The Benefits Beyond the Page
 
@@ -33,7 +33,7 @@ When I first started practicing mindful journaling, I noticed benefits that exte
 - **Enhanced Creativity**: Accessing deeper insights by quieting my inner critic
 - **Better Sleep**: Releasing mental clutter before bedtime
 
-What surprised me most was how these benefits compounded over time. After about three months of consistent mindful journaling, I found myself responding differently to stressful situations throughout my day. There was a small but noticeable gap between stimulus and response—a moment of choice that hadn't been there before. 
+What surprised me most was how these benefits compounded over time. After about three months of consistent mindful journaling, I found myself responding differently to stressful situations throughout my day. There was a small but noticeable gap between stimulus and response—a moment of choice that hadn't been there before.
 
 My colleagues even commented on the change. "You seem more grounded lately," one said after a particularly chaotic meeting where I had managed to stay centered while everyone else was spiraling into stress.
 
@@ -86,6 +86,7 @@ For those who journal digitally, I suggest inserting a simple line break or symb
 ### 5. The Gratitude Sense Meditation
 
 Engage all five senses as you list things you're grateful for:
+
 - Something you're grateful to **see**
 - Something you're grateful to **hear**
 - Something you're grateful to **taste**
@@ -145,4 +146,4 @@ In a world that increasingly pulls us toward speed, distraction, and superficial
 
 What will you discover when you pick up your pen with mindful awareness? I'd love to hear about your experiences in the comments below.
 
-Happy journaling, friends. And remember – in a world that pulls us in a thousand directions, the simple act of writing mindfully is a revolutionary choice. 
+Happy journaling, friends. And remember – in a world that pulls us in a thousand directions, the simple act of writing mindfully is a revolutionary choice.

@@ -22,6 +22,7 @@ The answer that flowed onto the page wasn't what I expected. It turned out my re
 We've all been taught the standard approach to decisions: gather information, make a pros and cons list, consider the outcomes. This works well for straightforward choices, but for complex decisions with emotional dimensions, something crucial gets lost.
 
 Traditional methods often:
+
 - Overemphasize rational factors while ignoring intuition
 - Fail to account for our underlying values and priorities
 - Get clouded by immediate emotions rather than long-term feelings
@@ -51,7 +52,7 @@ Write both sides of the dialogue, allowing your future perspective to emerge nat
 
 What makes this powerful is how it bypasses your immediate fears and accesses your deeper wisdom. My future self pointed out something I hadn't consciously acknowledged – that security without growth would eventually make me miserable, regardless of the paycheck.
 
-The first time I tried this technique, I felt slightly ridiculous. Pretending to be my future self seemed like an exercise in fiction rather than decision-making. But as I continued writing, something shifted. The "future me" I was channeling started offering perspectives I hadn't consciously considered. 
+The first time I tried this technique, I felt slightly ridiculous. Pretending to be my future self seemed like an exercise in fiction rather than decision-making. But as I continued writing, something shifted. The "future me" I was channeling started offering perspectives I hadn't consciously considered.
 
 This approach works on several psychological levels simultaneously. First, it creates psychological distance from your current emotional state, allowing you to see beyond immediate fears and desires. Second, it activates what psychologists call "prospection"—our mind's ability to simulate possible futures. Finally, it helps identify potential regrets by asking what your future self might wish you had considered.
 
@@ -115,7 +116,7 @@ I've found this approach particularly useful for decisions where both options ha
 
 Sometimes indecision isn't about the options themselves but about underlying fears. This technique helps uncover and address these hidden blockers.
 
-**How it works:** For each option, complete the sentence: "I'm afraid that if I choose this, ________." Write down everything that comes to mind, no matter how irrational it might seem.
+**How it works:** For each option, complete the sentence: "I'm afraid that if I choose this, **\_\_\_\_**." Write down everything that comes to mind, no matter how irrational it might seem.
 
 Then go deeper by asking: "And if that happened, what would that mean?" Keep following this thread until you reach the root fear.
 
@@ -255,4 +256,4 @@ Remember that the goal isn't perfect decisions—such a thing doesn't exist in o
 
 I'd love to hear about your experiences using journaling for decision-making. What techniques have worked for you? What decisions has your journal helped you navigate? Share your stories in the comments below.
 
-Here's to making choices that align with your truest self, one journal entry at a time. 
+Here's to making choices that align with your truest self, one journal entry at a time.

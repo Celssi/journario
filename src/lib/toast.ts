@@ -1,6 +1,5 @@
 import { ToastOptions, TypeOptions, toast } from 'react-toastify';
 
-
 // Default toast configuration
 const defaultOptions: ToastOptions = {
   position: 'bottom-right',

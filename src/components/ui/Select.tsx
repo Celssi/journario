@@ -27,7 +27,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <select
             className={cn(
               'h-9 w-full rounded-md border border-gray-300 bg-white pl-3 pr-10 py-0 text-sm shadow-sm appearance-none text-gray-800',
-              'focus:border-blueGray-dark focus:outline-none focus:ring-1 focus:ring-blueGray-dark',
+              'focus:border-blueGray-dark focus:outline-none focus:ring-1 focus:ring-blueGray-dark h-9',
               'dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100',
               'disabled:cursor-not-allowed disabled:opacity-50',
               error && 'border-red-500 focus:border-red-500 focus:ring-red-500',

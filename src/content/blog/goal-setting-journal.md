@@ -97,6 +97,7 @@ Create templates in your journal for each review cycle to make the process effic
 These review rhythms leverage what psychologists call the "reflection effect"—the cognitive processing that transforms experience into learning. Without structured reflection, even successful experiences may not yield their full learning potential, while failures might demoralize rather than inform.
 
 Daily reviews keep you focused on immediate priorities and help you course-correct quickly when you get off track. They need not be lengthy; even a 5-minute end-of-day review can significantly impact your follow-through rate. A simple daily template might include:
+
 - Top 3 priorities accomplished today
 - Progress toward weekly milestones
 - Obstacles encountered and how I addressed them
@@ -126,6 +127,7 @@ The celebration notes component is particularly important. Research on the psych
 ### When You Feel Overwhelmed
 
 If your goals start to feel overwhelming, use your journal to:
+
 - Re-evaluate your timeline—perhaps you need to extend it
 - Further break down your next steps into smaller actions
 - Identify areas where you could seek support or delegate
@@ -140,6 +142,7 @@ Sometimes overwhelm indicates a need to reassess your capacity. In your journal,
 ### When Progress Stalls
 
 Use your journal to diagnose what's happening:
+
 - Has your motivation changed? Re-connect with your "why"
 - Are external factors creating obstacles? Brainstorm workarounds
 - Are you missing skills or resources? Create a plan to acquire them
@@ -156,6 +159,7 @@ Sometimes stalled progress indicates that a goal needs to be released or substan
 ### When You're Inconsistent with Reviews
 
 Make your review process more appealing:
+
 - Schedule it at a time when you have high energy
 - Pair it with something enjoyable (like a favorite beverage)
 - Simplify your templates if they feel too time-consuming

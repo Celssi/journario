@@ -264,6 +264,7 @@ Rather than allowing digital activities to expand into every available moment, I
 ### 2. Technical Guardrails
 
 Based on insights from my detox journaling, I identified my highest-risk digital triggers and created appropriate barriers:
+
 - Removed social media apps from my phone (accessing only via computer)
 - Disabled all notifications except calls from family
 - Set grayscale display on my phone after 8pm
@@ -284,12 +285,15 @@ Let's be realistic – complete digital detachment isn't sustainable or even des
 Some practical approaches for different life situations:
 
 ### For the Always-On Professional
+
 Start with a 24-hour weekend detox with structured journaling. Use out-of-office messages and boundary-setting to create your disconnected space.
 
 ### For Parents of Digital Natives
+
 Make it a family practice. Even young children can participate in age-appropriate ways, drawing their experiences rather than writing them.
 
 ### For the Genuinely Required-to-Be-Available
+
 Try a selective detox – maintain only essential communication channels while eliminating recreational digital consumption, and journal about the difference.
 
 ## Your First Digital Detox Journaling Experience
@@ -318,4 +322,4 @@ The most valuable output won't be the journal pages themselves, though they'll l
 
 I'd love to hear about your experiences if you undertake this practice. What surprised you? What changed? What will you keep, and what will you leave behind when you reconnect?
 
-Here's to finding clarity in the quiet spaces. ✨ 
+Here's to finding clarity in the quiet spaces. ✨

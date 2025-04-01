@@ -15,7 +15,7 @@ My journey to this practice began at a particularly chaotic point in my life. I 
 
 The turning point came during a conversation with a mentor who asked a simple question: "How do you know if you're making progress if you never pause to look back at where you've been?" This question stopped me in my tracks. I realized I was so focused on moving forward that I never took time to integrate lessons or celebrate milestones. My mentor suggested a weekly reflection practice, something she'd maintained for over a decade. Skeptical but desperate, I decided to give it a try.
 
-My first few attempts were awkward and felt somewhat forced. I wasn't sure what to write about or how to structure my reflections. But gradually, I developed a template that worked for me—one that balanced looking backward with setting intentions for the future, that encompassed both professional goals and personal values. 
+My first few attempts were awkward and felt somewhat forced. I wasn't sure what to write about or how to structure my reflections. But gradually, I developed a template that worked for me—one that balanced looking backward with setting intentions for the future, that encompassed both professional goals and personal values.
 
 Today, I'm sharing the exact template that changed everything for me – a framework I've refined over three years of personal use and feedback from others who've adopted it. It's designed to be simple enough to complete in 20-30 minutes, yet powerful enough to create meaningful insights and direction.
 
@@ -53,7 +53,7 @@ _Give your week an overall score, then write one sentence explaining why you cho
 
 This creates a quick snapshot you can track over time. I've found the explanation often reveals what I truly value – sometimes it's not what I thought!
 
-This deceptively simple practice serves multiple purposes. The numerical rating gives you an objective trend line to track over time, revealing cyclical patterns or gradual improvements that might otherwise go unnoticed. But the real magic happens in the single-sentence explanation. 
+This deceptively simple practice serves multiple purposes. The numerical rating gives you an objective trend line to track over time, revealing cyclical patterns or gradual improvements that might otherwise go unnoticed. But the real magic happens in the single-sentence explanation.
 
 When I review my own weekly ratings over time, I'm often surprised by the reasons I've given for high or low scores. Weeks I've rated highly are rarely perfect—they're weeks where I made progress on meaningful work, spent quality time with loved ones, or honored commitments to myself. Similarly, low-rated weeks aren't usually catastrophic—they're often weeks where I felt disconnected from my values or purpose. This pattern has taught me that my sense of fulfillment is more closely tied to alignment with core values than to external circumstances or achievements.
 
@@ -141,6 +141,7 @@ This might feel cheesy at first, but it creates a touchstone to return to when t
 While the structure of this template has proven effective for many people, the real magic happens when you adapt it to your specific needs and personality. Here are some ways to make it yours:
 
 ### Timing Strategies
+
 - **Sunday Sunset**: Create closure for one week and set intentions for the next
 - **Friday Afternoon**: Complete your workweek with reflection before transitioning to weekend mode
 - **Monday Morning**: Start your week by processing the previous one before diving in
@@ -152,6 +153,7 @@ Your optimal timing likely depends on both practical considerations and personal
 Whatever timing you choose, the key is consistency—your brain will eventually come to recognize this temporal landmark as a transition point, making the reflection process increasingly natural and effective over time.
 
 ### Format Options
+
 - **Analog Journal**: For those who connect more deeply through handwriting
 - **Digital Notes**: For easy searching and linking to other documents
 - **Voice Memo**: For processors who think better out loud than on paper
@@ -166,6 +168,7 @@ The voice memo approach may seem unconventional, but it's been transformative fo
 Visual journaling—using sketches, diagrams, mind maps, or even collage—can be especially powerful for visual thinkers or those working through complex, interconnected ideas. One artist friend uses a two-page spread each week, creating a visual representation of her experiences on one page and more structured written reflections on the facing page. This combination engages both creative and analytical thinking, yielding richer insights than either approach alone.
 
 ### Consistency Boosters
+
 - **Calendar it**: Block 30 minutes as a recurring appointment
 - **Habit stack**: Attach it to an existing weekly ritual (like your Sunday coffee)
 - **Accountability**: Share insights with a partner or small group
@@ -186,6 +189,7 @@ Environmental triggers create powerful non-verbal cues for your brain. By consis
 In sharing this practice with friends and colleagues, I've noticed some common challenges:
 
 ### "I don't have time for this"
+
 Start smaller. Even a 10-minute version focusing just on wins, lessons, and priorities can be transformative. The time investment pays exponential returns in clarity and effectiveness.
 
 This objection is often less about actual time constraints and more about perceived value. When we're overwhelmed, reflective practices can seem like luxuries rather than necessities. Yet research consistently shows that time invested in reflection actually enhances productivity and effectiveness, creating a net gain rather than a loss of time.
@@ -195,6 +199,7 @@ For chronically busy people, I recommend framing reflection not as an additional
 For those genuinely pressed for time, the "tiny habits" approach can be effective. Start with just three minutes of reflection focused on a single question: "What was the most important thing I learned this week?" As this micro-practice becomes established, gradually expand the time and scope. I've seen people successfully build from these tiny beginnings to robust reflection practices that they now consider non-negotiable elements of their week.
 
 ### "I forget to do it consistently"
+
 Rather than beating yourself up for missing weeks, simply pick it up whenever you remember. The benefits aren't dependent on perfect consistency. I aim for 3 out of 4 weekends each month.
 
 Perfectionism is the enemy of sustainable practice. Many people abandon reflection entirely after missing a few sessions, falling into all-or-nothing thinking rather than viewing it as an ongoing practice with natural ebbs and flows.
@@ -204,6 +209,7 @@ One approach that helps overcome this obstacle is creating a visual tracker that
 Technology can also support consistency through reminders and triggers. I've set up both calendar alerts and a Sunday evening automation that opens my reflection template at a specific time. These digital nudges serve as backup systems for when my regular routine is disrupted by travel or unusual circumstances.
 
 ### "I don't know what to write"
+
 Use the prompts exactly as written until you develop a feel for the process. Over time, you'll naturally adapt them to better fit your thinking style.
 
 The blank page can be intimidating, especially when exploring something as open-ended as personal reflection. The structured prompts in this template are specifically designed to overcome this obstacle by providing clear starting points for your thinking.
@@ -213,6 +219,7 @@ For those who still find themselves staring at empty space, I recommend two addi
 Second, consider using "sentence stems" that provide even more structure than the main prompts. For example, instead of the open-ended "Wins & Accomplishments" section, you might start with specific completions: "One thing I did well this week was..." or "I'm proud that I..." These highly structured beginnings can be particularly helpful when learning the reflection process or during periods of low energy or motivation.
 
 ### "It feels like just another task on my list"
+
 Reframe it as a gift to yourself rather than an obligation. Create pleasurable associations – maybe it's the only time you allow yourself to enjoy a special tea or sit in your favorite spot.
 
 The mindset with which you approach reflection significantly impacts its effectiveness. When viewed as an obligation or chore, reflection often feels forced and yields limited insight. When approached as a gift—a rare opportunity for uninterrupted communion with yourself—it becomes not just productive but genuinely enjoyable.
@@ -226,6 +233,7 @@ The language you use also matters. Notice the difference between "I have to do m
 The most remarkable aspect of weekly reflection is the compound effect over time. While each individual session provides immediate clarity, the accumulation of insights week after week creates a powerful body of self-knowledge.
 
 After six months of consistent practice, I had evidence-based insights about:
+
 - The conditions under which I do my best work
 - Early warning signs when I'm heading toward burnout
 - Specific people and activities that reliably restore my energy
@@ -239,6 +247,7 @@ This level of self-awareness has been worth far more than the cumulative hours s
 The ultimate purpose of reflection isn't just insight – it's transformation. Your weekly journal becomes a powerful tool for intentional living when you use it to inform concrete actions and decisions.
 
 Some ways this template has changed my actual behavior:
+
 - Reworking my schedule to align with my energy patterns
 - Setting clearer boundaries around time and commitments
 - Initiating difficult conversations I had been avoiding
@@ -253,4 +262,4 @@ Begin simply, be patient with yourself, and watch for small shifts before expect
 
 I'd love to hear from you if you decide to try this practice. What adaptations make it work better for you? What insights emerge? What sections feel most valuable?
 
-Here's to creating weeks that aren't just lived through, but truly learned from. 📝✨ 
+Here's to creating weeks that aren't just lived through, but truly learned from. 📝✨

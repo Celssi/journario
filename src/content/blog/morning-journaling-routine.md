@@ -42,6 +42,7 @@ A practical approach is to vary your gratitude focus daily. You might concentrat
 ### 2. Reflection
 
 Briefly consider:
+
 - How did you feel yesterday?
 - What went well?
 - What could have gone better?
@@ -56,6 +57,7 @@ Many successful people attribute their growth to this practice of regular reflec
 ### 3. Intention Setting
 
 Ask yourself:
+
 - What is my main focus today?
 - How do I want to feel?
 - What would make today successful?

@@ -45,7 +45,13 @@
       "tag": "Tag",
       "mood": "Mood",
       "sortNewest": "Newest first",
-      "sortOldest": "Oldest first"
+      "sortOldest": "Oldest first",
+      "calendar": "Calendar"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "today": "Today",
+      "selectDate": "Select date"
     },
     "date": {
       "today": "Today",

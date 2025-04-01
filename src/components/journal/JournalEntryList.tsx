@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 import Link from 'next/link';
 
+import { JournalCalendar } from '@/components/journal/JournalCalendar';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -17,178 +18,199 @@ import { JournalStore } from '@/stores';
 
 interface JournalEntryListProps {
   className?: string;
+  showCalendar?: boolean;
+  onDateSelect?: (date: Date) => void;
 }
 
-export const JournalEntryList: React.FC<JournalEntryListProps> = observer(({ className }) => {
-  const { t } = useTranslation();
-  const { confirm } = useConfirm();
-  const [isDeleting, setIsDeleting] = useState(false);
+export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
+  ({ className, showCalendar = false, onDateSelect }) => {
+    const { t } = useTranslation();
+    const { confirm } = useConfirm();
+    const [isDeleting, setIsDeleting] = useState(false);
 
-  // Get filtered entries from store
-  const filteredEntries = JournalStore.getFilteredEntries();
+    // Get filtered entries from store
+    const filteredEntries = JournalStore.getFilteredEntries();
 
-  // Group entries by date for display
-  const groupedEntries: Record<string, JournalEntry[]> = {};
+    // Group entries by date for display
+    const groupedEntries: Record<string, JournalEntry[]> = {};
 
-  filteredEntries.forEach(entry => {
-    const date = entry.createdAt.toISOString().split('T')[0];
-    if (!groupedEntries[date]) {
-      groupedEntries[date] = [];
-    }
-    groupedEntries[date].push(entry);
-  });
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    if (date.toDateString() === today.toDateString()) {
-      return t('app.journal.date.today');
-    } else if (date.toDateString() === yesterday.toDateString()) {
-      return t('app.journal.date.yesterday');
-    } else {
-      return new Date(dateString).toLocaleDateString(undefined, {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      });
-    }
-  };
-
-  const handleDeleteEntry = async (entryId: string) => {
-    const confirmed = await confirm({
-      title: t('app.journal.entry.deleteTitle'),
-      description: t('app.journal.entry.deleteConfirm'),
-      confirmText: t('app.journal.entry.delete'),
-      variant: 'danger',
+    filteredEntries.forEach(entry => {
+      const date = entry.createdAt.toISOString().split('T')[0];
+      if (!groupedEntries[date]) {
+        groupedEntries[date] = [];
+      }
+      groupedEntries[date].push(entry);
     });
 
-    if (!confirmed) {
-      return;
-    }
+    const formatDate = (dateString: string) => {
+      const date = new Date(dateString);
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
 
-    try {
-      setIsDeleting(true);
-      await JournalStore.deleteEntry(entryId);
-    } catch (error) {
-      console.error('Error deleting journal entry:', error);
-      showError(t('app.journal.entry.deleteError'));
-    } finally {
-      setIsDeleting(false);
-    }
-  };
+      if (date.toDateString() === today.toDateString()) {
+        return t('app.journal.date.today');
+      } else if (date.toDateString() === yesterday.toDateString()) {
+        return t('app.journal.date.yesterday');
+      } else {
+        return new Date(dateString).toLocaleDateString(undefined, {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+      }
+    };
 
-  return (
-    <div className={`space-y-8 ${className || ''}`}>
-      {filteredEntries.length === 0 ? (
-        <div className="text-center py-8">
-          <p className="text-gray-500 dark:text-gray-400">{t('app.journal.search.noResults')}</p>
-        </div>
-      ) : (
-        Object.entries(groupedEntries).map(([date, dateEntries]) => (
-          <div key={date}>
-            <h2 className="text-xl font-semibold text-rose-700 dark:text-rose-200 mb-4">
-              {formatDate(date)}
-            </h2>
-            <div className="space-y-4">
-              {dateEntries.map(entry => (
-                <Card
-                  key={entry.id}
-                  className="group bg-gradient-to-br from-rose-100 to-rose-50/80 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-200/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-200/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl"
-                >
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-4">
-                      <CardTitle className="text-lg text-rose-700 dark:text-rose-200">
-                        {entry.title || t('app.journal.untitled')}
-                      </CardTitle>
-                      <div className="flex items-center gap-2">
-                        <Link href={`/app/journal/${entry.id}/edit`}>
+    const handleDeleteEntry = async (entryId: string) => {
+      const confirmed = await confirm({
+        title: t('app.journal.entry.deleteTitle'),
+        description: t('app.journal.entry.deleteConfirm'),
+        confirmText: t('app.journal.entry.delete'),
+        variant: 'danger',
+      });
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+        setIsDeleting(true);
+        await JournalStore.deleteEntry(entryId);
+      } catch (error) {
+        console.error('Error deleting journal entry:', error);
+        showError(t('app.journal.entry.deleteError'));
+      } finally {
+        setIsDeleting(false);
+      }
+    };
+
+    const handleDateSelect = (date: Date) => {
+      if (onDateSelect) {
+        onDateSelect(date);
+      } else {
+        JournalStore.setSelectedDate(date);
+      }
+    };
+
+    return (
+      <div className={`space-y-8 ${className || ''}`}>
+        {showCalendar && (
+          <div className="mb-8">
+            <JournalCalendar
+              onDateSelect={handleDateSelect}
+              selectedDate={JournalStore.selectedDate}
+            />
+          </div>
+        )}
+
+        {filteredEntries.length === 0 ? (
+          <div className="text-center py-8">
+            <p className="text-gray-500 dark:text-gray-400">{t('app.journal.search.noResults')}</p>
+          </div>
+        ) : (
+          Object.entries(groupedEntries).map(([date, dateEntries]) => (
+            <div key={date}>
+              <h2 className="text-xl font-semibold text-rose-700 dark:text-rose-200 mb-4">
+                {formatDate(date)}
+              </h2>
+              <div className="space-y-4">
+                {dateEntries.map(entry => (
+                  <Card
+                    key={entry.id}
+                    className="group bg-gradient-to-br from-rose-100 to-rose-50/80 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-200/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-200/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl"
+                  >
+                    <CardHeader>
+                      <div className="flex items-center justify-between gap-4">
+                        <CardTitle className="text-lg text-rose-700 dark:text-rose-200">
+                          {entry.title || t('app.journal.untitled')}
+                        </CardTitle>
+                        <div className="flex items-center gap-2">
+                          <Link href={`/app/journal/${entry.id}/edit`}>
+                            <Button
+                              variant="text"
+                              size="sm"
+                              className="h-10 w-10 text-gray-500 hover:text-blue-500"
+                            >
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                />
+                              </svg>
+                            </Button>
+                          </Link>
                           <Button
                             variant="text"
                             size="sm"
-                            className="h-10 w-10 text-gray-500 hover:text-blue-500"
+                            onClick={e => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleDeleteEntry(entry.id);
+                            }}
+                            className="h-10 w-10 text-gray-500 hover:text-red-500"
                           >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              className="h-5 w-5"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                              />
-                            </svg>
+                            {isDeleting ? (
+                              <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
+                            ) : (
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-4 w-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                />
+                              </svg>
+                            )}
                           </Button>
-                        </Link>
-                        <Button
-                          variant="text"
-                          size="sm"
-                          onClick={e => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            handleDeleteEntry(entry.id);
-                          }}
-                          className="h-10 w-10 text-gray-500 hover:text-red-500"
-                        >
-                          {isDeleting ? (
-                            <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
-                          ) : (
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              className="h-4 w-4"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                              />
-                            </svg>
-                          )}
-                        </Button>
-                      </div>
-                    </div>
-                  </CardHeader>
-                  <Link href={`/app/journal/${entry.id}`} className="block">
-                    <CardContent>
-                      <CollapsibleContent
-                        content={entry.content}
-                        className="text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert"
-                        buttonClassName="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300 hover:underline"
-                      />
-                      {entry.tags && entry.tags.length > 0 && (
-                        <div className="mt-4 flex flex-wrap gap-1">
-                          {entry.tags.map((tag, index) => (
-                            <JournalTagBadge key={tag} tag={tag} index={index} />
-                          ))}
                         </div>
-                      )}
-                      <div className="mt-4 flex items-center justify-between text-xs text-gray-700 dark:text-gray-400">
-                        <span>{formatDate(entry.createdAt.toISOString())}</span>
-                        {entry.mood && (
-                          <span className="text-xl" title={entry.mood}>
-                            {moodEmojis[entry.mood.toLowerCase()]}
-                          </span>
-                        )}
                       </div>
-                    </CardContent>
-                  </Link>
-                </Card>
-              ))}
+                    </CardHeader>
+                    <Link href={`/app/journal/${entry.id}`} className="block">
+                      <CardContent>
+                        <CollapsibleContent
+                          content={entry.content}
+                          className="text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert"
+                          buttonClassName="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300 hover:underline"
+                        />
+                        {entry.tags && entry.tags.length > 0 && (
+                          <div className="mt-4 flex flex-wrap gap-1">
+                            {entry.tags.map((tag, index) => (
+                              <JournalTagBadge key={tag} tag={tag} index={index} />
+                            ))}
+                          </div>
+                        )}
+                        <div className="mt-4 flex items-center justify-between text-xs text-gray-700 dark:text-gray-400">
+                          <span>{formatDate(entry.createdAt.toISOString())}</span>
+                          {entry.mood && (
+                            <span className="text-xl" title={entry.mood}>
+                              {moodEmojis[entry.mood.toLowerCase()]}
+                            </span>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Link>
+                  </Card>
+                ))}
+              </div>
             </div>
-          </div>
-        ))
-      )}
-    </div>
-  );
-});
+          ))
+        )}
+      </div>
+    );
+  }
+);

@@ -66,11 +66,13 @@ Ready to try habit stacking? Here's how to create your first productivity stack:
 ### Step 1: Identify Your Anchor Habits
 
 These are the non-negotiable activities you do every day without fail. The best anchors are:
+
 - Specific (happens at a definite time)
 - Consistent (happens daily)
 - Automatic (requires little thought)
 
 Some examples:
+
 - Brushing your teeth
 - Making your bed
 - Brewing coffee or tea
@@ -107,6 +109,7 @@ Now combine your anchor habit with your new habit using this format:
 "After I [anchor habit], I will [new productivity habit]."
 
 For example:
+
 - "After I brush my teeth in the morning, I will look at my calendar for the day."
 - "After I sit down at my desk, I will write down three priorities before opening email."
 - "After I close my laptop for the day, I will write tomorrow's tasks in my journal."
@@ -120,6 +123,7 @@ It's also helpful to mentally rehearse your habit stacks before encountering the
 ### Step 4: Make It Obvious
 
 The easier it is to do your new habit, the more likely you'll succeed. Set up your environment to reduce friction:
+
 - Keep your journal beside your coffee maker
 - Have your task list open on your desk
 - Set out your planner on your nightstand
@@ -176,16 +180,19 @@ I've also found it helpful to develop specific implementation intentions for com
 After years of experimentation, here are the habit stacks that have been most transformative for my productivity:
 
 **Morning Focus Stack:**
+
 - After I place my coffee on my desk, I write three priorities on a sticky note
 - After I write my priorities, I close all browser tabs
 - After I close the tabs, I set a 25-minute timer for focused work
 
 **Digital Detox Stack:**
+
 - After I finish dinner, I place my phone in a drawer
 - After I place my phone in the drawer, I set out my journal
 - After I set out my journal, I write down any lingering tasks for tomorrow
 
 **Sunday Planning Stack:**
+
 - After I finish my Sunday breakfast, I open my planner
 - After I open my planner, I review the upcoming week's appointments
 - After I review appointments, I block time for my most important projects
@@ -216,4 +223,4 @@ The real power of this approach emerges when these various domains of your life 
 
 I'd love to hear about your habit stacking experiments! What anchor habits are you using? What new productivity habits are you stacking on top? Share your experiences in the comments below, and let's learn from each other.
 
-Here's to building better habits, one stack at a time! ✨ 
+Here's to building better habits, one stack at a time! ✨

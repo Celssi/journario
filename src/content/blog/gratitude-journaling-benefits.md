@@ -78,19 +78,23 @@ Starting small and building gradually tends to be more effective than attempting
 Even with the best intentions, establishing any new habit comes with challenges. Here are expanded strategies for addressing common obstacles:
 
 ### "I don't have time"
+
 Start with just 5 minutes. You might be surprised how much you can write in that short span. Consider linking your gratitude practice to something you already do daily, like brushing your teeth or waiting for your coffee to brew. This "habit stacking" approach leverages existing routines to establish new ones.
 
 Many people find success with the "two-minute rule"—if something takes less than two minutes, do it immediately. A quick gratitude entry takes less time than scrolling social media, yet provides significantly more benefit to your wellbeing.
 
 ### "I keep writing the same things"
+
 Try themed gratitude: focus on different areas each day (work, relationships, health, nature, etc.). This approach forces you to look for new things to appreciate in specific contexts. You might dedicate Mondays to work-related gratitude, Tuesdays to physical well-being, Wednesdays to relationships, and so on.
 
 Another technique is the "alphabet method"—working through the alphabet by finding something to be grateful for that begins with each letter. This playful approach encourages creative thinking and helps you notice less obvious sources of gratitude.
 
 ### "I forget to do it"
+
 Set a reminder or link it to an existing habit, like brushing your teeth or having your morning coffee. Physical cues can also help—placing your journal on your pillow, by your coffeepot, or next to your phone charger creates a visual reminder at the right moment.
 
 ### "It feels forced or inauthentic"
+
 Start with simple observations rather than trying to manufacture deep feelings of gratitude. The feelings often follow the practice. On difficult days, it's perfectly acceptable to acknowledge smaller comforts: a warm shower, a comfortable bed, or a moment of laughter.
 
 Remember that authenticity matters more than positivity. Some days, your entry might acknowledge gratitude for your own resilience during challenging times or appreciation for the contrast that difficult experiences provide. Forcing false positivity can backfire, while honest reflection—even when challenging—builds a sustainable practice.

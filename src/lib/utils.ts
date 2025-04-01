@@ -1,7 +1,6 @@
 import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
-
 /**
  * Utility function to combine Tailwind CSS classes
  */
@@ -16,7 +15,7 @@ export function cn(...inputs: ClassValue[]) {
  */
 export function stripHtml(html: string): string {
   if (!html) return '';
-  
+
   // Use a simple regex approach that works in both browser and server
   return html
     .replace(/<[^>]*>/g, '') // Remove HTML tags

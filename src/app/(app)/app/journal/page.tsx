@@ -20,6 +20,7 @@ const JournalPage = observer(() => {
   const { entries, loading } = JournalStore;
   const router = useRouter();
   const [showLimitDialog, setShowLimitDialog] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
 
   // Fetch entries when component mounts
   useEffect(() => {
@@ -35,6 +36,17 @@ const JournalPage = observer(() => {
     } else {
       router.push('/app/journal/new');
     }
+  };
+
+  const handleToggleCalendar = () => {
+    setShowCalendar(prev => !prev);
+    if (showCalendar) {
+      JournalStore.setSelectedDate(null);
+    }
+  };
+
+  const handleDateSelect = (date: Date) => {
+    JournalStore.setSelectedDate(date);
   };
 
   if (loading && !entries.length) {
@@ -75,8 +87,8 @@ const JournalPage = observer(() => {
       </div>
 
       <div className="space-y-6">
-        <JournalFilters />
-        <JournalEntryList />
+        <JournalFilters onToggleCalendar={handleToggleCalendar} showCalendar={showCalendar} />
+        <JournalEntryList showCalendar={showCalendar} onDateSelect={handleDateSelect} />
       </div>
     </div>
   );

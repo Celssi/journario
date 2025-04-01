@@ -161,7 +161,7 @@ body {
 }
 
 .prose ul,
-[class*="prose"] ul,
+[class*='prose'] ul,
 .tiptap-content ul,
 div[contenteditable] ul {
   list-style-type: disc !important;
@@ -170,7 +170,7 @@ div[contenteditable] ul {
 }
 
 .prose ol,
-[class*="prose"] ol,
+[class*='prose'] ol,
 .tiptap-content ol,
 div[contenteditable] ol {
   list-style-type: decimal !important;
@@ -179,7 +179,7 @@ div[contenteditable] ol {
 }
 
 .prose li,
-[class*="prose"] li,
+[class*='prose'] li,
 .tiptap-content li,
 div[contenteditable] li {
   display: list-item !important;

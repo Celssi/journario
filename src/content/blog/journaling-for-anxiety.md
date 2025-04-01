@@ -155,6 +155,7 @@ Multi-sensory environmental elements like soft lighting, comfortable seating, pl
 ### Balance Negative and Positive
 
 While processing anxious thoughts is important, a journal filled only with worries can sometimes reinforce negative thinking. Aim for balance by:
+
 - Concluding worry entries with at least one coping statement
 - Following anxiety journaling with gratitude or strength entries
 - Periodically reviewing your journal to notice patterns of both challenges and resilience
@@ -168,6 +169,7 @@ Regular review of your journal entries provides valuable meta-cognitive perspect
 ### Track Your Progress
 
 Monitoring the effects of your journaling practice provides motivation and insights:
+
 - Note your anxiety level (0-10) before and after journaling
 - Record physical symptoms of anxiety and how they change with writing
 - Periodically reflect on how your relationship with anxiety is evolving
@@ -190,7 +192,7 @@ While the techniques above apply broadly, certain approaches are particularly ef
 - **Assumption Testing**: Identify predictions before social events, then compare with what actually happened
 - **Values Reflection**: Write about what meaningful connection means to you beyond social performance
 
-Social anxiety involves biased information processing that overweights perceived failures while discounting or ignoring successes. The evidence collection technique directly counters this bias by creating a repository of positive social experiences that can be reviewed when anticipatory anxiety strikes. 
+Social anxiety involves biased information processing that overweights perceived failures while discounting or ignoring successes. The evidence collection technique directly counters this bias by creating a repository of positive social experiences that can be reviewed when anticipatory anxiety strikes.
 
 Assumption testing addresses the tendency to make catastrophic predictions about social situations that rarely materialize. By documenting the gap between fearful expectations and actual outcomes, this practice gradually recalibrates the threat assessment system to more accurately reflect reality.
 
@@ -245,4 +247,4 @@ This space—what psychologists sometimes call the "observing self"—is the fou
 
 The techniques outlined above represent different pathways to this fundamental shift. Some work primarily through cognitive channels, helping restructure anxious thinking. Others engage emotional processing directly, providing release and integration. Still others focus on physiological regulation, helping calm the bodily arousal that both reflects and perpetuates anxiety. By experimenting with different approaches, you can develop a personalized anxiety management toolkit tailored to your specific needs and preferences.
 
-By developing a regular journaling practice, you're not just coping with today's anxious thoughts—you're building resilience and self-awareness that will serve you through whatever challenges tomorrow brings. 
+By developing a regular journaling practice, you're not just coping with today's anxious thoughts—you're building resilience and self-awareness that will serve you through whatever challenges tomorrow brings.

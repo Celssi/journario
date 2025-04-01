@@ -289,4 +289,4 @@ The core value of any productivity journaling practice lies not in the specific 
 
 What begins as external documentation gradually becomes internalized expertise. The insights gained through consistent journaling create lasting improvements in how you approach work, making you more effective even during periods when you're not actively journaling. The journal serves as both mirror and map—reflecting your current patterns while guiding you toward more effective approaches.
 
-Choose a method that resonates with you, start simply, and allow your practice to evolve. The most important productivity metric isn't the number of tasks completed, but whether you're consistently making progress on what truly matters to you. 
+Choose a method that resonates with you, start simply, and allow your practice to evolve. The most important productivity metric isn't the number of tasks completed, but whether you're consistently making progress on what truly matters to you.

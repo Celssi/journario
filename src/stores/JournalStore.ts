@@ -29,6 +29,7 @@ class JournalStore {
   uniqueMoods: string[] = [];
   selectedTag: string | null = null;
   selectedMood: string | null = null;
+  selectedDate: Date | null = null;
   searchQuery: string = '';
 
   constructor() {
@@ -40,6 +41,7 @@ class JournalStore {
     this.addEntry = this.addEntry.bind(this);
     this.deleteEntry = this.deleteEntry.bind(this);
     this.getFilteredEntries = this.getFilteredEntries.bind(this);
+    this.setSelectedDate = this.setSelectedDate.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -253,6 +255,10 @@ class JournalStore {
     this.selectedMood = mood;
   }
 
+  setSelectedDate(date: Date | null) {
+    this.selectedDate = date;
+  }
+
   setSearchQuery(query: string) {
     this.searchQuery = query;
   }
@@ -262,6 +268,7 @@ class JournalStore {
       let matchesSearch = true;
       let matchesTag = true;
       let matchesMood = true;
+      let matchesDate = true;
 
       if (this.searchQuery) {
         matchesSearch =
@@ -277,7 +284,13 @@ class JournalStore {
         matchesMood = entry.mood === this.selectedMood;
       }
 
-      return matchesSearch && matchesTag && matchesMood;
+      if (this.selectedDate) {
+        const entryDate = new Date(entry.createdAt.toISOString().split('T')[0]);
+        const selectedDate = new Date(this.selectedDate.toISOString().split('T')[0]);
+        matchesDate = entryDate.getTime() === selectedDate.getTime();
+      }
+
+      return matchesSearch && matchesTag && matchesMood && matchesDate;
     });
   }
 }
