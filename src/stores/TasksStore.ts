@@ -220,7 +220,7 @@ class TasksStore {
       // Filter out empty strings and undefined values
       const cleanTaskData = Object.entries(taskData).reduce<Partial<Task>>((acc, [key, value]) => {
         if (value !== undefined && value !== '') {
-          (acc[key as keyof Task] as any) = value;
+          (acc[key as keyof Task] as unknown) = value;
         }
         return acc;
       }, {});
