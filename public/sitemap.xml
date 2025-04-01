@@ -2,43 +2,73 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://journario.com</loc>
-    <lastmod>2024-03-25</lastmod>
+    <lastmod>2024-04-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://journario.com/blog</loc>
-    <lastmod>2024-03-25</lastmod>
+    <lastmod>2024-04-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://journario.com/blog/journaling-mental-health</loc>
-    <lastmod>2024-03-25</lastmod>
+    <loc>https://journario.com/blog/mindful-journaling-techniques</loc>
+    <lastmod>2024-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://journario.com/blog/creative-task-lists</loc>
-    <lastmod>2024-03-25</lastmod>
+    <loc>https://journario.com/blog/weekly-reflection-template</loc>
+    <lastmod>2024-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://journario.com/blog/habit-stacking-productivity</loc>
+    <lastmod>2024-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://journario.com/blog/digital-detox-journaling</loc>
+    <lastmod>2024-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://journario.com/blog/journaling-for-decision-making</loc>
+    <lastmod>2024-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://journario.com/blog/creative-todo-lists</loc>
+    <lastmod>2024-03-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://journario.com/blog/welcome-to-journario</loc>
-    <lastmod>2024-03-25</lastmod>
+    <lastmod>2024-03-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://journario.com/blog/journaling-mental-health</loc>
+    <lastmod>2024-03-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://journario.com/pricing</loc>
-    <lastmod>2024-03-25</lastmod>
+    <lastmod>2024-04-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://journario.com/changelog</loc>
-    <lastmod>2024-03-25</lastmod>
+    <lastmod>2024-04-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
