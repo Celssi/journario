@@ -2,8 +2,16 @@
 
 import React from 'react';
 
+import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 import { ThemeProvider } from '@/context/ThemeContext';
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
-  return <ThemeProvider>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider>
+      <div className="relative min-h-screen">
+        <BackgroundOverlay />
+        {children}
+      </div>
+    </ThemeProvider>
+  );
 }

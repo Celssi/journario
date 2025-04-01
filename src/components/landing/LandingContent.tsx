@@ -17,19 +17,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
     <div className="relative">
       {/* Hero Section */}
       <section className="relative py-20 md:py-32">
-        {/* Background Image with Overlay */}
-        <div
-          className="fixed inset-0 -z-10"
-          style={{
-            backgroundImage: 'url("/background.jpg")',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            filter: 'blur(2px)',
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/70 dark:to-black/80 backdrop-blur-sm" />
-        </div>
-
+        {/* Content */}
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
             <div className="flex-1 text-center">
@@ -68,7 +56,6 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
             </div>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-gray-950 to-transparent"></div>
       </section>
 
       {/* Features Section */}
@@ -510,6 +497,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
             </div>
           </div>
         </div>
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white dark:from-gray-950 to-transparent"></div>
       </section>
 
       {/* CTA */}

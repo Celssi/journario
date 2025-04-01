@@ -17,6 +17,7 @@ import { Select } from '@/components/ui/Select';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { UserStore } from '@/stores';
+import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 
 const ProfilePage = observer(() => {
   const [authUser, loading] = useAuthState(auth);
@@ -131,20 +132,7 @@ const ProfilePage = observer(() => {
   }
 
   return (
-    <div className="relative min-h-screen">
-      {/* Background Image with Overlay */}
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          backgroundImage: 'url("/background.jpg")',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          filter: 'blur(2px)',
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/70 dark:to-black/80 backdrop-blur-sm" />
-      </div>
-
+    <>
       {/* Content */}
       <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
@@ -452,7 +440,7 @@ const ProfilePage = observer(() => {
           </Card>
         </div>
       </div>
-    </div>
+    </>
   );
 });
 

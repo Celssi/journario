@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
+import { useRouter } from 'next/navigation';
 
 import Link from 'next/link';
 
@@ -10,11 +11,13 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Heading } from '@/components/ui/Heading';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
+import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 
 export default function PricingPage() {
   const [user] = useAuthState(auth);
   const [loading, setLoading] = useState(false);
   const { t } = useTranslation();
+  const router = useRouter();
 
   const handleUpgrade = async () => {
     if (!user) return;
@@ -46,18 +49,7 @@ export default function PricingPage() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Background Image with Overlay */}
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          backgroundImage: 'url("/background.jpg")',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          filter: 'blur(2px)',
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/70 dark:to-black/80 backdrop-blur-sm" />
-      </div>
+      <BackgroundOverlay blur />
 
       {/* Content */}
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-5xl">

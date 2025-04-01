@@ -4,6 +4,7 @@ import { Shield } from 'lucide-react';
 
 import React from 'react';
 
+import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 import { useTranslation } from '@/hooks/useTranslation';
 
 export default function Changelog() {
@@ -19,18 +20,7 @@ export default function Changelog() {
 
   return (
     <div className="relative min-h-screen">
-      {/* Background Image with Overlay */}
-      <div
-        className="fixed inset-0 -z-10"
-        style={{
-          backgroundImage: 'url("/background.jpg")',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          filter: 'blur(2px)',
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/70 dark:to-black/80 backdrop-blur-sm" />
-      </div>
+      <BackgroundOverlay blur />
 
       {/* Content */}
       <div className="relative z-0 container mx-auto px-4 py-4 max-w-4xl">
