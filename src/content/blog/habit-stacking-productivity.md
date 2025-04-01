@@ -4,7 +4,7 @@ date: '2025-04-05'
 description: 'Learn how to transform your productivity by combining small habits into powerful routines that stick, even when motivation fades.'
 author: 'Journario Team'
 image: '/blog/habits.jpg'
-tags: ['productivity', 'habits', 'task management']
+tags: ['productivity', 'habits']
 ---
 
 My desk used to be a graveyard of abandoned productivity systems. Bullet journals with pristine first pages and nothing else. Task apps downloaded with enthusiasm, then forgotten. Sticky notes that eventually lost their stick (both literally and metaphorically). Sound familiar?

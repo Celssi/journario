@@ -217,9 +217,17 @@ class TasksStore {
       this.setLoading(true);
       this.setError('');
 
-      // Create a new task object from the provided data
+      // Filter out empty strings and undefined values
+      const cleanTaskData = Object.entries(taskData).reduce<Partial<Task>>((acc, [key, value]) => {
+        if (value !== undefined && value !== '') {
+          (acc[key as keyof Task] as any) = value;
+        }
+        return acc;
+      }, {});
+
+      // Create a new task object from the cleaned data
       const newTask = {
-        ...taskData,
+        ...cleanTaskData,
         completed: false,
         skipped: false,
         createdAt: serverTimestamp(),

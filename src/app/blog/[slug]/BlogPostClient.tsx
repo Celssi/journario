@@ -10,6 +10,8 @@ import Link from 'next/link';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { BlogPost } from '@/lib/blog';
+import { Breadcrumbs } from '@/components/blog/Breadcrumbs';
+import { BlogSchema } from '@/components/blog/BlogSchema';
 
 interface BlogPostClientProps {
   post: BlogPost;
@@ -20,6 +22,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
 
   return (
     <>
+      <BlogSchema post={post} />
       <div
         className="fixed inset-0 -z-10"
         style={{
@@ -33,24 +36,27 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
       </div>
 
       <article className="container mx-auto px-4 py-8">
-        <Link
-          href="/blog"
-          className="inline-flex items-center mb-6 px-4 py-2 rounded-lg bg-blueGray-light dark:bg-blueGray-dark text-gray-800 dark:text-white hover:bg-skyBlue-light dark:hover:bg-skyBlue-dark transition-colors shadow-sm hover:shadow-md"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5 mr-2"
-            viewBox="0 0 20 20"
-            fill="currentColor"
+        <div className="mx-auto max-w-3xl">
+          <Breadcrumbs title={post.title} />
+          <Link
+            href="/blog"
+            className="inline-flex items-center mb-6 px-4 py-2 rounded-lg bg-blueGray-light dark:bg-blueGray-dark text-gray-800 dark:text-white hover:bg-skyBlue-light dark:hover:bg-skyBlue-dark transition-colors shadow-sm hover:shadow-md"
           >
-            <path
-              fillRule="evenodd"
-              d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
-              clipRule="evenodd"
-            />
-          </svg>
-          {t('app.landing.blog.backToBlog')}
-        </Link>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5 mr-2"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fillRule="evenodd"
+                d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                clipRule="evenodd"
+              />
+            </svg>
+            {t('app.landing.blog.backToBlog')}
+          </Link>
+        </div>
 
         <div className="mx-auto max-w-3xl rounded-xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-xl">
           <header className="p-8">

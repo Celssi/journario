@@ -4,7 +4,7 @@ date: '2025-04-10'
 description: 'Discover how specialized journaling techniques can cut through confusion and help you make confident decisions, from everyday choices to life-changing crossroads.'
 author: 'Journario Team'
 image: '/blog/decision.jpg'
-tags: ['journaling', 'decision making', 'reflection']
+tags: ['journaling', 'reflection']
 ---
 
 I stared at the job offers on my kitchen table. One promised security and decent pay, the other excitement and growth potential but uncertainty. For weeks, I'd been going in circles, making pros and cons lists that somehow never brought clarity. Then I tried something different: I opened my journal, not to make another list, but to have an honest conversation with myself. What emerged from those pages surprised me – clarity I hadn't been able to find through conventional decision-making methods.

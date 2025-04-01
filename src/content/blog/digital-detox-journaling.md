@@ -4,7 +4,7 @@ date: '2025-04-20'
 description: 'Explore how combining a digital detox with intentional journaling can reset your relationship with technology, boost creativity, and restore mental clarity.'
 author: 'Journario Team'
 image: '/blog/detox.jpg'
-tags: ['journaling', 'digital detox', 'mindfulness']
+tags: ['digital detox', 'mindfulness']
 ---
 
 The notification pinged, and without thinking, my hand reached for my phone. Mid-conversation, mid-thought, mid-life – it didn't matter. The reflex was automatic, stronger than conscious choice. That moment – catching myself once again pulled away from the present – was my wake-up call. My relationship with technology had shifted from tool to taskmaster, and I needed to reclaim my attention.

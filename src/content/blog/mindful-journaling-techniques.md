@@ -4,7 +4,7 @@ date: '2025-04-01'
 description: 'Explore how mindfulness can enhance your journaling experience, with practical techniques to deepen self-awareness and reduce stress.'
 author: 'Journario Team'
 image: '/blog/mindful.jpg'
-tags: ['journaling', 'mindfulness', 'self-care']
+tags: ['mindfulness', 'self-care']
 ---
 
 I remember the exact moment when journaling changed for me. I was sitting at my desk, rushing through my daily entry, mentally already moving on to the next item on my to-do list. Then it hit me – I was journaling on autopilot. I was writing, but I wasn't really *present*. That realization sparked a journey into mindful journaling that has completely transformed my practice.

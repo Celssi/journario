@@ -4,7 +4,7 @@ date: '2025-04-15'
 description: 'Discover a powerful, structured approach to weekly journaling that helps you learn from the past, celebrate wins, and set meaningful intentions for the future.'
 author: 'Journario Team'
 image: '/blog/reflection.jpg'
-tags: ['journaling', 'reflection', 'templates']
+tags: ['journaling', 'reflection']
 ---
 
 Sunday afternoons used to feel like a strange limbo – caught between the fading weekend and the looming work week. I'd often experience a mix of dread and disorganization, with no clear boundaries between one week and the next. That all changed when I discovered the power of weekly reflection journaling.
