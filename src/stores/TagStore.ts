@@ -93,13 +93,16 @@ class TagStore {
       // Get all tasks
       const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
       const tasksSnapshot = await getDocs(tasksQuery);
-      const tasks = tasksSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-        updatedAt: doc.data().updatedAt?.toDate(),
-        dueDate: doc.data().dueDate?.toDate(),
-      })) as Task[];
+      const tasks = tasksSnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate?.() || data.createdAt,
+          updatedAt: data.updatedAt?.toDate?.() || data.updatedAt,
+          dueDate: data.dueDate?.toDate?.() || data.dueDate,
+        };
+      }) as Task[];
 
       // Extract tags and count occurrences
       const tagsMap: Record<string, Tag> = {};

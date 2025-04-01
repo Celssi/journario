@@ -139,7 +139,7 @@ class AnalyticsStore {
           id: doc.id,
           ...data,
           createdAt: data.createdAt?.toDate() || new Date(),
-          completedAt: data.completedAt?.toDate(),
+          completedAt: data.completedAt?.toDate?.() ? new Date(data.completedAt.toDate()) : null,
           tags: data.tags || [],
         } as TaskItem);
       });
@@ -240,11 +240,19 @@ class AnalyticsStore {
         // Tasks completed on mood days (using completedAt)
         const tasksCompletedOnMoodDays = tasks.filter(task => {
           if (!task.completedAt) return false;
-          const completionDate = new Date(
-            task.completedAt.getFullYear(),
-            task.completedAt.getMonth(),
-            task.completedAt.getDate()
-          );
+
+          // Make sure completedAt is a Date object
+          const completionDate =
+            task.completedAt instanceof Date
+              ? new Date(
+                  task.completedAt.getFullYear(),
+                  task.completedAt.getMonth(),
+                  task.completedAt.getDate()
+                )
+              : null;
+
+          if (!completionDate) return false;
+
           return moodDates.some(
             date =>
               date.getFullYear() === completionDate.getFullYear() &&
