@@ -9,12 +9,19 @@ import { useTranslation } from '@/hooks/useTranslation';
 export default function Changelog() {
   const { t } = useTranslation();
 
-  const features = [
+  const featuresV010 = [
     t('legal.changelog.versions.v0_1_0.features.basicJournal'),
     t('legal.changelog.versions.v0_1_0.features.authentication'),
     t('legal.changelog.versions.v0_1_0.features.darkMode'),
     t('legal.changelog.versions.v0_1_0.features.responsive'),
     t('legal.changelog.versions.v0_1_0.features.search'),
+  ];
+
+  const featuresV020 = [
+    t('legal.changelog.versions.v0_2_0.features.enhancedUI'),
+    t('legal.changelog.versions.v0_2_0.features.journalFilters'),
+    t('legal.changelog.versions.v0_2_0.features.analytics'),
+    t('legal.changelog.versions.v0_2_0.features.performance'),
   ];
 
   return (
@@ -36,6 +43,31 @@ export default function Changelog() {
         </div>
 
         <div className="space-y-8 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-xl p-4 sm:p-8 shadow-lg">
+          {/* Version 0.2.0 */}
+          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-4 sm:p-6 rounded-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-6">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-gray-800 dark:text-white">
+                {t('legal.changelog.versions.v0_2_0.title')}
+              </h2>
+              <span className="text-sm sm:text-base text-gray-500 dark:text-gray-400 sm:ml-auto">
+                {t('legal.changelog.versions.v0_2_0.date')}
+              </span>
+            </div>
+            <div className="space-y-6">
+              <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300">
+                {t('legal.changelog.versions.v0_2_0.intro')}
+              </p>
+              <ul className="space-y-3 text-gray-700 dark:text-gray-300 list-none">
+                {featuresV020.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="flex-shrink-0 w-1.5 h-1.5 mt-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />
+                    <span className="text-base sm:text-lg">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
           {/* Version 0.1.0 */}
           <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-4 sm:p-6 rounded-lg">
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-6">
@@ -51,7 +83,7 @@ export default function Changelog() {
                 {t('legal.changelog.versions.v0_1_0.intro')}
               </p>
               <ul className="space-y-3 text-gray-700 dark:text-gray-300 list-none">
-                {features.map((feature, index) => (
+                {featuresV010.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <span className="flex-shrink-0 w-1.5 h-1.5 mt-2.5 rounded-full bg-indigo-600 dark:bg-indigo-400" />
                     <span className="text-base sm:text-lg">{feature}</span>
