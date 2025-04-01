@@ -65,7 +65,7 @@ export default function PricingPage() {
           <div className="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-10 h-10 text-indigo-600 dark:text-indigo-400"
+              className="w-10 h-10 text-indigo-700 dark:text-indigo-400"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -77,30 +77,30 @@ export default function PricingPage() {
                 d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h1 className="text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <h1 className="text-5xl font-bold text-gray-900 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-purple-700 dark:from-indigo-400 dark:to-purple-400">
               {t('pricing.title')}
             </h1>
           </div>
-          <p className="text-2xl text-gray-600 dark:text-gray-300">{t('pricing.subtitle')}</p>
+          <p className="text-2xl text-gray-800 dark:text-gray-300">{t('pricing.subtitle')}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Free Plan */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800 flex flex-col">
             <CardHeader className="pb-0">
-              <CardTitle className="text-2xl">{t('pricing.free.title')}</CardTitle>
-              <p className="text-gray-500 mt-2">{t('pricing.free.subtitle')}</p>
+              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">{t('pricing.free.title')}</CardTitle>
+              <p className="text-gray-700 dark:text-gray-300 mt-2">{t('pricing.free.subtitle')}</p>
             </CardHeader>
             <CardContent className="pt-6 flex-grow">
               <div className="mb-6">
-                <p className="text-4xl font-bold">{t('pricing.free.price')}</p>
-                <p className="text-gray-500 text-sm">{t('pricing.free.period')}</p>
+                <p className="text-4xl font-bold text-gray-900 dark:text-white">{t('pricing.free.price')}</p>
+                <p className="text-gray-700 dark:text-gray-300 text-sm">{t('pricing.free.period')}</p>
               </div>
 
               <ul className="space-y-3 mb-8">
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
-                    className="w-5 h-5 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -114,9 +114,9 @@ export default function PricingPage() {
                   </svg>
                   5 Journal entries
                 </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
-                    className="w-5 h-5 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -130,9 +130,9 @@ export default function PricingPage() {
                   </svg>
                   10 Task items
                 </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
-                    className="w-5 h-5 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -169,23 +169,23 @@ export default function PricingPage() {
               {t('pricing.premium.badge')}
             </div>
             <CardHeader className="pb-0">
-              <CardTitle className="text-2xl">{t('pricing.premium.title')}</CardTitle>
-              <p className="text-gray-500 mt-2">{t('pricing.premium.subtitle')}</p>
+              <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">{t('pricing.premium.title')}</CardTitle>
+              <p className="text-gray-700 dark:text-gray-300 mt-2">{t('pricing.premium.subtitle')}</p>
             </CardHeader>
             <CardContent className="pt-6 flex-grow">
               <div className="mb-6">
-                <p className="text-4xl font-bold">
+                <p className="text-4xl font-bold text-gray-900 dark:text-white">
                   {t('pricing.premium.price')}
-                  <span className="text-base font-normal text-gray-500">
+                  <span className="text-base font-normal text-gray-700 dark:text-gray-300">
                     /{t('pricing.premium.period')}
                   </span>
                 </p>
               </div>
 
               <ul className="space-y-3 mb-8">
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
-                    className="w-5 h-5 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -201,9 +201,9 @@ export default function PricingPage() {
                     <strong>Unlimited</strong> Journal entries
                   </span>
                 </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
-                    className="w-5 h-5 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -219,9 +219,9 @@ export default function PricingPage() {
                     <strong>Unlimited</strong> Todo items
                   </span>
                 </li>
-                <li className="flex items-center text-gray-600 dark:text-gray-300">
+                <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
-                    className="w-5 h-5 text-green-500 mr-2"
+                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -266,7 +266,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-3 mb-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-8 h-8 text-indigo-600 dark:text-indigo-400"
+                  className="w-8 h-8 text-indigo-700 dark:text-indigo-400"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -278,7 +278,7 @@ export default function PricingPage() {
                     d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
-                <Heading as="h2" size="xl">
+                <Heading as="h2" size="xl" className="text-gray-900 dark:text-white">
                   {t('pricing.faq.title')}
                 </Heading>
               </div>
@@ -286,26 +286,26 @@ export default function PricingPage() {
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">
+                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">
                     {t('pricing.faq.upgrade.question')}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <p className="text-gray-700 dark:text-gray-400">
                     {t('pricing.faq.upgrade.answer')}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">{t('pricing.faq.cancel.question')}</h3>
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">{t('pricing.faq.cancel.question')}</h3>
+                  <p className="text-gray-700 dark:text-gray-400">
                     {t('pricing.faq.cancel.answer')}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">
+                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">
                     {t('pricing.faq.downgrade.question')}
                   </h3>
-                  <p className="text-gray-600 dark:text-gray-400">
+                  <p className="text-gray-700 dark:text-gray-400">
                     {t('pricing.faq.downgrade.answer')}
                   </p>
                 </div>
