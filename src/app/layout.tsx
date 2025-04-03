@@ -32,6 +32,25 @@ export const metadata: Metadata = {
   title: 'Journario - Journal and Task App',
   description: 'A cozy journal and task app to help you organize your thoughts and tasks',
   manifest: '/manifest.json',
+  openGraph: {
+    title: 'Journario - Journal and Task App',
+    description: 'A cozy journal and task app to help you organize your thoughts and tasks',
+    images: [
+      {
+        url: '/logo.png',
+        width: 1200,
+        height: 630,
+        alt: 'Journario',
+      },
+    ],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Journario - Journal and Task App',
+    description: 'A cozy journal and task app to help you organize your thoughts and tasks',
+    images: ['/logo.png'],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
