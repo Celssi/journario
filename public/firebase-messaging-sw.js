@@ -25,7 +25,7 @@ messaging.onBackgroundMessage(payload => {
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     icon: '/icons/bell.png',
-    badge: '/icons/icon-192x192.png',
+    badge: '/favicon.ico',
     data: payload.data,
     tag: `background_${payload.data?.taskId || 'default'}`,
     renotify: true,
