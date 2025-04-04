@@ -95,12 +95,23 @@ class JournalStore {
       );
 
       const snapshot = await getDocs(journalQuery);
-      const fetchedEntries = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-        updatedAt: doc.data().updatedAt?.toDate(),
-      })) as JournalEntry[];
+      const fetchedEntries = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt instanceof Date 
+            ? data.createdAt 
+            : data.createdAt?.toDate?.() 
+              ? data.createdAt.toDate() 
+              : new Date(),
+          updatedAt: data.updatedAt instanceof Date 
+            ? data.updatedAt 
+            : data.updatedAt?.toDate?.() 
+              ? data.updatedAt.toDate() 
+              : new Date(),
+        };
+      }) as JournalEntry[];
 
       runInAction(() => {
         this.setEntries(fetchedEntries);
@@ -141,8 +152,16 @@ class JournalStore {
         content: data.content,
         mood: data.mood,
         tags: data.tags,
-        createdAt: data.createdAt?.toDate(),
-        updatedAt: data.updatedAt?.toDate(),
+        createdAt: data.createdAt instanceof Date 
+          ? data.createdAt 
+          : data.createdAt?.toDate?.() 
+            ? data.createdAt.toDate() 
+            : new Date(),
+        updatedAt: data.updatedAt instanceof Date 
+          ? data.updatedAt 
+          : data.updatedAt?.toDate?.() 
+            ? data.updatedAt.toDate() 
+            : new Date(),
       } as JournalEntry;
 
       runInAction(() => {

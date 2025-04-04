@@ -128,8 +128,16 @@ class TasksStore {
         return {
           id: doc.id,
           ...data,
-          createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt,
-          dueDate: data.dueDate?.toDate ? data.dueDate.toDate() : data.dueDate,
+          createdAt: data.createdAt instanceof Date
+            ? data.createdAt
+            : data.createdAt?.toDate?.()
+              ? data.createdAt.toDate()
+              : data.createdAt,
+          dueDate: data.dueDate instanceof Date
+            ? data.dueDate
+            : data.dueDate?.toDate?.()
+              ? data.dueDate.toDate()
+              : data.dueDate,
           skipped: data.skipped || false,
         };
       }) as Task[];
@@ -173,17 +181,31 @@ class TasksStore {
         description: data.description,
         completed: data.completed,
         skipped: data.skipped,
-        dueDate: data.dueDate?.toDate ? data.dueDate.toDate() : data.dueDate,
+        dueDate: data.dueDate instanceof Date
+          ? data.dueDate
+          : data.dueDate?.toDate?.()
+            ? data.dueDate.toDate()
+            : data.dueDate,
         priority: data.priority,
         tags: data.tags,
-        createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt,
-        updatedAt: data.updatedAt?.toDate ? data.updatedAt.toDate() : data.updatedAt,
+        createdAt: data.createdAt instanceof Date
+          ? data.createdAt
+          : data.createdAt?.toDate?.()
+            ? data.createdAt.toDate()
+            : data.createdAt,
+        updatedAt: data.updatedAt instanceof Date
+          ? data.updatedAt
+          : data.updatedAt?.toDate?.()
+            ? data.updatedAt.toDate()
+            : data.updatedAt,
         recurrence: data.recurrence
           ? {
               ...data.recurrence,
-              endDate: data.recurrence.endDate?.toDate 
-                ? data.recurrence.endDate.toDate() 
-                : data.recurrence.endDate,
+              endDate: data.recurrence.endDate instanceof Date
+                ? data.recurrence.endDate
+                : data.recurrence.endDate?.toDate?.()
+                  ? data.recurrence.endDate.toDate()
+                  : data.recurrence.endDate,
             }
           : undefined,
       } as Task;

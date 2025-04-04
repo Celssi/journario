@@ -42,11 +42,18 @@ export default observer(function DashboardPage() {
         limit(3)
       );
       const journalSnapshot = await getDocs(journalQuery);
-      const entries = journalSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-      })) as JournalEntry[];
+      const entries = journalSnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt instanceof Date
+            ? data.createdAt
+            : data.createdAt?.toDate?.()
+              ? data.createdAt.toDate()
+              : new Date(),
+        };
+      }) as JournalEntry[];
       setRecentEntries(entries);
 
       // Fetch pending tasks
@@ -56,13 +63,24 @@ export default observer(function DashboardPage() {
         orderBy('createdAt', 'desc')
       );
       const tasksSnapshot = await getDocs(tasksQuery);
-      const tasks = tasksSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-        dueDate: doc.data().dueDate?.toDate(),
-        skipped: doc.data().skipped || false,
-      })) as Task[];
+      const tasks = tasksSnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt instanceof Date
+            ? data.createdAt
+            : data.createdAt?.toDate?.()
+              ? data.createdAt.toDate()
+              : new Date(),
+          dueDate: data.dueDate instanceof Date
+            ? data.dueDate
+            : data.dueDate?.toDate?.()
+              ? data.dueDate.toDate()
+              : data.dueDate,
+          skipped: data.skipped || false,
+        };
+      }) as Task[];
 
       // Filter out skipped tasks and sort by priority
       const nonSkippedTasks = tasks.filter(task => !task.skipped);
