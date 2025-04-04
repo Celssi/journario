@@ -11,11 +11,12 @@ export const checkTaskNotifications = onSchedule(
   },
   async event => {
     const now = new Date();
-    const currentHour = now.getHours().toString().padStart(2, '0');
-    const currentMinute = now.getMinutes().toString().padStart(2, '0');
-    const currentTime = `${currentHour}:${currentMinute}`;
+    // For logging purposes only, we'll keep UTC time
+    const utcHour = now.getUTCHours().toString().padStart(2, '0');
+    const utcMinute = now.getUTCMinutes().toString().padStart(2, '0');
+    const utcTime = `${utcHour}:${utcMinute}`;
 
-    console.log('Checking notifications for time:', currentTime);
+    console.log(`Starting notification check at UTC time: ${utcTime}`);
 
     try {
       // Get all users
@@ -42,7 +43,7 @@ export const checkTaskNotifications = onSchedule(
 
         // Get current time in user's timezone
         const userTimeStr = formatInTimeZone(now, userTimezone, 'HH:mm');
-        console.log(`User ${userId} current time:`, userTimeStr);
+        console.log(`Current time in user timezone (${userTimezone}): ${userTimeStr}`);
 
         // Get all tasks for this user
         const tasksSnapshot = await admin
@@ -57,21 +58,31 @@ export const checkTaskNotifications = onSchedule(
         // Filter tasks that have notification time and haven't been sent today
         const tasksToProcess = tasksSnapshot.docs.filter(doc => {
           const task = doc.data();
-          const lastNotificationSent = task.lastNotificationSent
-            ? new Date(task.lastNotificationSent)
-            : null;
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
 
-          return (
-            task.notificationTime &&
-            (!lastNotificationSent || lastNotificationSent < today) &&
-            !task.skipped && // Don't send notifications for skipped tasks
-            !task.completed
-          ); // Don't send notifications for completed tasks
+          // Skip if task doesn't have notification time
+          if (!task.notificationTime) return false;
+
+          // Convert last notification sent to user's timezone for "today" check
+          if (task.lastNotificationSent) {
+            const lastSentDate = new Date(task.lastNotificationSent);
+            // Format in user timezone to get the correct date
+            const lastSentDateStr = formatInTimeZone(lastSentDate, userTimezone, 'yyyy-MM-dd');
+            const todayDateStr = formatInTimeZone(now, userTimezone, 'yyyy-MM-dd');
+
+            // If the dates match, notification was already sent today in user's timezone
+            if (lastSentDateStr === todayDateStr) {
+              return false;
+            }
+          }
+
+          // Don't send notifications for skipped or completed tasks
+          return !task.skipped && !task.completed;
         });
 
         console.log(`Found ${tasksToProcess.length} tasks to process for user ${userId}`);
+
+        // Extract user's current hours and minutes in their timezone
+        const [userHours, userMinutes] = userTimeStr.split(':').map(Number);
 
         for (const taskDoc of tasksToProcess) {
           const task = taskDoc.data();
@@ -79,24 +90,31 @@ export const checkTaskNotifications = onSchedule(
 
           // Parse task notification time
           const [taskHours, taskMinutes] = task.notificationTime.split(':').map(Number);
-          const [userHours, userMinutes] = userTimeStr.split(':').map(Number);
 
           // Check if it's time to send notification (within 1 minute window)
           const isSameHour = taskHours === userHours;
           const isSameMinute = taskMinutes === userMinutes;
-          const isOneMinuteBefore = taskHours === userHours && taskMinutes === userMinutes + 1;
-          const isOneMinuteAfter = taskHours === userHours && taskMinutes === userMinutes - 1;
+          const isOneMinuteBefore = isSameHour && taskMinutes === userMinutes + 1;
+          const isOneMinuteAfter = isSameHour && taskMinutes === userMinutes - 1;
+
+          // Edge cases for hour changes
+          const isEndOfHour =
+            userMinutes === 59 && taskMinutes === 0 && taskHours === (userHours + 1) % 24;
+          const isStartOfHour =
+            userMinutes === 0 && taskMinutes === 59 && userHours === (taskHours + 1) % 24;
+
+          const shouldSend =
+            (isSameHour && (isSameMinute || isOneMinuteBefore || isOneMinuteAfter)) ||
+            isEndOfHour ||
+            isStartOfHour;
 
           console.log(`Time comparison for task ${taskId}:`, {
             taskTime: task.notificationTime,
             userTime: userTimeStr,
-            isSameHour,
-            isSameMinute,
-            isOneMinuteBefore,
-            isOneMinuteAfter,
+            shouldSend,
           });
 
-          if (isSameHour && (isSameMinute || isOneMinuteBefore || isOneMinuteAfter)) {
+          if (shouldSend) {
             console.log(`Sending notification for task ${taskId} to user ${userId}`);
 
             // Get all valid tokens (both PWA and browser)
