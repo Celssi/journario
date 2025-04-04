@@ -8,11 +8,22 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '@/lib/firebase';
 import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
 
+// Helper function to check if the app is running as a PWA
+const isPwa = () => {
+  if (typeof window === 'undefined') return false;
+  
+  // Check if the app is in standalone mode (PWA installed)
+  return window.matchMedia('(display-mode: standalone)').matches || 
+         (window.navigator as any).standalone || // for iOS
+         document.referrer.includes('android-app://');
+};
+
 export function FirebaseMessaging() {
   const [user] = useAuthState(auth);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+    // Only register service worker if we're in a PWA context
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator && isPwa()) {
       // Register service worker for handling notifications
       navigator.serviceWorker
         .register('/firebase-messaging-sw.js')
@@ -26,12 +37,15 @@ export function FirebaseMessaging() {
   }, []);
 
   useEffect(() => {
-    if (user) {
+    // Only handle notifications if user is logged in and app is a PWA
+    if (user && isPwa()) {
       // Request notification permission and update FCM token
       requestNotificationPermission()
         .then(deviceInfo => {
           if (deviceInfo) {
-            updateUserFcmToken(user.uid, deviceInfo);
+            // Ensure the deviceType is set to 'pwa'
+            const pwaDeviceInfo = { ...deviceInfo, deviceType: 'pwa' };
+            updateUserFcmToken(user.uid, pwaDeviceInfo);
           }
         })
         .catch(error => {
@@ -41,7 +55,7 @@ export function FirebaseMessaging() {
       // Handle foreground messages
       const messaging = getMessaging();
       const unsubscribe = onMessage(messaging, payload => {
-        console.log('Received foreground message:', payload);
+        console.log('Received foreground message in PWA:', payload);
 
         // Only show notification if the app is not visible/in focus
         // This prevents duplicate notifications with the service worker
@@ -49,7 +63,7 @@ export function FirebaseMessaging() {
           navigator.serviceWorker.ready.then(registration => {
             registration.showNotification(payload.notification?.title || 'New Message', {
               icon: '/icons/bell.png',
-              badge: '/icons/icon-192x192.png',
+              badge: '/favicon.ico',
               data: payload.data,
               tag: payload.data?.taskId || 'default',
               actions: [
@@ -67,13 +81,15 @@ export function FirebaseMessaging() {
         } else if (document.visibilityState === 'visible') {
           // App is in foreground - you could handle this differently
           // For example, show an in-app toast notification instead
-          console.log('App is in foreground, not showing notification');
+          console.log('PWA is in foreground, not showing notification');
         }
       });
 
       return () => {
         unsubscribe();
       };
+    } else if (user && !isPwa()) {
+      console.log('App is not running as a PWA, skipping notification setup');
     }
   }, [user]);
 
