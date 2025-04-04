@@ -14,7 +14,8 @@ const isPwa = () => {
   
   // Check if the app is in standalone mode (PWA installed)
   return window.matchMedia('(display-mode: standalone)').matches || 
-         (window.navigator as any).standalone || // for iOS
+         // iOS Safari has a non-standard 'standalone' property for PWAs
+         (window.navigator as { standalone?: boolean }).standalone || 
          document.referrer.includes('android-app://');
 };
 
