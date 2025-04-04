@@ -15,7 +15,6 @@ import { deleteDoc, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
-import { requestNotificationPermission, updateUserFcmToken } from '@/lib/firebase-messaging';
 import { showError, showSuccess } from '@/lib/toast';
 import { User } from '@/models/user';
 
@@ -28,11 +27,9 @@ class UserStore {
   saveSuccess = '';
   passwordError = '';
   passwordSuccess = '';
-  notificationError = '';
   subscriptionSuccess = '';
   isSaving = false;
   isChangingPassword = false;
-  isRequestingPermission = false;
   isLoadingPortal = false;
   isSubscribing = false;
 
@@ -110,7 +107,6 @@ class UserStore {
     this.saveSuccess = '';
     this.passwordError = '';
     this.passwordSuccess = '';
-    this.notificationError = '';
     this.subscriptionSuccess = '';
     this.loginError = '';
     this.registerError = '';
@@ -223,83 +219,6 @@ class UserStore {
       showError(errorMessage);
 
       return false;
-    }
-  };
-
-  requestNotificationPermission = async () => {
-    if (!this.currentUser) return;
-
-    if (!('Notification' in window)) {
-      this.setNotificationError('Notifications are not supported in this browser');
-      return;
-    }
-
-    this.isRequestingPermission = true;
-    this.notificationError = '';
-
-    try {
-      const deviceInfo = await requestNotificationPermission();
-      if (deviceInfo) {
-        await updateUserFcmToken(this.currentUser.uid, deviceInfo);
-
-        runInAction(() => {
-          if (this.currentUser && this.currentUser.fcmTokens) {
-            this.currentUser.fcmTokens = [...this.currentUser.fcmTokens, deviceInfo];
-          } else if (this.currentUser) {
-            this.currentUser.fcmTokens = [deviceInfo];
-          }
-          this.isRequestingPermission = false;
-        });
-      } else {
-        runInAction(() => {
-          this.setNotificationError('Permission denied for notifications');
-          this.isRequestingPermission = false;
-        });
-      }
-    } catch (error) {
-      console.error('Error requesting notification permission:', error);
-      runInAction(() => {
-        this.setNotificationError('Error enabling notifications');
-        this.isRequestingPermission = false;
-      });
-    }
-  };
-
-  disableNotifications = async (deviceToken: string | null = null) => {
-    if (!this.currentUser) return;
-
-    this.isRequestingPermission = true;
-    this.notificationError = '';
-
-    try {
-      const userDoc = await getDoc(doc(db, 'users', this.currentUser.uid));
-      if (!userDoc.exists()) {
-        throw new Error('User document not found');
-      }
-
-      const userData = userDoc.data();
-      const currentTokens = userData.fcmTokens || [];
-
-      const updatedTokens = deviceToken
-        ? currentTokens.filter((device: { token: string }) => device.token !== deviceToken)
-        : [];
-
-      await updateDoc(doc(db, 'users', this.currentUser.uid), {
-        fcmTokens: updatedTokens,
-      });
-
-      runInAction(() => {
-        if (this.currentUser) {
-          this.currentUser.fcmTokens = updatedTokens;
-        }
-        this.isRequestingPermission = false;
-      });
-    } catch (error) {
-      console.error('Error disabling notifications:', error);
-      runInAction(() => {
-        this.notificationError = 'Error disabling notifications';
-        this.isRequestingPermission = false;
-      });
     }
   };
 
@@ -554,9 +473,6 @@ class UserStore {
       const userDoc = await getDoc(doc(db, 'users', user.uid));
 
       if (!userDoc.exists()) {
-        // Request notification permission and get FCM token
-        const deviceInfo = await requestNotificationPermission();
-
         // Create user document in Firestore for new users
         await setDoc(doc(db, 'users', user.uid), {
           displayName: user.displayName,
@@ -570,7 +486,6 @@ class UserStore {
           customerId: null,
           subscriptionCurrentPeriodEnd: null,
           subscriptionCancelAtPeriodEnd: false,
-          fcmTokens: deviceInfo ? [deviceInfo] : [],
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         });
 
@@ -679,13 +594,6 @@ class UserStore {
     this.passwordError = error;
     if (error) {
       ErrorStore.addError(error, 'PasswordChange', 'error');
-    }
-  }
-
-  setNotificationError(error: string) {
-    this.notificationError = error;
-    if (error) {
-      ErrorStore.addError(error, 'Notifications', 'error');
     }
   }
 }

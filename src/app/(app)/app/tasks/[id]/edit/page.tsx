@@ -40,7 +40,6 @@ export default function EditTaskPage() {
   const [dueDate, setDueDate] = useState<Date | null>(null);
   const [priority, setPriority] = useState<Priority>('medium');
   const [tags, setTags] = useState<string[]>([]);
-  const [notificationTime, setNotificationTime] = useState<string>('');
   const [recurrence, setRecurrence] = useState<TaskRecurrence>({
     frequency: 'none',
     interval: 1,
@@ -84,7 +83,6 @@ export default function EditTaskPage() {
         setDueDate(data.dueDate ? data.dueDate.toDate() : null);
         setPriority(data.priority || 'medium');
         setTags(data.tags || []);
-        setNotificationTime(data.notificationTime || '');
         if (data.recurrence) {
           setRecurrence({
             frequency: data.recurrence.frequency,
@@ -145,7 +143,6 @@ export default function EditTaskPage() {
           priority,
           tags,
           dueDate: dueDate ? new Date(dueDate) : null,
-          notificationTime,
           updatedAt: new Date(),
           recurrence: convertToFirestoreRecurrence(recurrence),
         })
@@ -203,7 +200,6 @@ export default function EditTaskPage() {
         dueDate={dueDate ? dueDate.toISOString().split('T')[0] : ''}
         priority={priority}
         tags={tags.join(', ')}
-        notificationTime={notificationTime}
         error={error}
         isSubmitting={saving}
         onSubmit={handleSubmit}
@@ -212,7 +208,6 @@ export default function EditTaskPage() {
         onDueDateChange={handleDueDateChange}
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
-        onNotificationTimeChange={setNotificationTime}
         recurrence={{
           frequency: recurrence.frequency,
           interval: recurrence.interval,

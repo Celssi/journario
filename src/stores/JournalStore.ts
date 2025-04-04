@@ -100,16 +100,18 @@ class JournalStore {
         return {
           id: doc.id,
           ...data,
-          createdAt: data.createdAt instanceof Date 
-            ? data.createdAt 
-            : data.createdAt?.toDate?.() 
-              ? data.createdAt.toDate() 
-              : new Date(),
-          updatedAt: data.updatedAt instanceof Date 
-            ? data.updatedAt 
-            : data.updatedAt?.toDate?.() 
-              ? data.updatedAt.toDate() 
-              : new Date(),
+          createdAt:
+            data.createdAt instanceof Date
+              ? data.createdAt
+              : data.createdAt?.toDate?.()
+                ? data.createdAt.toDate()
+                : new Date(),
+          updatedAt:
+            data.updatedAt instanceof Date
+              ? data.updatedAt
+              : data.updatedAt?.toDate?.()
+                ? data.updatedAt.toDate()
+                : new Date(),
         };
       }) as JournalEntry[];
 
@@ -152,16 +154,18 @@ class JournalStore {
         content: data.content,
         mood: data.mood,
         tags: data.tags,
-        createdAt: data.createdAt instanceof Date 
-          ? data.createdAt 
-          : data.createdAt?.toDate?.() 
-            ? data.createdAt.toDate() 
-            : new Date(),
-        updatedAt: data.updatedAt instanceof Date 
-          ? data.updatedAt 
-          : data.updatedAt?.toDate?.() 
-            ? data.updatedAt.toDate() 
-            : new Date(),
+        createdAt:
+          data.createdAt instanceof Date
+            ? data.createdAt
+            : data.createdAt?.toDate?.()
+              ? data.createdAt.toDate()
+              : new Date(),
+        updatedAt:
+          data.updatedAt instanceof Date
+            ? data.updatedAt
+            : data.updatedAt?.toDate?.()
+              ? data.updatedAt.toDate()
+              : new Date(),
       } as JournalEntry;
 
       runInAction(() => {

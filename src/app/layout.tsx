@@ -6,7 +6,6 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import { ErrorHandler } from '@/components/ErrorHandler';
-import { FirebaseMessaging } from '@/components/FirebaseMessaging';
 import { I18nProvider } from '@/components/I18nProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
@@ -103,7 +102,6 @@ export default function RootLayout({
           <I18nProvider>
             <ThemeProvider>
               <ConfirmProvider>
-                <FirebaseMessaging />
                 <ErrorHandler />
                 <TopNav />
                 <main className="flex-grow">{children}</main>

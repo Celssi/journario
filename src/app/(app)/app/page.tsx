@@ -47,11 +47,12 @@ export default observer(function DashboardPage() {
         return {
           id: doc.id,
           ...data,
-          createdAt: data.createdAt instanceof Date
-            ? data.createdAt
-            : data.createdAt?.toDate?.()
-              ? data.createdAt.toDate()
-              : new Date(),
+          createdAt:
+            data.createdAt instanceof Date
+              ? data.createdAt
+              : data.createdAt?.toDate?.()
+                ? data.createdAt.toDate()
+                : new Date(),
         };
       }) as JournalEntry[];
       setRecentEntries(entries);
@@ -68,16 +69,18 @@ export default observer(function DashboardPage() {
         return {
           id: doc.id,
           ...data,
-          createdAt: data.createdAt instanceof Date
-            ? data.createdAt
-            : data.createdAt?.toDate?.()
-              ? data.createdAt.toDate()
-              : new Date(),
-          dueDate: data.dueDate instanceof Date
-            ? data.dueDate
-            : data.dueDate?.toDate?.()
-              ? data.dueDate.toDate()
-              : data.dueDate,
+          createdAt:
+            data.createdAt instanceof Date
+              ? data.createdAt
+              : data.createdAt?.toDate?.()
+                ? data.createdAt.toDate()
+                : new Date(),
+          dueDate:
+            data.dueDate instanceof Date
+              ? data.dueDate
+              : data.dueDate?.toDate?.()
+                ? data.dueDate.toDate()
+                : data.dueDate,
           skipped: data.skipped || false,
         };
       }) as Task[];

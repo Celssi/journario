@@ -128,11 +128,12 @@ class AnalyticsStore {
         journalEntries.push({
           id: doc.id,
           ...data,
-          createdAt: data.createdAt instanceof Date 
-            ? data.createdAt 
-            : data.createdAt?.toDate?.() 
-              ? data.createdAt.toDate() 
-              : new Date(),
+          createdAt:
+            data.createdAt instanceof Date
+              ? data.createdAt
+              : data.createdAt?.toDate?.()
+                ? data.createdAt.toDate()
+                : new Date(),
           tags: data.tags || [],
         } as JournalEntry);
       });
@@ -142,16 +143,18 @@ class AnalyticsStore {
         tasks.push({
           id: doc.id,
           ...data,
-          createdAt: data.createdAt instanceof Date 
-            ? data.createdAt 
-            : data.createdAt?.toDate?.() 
-              ? data.createdAt.toDate() 
-              : new Date(),
-          completedAt: data.completedAt instanceof Date
-            ? data.completedAt
-            : data.completedAt?.toDate?.()
-              ? data.completedAt.toDate()
-              : null,
+          createdAt:
+            data.createdAt instanceof Date
+              ? data.createdAt
+              : data.createdAt?.toDate?.()
+                ? data.createdAt.toDate()
+                : new Date(),
+          completedAt:
+            data.completedAt instanceof Date
+              ? data.completedAt
+              : data.completedAt?.toDate?.()
+                ? data.completedAt.toDate()
+                : null,
           tags: data.tags || [],
         } as TaskItem);
       });

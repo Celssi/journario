@@ -114,6 +114,8 @@
     "add": "Add",
     "adding": "Adding...",
     "addPlaceholder": "What needs to be done?",
+    "noTasks": "No tasks found",
+    "createTaskHint": "Create a new task to get started",
     "search": {
       "noResults": "No tasks found"
     },

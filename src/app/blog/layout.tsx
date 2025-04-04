@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Blog | Journario',
-    description: 'Read our latest articles about journaling, personal growth, and mental well-being.',
+    description:
+      'Read our latest articles about journaling, personal growth, and mental well-being.',
     images: ['/logo.png'],
   },
 };

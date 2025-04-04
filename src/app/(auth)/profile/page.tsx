@@ -36,19 +36,15 @@ const ProfilePage = observer(() => {
     saveSuccess,
     passwordError,
     passwordSuccess,
-    notificationError,
     subscriptionSuccess,
     isSaving,
     isChangingPassword,
-    isRequestingPermission,
     isLoadingPortal,
     isSubscribing,
     isGoogleUser,
     loading: storeLoading,
     updateProfile,
     changePassword,
-    requestNotificationPermission: requestPermission,
-    disableNotifications,
     deleteAccount,
     customerPortal,
     cancelSubscription,
@@ -268,74 +264,6 @@ const ProfilePage = observer(() => {
               </CardContent>
             </Card>
           )}
-
-          {/* Notification Settings */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
-            <CardHeader>
-              <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                {t('auth.profile.notifications.description')}
-              </p>
-
-              <div className="space-y-4">
-                <Button
-                  onClick={() => requestPermission()}
-                  disabled={isRequestingPermission}
-                  className="w-full"
-                  variant="primary"
-                >
-                  {isRequestingPermission
-                    ? t('auth.profile.notifications.requesting')
-                    : t('auth.profile.notifications.enableNotifications')}
-                </Button>
-
-                {notificationError && <p className="text-red-500 text-sm">{notificationError}</p>}
-
-                {currentUser.fcmTokens && currentUser.fcmTokens.length > 0 && (
-                  <div className="mt-4">
-                    <h3 className="font-medium text-gray-900 dark:text-gray-100">
-                      {t('auth.profile.notifications.registeredDevices')}
-                    </h3>
-                    <div className="space-y-2">
-                      {currentUser.fcmTokens.map((device, index) => (
-                        <div
-                          key={index}
-                          className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
-                        >
-                          <div>
-                            <p className="font-medium text-gray-900 dark:text-gray-100">
-                              {device.deviceType === 'pwa'
-                                ? t('auth.profile.notifications.pwaDevice')
-                                : t('auth.profile.notifications.browserDevice')}
-                            </p>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
-                              {new Date(device.lastActive).toLocaleString()}
-                            </p>
-                          </div>
-                          <Button
-                            onClick={() => disableNotifications(device.token)}
-                            disabled={isRequestingPermission}
-                            variant="outline"
-                          >
-                            {t('auth.profile.notifications.disableDevice')}
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                    <Button
-                      onClick={() => disableNotifications()}
-                      className="mt-4 w-full"
-                      variant="outline"
-                    >
-                      {t('auth.profile.notifications.disableAllDevices')}
-                    </Button>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
 
           {/* Subscription Management */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">

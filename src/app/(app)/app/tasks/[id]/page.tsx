@@ -1,7 +1,7 @@
 'use client';
 
 import { doc, getDoc } from 'firebase/firestore';
-import { Calendar, Clock } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -17,7 +17,7 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { Task } from '@/models/task';
 import { ErrorStore } from '@/stores';
-import { formatDueDate, formatTime } from '@/utils/taskUtils';
+import { formatDueDate } from '@/utils/taskUtils';
 
 export default function TaskPage() {
   const [user] = useAuthState(auth);
@@ -55,7 +55,6 @@ export default function TaskPage() {
           tags: data.tags,
           createdAt: data.createdAt?.toDate(),
           updatedAt: data.updatedAt?.toDate(),
-          notificationTime: data.notificationTime,
           recurrence: data.recurrence
             ? {
                 ...data.recurrence,
@@ -176,13 +175,6 @@ export default function TaskPage() {
                   <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                     <Calendar className="h-4 w-4" />
                     <span>{formatDueDate(task.dueDate)}</span>
-                  </div>
-                )}
-
-                {task.notificationTime && (
-                  <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                    <Clock className="h-4 w-4" />
-                    <span>{formatTime(task.notificationTime)}</span>
                   </div>
                 )}
               </div>
