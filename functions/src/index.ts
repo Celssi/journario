@@ -170,7 +170,7 @@ export const checkTaskNotifications = onSchedule(
 
               // Update lastNotificationSent timestamp
               await taskDoc.ref.update({
-                lastNotificationSent: admin.firestore.FieldValue.serverTimestamp(),
+                lastNotificationSent: new Date(),
               });
             } catch (error: any) {
               console.error('Error sending notification:', {

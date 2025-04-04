@@ -11,7 +11,7 @@ import {
   updatePassword,
   updateProfile,
 } from 'firebase/auth';
-import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
@@ -143,7 +143,7 @@ class UserStore {
       await updateDoc(doc(db, 'users', auth.currentUser.uid), {
         displayName,
         timezone,
-        updatedAt: serverTimestamp(),
+        updatedAt: new Date(),
       });
 
       // Show success toast
@@ -497,12 +497,12 @@ class UserStore {
       // Create user document in Firestore
       await setDoc(doc(db, 'users', user.uid), {
         displayName: name,
-        email: email,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        email,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         isPremium: false,
         subscriptionStatus: 'free',
+        createdAt: new Date(),
+        updatedAt: new Date(),
       });
 
       // Show success toast
@@ -562,6 +562,7 @@ class UserStore {
           displayName: user.displayName,
           email: user.email,
           createdAt: new Date(),
+          updatedAt: new Date(),
           isPremium: false,
           subscriptionStatus: 'free',
           subscriptionUpdatedAt: Date.now(),

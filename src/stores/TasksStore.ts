@@ -7,7 +7,6 @@ import {
   getDocs,
   orderBy,
   query,
-  serverTimestamp,
   updateDoc,
   where,
 } from 'firebase/firestore';
@@ -124,13 +123,16 @@ class TasksStore {
       }
 
       const snapshot = await getDocs(taskQuery);
-      const fetchedTasks = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        createdAt: doc.data().createdAt?.toDate(),
-        dueDate: doc.data().dueDate?.toDate(),
-        skipped: doc.data().skipped || false,
-      })) as Task[];
+      const fetchedTasks = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt,
+          dueDate: data.dueDate?.toDate ? data.dueDate.toDate() : data.dueDate,
+          skipped: data.skipped || false,
+        };
+      }) as Task[];
 
       runInAction(() => {
         this.setTasks(fetchedTasks);
@@ -171,15 +173,17 @@ class TasksStore {
         description: data.description,
         completed: data.completed,
         skipped: data.skipped,
-        dueDate: data.dueDate?.toDate(),
+        dueDate: data.dueDate?.toDate ? data.dueDate.toDate() : data.dueDate,
         priority: data.priority,
         tags: data.tags,
-        createdAt: data.createdAt?.toDate(),
-        updatedAt: data.updatedAt?.toDate(),
+        createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : data.createdAt,
+        updatedAt: data.updatedAt?.toDate ? data.updatedAt.toDate() : data.updatedAt,
         recurrence: data.recurrence
           ? {
               ...data.recurrence,
-              endDate: data.recurrence.endDate?.toDate(),
+              endDate: data.recurrence.endDate?.toDate 
+                ? data.recurrence.endDate.toDate() 
+                : data.recurrence.endDate,
             }
           : undefined,
       } as Task;
@@ -237,8 +241,8 @@ class TasksStore {
         ...cleanTaskData,
         completed: false,
         skipped: false,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        createdAt: new Date(),
+        updatedAt: new Date(),
       });
 
       const docRef = await addDoc(collection(db, 'users', user.uid, 'tasks'), newTask);
@@ -279,8 +283,8 @@ class TasksStore {
         taskRef,
         sanitizeForFirebase({
           completed,
-          updatedAt: serverTimestamp(),
-          ...(completed ? { completedAt: serverTimestamp() } : {}),
+          updatedAt: new Date(),
+          ...(completed ? { completedAt: new Date() } : {}),
         })
       );
 

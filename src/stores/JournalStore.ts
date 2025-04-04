@@ -7,7 +7,6 @@ import {
   getDocs,
   orderBy,
   query,
-  serverTimestamp,
 } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
@@ -184,8 +183,8 @@ class JournalStore {
         title: title.trim() || `Journal Entry - ${new Date().toLocaleDateString()}`,
         content: content.trim(),
         mood: mood || null,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        createdAt: new Date(),
+        updatedAt: new Date(),
         tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
       };
 
