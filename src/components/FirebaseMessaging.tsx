@@ -43,12 +43,13 @@ export function FirebaseMessaging() {
       const unsubscribe = onMessage(messaging, payload => {
         console.log('Received foreground message:', payload);
 
-        // Show notification using the Service Worker
-        if (Notification.permission === 'granted' && 'serviceWorker' in navigator) {
+        // Only show notification if the app is not visible/in focus
+        // This prevents duplicate notifications with the service worker
+        if (Notification.permission === 'granted' && 'serviceWorker' in navigator && document.visibilityState !== 'visible') {
           navigator.serviceWorker.ready.then(registration => {
             registration.showNotification(payload.notification?.title || 'New Message', {
-              body: payload.notification?.body,
-              icon: '/icons/icon-192x192.png',
+              icon: '/icons/bell.png',
+              badge: '/icons/icon-192x192.png',
               data: payload.data,
               tag: payload.data?.taskId || 'default',
               actions: [
@@ -63,6 +64,10 @@ export function FirebaseMessaging() {
               ],
             } as NotificationOptions);
           });
+        } else if (document.visibilityState === 'visible') {
+          // App is in foreground - you could handle this differently
+          // For example, show an in-app toast notification instead
+          console.log('App is in foreground, not showing notification');
         }
       });
 

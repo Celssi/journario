@@ -24,10 +24,10 @@ messaging.onBackgroundMessage(payload => {
 
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
-    body: payload.notification.body,
-    icon: '/icons/icon-192x192.png',
+    icon: '/icons/bell.png',
+    badge: '/icons/icon-192x192.png',
     data: payload.data,
-    tag: payload.data?.taskId || 'default',
+    tag: `background_${payload.data?.taskId || 'default'}`,
     renotify: true,
     actions: [
       {
@@ -48,26 +48,9 @@ messaging.onBackgroundMessage(payload => {
 messaging.onMessage(payload => {
   console.log('Received foreground message:', payload);
 
-  const notificationTitle = payload.notification.title;
-  const notificationOptions = {
-    body: payload.notification.body,
-    icon: '/icons/icon-192x192.png',
-    data: payload.data,
-    tag: payload.data?.taskId || 'default',
-    renotify: true,
-    actions: [
-      {
-        action: 'open',
-        title: 'Open Task',
-      },
-      {
-        action: 'complete',
-        title: 'Mark as Complete',
-      },
-    ],
-  };
-
-  self.registration.showNotification(notificationTitle, notificationOptions);
+  // For foreground messages, we'll just let the app handle them directly
+  // This prevents duplicate notifications between foreground and background
+  // The FirebaseMessaging.tsx component will handle these appropriately
 });
 
 // Handle notification click

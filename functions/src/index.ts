@@ -117,7 +117,6 @@ export const checkTaskNotifications = onSchedule(
             const message = {
               notification: {
                 title: task.title,
-                body: task.description || 'Task reminder',
               },
               data: {
                 taskId,
@@ -127,7 +126,8 @@ export const checkTaskNotifications = onSchedule(
               },
               webpush: {
                 notification: {
-                  icon: '/icons/icon-192x192.png',
+                  icon: '/icons/bell.png',
+                  badge: '/icons/icon-192x192.png',
                 },
               },
               tokens: validTokens,
