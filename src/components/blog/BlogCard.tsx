@@ -29,12 +29,13 @@ export function BlogCard({ post }: BlogCardProps) {
           </Link>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{post.excerpt}</p>
         </div>
-        <div className="mt-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <span className="text-sm text-gray-500 dark:text-gray-400">{post.author}</span>
-            <span className="text-sm text-gray-500 dark:text-gray-400">
-              {format(new Date(post.date), 'MMMM d, yyyy')}
-            </span>
+        <div className="mt-4 flex flex-col space-y-2">
+          <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 space-x-2">
+            <span>{post.author}</span>
+            <span>•</span>
+            <span>{format(new Date(post.date), 'MMM d, yyyy')}</span>
+            <span>•</span>
+            <span>{post.readingTime}</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag, index) => {

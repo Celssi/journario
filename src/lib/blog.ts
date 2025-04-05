@@ -6,6 +6,17 @@ import { BlogPost } from '@/models/blog';
 
 export type { BlogPost };
 
+// Calculate the word count from content
+function calculateWordCount(content: string): number {
+  return content.trim().split(/\s+/).length;
+}
+
+// Calculate reading time based on average reading speed of 200 words per minute
+function calculateReadingTime(wordCount: number): string {
+  const minutes = Math.ceil(wordCount / 250);
+  return `${minutes} min read`;
+}
+
 export async function getAllPosts(): Promise<BlogPost[]> {
   const postsDirectory = path.join(process.cwd(), 'src/content/blog');
   const filenames = fs.readdirSync(postsDirectory);
@@ -16,6 +27,9 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       const filePath = path.join(postsDirectory, filename);
       const fileContents = fs.readFileSync(filePath, 'utf8');
       const { data, content } = matter(fileContents);
+      
+      const wordCount = calculateWordCount(content);
+      const readingTime = calculateReadingTime(wordCount);
 
       return {
         slug: filename.replace(/\.md$/, ''),
@@ -26,6 +40,8 @@ export async function getAllPosts(): Promise<BlogPost[]> {
         content: content,
         imageUrl: data.image,
         tags: data.tags || [],
+        wordCount,
+        readingTime,
       };
     })
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

@@ -30,6 +30,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Journario - Journal and Task App',
   description: 'A cozy journal and task app to help you organize your thoughts and tasks',
+  metadataBase: new URL('https://journario.com'),
   manifest: '/manifest.json',
   openGraph: {
     title: 'Journario - Journal and Task App',

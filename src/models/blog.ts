@@ -7,4 +7,6 @@ export interface BlogPost {
   content: string;
   imageUrl: string;
   tags: string[];
+  wordCount: number;
+  readingTime: string;
 }

@@ -29,7 +29,6 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
           backgroundImage: 'url("/background.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          filter: 'blur(2px)',
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/70 dark:to-black/80 backdrop-blur-sm" />
@@ -70,10 +69,17 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
               />
             </div>
             <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-white">{post.title}</h1>
-            <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
-              <span>{post.author}</span>
-              <span>•</span>
-              <time dateTime={post.date}>{format(new Date(post.date), 'MMMM d, yyyy')}</time>
+            <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm text-gray-500 dark:text-gray-400">
+              <div className="flex items-center space-x-2">
+                <span>{post.author}</span>
+                <span>•</span>
+                <time dateTime={post.date}>{format(new Date(post.date), 'MMMM d, yyyy')}</time>
+              </div>
+              <div className="flex items-center space-x-2 sm:before:content-['•'] sm:before:mx-2">
+                <span>{post.readingTime}</span>
+                <span>•</span>
+                <span>{post.wordCount} words</span>
+              </div>
             </div>
           </header>
 

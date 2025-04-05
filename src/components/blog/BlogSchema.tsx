@@ -25,6 +25,8 @@ export function BlogSchema({ post }: BlogSchemaProps) {
     },
     datePublished: post.date,
     dateModified: post.date,
+    wordCount: post.wordCount,
+    timeRequired: post.readingTime,
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `https://journario.com/blog/${post.slug}`,

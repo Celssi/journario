@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
     return {
       title: `${post.title} | Journario Blog`,
-      description: post.excerpt,
+      description: `${post.excerpt} • ${post.readingTime} • ${post.wordCount} words`,
       openGraph: {
         title: post.title,
-        description: post.excerpt,
+        description: `${post.excerpt} • ${post.readingTime} • ${post.wordCount} words`,
         type: 'article',
         publishedTime: post.date,
         authors: [post.author],
