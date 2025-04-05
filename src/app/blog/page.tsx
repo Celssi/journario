@@ -1,9 +1,9 @@
 import { getAllPosts } from '@/lib/blog';
 
-import { BlogPageClient } from './BlogPageClient';
+import { InfiniteScrollBlogPage } from './InfiniteScrollBlogPage';
 
 export default async function BlogPage() {
   const posts = await getAllPosts();
 
-  return <BlogPageClient posts={posts} />;
+  return <InfiniteScrollBlogPage initialPosts={posts} />;
 }

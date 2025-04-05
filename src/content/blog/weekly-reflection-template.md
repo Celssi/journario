@@ -1,6 +1,6 @@
 ---
-title: 'The Weekly Reflection Template That Changed My Life'
-date: '2025-04-15'
+title: 'The Weekly Reflection Template: Your Tool for Continuous Growth and Clarity'
+date: '2025-03-15'
 description: 'Discover a powerful, structured approach to weekly journaling that helps you learn from the past, celebrate wins, and set meaningful intentions for the future.'
 author: 'Journario Team'
 image: '/blog/reflection.jpg'

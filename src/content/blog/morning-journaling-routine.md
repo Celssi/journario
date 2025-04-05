@@ -1,7 +1,7 @@
 ---
-title: 'Create Your Perfect Morning Journaling Routine'
-description: 'How to design a morning journaling practice that sets you up for a productive and mindful day'
-date: '2025-04-08'
+title: 'The Morning Journaling Routine: How the First 15 Minutes of Your Day Can Transform Your Life'
+description: 'Discover a structured approach to morning reflection that combines gratitude, intention-setting, and creative exploration'
+date: '2025-01-08'
 author: 'Journario Team'
 image: '/blog/morning-routine.jpg'
 tags: ['morning routine', 'productivity']

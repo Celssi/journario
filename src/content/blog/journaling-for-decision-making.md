@@ -1,6 +1,6 @@
 ---
-title: 'The Journaling Compass: How Writing Can Guide Your Most Difficult Decisions'
-date: '2025-04-10'
+title: 'Journaling for Better Decisions: How Writing Clarifies Thinking and Improves Choices'
+date: '2025-02-10'
 description: 'Discover how specialized journaling techniques can cut through confusion and help you make confident decisions, from everyday choices to life-changing crossroads.'
 author: 'Journario Team'
 image: '/blog/decision.jpg'

@@ -1,7 +1,7 @@
 ---
-title: 'Journaling as a Tool for Anxiety Management'
-description: 'Discover effective journaling techniques to help reduce anxiety and regain emotional balance'
-date: '2025-04-12'
+title: 'Journaling for Anxiety: Evidence-Based Writing Practices for Calming Your Mind'
+description: 'Discover research-backed journaling techniques specifically designed to reduce anxiety, manage worried thoughts, and create greater mental clarity'
+date: '2025-02-12'
 author: 'Journario Team'
 image: '/blog/anxiety.jpg'
 tags: ['anxiety', 'mental health']
