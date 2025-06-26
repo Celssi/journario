@@ -158,16 +158,6 @@ export function Footer() {
                   Celssi
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://minimalistichappiness.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-blueGray-dark dark:text-gray-400 dark:hover:text-blueGray-light inline-block"
-                >
-                  Minimalistic Happiness
-                </a>
-              </li>
             </ul>
           </div>
         </div>
