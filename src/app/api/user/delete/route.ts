@@ -53,6 +53,9 @@ async function deleteQueryBatch(
   }
 }
 
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export async function POST(request: Request) {
   try {
     const { idToken } = await request.json();
