@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
+import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { Task } from '@/models/task';
 import { ErrorStore } from '@/stores';
 import { formatDueDate } from '@/utils/taskUtils';
@@ -165,7 +166,7 @@ export default function TaskPage() {
                 <div className="py-2 px-3 bg-white/70 dark:bg-white/5 rounded-lg">
                   <div
                     className="text-gray-700 dark:text-gray-300 prose prose-sm dark:prose-invert prose-detail"
-                    dangerouslySetInnerHTML={{ __html: task.description }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(task.description) }}
                   ></div>
                 </div>
               )}

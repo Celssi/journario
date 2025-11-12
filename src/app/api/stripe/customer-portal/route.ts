@@ -37,16 +37,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: session.url });
   } catch (error) {
-    console.error('Error creating customer portal session:', error);
-    if (error instanceof Error) {
-      console.error('Error details:', {
-        message: error.message,
-        stack: error.stack,
-        name: error.name,
-      });
-    }
+    // Log error details server-side
+    console.error('Error creating customer portal session:', error instanceof Error ? error.message : error);
+
+    // Return user-friendly message without exposing internals
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Error creating customer portal session' },
+      { error: 'Failed to create customer portal session' },
       { status: 500 }
     );
   }
