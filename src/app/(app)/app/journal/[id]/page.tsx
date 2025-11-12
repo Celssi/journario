@@ -16,6 +16,7 @@ import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
+import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { JournalEntry } from '@/models/journal';
 import { ErrorStore } from '@/stores';
 import { formatJournalDate } from '@/utils/journalUtils';
@@ -144,7 +145,7 @@ export default function JournalEntryPage() {
 
           <div className="prose prose-rose dark:prose-invert max-w-none prose-detail">
             {entry.content && entry.content.trim() !== '<p></p>' ? (
-              <div dangerouslySetInnerHTML={{ __html: entry.content }}></div>
+              <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(entry.content) }}></div>
             ) : null}
           </div>
 

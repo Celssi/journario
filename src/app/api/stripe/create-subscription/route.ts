@@ -3,6 +3,7 @@ import Stripe from 'stripe';
 import { NextResponse } from 'next/server';
 
 import { auth } from '@/lib/firebase-admin';
+import { isValidIdToken, validateRequiredFields } from '@/lib/validation';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-02-24.acacia',
@@ -10,7 +11,20 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 export async function POST(request: Request) {
   try {
-    const { idToken } = await request.json();
+    const body = await request.json();
+
+    // Validate required fields
+    const fieldErrors = validateRequiredFields(body, ['idToken']);
+    if (fieldErrors.length > 0) {
+      return NextResponse.json({ error: 'Missing required fields', fields: fieldErrors }, { status: 400 });
+    }
+
+    const { idToken } = body;
+
+    // Validate idToken format
+    if (!isValidIdToken(idToken)) {
+      return NextResponse.json({ error: 'Invalid authentication token' }, { status: 400 });
+    }
 
     // Verify Firebase token
     const decodedToken = await auth.verifyIdToken(idToken);
@@ -55,16 +69,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: session.url });
   } catch (error) {
-    console.error('Error creating checkout session:', error);
-    if (error instanceof Error) {
-      console.error('Error details:', {
-        message: error.message,
-        stack: error.stack,
-        name: error.name,
-      });
-    }
+    // Log error details server-side
+    console.error('Error creating checkout session:', error instanceof Error ? error.message : error);
+
+    // Return user-friendly message without exposing internals
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Error creating checkout session' },
+      { error: 'Failed to create checkout session' },
       { status: 500 }
     );
   }
