@@ -1,8 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 /**
- * Simple in-memory rate limiter
- * For production, consider using Redis or a dedicated rate limiting service
+ * Simple in-memory rate limiter.
+ *
+ * PRODUCTION LIMITATION: This implementation does NOT work correctly with
+ * multiple Cloud Run instances. Each instance has its own in-memory store,
+ * so rate limits are per-instance, not global. An attacker could exceed
+ * limits by spreading requests across instances.
+ *
+ * For production at scale, consider:
+ * - Redis (e.g. via Memorystore) for a shared rate limit store
+ * - A dedicated rate limiting service (e.g. Upstash Redis, Cloudflare)
+ * - Cloud Run with min-instances=1 (single instance) as a temporary workaround
  */
 interface RateLimitEntry {
   count: number;

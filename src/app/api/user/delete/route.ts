@@ -9,8 +9,27 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2025-11-17.clover',
 });
 
+const BATCH_SIZE = 100;
+
+/**
+ * Recursively delete a collection in batches (Firestore does not auto-delete subcollections)
+ */
+async function deleteCollection(
+  collectionRef: ReturnType<typeof db.collection>
+): Promise<void> {
+  const snapshot = await collectionRef.limit(BATCH_SIZE).get();
+  if (snapshot.empty) return;
+
+  const batch = db.batch();
+  snapshot.docs.forEach(doc => batch.delete(doc.ref));
+  await batch.commit();
+
+  if (snapshot.docs.length >= BATCH_SIZE) {
+    await deleteCollection(collectionRef);
+  }
+}
+
 export async function POST(request: NextRequest) {
-  // Apply rate limiting
   const rateLimitResponse = rateLimitMiddleware(request, RATE_LIMITS.user);
   if (rateLimitResponse) {
     return rateLimitResponse;
@@ -19,28 +38,38 @@ export async function POST(request: NextRequest) {
   try {
     const { idToken } = await request.json();
 
-    // Verify Firebase token
     const decodedToken = await auth.verifyIdToken(idToken);
     const userId = decodedToken.uid;
+    const userRef = db.collection('users').doc(userId);
 
-    // Get user's subscription ID from Firestore
-    const userDoc = await db.collection('users').doc(userId).get();
+    const userDoc = await userRef.get();
     const userData = userDoc.data();
 
-    // If user has an active subscription, cancel it
     if (userData?.subscriptionId) {
-      await stripe.subscriptions.cancel(userData.subscriptionId);
+      try {
+        await stripe.subscriptions.cancel(userData.subscriptionId);
+      } catch (stripeError) {
+        if (process.env.NODE_ENV === 'development') {
+          console.error('Error canceling Stripe subscription:', stripeError);
+        }
+      }
     }
 
-    // Delete the user's data from Firestore
-    await db.collection('users').doc(userId).delete();
+    // Delete subcollections first (journal, tasks, tags)
+    const subcollections = ['journal', 'tasks', 'tags'];
+    for (const subName of subcollections) {
+      const subRef = userRef.collection(subName);
+      await deleteCollection(subRef);
+    }
 
-    // Delete the user from Firebase Auth
+    await userRef.delete();
     await auth.deleteUser(userId);
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error deleting user:', error);
+    if (process.env.NODE_ENV === 'development') {
+      console.error('Error deleting user:', error);
+    }
     return NextResponse.json({ error: 'Error deleting user' }, { status: 500 });
   }
 }

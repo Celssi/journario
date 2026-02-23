@@ -113,10 +113,7 @@ export function TopNav() {
             )}
 
             <button
-              onClick={() => {
-                console.log('Theme toggle clicked, current theme:', theme);
-                toggleTheme();
-              }}
+              onClick={() => toggleTheme()}
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light transition-all duration-200"
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
@@ -318,10 +315,7 @@ export function TopNav() {
 
             <div className="flex items-center justify-between pt-4 mt-4 border-t border-surface">
               <button
-                onClick={() => {
-                  console.log('Mobile theme toggle clicked, current theme:', theme);
-                  toggleTheme();
-                }}
+                onClick={() => toggleTheme()}
                 className="p-2 rounded-full hover:bg-surface-2 text-secondary hover:text-primary transition-all duration-200"
                 aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >

@@ -61,7 +61,9 @@ export async function POST(req: NextRequest) {
         break;
       }
       default:
-        console.log(`Unhandled event type: ${event.type}`);
+        if (process.env.NODE_ENV === 'development') {
+          console.warn(`Unhandled Stripe webhook event type: ${event.type}`);
+        }
     }
 
     return NextResponse.json({ received: true });

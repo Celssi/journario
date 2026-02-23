@@ -17,7 +17,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { JournalEntry } from '@/models/journal';
-import { AnalyticsStore, JournalStore, TasksStore, UserStore } from '@/stores';
+import { AnalyticsStore, ErrorStore, JournalStore, TasksStore, UserStore } from '@/stores';
 import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 import { Task, groupTasks } from '@/utils/tasks';
 
@@ -125,7 +125,9 @@ export default observer(function DashboardPage() {
       await JournalStore.fetchEntries();
       await TasksStore.fetchTasks();
     } catch (error) {
-      console.error('Error fetching dashboard data:', error);
+      const message =
+        error instanceof Error ? error.message : 'Failed to load dashboard';
+      ErrorStore.addError(message, 'Dashboard', 'error');
     } finally {
       setLoading(false);
     }

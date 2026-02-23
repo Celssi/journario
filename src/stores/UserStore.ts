@@ -3,15 +3,15 @@ import {
   EmailAuthProvider,
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
-  deleteUser,
   reauthenticateWithCredential,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signOut,
   updatePassword,
   updateProfile,
 } from 'firebase/auth';
-import { deleteDoc, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
@@ -223,37 +223,44 @@ class UserStore {
   };
 
   deleteAccount = async (currentPassword: string) => {
-    if (!auth.currentUser || !auth.currentUser.email) return false;
+    if (!auth.currentUser) return false;
 
     try {
-      // Re-authenticate user with current password
-      const credential = EmailAuthProvider.credential(auth.currentUser.email, currentPassword);
-      await reauthenticateWithCredential(auth.currentUser, credential);
+      const isEmailUser = auth.currentUser.providerData.some(
+        p => p.providerId === 'password'
+      );
+      if (isEmailUser && auth.currentUser.email) {
+        const credential = EmailAuthProvider.credential(
+          auth.currentUser.email,
+          currentPassword
+        );
+        await reauthenticateWithCredential(auth.currentUser, credential);
+      }
 
-      const userId = auth.currentUser.uid;
+      const idToken = await auth.currentUser.getIdToken();
+      const response = await fetch('/api/user/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      });
 
-      // Delete the user's data from Firestore
-      await deleteDoc(doc(db, 'users', userId));
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to delete account');
+      }
 
-      // Delete the user from Firebase Auth
-      await deleteUser(auth.currentUser);
-
-      // Show success toast
+      await signOut(auth);
       showSuccess('Account deleted successfully');
-
       return true;
     } catch (error) {
-      console.error('Error deleting account:', error);
       const firebaseError = error as FirebaseError;
-
       let errorMessage = 'Failed to delete account. Please try again.';
       if (firebaseError.code === 'auth/wrong-password') {
         errorMessage = 'Current password is incorrect';
+      } else if (error instanceof Error) {
+        errorMessage = error.message;
       }
-
-      // Show error toast
       showError(errorMessage);
-
       return false;
     }
   };

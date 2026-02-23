@@ -81,10 +81,12 @@ const ProfilePage = observer(() => {
 
   const handleChangePassword = async () => {
     resetMessages();
-    changePassword(currentPassword, newPassword, confirmPassword);
-
-    // Clear password fields if successful
-    if (!passwordError && passwordSuccess) {
+    const success = await changePassword(
+      currentPassword,
+      newPassword,
+      confirmPassword
+    );
+    if (success) {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
@@ -357,7 +359,9 @@ const ProfilePage = observer(() => {
 
               <Button
                 onClick={handleDeleteAccount}
-                disabled={!currentPassword || confirmDeleteText !== 'DELETE'}
+                disabled={
+                  (!isGoogleUser && !currentPassword) || confirmDeleteText !== 'DELETE'
+                }
                 className="w-full bg-red-500 hover:bg-red-600 text-white dark:bg-red-600 dark:hover:bg-red-700"
                 variant="outline"
               >

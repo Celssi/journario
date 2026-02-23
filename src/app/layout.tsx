@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 import type { Metadata, Viewport } from 'next';
@@ -11,6 +10,7 @@ import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
 import { TopNav } from '@/components/layout/TopNav';
 import { LoadingIndicator } from '@/components/ui/LoadingIndicator';
+import { ToastContainerWrapper } from '@/components/ui/ToastContainerWrapper';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ConfirmProvider } from '@/hooks/useConfirm';
 import { StoreProvider } from '@/providers/StoreProvider';
@@ -113,18 +113,7 @@ export default function RootLayout({
                 <main className="flex-grow">{children}</main>
                 <Footer />
                 <CookieConsent />
-                <ToastContainer
-                  position="bottom-right"
-                  autoClose={5000}
-                  hideProgressBar={false}
-                  newestOnTop={false}
-                  closeOnClick
-                  rtl={false}
-                  pauseOnFocusLoss
-                  draggable
-                  pauseOnHover
-                  theme="light"
-                />
+                <ToastContainerWrapper />
                 <LoadingIndicator fullScreen />
               </ConfirmProvider>
             </ThemeProvider>
@@ -135,14 +124,7 @@ export default function RootLayout({
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').then(
-                    function(registration) {
-                      console.log('ServiceWorker registration successful');
-                    },
-                    function(err) {
-                      console.log('ServiceWorker registration failed: ', err);
-                    }
-                  );
+                  navigator.serviceWorker.register('/sw.js').catch(function() {});
                 });
               }
             `,
