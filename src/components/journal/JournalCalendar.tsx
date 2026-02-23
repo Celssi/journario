@@ -1,0 +1,155 @@
+import { eachDayOfInterval, endOfMonth, format, isSameDay, startOfMonth } from 'date-fns';
+import { observer } from 'mobx-react-lite';
+
+import React, { useEffect, useState } from 'react';
+
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { useTranslation } from '@/hooks/useTranslation';
+import { JournalEntry } from '@/models/journal';
+import { JournalStore } from '@/stores';
+
+interface JournalCalendarProps {
+  className?: string;
+  onDateSelect: (date: Date) => void;
+  selectedDate: Date | null;
+}
+
+export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
+  ({ className, onDateSelect, selectedDate }) => {
+    const { t } = useTranslation();
+    const [currentMonth, setCurrentMonth] = useState(new Date());
+    const [entriesByDate, setEntriesByDate] = useState<Record<string, JournalEntry[]>>({});
+
+    // Get all entries from the store
+    const allEntries = JournalStore.entries;
+
+    useEffect(() => {
+      // Group entries by date
+      const groupedEntries: Record<string, JournalEntry[]> = {};
+      allEntries.forEach(entry => {
+        const dateStr = entry.createdAt.toISOString().split('T')[0];
+        if (!groupedEntries[dateStr]) {
+          groupedEntries[dateStr] = [];
+        }
+        groupedEntries[dateStr].push(entry);
+      });
+      setEntriesByDate(groupedEntries);
+    }, [allEntries]);
+
+    const daysInMonth = eachDayOfInterval({
+      start: startOfMonth(currentMonth),
+      end: endOfMonth(currentMonth),
+    });
+
+    const previousMonth = () => {
+      setCurrentMonth(prev => {
+        const newDate = new Date(prev);
+        newDate.setMonth(prev.getMonth() - 1);
+        return newDate;
+      });
+    };
+
+    const nextMonth = () => {
+      setCurrentMonth(prev => {
+        const newDate = new Date(prev);
+        newDate.setMonth(prev.getMonth() + 1);
+        return newDate;
+      });
+    };
+
+    const goToCurrentMonth = () => {
+      setCurrentMonth(new Date());
+    };
+
+    return (
+      <Card className={`p-4 ${className || ''}`}>
+        <div className="flex justify-between items-center mb-4">
+          <Button variant="text" onClick={previousMonth}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </Button>
+          <div className="flex gap-2 items-center">
+            <span className="text-lg font-medium text-gray-800 dark:text-gray-200">
+              {format(currentMonth, 'MMMM yyyy')}
+            </span>
+            <Button variant="text" size="sm" onClick={goToCurrentMonth}>
+              {t('app.journal.calendar.today')}
+            </Button>
+          </div>
+          <Button variant="text" onClick={nextMonth}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </Button>
+        </div>
+        <div className="grid grid-cols-7 gap-1">
+          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
+            <div
+              key={day}
+              className="flex items-center justify-center h-8 w-10 mx-auto font-medium text-sm text-gray-700 dark:text-gray-300"
+            >
+              {day}
+            </div>
+          ))}
+          {Array.from({
+            length:
+              startOfMonth(currentMonth).getDay() === 0
+                ? 6
+                : startOfMonth(currentMonth).getDay() - 1,
+          }).map((_, index) => (
+            <div key={`empty-start-${index}`} className="h-10" />
+          ))}
+          {daysInMonth.map(day => {
+            const dateStr = day.toISOString().split('T')[0];
+            const hasEntries = Boolean(entriesByDate[dateStr]?.length);
+            const isSelected = selectedDate && isSameDay(day, selectedDate);
+            const isToday = isSameDay(day, new Date());
+
+            return (
+              <Button
+                key={dateStr}
+                variant="text"
+                size="sm"
+                className={`
+                  h-10 w-10 mx-auto flex items-center justify-center text-sm rounded-full
+                  text-gray-700 dark:text-gray-300
+                  ${isToday ? 'ring-2 ring-rose-300 dark:ring-rose-700' : ''}
+                  ${isSelected ? 'bg-rose-500 text-white' : ''}
+                  ${hasEntries && !isSelected ? 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 hover:text-gray-900 dark:hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'}
+                `}
+                onClick={() => onDateSelect(day)}
+              >
+                {format(day, 'd')}
+                {hasEntries && !isSelected && (
+                  <span className="absolute bottom-1 h-1 w-1 rounded-full bg-rose-500"></span>
+                )}
+              </Button>
+            );
+          })}
+        </div>
+      </Card>
+    );
+  }
+);

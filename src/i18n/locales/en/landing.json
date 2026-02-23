@@ -1,0 +1,166 @@
+{
+  "hero": {
+    "title": "Your Cozy Digital Journal & Task Manager",
+    "subtitle": "Capture your thoughts, track your mood, and organize your tasks in one peaceful space designed for mindfulness and productivity.",
+    "cta": {
+      "getStarted": "Get Started Free",
+      "signIn": "Sign In",
+      "manageSubscription": "Manage your subscription"
+    }
+  },
+  "journalPreview": {
+    "title": "Today's Journal",
+    "mood": "Calm",
+    "content": "Today was a peaceful day. I went for a morning walk and enjoyed the sunshine. Taking these small moments for myself has made a big difference in my overall well-being.",
+    "tags": {
+      "gratitude": "gratitude",
+      "nature": "nature",
+      "selfCare": "self-care"
+    }
+  },
+  "features": {
+    "title": "What makes Journario special?",
+    "items": {
+      "journal": {
+        "title": "Journal with Mood Tracking",
+        "description": "Capture your daily thoughts, experiences, and reflections while tracking your emotional state over time."
+      },
+      "tasks": {
+        "title": "Thoughtful Task Management",
+        "description": "Organize your tasks with priorities, due dates, and categories while keeping everything simple and focused."
+      },
+      "tags": {
+        "title": "Smart Tagging System",
+        "description": "Tag your entries and tasks to easily connect ideas, projects, and themes across your journal and to-do lists."
+      },
+      "analytics": {
+        "title": "Insightful Analytics",
+        "description": "Gain valuable insights into your habits, moods, and productivity patterns over time with beautiful visualizations."
+      },
+      "responsive": {
+        "title": "Responsive Design",
+        "description": "Seamlessly use Journario on any device - from your phone to your desktop. The interface adapts perfectly to your screen size."
+      },
+      "darkMode": {
+        "title": "Cozy Dark Mode",
+        "description": "Easy on your eyes with a beautiful dark mode that adapts to your system preferences for comfortable day and night use."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "steps": {
+      "step1": {
+        "title": "Create Your Account",
+        "description": "Sign up for free and start your journey with Journario. It only takes a minute to get started."
+      },
+      "step2": {
+        "title": "Start Journaling",
+        "description": "Begin your first journal entry. Track your mood, add tags, and organize your thoughts in a beautiful, distraction-free environment."
+      },
+      "step3": {
+        "title": "Track Your Progress",
+        "description": "Watch your journey unfold with beautiful analytics and insights. See how your mood changes over time and track your personal growth."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "What Our Users Say",
+    "items": {
+      "user1": {
+        "quote": "Journario has transformed how I reflect on my days. The mood tracking feature helped me identify patterns I never noticed before.",
+        "author": "Emma L.",
+        "title": "Daily Journaler"
+      },
+      "user2": {
+        "quote": "As someone who loves organization, the tagging system is perfect for connecting my thoughts and tasks. Everything feels so integrated.",
+        "author": "Michael T.",
+        "title": "Project Manager"
+      },
+      "user3": {
+        "quote": "The clean, distraction-free interface makes it a joy to write. This is the first journal app I've actually stuck with consistently.",
+        "author": "Sarah K.",
+        "title": "Writer"
+      }
+    }
+  },
+  "pricing": {
+    "title": "Simple, Transparent Pricing",
+    "subtitle": "Choose the plan that's right for you",
+    "unlimited": "Unlimited",
+    "free": {
+      "title": "Free",
+      "subtitle": "For casual journaling",
+      "price": "€0",
+      "period": "Forever free",
+      "cta": {
+        "currentPlan": "Current Plan",
+        "getStarted": "Get Started",
+        "manageSubscription": "Manage your subscription"
+      },
+      "features": {
+        "journalEntries": "5 Journal entries",
+        "taskItems": "10 Task items",
+        "tags": "5 tags"
+      }
+    },
+    "premium": {
+      "title": "Premium",
+      "subtitle": "For daily journaling & task management",
+      "badge": "Popular",
+      "price": "€1",
+      "period": "month",
+      "cta": {
+        "upgrade": "Upgrade Now",
+        "loading": "Loading...",
+        "getStarted": "Get Started",
+        "manageSubscription": "Manage your subscription"
+      },
+      "features": {
+        "journalEntries": "Unlimited Journal entries",
+        "taskItems": "Unlimited Todo items",
+        "tags": "Unlimited tags"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "upgrade": {
+        "question": "Can I upgrade or downgrade anytime?",
+        "answer": "Yes, you can upgrade to Premium at any time. If you downgrade to the Free plan, you'll maintain access to Premium until the end of your billing period."
+      },
+      "cancel": {
+        "question": "How do I cancel my subscription?",
+        "answer": "You can cancel your subscription at any time from your account settings. Your subscription will remain active until the end of your current billing period."
+      },
+      "downgrade": {
+        "question": "What happens to my data if I downgrade?",
+        "answer": "When downgrading to Free, all your existing data remains accessible. You'll only be limited in creating new entries once you reach the Free plan limits (5 journal entries and 10 task items)."
+      }
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "features": {
+          "journalEntries": "5 Journal entries",
+          "taskItems": "10 Task items",
+          "tags": "5 tags"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "features": {
+          "journalEntries": "Unlimited Journal entries",
+          "taskItems": "Unlimited Task items",
+          "tags": "Unlimited tags"
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to Start Your Journey?",
+    "subtitle": "Join thousands of users who have found their perfect digital companion for journaling and task management.",
+    "button": "Get Started Free",
+    "manageSubscription": "Manage your subscription",
+    "note": "No credit card required. Cancel anytime."
+  }
+}

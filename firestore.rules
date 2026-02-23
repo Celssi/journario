@@ -1,0 +1,107 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user owns the resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Users collection - users can only read/update their own document
+    match /users/{userId} {
+      // Users can read their own document
+      allow read: if isOwner(userId);
+      
+      // Users can create their own document (during registration)
+      allow create: if isOwner(userId) 
+        && request.resource.data.keys().hasAll(['createdAt'])
+        && request.resource.data.createdAt is timestamp;
+      
+      // Users can update their own document
+      // Prevent users from modifying sensitive fields like subscriptionId, customerId
+      allow update: if isOwner(userId)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscriptionId', 'customerId', 'subscriptionStatus', 'isPremium']))
+        || (request.resource.data.subscriptionId == resource.data.subscriptionId
+            && request.resource.data.customerId == resource.data.customerId
+            && request.resource.data.subscriptionStatus == resource.data.subscriptionStatus
+            && request.resource.data.isPremium == resource.data.isPremium);
+      
+      // Users can delete their own document
+      allow delete: if isOwner(userId);
+      
+      // Journal entries subcollection
+      match /journal/{entryId} {
+        // Users can read their own journal entries
+        allow read: if isOwner(userId);
+        
+        // Users can create journal entries
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasAll(['title', 'content', 'createdAt'])
+          && request.resource.data.title is string
+          && request.resource.data.content is string
+          && request.resource.data.createdAt is timestamp
+          && (!('mood' in request.resource.data) || request.resource.data.mood is string || request.resource.data.mood == null)
+          && (!('tags' in request.resource.data) || request.resource.data.tags is list)
+          && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp);
+        
+        // Users can update their own journal entries
+        allow update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.content is string
+          && (!('mood' in request.resource.data) || request.resource.data.mood is string || request.resource.data.mood == null)
+          && (!('tags' in request.resource.data) || request.resource.data.tags is list)
+          && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp)
+          && request.resource.data.createdAt == resource.data.createdAt; // createdAt cannot be changed
+        
+        // Users can delete their own journal entries
+        allow delete: if isOwner(userId);
+      }
+      
+      // Tasks subcollection
+      match /tasks/{taskId} {
+        // Users can read their own tasks
+        allow read: if isOwner(userId);
+        
+        // Users can create tasks
+        allow create: if isOwner(userId)
+          && request.resource.data.keys().hasAll(['title', 'completed', 'skipped', 'createdAt', 'updatedAt'])
+          && request.resource.data.title is string
+          && request.resource.data.completed is bool
+          && request.resource.data.skipped is bool
+          && request.resource.data.createdAt is timestamp
+          && request.resource.data.updatedAt is timestamp
+          && (!('description' in request.resource.data) || request.resource.data.description is string)
+          && (!('priority' in request.resource.data) || request.resource.data.priority in ['low', 'medium', 'high'])
+          && (!('tags' in request.resource.data) || request.resource.data.tags is list)
+          && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is timestamp || request.resource.data.dueDate == null)
+          && (!('recurrence' in request.resource.data) || request.resource.data.recurrence is map || request.resource.data.recurrence == null);
+        
+        // Users can update their own tasks
+        allow update: if isOwner(userId)
+          && request.resource.data.title is string
+          && request.resource.data.completed is bool
+          && request.resource.data.skipped is bool
+          && (!('description' in request.resource.data) || request.resource.data.description is string)
+          && (!('priority' in request.resource.data) || request.resource.data.priority in ['low', 'medium', 'high'])
+          && (!('tags' in request.resource.data) || request.resource.data.tags is list)
+          && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is timestamp || request.resource.data.dueDate == null)
+          && (!('recurrence' in request.resource.data) || request.resource.data.recurrence is map || request.resource.data.recurrence == null)
+          && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp)
+          && request.resource.data.createdAt == resource.data.createdAt; // createdAt cannot be changed
+        
+        // Users can delete their own tasks
+        allow delete: if isOwner(userId);
+      }
+    }
+    
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
