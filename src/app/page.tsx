@@ -8,19 +8,31 @@ import { useRouter } from 'next/navigation';
 import { LandingContent } from '@/components/landing/LandingContent';
 import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 import { auth } from '@/lib/firebase';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function RootPage() {
-  const [user] = useAuthState(auth);
+  const [user, loading] = useAuthState(auth);
   const router = useRouter();
+  const { t } = useTranslation();
 
   useEffect(() => {
-    if (user) {
+    if (!loading && user) {
       router.push('/app');
     }
-  }, [user, router]);
+  }, [user, loading, router]);
 
-  if (user) {
-    return null;
+  // Show loading until auth state is resolved to avoid flashing landing page for logged-in users
+  if (loading || user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pineGreen-dark mx-auto"></div>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">
+            {t('common.loading')}
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (
