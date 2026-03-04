@@ -192,7 +192,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
           </div>
 
           {/* End-of-post CTA */}
-          <div className="mx-8 mb-8 p-6 rounded-xl bg-earth-primary/10 dark:bg-earth-primary-dark/10 border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <div className="mx-8 mb-16 p-6 rounded-xl bg-earth-primary/10 dark:bg-earth-primary-dark/10 border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
               {t('app.landing.blog.ctaTitle')}
             </h3>
