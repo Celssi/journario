@@ -298,32 +298,18 @@ class UserStore {
 
     this.isSubscribing = true;
     try {
-      const idToken = await auth.currentUser.getIdToken();
-      const response = await fetch('/api/stripe/cancel-subscription', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ idToken }),
-      });
-
-      const data = await response.json();
-      if (data.error) {
-        throw new Error(data.error);
+      // Redirect to Billing Portal for user-initiated cancellation
+      // so users can choose cancel at period end, reactivate, update payment method, etc.
+      const url = await this.customerPortal();
+      if (url) {
+        window.location.href = url;
+        return true;
       }
-
+      return false;
+    } finally {
       runInAction(() => {
-        if (this.currentUser) {
-          this.currentUser.subscriptionStatus = 'canceled';
-        }
         this.isSubscribing = false;
       });
-
-      return true;
-    } catch (error) {
-      console.error('Error canceling subscription:', error);
-      this.isSubscribing = false;
-      return false;
     }
   };
 

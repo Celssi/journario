@@ -6,7 +6,7 @@ import { auth, db } from '@/lib/firebase-admin';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-11-17.clover',
+  apiVersion: '2026-02-25.clover',
 });
 
 const BATCH_SIZE = 100;
@@ -49,9 +49,9 @@ export async function POST(request: NextRequest) {
       try {
         await stripe.subscriptions.cancel(userData.subscriptionId);
       } catch (stripeError) {
-        if (process.env.NODE_ENV === 'development') {
-          console.error('Error canceling Stripe subscription:', stripeError);
-        }
+        console.error('Error canceling Stripe subscription during account deletion:', stripeError);
+        // Continue with deletion - user is informed; consider surfacing partial failure
+        // or having support clean up orphaned subscription
       }
     }
 
