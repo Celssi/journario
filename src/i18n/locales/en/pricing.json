@@ -1,6 +1,6 @@
 {
   "title": "Simple, Transparent Pricing",
-  "subtitle": "One subscription, two amazing tools — Journario and Wryterio, our companion writing app.",
+  "subtitle": "One Patreon membership, three amazing experiences — Journario, Wryterio, and my fantasy stories at laurimukkala.com.",
   "free": {
     "title": "Free",
     "subtitle": "For casual journaling",
@@ -13,9 +13,9 @@
   },
   "premium": {
     "title": "Premium",
-    "subtitle": "For daily journaling & task management",
+    "subtitle": "For daily journaling & task management across all my apps",
     "badge": "Popular",
-    "price": "€3",
+    "price": "€5",
     "period": "month",
     "cta": {
       "upgrade": "Upgrade Now",
@@ -39,7 +39,7 @@
     },
     "bundle": {
       "question": "Do I get access to any other apps?",
-      "answer": "Yes! Your Premium subscription also unlocks Wryterio, our companion writing app for authors. Enjoy both Journario and Wryterio for the same €3/month deal."
+      "answer": "Yes! Your Premium subscription also unlocks Wryterio, our companion writing app for authors, and my fantasy stories at laurimukkala.com. Enjoy Journario, Wryterio, and laurimukkala.com together for the same €5/month deal."
     }
   },
   "plans": {

@@ -130,6 +130,16 @@ export function Footer() {
             <ul className="space-y-1.5">
               <li>
                 <a
+                  href="https://laurimukkala.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                >
+                  LauriMukkala.com — fantasy stories & webbooks.
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://wryterio.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -170,7 +180,17 @@ export function Footer() {
             Your amazing digital space for journaling and task management.
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-4 text-sm">
-            Premium on Journario also unlocks Wryterio, our companion writing app for authors.
+            Premium on Journario also unlocks Wryterio, our companion writing app for authors, and my
+            fantasy stories at{' '}
+            <a
+              href="https://laurimukkala.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-earth-primary dark:hover:text-earth-primary-dark"
+            >
+              laurimukkala.com
+            </a>
+            .
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400">
             © {currentYear} Journario. All rights reserved.
