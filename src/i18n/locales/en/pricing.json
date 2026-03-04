@@ -1,6 +1,6 @@
 {
   "title": "Simple, Transparent Pricing",
-  "subtitle": "One subscription, two amazing tools — Journario and our companion writing app.",
+  "subtitle": "One subscription, two amazing tools — Journario and Wryterio, our companion writing app.",
   "free": {
     "title": "Free",
     "subtitle": "For casual journaling",
@@ -39,7 +39,7 @@
     },
     "bundle": {
       "question": "Do I get access to any other apps?",
-      "answer": "Yes! Your Premium subscription also unlocks our companion writing app, so you can enjoy both tools for the same €3/month deal."
+      "answer": "Yes! Your Premium subscription also unlocks Wryterio, our companion writing app for authors. Enjoy both Journario and Wryterio for the same €3/month deal."
     }
   },
   "plans": {

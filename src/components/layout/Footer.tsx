@@ -166,8 +166,11 @@ export function Footer() {
           <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center mb-2">
             Journario
           </h3>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-4">
+          <p className="text-center text-gray-600 dark:text-gray-400 mb-2">
             Your amazing digital space for journaling and task management.
+          </p>
+          <p className="text-center text-gray-600 dark:text-gray-400 mb-4 text-sm">
+            Premium on Journario also unlocks Wryterio, our companion writing app for authors.
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400">
             © {currentYear} Journario. All rights reserved.
