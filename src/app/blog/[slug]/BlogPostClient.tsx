@@ -190,6 +190,22 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
               {post.content}
             </ReactMarkdown>
           </div>
+
+          {/* End-of-post CTA */}
+          <div className="mx-8 mb-8 p-6 rounded-xl bg-earth-primary/10 dark:bg-earth-primary-dark/10 border border-earth-primary/20 dark:border-earth-primary-dark/20">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+              {t('app.landing.blog.ctaTitle')}
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300 mb-4">
+              {t('app.landing.blog.ctaSubtitle')}
+            </p>
+            <Link
+              href="/register"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-earth-primary dark:bg-earth-primary-dark text-white font-medium hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90 transition-colors shadow-sm hover:shadow-md"
+            >
+              {t('app.landing.blog.ctaButton')}
+            </Link>
+          </div>
         </div>
       </article>
     </>

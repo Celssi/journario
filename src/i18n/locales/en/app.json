@@ -29,7 +29,13 @@
     "blog": {
       "title": "Blog",
       "subtitle": "Read our latest articles and updates",
-      "backToBlog": "Back to Blog"
+      "backToBlog": "Back to Blog",
+      "ctaTitle": "Ready to start?",
+      "ctaSubtitle": "Try Journario free and start your journaling journey today.",
+      "ctaButton": "Try Journario Free",
+      "listCtaTitle": "Learn, then practice",
+      "listCtaSubtitle": "Explore journaling techniques — then put them into action in Journario.",
+      "listCtaButton": "Try Journario Free"
     }
   },
   "journal": {

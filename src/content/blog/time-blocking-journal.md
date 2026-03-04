@@ -229,4 +229,6 @@ The Time Blocking Journal is more than a productivity technique: it's a practice
 
 This heightened time awareness becomes a meta-skill that improves every aspect of work and life. The method's ultimate goal isn't perfect adherence to a plan but the development of time literacy: the ability to read, interpret, and intentionally shape how you move through your days.
 
+**Journal and plan in one place**: Journario combines journaling with tasks and tags, so you can time-block your day and reflect on what actually happened — all in one cohesive workspace. [Try Journario free](/register) to build your time-blocking journal practice.
+
 For other productivity journaling methods that complement this approach, explore our articles on the weekly review process, productivity storytelling, and the pomodoro journaling technique.

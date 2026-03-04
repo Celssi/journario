@@ -3,6 +3,7 @@
 import { Newspaper } from 'lucide-react';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 
 import { BlogCard } from '@/components/blog/BlogCard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -84,6 +85,22 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
           <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
             {t('app.landing.blog.subtitle')}
           </h2>
+        </div>
+
+        {/* Blog list CTA */}
+        <div className="mx-auto max-w-2xl mt-8 p-6 rounded-xl bg-earth-primary/10 dark:bg-earth-primary-dark/10 border border-earth-primary/20 dark:border-earth-primary-dark/20 text-center">
+          <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+            {t('app.landing.blog.listCtaTitle')}
+          </h3>
+          <p className="text-gray-600 dark:text-gray-300 mb-4">
+            {t('app.landing.blog.listCtaSubtitle')}
+          </p>
+          <Link
+            href="/register"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-earth-primary dark:bg-earth-primary-dark text-white font-medium hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90 transition-colors shadow-sm hover:shadow-md"
+          >
+            {t('app.landing.blog.listCtaButton')}
+          </Link>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mt-8 sm:mt-12">

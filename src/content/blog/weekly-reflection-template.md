@@ -262,4 +262,6 @@ Begin simply, be patient with yourself, and watch for small shifts before expect
 
 I'd love to hear from you if you decide to try this practice. What adaptations make it work better for you? What insights emerge? What sections feel most useful?
 
+**A dedicated space for reflection**: Journario provides a beautiful journal with tags, mood tracking, and search — so you can build this weekly reflection habit in one place and easily revisit past insights. [Try Journario free](/register) and start your reflection practice today.
+
 Here's to creating weeks that aren't just lived through, but truly learned from. 📝✨
