@@ -1,6 +1,6 @@
 {
   "title": "Simple, Transparent Pricing",
-  "subtitle": "Choose the plan that's right for you",
+  "subtitle": "One subscription, two amazing tools — Journario and our companion writing app.",
   "free": {
     "title": "Free",
     "subtitle": "For casual journaling",
@@ -15,7 +15,7 @@
     "title": "Premium",
     "subtitle": "For daily journaling & task management",
     "badge": "Popular",
-    "price": "€1",
+    "price": "€3",
     "period": "month",
     "cta": {
       "upgrade": "Upgrade Now",
@@ -36,6 +36,10 @@
     "downgrade": {
       "question": "What happens to my data if I downgrade?",
       "answer": "When downgrading to Free, all your existing data remains accessible. You'll only be limited in creating new entries once you reach the Free plan limits (5 journal entries and 10 task items)."
+    },
+    "bundle": {
+      "question": "Do I get access to any other apps?",
+      "answer": "Yes! Your Premium subscription also unlocks our companion writing app, so you can enjoy both tools for the same €3/month deal."
     }
   },
   "plans": {

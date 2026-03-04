@@ -167,7 +167,7 @@ export function Footer() {
             Journario
           </h3>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-4">
-            Your cozy digital space for journaling and task management.
+            Your amazing digital space for journaling and task management.
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400">
             © {currentYear} Journario. All rights reserved.

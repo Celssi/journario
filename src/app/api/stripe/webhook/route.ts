@@ -6,8 +6,6 @@ import { db } from '@/lib/firebase-admin';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
 import { SubscriptionStatus } from '@/models';
 
-const APP_NAME = process.env.STRIPE_APP_NAME || 'journario';
-
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: '2026-02-25.clover',
 });
@@ -75,32 +73,6 @@ export async function POST(req: NextRequest) {
   }
 }
 
-async function isCustomerForThisApp(customerId: string): Promise<boolean> {
-  try {
-    const customer = await stripe.customers.retrieve(customerId);
-
-    if ('deleted' in customer) {
-      return false;
-    }
-
-    const appName = customer.metadata?.appName;
-
-    if (appName !== APP_NAME) {
-      if (process.env.NODE_ENV === 'development') {
-        console.warn(
-          `Ignoring Stripe event for different app: expected appName=${APP_NAME}, got appName=${appName}`
-        );
-      }
-      return false;
-    }
-
-    return true;
-  } catch (error) {
-    console.error('Error checking customer appName metadata:', error);
-    return false;
-  }
-}
-
 /**
  * Handle checkout.session.completed event
  */
@@ -111,11 +83,6 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
 
   if (!firebaseUID) {
     console.error('No firebaseUID found in session metadata');
-    return;
-  }
-
-   // Ensure this event belongs to the current app (journario vs other apps sharing the same Stripe account)
-  if (!(await isCustomerForThisApp(customerId))) {
     return;
   }
 
@@ -184,12 +151,6 @@ async function getUserIdByCustomerId(customerId: string): Promise<string | undef
 async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
   try {
     const customerId = subscription.customer as string;
-
-    // Ensure this event belongs to the current app
-    if (!(await isCustomerForThisApp(customerId))) {
-      return;
-    }
-
     const userId = await getUserIdByCustomerId(customerId);
     const subWithPeriod = subscription as SubscriptionWithPeriod;
 
@@ -254,12 +215,6 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
 async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
   try {
     const customerId = subscription.customer as string;
-
-    // Ensure this event belongs to the current app
-    if (!(await isCustomerForThisApp(customerId))) {
-      return;
-    }
-
     const userId = await getUserIdByCustomerId(customerId);
 
     if (!userId) {
