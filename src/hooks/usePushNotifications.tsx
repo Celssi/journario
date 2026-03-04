@@ -242,7 +242,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
   // Check if already subscribed (from SW)
   useEffect(() => {
-    if (!state.isSupported || !auth.currentUser) return;
+    if (!state.isSupported) return;
 
     const check = async () => {
       try {
@@ -258,9 +258,19 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
     };
 
     const unsubscribe = auth.onAuthStateChanged(user => {
-      if (user) check();
-      else updateState({ isRegistered: false });
+      if (user) {
+        check();
+      } else {
+        updateState({
+          isRegistered: false,
+          permission: Notification.permission,
+        });
+      }
     });
+
+    if (auth.currentUser) {
+      check();
+    }
 
     return () => unsubscribe();
   }, [state.isSupported, updateState]);
