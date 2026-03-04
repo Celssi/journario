@@ -1,4 +1,11 @@
-import { collection, getDocs, query, updateDoc } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  getDocs,
+  query,
+  updateDoc,
+} from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
@@ -141,6 +148,20 @@ class TagStore {
         }
       });
 
+      // Merge with persisted tag presets (standalone tags created by user)
+      const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
+      const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
+      tagPresetsSnapshot.docs.forEach(presetDoc => {
+        const presetName = presetDoc.data().name;
+        if (presetName && !tagsMap[presetName]) {
+          tagsMap[presetName] = {
+            name: presetName,
+            count: 0,
+            usedIn: { journal: 0, tasks: 0 },
+          };
+        }
+      });
+
       const tagList = Object.values(tagsMap).sort((a, b) => b.count - a.count);
 
       runInAction(() => {
@@ -183,6 +204,18 @@ class TagStore {
       runInAction(() => {
         this.setIsCreating(true);
         this.setError('');
+      });
+
+      const user = auth.currentUser;
+      if (!user) {
+        runInAction(() => this.setIsCreating(false));
+        return false;
+      }
+
+      // Persist to Firestore - tags are stored as user-defined presets
+      await addDoc(collection(db, 'users', user.uid, 'tagPresets'), {
+        name: trimmedTagName,
+        createdAt: new Date(),
       });
 
       // Add the new tag to the state
@@ -273,8 +306,24 @@ class TagStore {
           return updateDoc(doc.ref, { tags: updatedTags });
         });
 
+      // Update tagPresets if this was a standalone tag
+      const tagPresetsQuery = query(
+        collection(db, 'users', user.uid, 'tagPresets')
+      );
+      const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
+      const presetToUpdate = tagPresetsSnapshot.docs.find(
+        d => d.data().name === this.editingTag!.original
+      );
+      const presetUpdatePromise = presetToUpdate
+        ? updateDoc(presetToUpdate.ref, { name: this.editingTag!.new })
+        : Promise.resolve();
+
       // Wait for all updates to complete
-      await Promise.all([...journalPromises, ...tasksPromises]);
+      await Promise.all([
+        ...journalPromises,
+        ...tasksPromises,
+        presetUpdatePromise,
+      ]);
 
       // Show success notification
       const originalTagName = this.editingTag.original;
@@ -323,6 +372,18 @@ class TagStore {
       runInAction(() => {
         this.setIsCreating(true);
       });
+
+      // Remove from tagPresets (persisted standalone tags)
+      const tagPresetsQuery = query(
+        collection(db, 'users', user.uid, 'tagPresets')
+      );
+      const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
+      const presetToDelete = tagPresetsSnapshot.docs.find(
+        d => d.data().name === tagName
+      );
+      if (presetToDelete) {
+        await deleteDoc(presetToDelete.ref);
+      }
 
       // Get all documents with the tag and update them
       // Journal entries
