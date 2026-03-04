@@ -57,6 +57,9 @@ export async function POST(request: NextRequest) {
       automatic_tax: {
         enabled: true,
       },
+      customer_update: {
+        address: 'auto',
+      },
       success_url: `${process.env.NEXT_PUBLIC_BASE_URL}/profile?success=true`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL}/pricing?canceled=true`,
       metadata: {
