@@ -1,7 +1,7 @@
 ---
 title: 'Teaching Children to Journal: Nurturing Self-Awareness and Emotional Intelligence From an Early Age'
 date: '2025-03-10'
-description: "Discover how introducing simple journaling practices to children creates lifelong tools for emotional regulation, self-understanding, and creative expression."
+description: 'Discover how introducing simple journaling practices to children creates lifelong tools for emotional regulation, self-understanding, and creative expression.'
 author: 'Journario Team'
 image: '/blog/child-journal.jpg'
 tags: ['journaling', 'parenting', 'emotional intelligence', 'education']
@@ -98,4 +98,4 @@ As I watch Emma's relationship with her journal evolve, I'm struck by how natura
 
 This metaphor perfectly expresses what research confirms: journaling equips children with tools for making sense of their inner and outer worlds. By introducing these practices early, we offer children resources for self-understanding that many of us discovered only after years of emotional struggle.
 
-Whether through a preschooler's dictated stories, an elementary student's feelings book, or a teenager's private thought vault, journaling offers children something precious—the experience of witnessing their own thoughts and feelings with curiosity rather than judgment. This foundation of self-awareness becomes a resource they carry forward, supporting emotional health and authentic self-expression throughout their lives. 
+Whether through a preschooler's dictated stories, an elementary student's feelings book, or a teenager's private thought vault, journaling offers children something precious—the experience of witnessing their own thoughts and feelings with curiosity rather than judgment. This foundation of self-awareness becomes a resource they carry forward, supporting emotional health and authentic self-expression throughout their lives.

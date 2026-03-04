@@ -1,48 +1,47 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Theme colors */
-  --color-blueGray-light: #adb2d4;
-  --color-blueGray-dark: #7a7f9e;
-  --color-skyBlue-light: #c7d9dd;
-  --color-skyBlue-dark: #8b9ba0;
-  --color-mintGreen-light: #d5e5d5;
-  --color-mintGreen-dark: #96a396;
-  --color-creamYellow-light: #eef1da;
-  --color-creamYellow-dark: #a6a998;
+  /* Earthy palette */
+  --color-earth-primary: #5a6b4a;
+  --color-earth-primary-dark: #6b7c5a;
+  --color-earth-secondary: #b86f50;
+  --color-earth-secondary-dark: #c48265;
+  --color-earth-surface: #ebe7e1;
+  --color-earth-surface-dark: #262626;
+  --color-earth-accent: #c4a574;
+  --color-earth-accent-dark: #8b7355;
+  /* Aliases for backward compatibility (map to earth) */
+  --color-blueGray-light: #5a6b4a;
+  --color-blueGray-dark: #6b7c5a;
+  --color-skyBlue-light: #b86f50;
+  --color-skyBlue-dark: #c48265;
+  --color-mintGreen-light: #c4a574;
+  --color-mintGreen-dark: #8b7355;
+  --color-creamYellow-light: #ebe7e1;
+  --color-creamYellow-dark: #262626;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Base colors */
-  --background: #ffffff;
-  --foreground: #171717;
-
-  /* Theme colors from Tailwind config */
-  --blueGray-light: theme('colors.blueGray.light');
-  --blueGray-dark: theme('colors.blueGray.dark');
-  --skyBlue-light: theme('colors.skyBlue.light');
-  --skyBlue-dark: theme('colors.skyBlue.dark');
-  --mintGreen-light: theme('colors.mintGreen.light');
-  --mintGreen-dark: theme('colors.mintGreen.dark');
-  --creamYellow-light: theme('colors.creamYellow.light');
-  --creamYellow-dark: theme('colors.creamYellow.dark');
+  --background: #f7f5f1;
+  --foreground: #2d2a26;
 
   /* Surface colors */
-  --surface-1: #ffffff;
-  --surface-2: #f3f4f6;
-  --surface-3: #e5e7eb;
+  --surface-1: #f7f5f1;
+  --surface-2: #ebe7e1;
+  --surface-3: #d4cfc7;
 
   /* Text colors */
-  --text-primary: #171717;
-  --text-secondary: #4b5563;
-  --text-tertiary: #6b7280;
+  --text-primary: #2d2a26;
+  --text-secondary: #5a5652;
+  --text-tertiary: #6b6560;
 
-  /* Accent colors */
-  --accent-1: #adb2d4;
-  --accent-2: #c7d9dd;
-  --accent-3: #d5e5d5;
+  /* Accent colors (earth palette) */
+  --accent-1: #5a6b4a;
+  --accent-2: #b86f50;
+  --accent-3: #c4a574;
 }
 
 @theme inline {
@@ -52,25 +51,39 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Base colors */
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Base colors - neutral dark gray instead of blue/brown */
+    --background: #171717;
+    --foreground: #e8e6e3;
 
-    /* Surface colors */
-    --surface-1: #1a1a1a;
-    --surface-2: #262626;
-    --surface-3: #333333;
+    /* Surface colors - neutral dark grays */
+    --surface-1: #262626;
+    --surface-2: #333333;
+    --surface-3: #404040;
 
-    /* Text colors */
-    --text-primary: #ededed;
-    --text-secondary: #a3a3a3;
-    --text-tertiary: #737373;
+    /* Text colors - lighter for better contrast */
+    --text-primary: #e8e6e3;
+    --text-secondary: #d4d1cc;
+    --text-tertiary: #b8b4ae;
 
     /* Accent colors */
-    --accent-1: #866e84;
-    --accent-2: #d69b7c;
-    --accent-3: #766554;
+    --accent-1: #6b7c5a;
+    --accent-2: #c48265;
+    --accent-3: #8b7355;
   }
+}
+
+.dark {
+  --background: #171717;
+  --foreground: #e8e6e3;
+  --surface-1: #262626;
+  --surface-2: #333333;
+  --surface-3: #404040;
+  --text-primary: #e8e6e3;
+  --text-secondary: #d4d1cc;
+  --text-tertiary: #b8b4ae;
+  --accent-1: #6b7c5a;
+  --accent-2: #c48265;
+  --accent-3: #8b7355;
 }
 
 body {

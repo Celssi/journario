@@ -78,6 +78,8 @@ service cloud.firestore {
           && (!('priority' in request.resource.data) || request.resource.data.priority in ['low', 'medium', 'high'])
           && (!('tags' in request.resource.data) || request.resource.data.tags is list)
           && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is timestamp || request.resource.data.dueDate == null)
+          && (!('dueTime' in request.resource.data) || request.resource.data.dueTime is string || request.resource.data.dueTime == null)
+          && (!('notificationTime' in request.resource.data) || request.resource.data.notificationTime is string || request.resource.data.notificationTime == null)
           && (!('recurrence' in request.resource.data) || request.resource.data.recurrence is map || request.resource.data.recurrence == null);
         
         // Users can update their own tasks
@@ -89,6 +91,8 @@ service cloud.firestore {
           && (!('priority' in request.resource.data) || request.resource.data.priority in ['low', 'medium', 'high'])
           && (!('tags' in request.resource.data) || request.resource.data.tags is list)
           && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is timestamp || request.resource.data.dueDate == null)
+          && (!('dueTime' in request.resource.data) || request.resource.data.dueTime is string || request.resource.data.dueTime == null)
+          && (!('notificationTime' in request.resource.data) || request.resource.data.notificationTime is string || request.resource.data.notificationTime == null)
           && (!('recurrence' in request.resource.data) || request.resource.data.recurrence is map || request.resource.data.recurrence == null)
           && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp)
           && request.resource.data.createdAt == resource.data.createdAt; // createdAt cannot be changed

@@ -20,35 +20,35 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
   className,
 }) => {
   return (
-    <div className={`flex items-center justify-between ${className || ''}`}>
-      <div className="flex items-center">
+    <div className={`flex flex-col gap-4 ${className || ''}`}>
+      <div className="flex items-center justify-between">
         <Link href="/app/tasks">
           <Button
             variant="outline"
-            className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
+            className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Tasks
           </Button>
         </Link>
 
-        {title && (
-          <h1 className="ml-4 text-3xl font-bold bg-gradient-to-r from-teal-400 to-amber-400 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
-            {title}
-          </h1>
+        {showEditButton && taskId && (
+          <Link href={`/app/tasks/${taskId}/edit`}>
+            <Button
+              variant="outline"
+              className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
+            >
+              <Edit2 className="h-4 w-4 mr-2" />
+              Edit Task
+            </Button>
+          </Link>
         )}
       </div>
 
-      {showEditButton && taskId && (
-        <Link href={`/app/tasks/${taskId}/edit`}>
-          <Button
-            variant="outline"
-            className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
-          >
-            <Edit2 className="h-4 w-4 mr-2" />
-            Edit Task
-          </Button>
-        </Link>
+      {title && (
+        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
+          {title}
+        </h1>
       )}
     </div>
   );

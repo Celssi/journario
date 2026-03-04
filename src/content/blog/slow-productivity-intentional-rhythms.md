@@ -1,7 +1,7 @@
 ---
 title: 'Slow Productivity: Rejecting Hustle Culture Through Intentional Work Rhythms'
 date: '2025-03-10'
-description: "Explore a counterintuitive approach to getting things done that emphasizes sustainability, depth, and alignment with your natural energy cycles."
+description: 'Explore a counterintuitive approach to getting things done that emphasizes sustainability, depth, and alignment with your natural energy cycles.'
 author: 'Journario Team'
 image: '/blog/slow-productivity.jpg'
 tags: ['productivity', 'work-life balance', 'deep work', 'burnout prevention']
@@ -99,4 +99,4 @@ Three years after my burnout crisis, my professional life looks quite different.
 
 Slow productivity isn't about lowering ambitions or embracing mediocrity—it's about recognizing that human creativity and insight emerge from a complex ecology that requires both intense focus and genuine renewal. It acknowledges that meaningful achievement comes not from frenetic activity but from thoughtful, sustainable engagement with work that matters.
 
-In a culture obsessed with more and faster, choosing depth and sustainability represents both a practical strategy for better outcomes and a quiet act of resistance. It declares that human values extend beyond maximizing output, and that how we work shapes not just what we produce but who we become in the process. 
+In a culture obsessed with more and faster, choosing depth and sustainability represents both a practical strategy for better outcomes and a quiet act of resistance. It declares that human values extend beyond maximizing output, and that how we work shapes not just what we produce but who we become in the process.

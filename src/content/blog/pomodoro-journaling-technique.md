@@ -82,6 +82,7 @@ The technique shows particular promise for individuals with attention regulation
 ## Practical Implementation
 
 To begin practicing this technique, you'll need:
+
 - A timer (physical or digital)
 - A journal or note-taking system
 - Templates for your session planning and reviews (optional)
@@ -130,4 +131,4 @@ This shift represents a fundamental reframing of productivity from a battle agai
 
 By combining structured work sessions with reflective practice, you transform productivity from a battle against distraction into a journey of continuous improvement. Each Pomodoro becomes not just a unit of work completed, but a data point in your ongoing exploration of how to work with greater ease, effectiveness, and satisfaction.
 
-For other productivity journaling methods that complement this approach, explore our articles on time blocking, the weekly review process, and narrative productivity techniques. 
+For other productivity journaling methods that complement this approach, explore our articles on time blocking, the weekly review process, and narrative productivity techniques.

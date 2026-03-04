@@ -1,5 +1,5 @@
 ---
-title: 'Digital Detox: A Beginner''s Guide to Reclaiming Your Attention'
+title: "Digital Detox: A Beginner's Guide to Reclaiming Your Attention"
 description: 'Discover practical strategies for breaking unhealthy tech habits and creating a more intentional relationship with your devices'
 date: '2025-04-01'
 author: 'Journario Team'
@@ -34,12 +34,14 @@ The solution isn't abandoning technology altogether (it's here to stay, after al
 Digital detox refers to a period of intentional disconnection from digital devices—smartphones, computers, tablets, and often television. It's a deliberate pause in digital consumption that creates space for mental clarity, deeper focus, and reconnection with offline experiences.
 
 The approach can vary widely in duration and intensity:
+
 - **Mini-detox**: A few hours of disconnection (perhaps an evening or morning)
 - **Day detox**: A full 24 hours away from devices
 - **Weekend detox**: 48-72 hours of digital abstinence
 - **Extended detox**: A week or longer of significant digital reduction
 
 You can also vary the completeness of your detox:
+
 - **Full detox**: All digital devices are completely avoided
 - **Selective detox**: Maintaining only essential communications while eliminating recreational use
 - **Targeted detox**: Eliminating specific problematic platforms while maintaining others
@@ -136,6 +138,7 @@ For beginners, 24 hours is often ideal – long enough to move through initial d
 ### 2. Define Your Parameters
 
 Decide what "digital" means for you. Will you include:
+
 - Smartphones (almost always yes)
 - Computers/laptops
 - Television
@@ -148,6 +151,7 @@ There's no universal rule—define boundaries that create meaningful space for y
 ### 3. Prepare Your Environment
 
 Set yourself up for success:
+
 - Tell close friends and family about your plans
 - Set appropriate auto-responses for email and messages
 - Remove temptations when possible (put devices in a drawer)
@@ -158,6 +162,7 @@ Set yourself up for success:
 ### 4. Navigate the Challenges
 
 Be prepared for common obstacles:
+
 - **Initial anxiety**: Remember this is normal and typically passes within 12-24 hours
 - **Logistics**: Plan ahead for how you'll handle directions, coordination, and emergencies
 - **Boredom**: View it as a feature, not a bug—boredom often precedes creativity
@@ -167,6 +172,7 @@ Be prepared for common obstacles:
 ### 5. Maximize the Benefits
 
 To get the most from your detox:
+
 - Keep a journal to document your experience
 - Spend time in nature if possible
 - Engage in physical activity
@@ -177,6 +183,7 @@ To get the most from your detox:
 ### 6. Return Mindfully
 
 The way you re-engage with technology after your detox is crucial:
+
 - Resist the urge to immediately catch up on everything you missed
 - Notice your emotional response when first checking devices again
 - Continue journaling through the reconnection process
@@ -231,4 +238,4 @@ Each small boundary creates space where your natural attention patterns can reas
 
 If something in this post resonates with you – the twitchy phone hand, the fragmented attention, the sense that your devices have somehow become the architects of your time rather than its tools – I invite you to try even a brief period of digital detox. The most valuable output won't be what you accomplish during that time, but rather what you discover about your relationship with technology and attention.
 
-Here's to finding clarity in the quiet spaces. 
+Here's to finding clarity in the quiet spaces.

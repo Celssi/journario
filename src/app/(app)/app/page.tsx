@@ -81,6 +81,7 @@ export default observer(function DashboardPage() {
               : data.dueDate?.toDate?.()
                 ? data.dueDate.toDate()
                 : data.dueDate,
+          dueTime: data.dueTime || null,
           skipped: data.skipped || false,
         };
       }) as Task[];
@@ -125,8 +126,7 @@ export default observer(function DashboardPage() {
       await JournalStore.fetchEntries();
       await TasksStore.fetchTasks();
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : 'Failed to load dashboard';
+      const message = error instanceof Error ? error.message : 'Failed to load dashboard';
       ErrorStore.addError(message, 'Dashboard', 'error');
     } finally {
       setLoading(false);
@@ -157,8 +157,10 @@ export default observer(function DashboardPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-rose-400 dark:border-rose-300 mx-auto"></div>
-          <p className="mt-4 text-rose-600/70 dark:text-rose-200/70">{t('common.loading')}</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-earth-primary dark:border-earth-primary-dark mx-auto"></div>
+          <p className="mt-4 text-earth-primary/70 dark:text-earth-primary-dark/70">
+            {t('common.loading')}
+          </p>
         </div>
       </div>
     );
@@ -179,14 +181,14 @@ export default observer(function DashboardPage() {
         limitType="task"
       />
       <div className="flex items-center justify-between flex-col sm:flex-row gap-8 sm:gap-4 py-4 sm:py-0">
-        <h1 className="text-4xl sm:text-3xl font-bold bg-gradient-to-r from-rose-500 to-teal-500 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
           {t('app.dashboard.title')}
           {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
         </h1>
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-4 w-full sm:w-auto">
           <Button
             variant="primary"
-            className="flex min-w-35 items-center gap-2 bg-rose-500 hover:bg-rose-600 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-white dark:text-rose-200 w-full shadow-sm"
+            className="flex min-w-35 items-center gap-2 w-full shadow-sm"
             onClick={handleCreateJournalEntry}
           >
             <svg
@@ -207,7 +209,7 @@ export default observer(function DashboardPage() {
           </Button>
           <Button
             variant="outline"
-            className="flex items-center gap-2 border-2 border-teal-500 hover:border-teal-600 text-teal-700 dark:text-teal-200 w-full shadow-sm"
+            className="flex items-center gap-2 w-full shadow-sm"
             onClick={handleCreateTask}
           >
             <svg
@@ -234,7 +236,6 @@ export default observer(function DashboardPage() {
         <MiniCard
           title={t('app.dashboard.stats.journalEntries')}
           value={analytics.totalJournalEntries}
-          color="rose"
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -258,7 +259,6 @@ export default observer(function DashboardPage() {
         <MiniCard
           title={t('app.dashboard.stats.pendingTasks')}
           value={analytics.totalTasks - analytics.completedTasks - analytics.skippedTasks}
-          color="amber"
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -280,7 +280,6 @@ export default observer(function DashboardPage() {
         <MiniCard
           title={t('app.dashboard.stats.streak')}
           value={analytics.journalStreak}
-          color="violet"
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -338,7 +337,6 @@ export default observer(function DashboardPage() {
               />
             </svg>
           }
-          color="rose"
         />
 
         {/* Pending Tasks */}
@@ -355,13 +353,13 @@ export default observer(function DashboardPage() {
               const getPriorityColor = () => {
                 switch (task.priority) {
                   case 'high':
-                    return 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200';
+                    return 'bg-earth-secondary/30 text-earth-secondary-dark dark:bg-earth-secondary-dark/30 dark:text-earth-secondary';
                   case 'medium':
-                    return 'bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200';
+                    return 'bg-earth-accent/30 text-earth-accent-dark dark:bg-earth-accent-dark/30 dark:text-earth-accent';
                   case 'low':
-                    return 'bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200';
+                    return 'bg-earth-surface dark:bg-earth-surface-dark text-gray-700 dark:text-gray-300';
                   default:
-                    return 'bg-gray-100/50 text-gray-700 dark:bg-gray-200/10 dark:text-gray-200';
+                    return 'bg-gray-300/70 text-gray-800 dark:bg-gray-600/40 dark:text-gray-200';
                 }
               };
 
@@ -396,7 +394,6 @@ export default observer(function DashboardPage() {
               />
             </svg>
           }
-          color="teal"
           onTaskUpdate={fetchData}
         />
       </div>

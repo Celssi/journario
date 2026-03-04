@@ -20,8 +20,8 @@ export function TopNav() {
 
   const isActive = (path: string) => {
     return pathname === path
-      ? 'text-blueGray-dark dark:text-blueGray-light font-semibold'
-      : 'text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light transition-colors duration-200';
+      ? 'text-earth-primary dark:text-earth-primary-dark font-semibold'
+      : 'text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-colors duration-200';
   };
 
   const toggleMenu = () => {
@@ -29,13 +29,13 @@ export function TopNav() {
   };
 
   return (
-    <header className="bg-white/95 dark:bg-gray-900 border-b border-gray-300 dark:border-gray-800 backdrop-blur-sm sticky top-0 z-50 transition-colors duration-300 shadow-sm">
+    <header className="bg-white/95 dark:bg-neutral-900 border-b border-gray-300 dark:border-neutral-800 backdrop-blur-sm sticky top-0 z-50 transition-colors duration-300 shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
             <Link href="/home" className="flex items-center gap-2 group">
-              <BookOpen className="w-6 h-6 text-indigo-600 dark:text-indigo-400 transition-transform duration-200 group-hover:scale-110" />
-              <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 pr-4">
+              <BookOpen className="w-6 h-6 text-earth-primary dark:text-earth-primary-dark transition-transform duration-200 group-hover:scale-110" />
+              <span className="text-2xl font-bold text-earth-primary dark:text-earth-primary-dark pr-4">
                 Journario
               </span>
             </Link>
@@ -90,14 +90,14 @@ export function TopNav() {
               <>
                 <Link
                   href="/profile"
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light transition-colors duration-200"
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-colors duration-200"
                 >
                   <User className="w-4 h-4" />
                   Profile
                 </Link>
                 <button
                   onClick={() => signOut(auth)}
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light transition-colors duration-200"
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-colors duration-200"
                 >
                   <LogOut className="w-4 h-4" />
                   Logout
@@ -106,7 +106,7 @@ export function TopNav() {
             ) : (
               <Link
                 href="/login"
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md transition-colors duration-200"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-earth-primary hover:bg-earth-primary/90 dark:bg-earth-primary-dark dark:hover:bg-earth-primary-dark/90 rounded-md transition-colors duration-200"
               >
                 Login
               </Link>
@@ -114,7 +114,7 @@ export function TopNav() {
 
             <button
               onClick={() => toggleTheme()}
-              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light transition-all duration-200"
+              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-all duration-200"
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               {theme === 'dark' ? (
@@ -155,7 +155,7 @@ export function TopNav() {
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="p-2 rounded-md text-gray-600 hover:text-blueGray-dark dark:text-gray-300 dark:hover:text-blueGray-light hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
+              className="p-2 rounded-md text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
               aria-label="Toggle menu"
             >
               {isMenuOpen ? (

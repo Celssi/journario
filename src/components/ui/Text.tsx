@@ -18,7 +18,7 @@ export function Text({
 }: TextProps) {
   const variantStyles = {
     default: 'text-gray-600 dark:text-gray-300 leading-relaxed mb-8',
-    muted: 'text-gray-500 dark:text-gray-400 text-sm leading-relaxed',
+    muted: 'text-gray-500 dark:text-gray-300 text-sm leading-relaxed',
     large: 'text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-8',
   };
 

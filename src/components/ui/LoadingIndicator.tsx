@@ -15,7 +15,7 @@ interface LoadingIndicatorProps {
 export const LoadingIndicator = observer(
   ({
     loadingKeys,
-    color = 'rose',
+    color = 'earth',
     size = 'md',
     fullScreen = false,
     className = '',
@@ -35,6 +35,8 @@ export const LoadingIndicator = observer(
     };
 
     const colorClasses = {
+      earth:
+        'border-t-earth-primary border-r-earth-secondary border-b-earth-surface border-l-earth-accent',
       rose: 'border-t-rose-500 border-r-rose-300 border-b-rose-200 border-l-rose-400',
       blue: 'border-t-blue-500 border-r-blue-300 border-b-blue-200 border-l-blue-400',
       green: 'border-t-green-500 border-r-green-300 border-b-green-200 border-l-green-400',

@@ -151,6 +151,7 @@
       "descriptionPlaceholder": "Add some details about this task...",
       "recurrenceLabel": "Recurrence",
       "dueDate": "Due Date",
+      "dueTime": "Due Time",
       "firstOccurrence": "First Occurrence",
       "endDate": "End Date (Optional)",
       "notificationTime": "Send notifications",

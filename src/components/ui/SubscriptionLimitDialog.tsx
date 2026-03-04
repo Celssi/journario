@@ -84,22 +84,20 @@ const SubscriptionLimitDialog = observer(
 
     return (
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 border-0 shadow-xl">
+        <DialogContent className="sm:max-w-md bg-gradient-to-br from-slate-200 to-slate-100 dark:from-slate-800 dark:to-slate-700 border-0 shadow-xl">
           <DialogHeader className="pb-2">
             <DialogTitle className="flex items-center gap-3 text-xl">
               <div className="flex items-center justify-center w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900">
                 <AlertCircle className="h-6 w-6 text-amber-500 dark:text-amber-400" />
               </div>
-              <span className="bg-gradient-to-r from-amber-500 to-orange-500 dark:from-amber-400 dark:to-orange-400 bg-clip-text text-transparent font-bold">
-                {getTitle()}
-              </span>
+              <span className="text-amber-600 dark:text-amber-400 font-bold">{getTitle()}</span>
             </DialogTitle>
           </DialogHeader>
           <div className="py-5 border-t border-b border-slate-200 dark:border-slate-700">
             <p className="text-slate-700 dark:text-slate-300 text-base leading-relaxed">
               {getMessage()}
             </p>
-            <div className="mt-4 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+            <div className="mt-4 bg-blue-200/60 dark:bg-blue-900/50 p-4 rounded-lg">
               <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-medium">
                 <Sparkles className="h-5 w-5" />
                 <span>Premium Benefits</span>

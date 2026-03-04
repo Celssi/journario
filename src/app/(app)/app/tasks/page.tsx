@@ -41,7 +41,7 @@ const TasksPage = observer(() => {
   if (loading && !tasks.length) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" showText={true} />
+        <LoadingSpinner size="lg" color="earth" showText={true} />
       </div>
     );
   }
@@ -54,12 +54,12 @@ const TasksPage = observer(() => {
         limitType="task"
       />
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-teal-400 to-amber-400 dark:from-teal-300 dark:to-amber-300 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
           {t('app.tasks.title')}
         </h1>
         <Button
           variant="primary"
-          className="flex items-center gap-2 bg-teal-200 hover:bg-teal-300 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-800 dark:text-teal-200"
+          className="flex items-center gap-2"
           onClick={handleCreateNewClick}
         >
           <svg

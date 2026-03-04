@@ -168,11 +168,11 @@ export const JournalEntryForm = observer(
           onClose={() => setShowLimitDialog(false)}
           limitType="journal"
         />
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
+        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
           <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
             <CardContent className="p-2 sm:p-6 flex flex-col gap-4">
               {typeof formError === 'string' && formError && (
-                <div className="bg-rose-100/50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-200 p-3 rounded-lg text-sm">
+                <div className="bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary-dark dark:text-earth-secondary p-3 rounded-lg text-sm">
                   {formError}
                 </div>
               )}
@@ -180,9 +180,9 @@ export const JournalEntryForm = observer(
               <div>
                 <label
                   htmlFor="title"
-                  className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1"
+                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
-                  Title {isEdit && <span className="text-rose-500">*</span>}
+                  Title {isEdit && <span className="text-earth-secondary">*</span>}
                 </label>
                 <Input
                   id="title"
@@ -191,26 +191,26 @@ export const JournalEntryForm = observer(
                   onChange={e => handleTitleChange(e.target.value)}
                   placeholder="Give your entry a title"
                   required={isEdit}
-                  className="bg-white/90 dark:bg-white/5 border-rose-300 dark:border-rose-200/10 focus:border-rose-400 dark:focus:border-rose-300/20 text-rose-800 dark:text-rose-200 placeholder-rose-600 dark:placeholder-rose-300/50"
+                  className="bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="content"
-                  className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1"
+                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
-                  Content <span className="text-rose-500">*</span>
+                  Content <span className="text-earth-secondary">*</span>
                 </label>
                 <TiptapEditor
                   value={formContent}
                   onChange={handleContentChange}
-                  className="bg-white/90 dark:bg-white/5 border border-rose-300 dark:border-rose-200/10 focus-within:border-rose-400 dark:focus-within:border-rose-300/20 text-rose-800 dark:text-rose-200 rounded-md min-h-[250px]"
+                  className="bg-white/90 dark:bg-gray-800/90 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 rounded-md min-h-[250px]"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-2">
+                <label className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-2">
                   Mood
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
@@ -219,10 +219,10 @@ export const JournalEntryForm = observer(
                       key={moodOption.value}
                       type="button"
                       onClick={() => handleMoodChange(moodOption.value)}
-                      className={`py-2 px-3 rounded-md text-sm flex flex-col items-center ${
+                      className={`py-2 px-3 rounded-md text-sm flex flex-col items-center transition-colors ${
                         formMood === moodOption.value
-                          ? 'bg-rose-200/50 dark:bg-rose-200/10 text-rose-700 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-300/20'
-                          : 'bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/5'
+                          ? 'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark ring-2 ring-earth-primary/40 dark:ring-earth-primary-dark/30'
+                          : 'bg-white/50 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-earth-surface/50 dark:hover:bg-earth-surface-dark/50'
                       }`}
                     >
                       <span className="text-2xl mb-1">{moodOption.emoji}</span>
@@ -235,7 +235,7 @@ export const JournalEntryForm = observer(
               <div>
                 <label
                   htmlFor="tags"
-                  className="block text-sm font-medium text-rose-700 dark:text-rose-200 mb-1"
+                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
                   Tags
                 </label>
@@ -254,16 +254,12 @@ export const JournalEntryForm = observer(
                 <Button
                   type="button"
                   variant="outline"
-                  className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
+                  className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
                 >
                   {cancelButtonText}
                 </Button>
               </a>
-              <Button
-                type="submit"
-                disabled={formIsSubmitting}
-                className="bg-rose-100 hover:bg-rose-200 dark:bg-rose-200/10 dark:hover:bg-rose-200/20 text-rose-700 dark:text-rose-200"
-              >
+              <Button type="submit" disabled={formIsSubmitting}>
                 {formIsSubmitting ? 'Saving...' : submitButtonText}
               </Button>
             </CardFooter>

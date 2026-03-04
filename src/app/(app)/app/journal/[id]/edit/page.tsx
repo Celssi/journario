@@ -126,7 +126,7 @@ export default function EditJournalEntryPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="rose" showText={true} />
+        <LoadingSpinner size="lg" color="earth" showText={true} />
       </div>
     );
   }
@@ -134,15 +134,12 @@ export default function EditJournalEntryPage() {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg rounded-2xl border-none">
+        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
           <CardContent className="p-6">
             <div className="text-center py-8">
-              <p className="text-rose-600/70 dark:text-rose-200/70">{error}</p>
+              <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
               <Link href={params?.id ? `/app/journal/${params.id}` : '/app/journal'}>
-                <Button
-                  variant="text"
-                  className="mt-4 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
-                >
+                <Button variant="text" className="mt-4">
                   Return to Entry
                 </Button>
               </Link>

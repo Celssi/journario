@@ -38,6 +38,7 @@ export default function EditTaskPage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dueDate, setDueDate] = useState<Date | null>(null);
+  const [dueTime, setDueTime] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
   const [tags, setTags] = useState<string[]>([]);
   const [recurrence, setRecurrence] = useState<TaskRecurrence>({
@@ -81,6 +82,7 @@ export default function EditTaskPage() {
         setTitle(data.title);
         setDescription(data.description || '');
         setDueDate(data.dueDate ? data.dueDate.toDate() : null);
+        setDueTime(data.dueTime || '');
         setPriority(data.priority || 'medium');
         setTags(data.tags || []);
         if (data.recurrence) {
@@ -143,6 +145,7 @@ export default function EditTaskPage() {
           priority,
           tags,
           dueDate: dueDate ? new Date(dueDate) : null,
+          dueTime: dueTime || null,
           updatedAt: new Date(),
           recurrence: convertToFirestoreRecurrence(recurrence),
         })
@@ -171,15 +174,12 @@ export default function EditTaskPage() {
   if (error && !saving) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg rounded-2xl border-none">
+        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
           <CardContent className="p-6">
             <div className="text-center py-8">
-              <p className="text-teal-600/70 dark:text-teal-200/70">{error}</p>
+              <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
               <Link href={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}>
-                <Button
-                  variant="text"
-                  className="mt-4 text-teal-700 dark:text-teal-200 hover:text-teal-800 dark:hover:text-teal-100"
-                >
+                <Button variant="text" className="mt-4">
                   Return to Task
                 </Button>
               </Link>
@@ -198,6 +198,7 @@ export default function EditTaskPage() {
         title={title}
         description={description}
         dueDate={dueDate ? dueDate.toISOString().split('T')[0] : ''}
+        dueTime={dueTime}
         priority={priority}
         tags={tags.join(', ')}
         error={error}
@@ -206,6 +207,7 @@ export default function EditTaskPage() {
         onTitleChange={setTitle}
         onDescriptionChange={setDescription}
         onDueDateChange={handleDueDateChange}
+        onDueTimeChange={setDueTime}
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
         recurrence={{

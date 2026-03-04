@@ -41,10 +41,10 @@ function getClientId(req: NextRequest): string {
   const forwarded = req.headers.get('x-forwarded-for');
   const realIp = req.headers.get('x-real-ip');
   const ip = forwarded?.split(',')[0] || realIp || 'unknown';
-  
+
   // Include user agent to make it more unique (optional)
   const userAgent = req.headers.get('user-agent') || '';
-  
+
   return `${ip}-${userAgent.slice(0, 50)}`;
 }
 
@@ -77,12 +77,12 @@ export function checkRateLimit(
 ): { allowed: boolean; remaining: number; resetTime: number } {
   const clientId = getClientId(req);
   const now = Date.now();
-  
+
   // Clean up expired entries
   cleanupExpiredEntries();
-  
+
   const entry = rateLimitStore.get(clientId);
-  
+
   if (!entry || entry.resetTime < now) {
     // Create new entry or reset expired one
     rateLimitStore.set(clientId, {
@@ -95,7 +95,7 @@ export function checkRateLimit(
       resetTime: now + config.windowMs,
     };
   }
-  
+
   if (entry.count >= config.maxRequests) {
     return {
       allowed: false,
@@ -103,11 +103,11 @@ export function checkRateLimit(
       resetTime: entry.resetTime,
     };
   }
-  
+
   // Increment count
   entry.count++;
   rateLimitStore.set(clientId, entry);
-  
+
   return {
     allowed: true,
     remaining: config.maxRequests - entry.count,
@@ -126,7 +126,7 @@ export function rateLimitMiddleware(
   config: RateLimitConfig = DEFAULT_CONFIG
 ): NextResponse | null {
   const result = checkRateLimit(req, config);
-  
+
   if (!result.allowed) {
     const resetTimeSeconds = Math.ceil((result.resetTime - Date.now()) / 1000);
     return NextResponse.json(
@@ -145,7 +145,7 @@ export function rateLimitMiddleware(
       }
     );
   }
-  
+
   return null;
 }
 
@@ -174,4 +174,3 @@ export const RATE_LIMITS = {
     windowMs: 60000, // 1 minute
   },
 } as const;
-

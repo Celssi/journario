@@ -233,4 +233,4 @@ The combination of digital detox and intentional journaling creates a powerful o
 
 The insights that emerge through these prompts often extend far beyond technology use itself, revealing patterns in how you manage attention, process information, connect with others, and structure your time. In this way, digital detox journaling becomes not just a practice for healthier technology use but a window into living with greater intention across all dimensions of life.
 
-Whether you're embarking on your first 24-hour detox or your tenth extended digital sabbatical, these prompts will help you transform what could be merely an absence of screens into a meaningful presence with yourself. 
+Whether you're embarking on your first 24-hour detox or your tenth extended digital sabbatical, these prompts will help you transform what could be merely an absence of screens into a meaningful presence with yourself.

@@ -1,7 +1,7 @@
 ---
 title: 'The Decision Journal: How Recording Your Choices Transforms Your Judgment'
 date: '2025-02-10'
-description: "Learn how keeping a dedicated record of important decisions dramatically improves your decision-making quality over time, helping you recognize patterns and overcome cognitive biases."
+description: 'Learn how keeping a dedicated record of important decisions dramatically improves your decision-making quality over time, helping you recognize patterns and overcome cognitive biases.'
 author: 'Journario Team'
 image: '/blog/decisions.jpg'
 tags: ['journaling', 'decision-making', 'critical thinking', 'personal development']
@@ -107,4 +107,4 @@ Improved pattern recognition transcends individual decisions. The practice train
 
 The decision journal does require an investment of time and attention. Yet the return on this investment compounds over time as each documented decision contributes to a growing body of personalized knowledge about your judgment patterns. Unlike general decision-making advice, this knowledge is precisely calibrated to your particular strengths, weaknesses, and circumstances.
 
-What begins as simple documentation gradually transforms into a powerful system for continuous improvement of judgment. Each entry builds your decision-making muscle. Each review strengthens your ability to see clearly. And over time, the accumulated wisdom from hundreds of documented decisions becomes something invaluable—an owner's manual for your own mind and how it navigates the complex choices that shape your life. 
+What begins as simple documentation gradually transforms into a powerful system for continuous improvement of judgment. Each entry builds your decision-making muscle. Each review strengthens your ability to see clearly. And over time, the accumulated wisdom from hundreds of documented decisions becomes something invaluable—an owner's manual for your own mind and how it navigates the complex choices that shape your life.

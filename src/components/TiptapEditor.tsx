@@ -255,6 +255,7 @@ export function TiptapEditor({ value, onChange, className }: TiptapEditorProps) 
       <EditorProvider
         extensions={extensions}
         content={value}
+        immediatelyRender={false}
         editorProps={{
           attributes: {
             class:

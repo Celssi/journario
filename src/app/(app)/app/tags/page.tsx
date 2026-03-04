@@ -48,7 +48,7 @@ export default observer(function TagsPage() {
   if (TagStore.loading) {
     return (
       <div className="min-h-[60vh]">
-        <LoadingSpinner size="md" color="indigo" />
+        <LoadingSpinner size="md" color="earth" />
       </div>
     );
   }
@@ -70,7 +70,7 @@ export default observer(function TagsPage() {
               placeholder={t('app.tags.search.placeholder')}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full bg-white/80 dark:bg-white/10 border-teal-200/50 dark:border-teal-200/10 focus:border-teal-300 dark:focus:border-teal-300/20"
+              className="w-full bg-white/80 dark:bg-gray-800/90"
             />
           </div>
         </div>
@@ -79,7 +79,7 @@ export default observer(function TagsPage() {
 
         {filteredTags.length === 0 ? (
           <div className="text-center py-8">
-            <p className="text-gray-500 dark:text-gray-400">{t('app.tags.search.noResults')}</p>
+            <p className="text-gray-500 dark:text-gray-300">{t('app.tags.search.noResults')}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

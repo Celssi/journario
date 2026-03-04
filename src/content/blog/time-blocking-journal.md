@@ -36,6 +36,7 @@ The Time Blocking Journal operates through four distinct phases that create a co
 Each morning (or the evening before), create a time-blocked schedule for your day, assigning specific activities to defined time periods. This goes beyond a simple to-do list by addressing the crucial questions of when and for how long you'll work on each task.
 
 Effective time blocks should be:
+
 - **Realistic:** Based on how long tasks actually take, not how long you wish they would take
 - **Buffered:** Include transition time between activities and space for unexpected issues
 - **Prioritized:** Allocate your most valuable hours to your most important work
@@ -54,6 +55,7 @@ When creating your daily time block plan, consider not just the work itself but 
 Throughout the day, track how you actually spend your time, noting when you diverge from your planned blocks and why. This isn't about self-punishment but about gathering data for improvement.
 
 The most valuable tracking includes not just what you did but also:
+
 - Transitions between activities
 - Interruptions and distractions
 - Energy levels and focus quality
@@ -68,6 +70,7 @@ The psychological approach to reality tracking is crucial for sustainable practi
 ### 3. Gap Analysis: Learning From the Differences
 
 Regularly compare your planned and actual time use to identify patterns:
+
 - Which activities consistently take longer than expected?
 - Where do interruptions most commonly occur?
 - When are you most likely to divert from your plan?
@@ -78,6 +81,7 @@ This reflective analysis transforms raw time data into actionable insights. The 
 Effective gap analysis looks for recurring patterns rather than isolated incidents. A single interrupted focus block might be a fluke, but if deep work sessions are consistently fragmented in a particular location or time of day, that represents a system issue that warrants addressing. Similarly, if certain types of tasks (like creative writing or complex problem-solving) consistently require more time than allocated, this isn't a personal failing but valuable calibration information for future planning.
 
 Many practitioners find it helpful to categorize gaps into different types:
+
 - **Estimation gaps:** Tasks simply took longer than anticipated
 - **Interruption gaps:** External factors disrupted planned work
 - **Energy gaps:** Internal focus or motivation didn't align with planned tasks
@@ -90,6 +94,7 @@ The most valuable insights often come from identifying tasks that consistently t
 ### 4. Iteration: Refining Your Time Blocking System
 
 Use the insights from your gap analysis to continuously improve your time blocking practice:
+
 - Adjust time estimates based on actual data
 - Create strategies for common interruptions
 - Experiment with different block types and durations
@@ -100,6 +105,7 @@ This iterative approach transforms time blocking from a static planning techniqu
 Effective iteration involves not just changing time estimates but experimenting with the fundamental structure of blocks. Some practitioners discover that shorter, more frequent blocks work better for certain activities, while others find that longer, uninterrupted periods are necessary for complex work. Some learn that including explicit transition times between blocks drastically improves adherence to the overall plan.
 
 Many experienced time blockers develop personalized modifications that address their specific work patterns. These might include:
+
 - **Buffer blocks:** Unscheduled periods intentionally left to absorb overruns or accommodate emerging tasks
 - **Focus anchors:** Unmovable blocks around which the rest of the day is structured
 - **Themed blocks:** Time periods dedicated to categories of work rather than specific tasks
@@ -151,6 +157,7 @@ Dedicate entire days to specific categories of work—for example, "Meeting Mond
 ### Time Block Categories
 
 Develop a personal taxonomy of time blocks with specific characteristics:
+
 - **Deep work blocks**: Longest duration, highest protection from interruption
 - **Shallow work blocks**: Administrative tasks requiring less focus
 - **Collaboration blocks**: Meetings and communication with others
@@ -171,15 +178,19 @@ For those with assistants or teams, develop shared language and boundaries aroun
 ## Common Challenges and Solutions
 
 ### Challenge: The plan never survives contact with reality
+
 **Solution**: Start with rough time blocks and fewer commitments. Build in buffer time (about 25% of your day) for unexpected issues.
 
 ### Challenge: Constant interruptions break planned blocks
+
 **Solution**: Create "interrupt-absorbing" blocks specifically designed to handle unpredictable needs, preserving the integrity of your most important focus blocks.
 
 ### Challenge: Forgetting to track actual time use
+
 **Solution**: Set gentle reminders at transition points or use time-tracking apps that prompt for activity information. Physical journals kept visibly open also provide visual reminders.
 
 ### Challenge: Feeling constrained by rigid time blocks
+
 **Solution**: Experiment with "fuzzy boundaries" between certain types of blocks or try theme-based time blocking rather than task-specific blocks to create more flexibility while maintaining intentionality.
 
 ## The Psychological Benefits

@@ -213,7 +213,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
             {/* Step 1 */}
             <div className="flex flex-col items-center text-center group relative">
               <div className="relative">
-                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-blueGray-light to-blueGray-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-blueGray-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-earth-primary to-earth-primary-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-earth-primary-dark/30 dark:shadow-earth-primary-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
                   <div className="absolute inset-0 rounded-3xl bg-white/20 backdrop-blur-sm"></div>
                   <span className="relative transform transition-transform duration-500 group-hover:-rotate-3">
                     1
@@ -231,7 +231,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
             {/* Step 2 */}
             <div className="flex flex-col items-center text-center group relative">
               <div className="relative">
-                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-blueGray-light to-blueGray-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-blueGray-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-earth-primary to-earth-primary-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-earth-primary-dark/30 dark:shadow-earth-primary-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
                   <div className="absolute inset-0 rounded-3xl bg-white/20 backdrop-blur-sm"></div>
                   <span className="relative transform transition-transform duration-500 group-hover:-rotate-3">
                     2
@@ -249,7 +249,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
             {/* Step 3 */}
             <div className="flex flex-col items-center text-center group relative">
               <div className="relative">
-                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-blueGray-light to-blueGray-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-blueGray-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
+                <div className="w-28 h-28 rounded-3xl bg-gradient-to-br from-earth-primary to-earth-primary-dark flex items-center justify-center text-white text-5xl font-bold mb-8 shadow-lg shadow-earth-primary-dark/30 dark:shadow-earth-primary-dark/30 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
                   <div className="absolute inset-0 rounded-3xl bg-white/20 backdrop-blur-sm"></div>
                   <span className="relative transform transition-transform duration-500 group-hover:-rotate-3">
                     3

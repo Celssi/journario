@@ -75,4 +75,4 @@ Practice self-compassion throughout this process—if you miss a day, simply beg
 
 The 5-Minute Journal Method demonstrates that profound change doesn't always require profound time investment. By strategically directing a few minutes of attention each day toward gratitude, intention, and reflection, you create compound benefits that extend far beyond the time invested. Whether you're a seasoned journaler looking to establish more consistency or someone who has always been journal-curious but intimidated by the commitment, this method offers an accessible entry point to one of the most evidence-backed well-being practices available.
 
-The question isn't whether you have time for journaling—it's whether you'll invest five minutes daily in a practice that could significantly enhance your experience of every other minute of your day. 
+The question isn't whether you have time for journaling—it's whether you'll invest five minutes daily in a practice that could significantly enhance your experience of every other minute of your day.

@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+
 import { getAllPosts } from '@/lib/blog';
 
 type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
@@ -6,7 +7,7 @@ type ChangeFrequency = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'y
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Get all blog posts
   const posts = await getAllPosts();
-  
+
   // Generate blog post entries
   const blogEntries = posts.map(post => ({
     url: `https://journario.com/blog/${post.slug}`,
@@ -63,4 +64,4 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Combine static routes with dynamic blog entries
   return [...routes, ...blogEntries];
-} 
+}

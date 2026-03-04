@@ -46,10 +46,10 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
         limitType="tag"
       />
       <Card
-        className={`bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border border-indigo-100/20 dark:border-indigo-700/20 ${className || ''}`}
+        className={`bg-earth-surface dark:bg-earth-surface-dark shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border-earth-accent/40 dark:border-earth-accent-dark/40 ${className || ''}`}
       >
         <CardHeader className="pb-2">
-          <CardTitle className="text-xl font-medium text-indigo-700 dark:text-indigo-200">
+          <CardTitle className="text-xl font-medium text-earth-primary dark:text-earth-primary-dark">
             {t('app.tags.newTag')}
           </CardTitle>
         </CardHeader>
@@ -60,20 +60,16 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
               placeholder={t('app.tags.newTagPlaceholder')}
               value={newTagName}
               onChange={e => setNewTagName(e.target.value)}
-              className="flex-1 bg-white/90 dark:bg-white/5 border-indigo-200/50 dark:border-indigo-200/10 focus:border-indigo-300 dark:focus:border-indigo-300/20 text-indigo-800 dark:text-indigo-200 placeholder-indigo-600/70 dark:placeholder-indigo-300/50 min-w-100"
+              className="flex-1 bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200 placeholder-gray-600/70 dark:placeholder:text-gray-300 min-w-100"
             />
             <div className="flex gap-2">
-              <Button
-                onClick={createNewTag}
-                disabled={!newTagName.trim()}
-                className="bg-indigo-100 hover:bg-indigo-200 dark:bg-indigo-200/10 dark:hover:bg-indigo-200/20 text-indigo-700 dark:text-indigo-200 px-6"
-              >
+              <Button onClick={createNewTag} disabled={!newTagName.trim()} className="px-6">
                 {t('app.tags.create')}
               </Button>
               <Button
                 variant="outline"
                 onClick={() => TagStore.setIsCreating(false)}
-                className="border-indigo-200 hover:border-indigo-300 text-indigo-700 dark:text-indigo-200"
+                className="border-earth-primary hover:border-earth-primary/80 text-earth-primary dark:border-earth-primary-dark dark:text-earth-primary-dark"
               >
                 {t('common.cancel')}
               </Button>

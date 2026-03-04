@@ -22,35 +22,35 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
   backUrl = '/app/journal',
 }) => {
   return (
-    <div className={`flex items-center justify-between ${className || ''}`}>
-      <div className="flex items-center">
+    <div className={`flex flex-col gap-4 ${className || ''}`}>
+      <div className="flex items-center justify-between">
         <Link href={backUrl}>
           <Button
             variant="outline"
-            className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
+            className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Journal
           </Button>
         </Link>
 
-        {title && (
-          <h1 className="ml-4 text-3xl font-bold bg-gradient-to-r from-rose-400 to-teal-400 dark:from-rose-300 dark:to-teal-300 bg-clip-text text-transparent">
-            {title}
-          </h1>
+        {showEditButton && entryId && (
+          <Link href={`/app/journal/${entryId}/edit`}>
+            <Button
+              variant="outline"
+              className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
+            >
+              <Edit2 className="h-4 w-4 mr-2" />
+              Edit Entry
+            </Button>
+          </Link>
         )}
       </div>
 
-      {showEditButton && entryId && (
-        <Link href={`/app/journal/${entryId}/edit`}>
-          <Button
-            variant="outline"
-            className="border-rose-200 hover:border-rose-300 text-rose-700 dark:text-rose-200"
-          >
-            <Edit2 className="h-4 w-4 mr-2" />
-            Edit Entry
-          </Button>
-        </Link>
+      {title && (
+        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
+          {title}
+        </h1>
       )}
     </div>
   );

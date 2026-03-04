@@ -31,7 +31,7 @@ Another transformative realization in my productivity journey was understanding 
 
 The energy mapping approach recognizes that different tasks require different types of mental energy, and that matching tasks to your energy states can dramatically improve both efficiency and enjoyment. Rather than organizing tasks solely by priority or deadline, this method encourages you to categorize them based on the type of energy they require and then align them with your personal energy patterns.
 
-Start by observing your natural energy fluctuations for about a week. Most people have predictable patterns—perhaps you have your sharpest analytical thinking in the morning, a post-lunch energy dip, and a creative surge in the early evening. Once you've identified your pattern, create a simple grid that maps tasks across two dimensions: energy requirement (high or low) and impact (high or low). 
+Start by observing your natural energy fluctuations for about a week. Most people have predictable patterns—perhaps you have your sharpest analytical thinking in the morning, a post-lunch energy dip, and a creative surge in the early evening. Once you've identified your pattern, create a simple grid that maps tasks across two dimensions: energy requirement (high or low) and impact (high or low).
 
 High energy, high impact tasks might include strategic planning, creative problem-solving, or difficult conversations—activities that move the needle significantly but require substantial mental resources. These should be scheduled during your peak energy periods. In contrast, low energy, high impact tasks—like reviewing nearly-complete work or making a decision between well-defined options—can be effectively completed even when your energy isn't at its peak.
 

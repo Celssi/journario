@@ -24,6 +24,7 @@ export default function NewTaskPage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dueDate, setDueDate] = useState('');
+  const [dueTime, setDueTime] = useState('');
   const [priority, setPriority] = useState<Priority>('medium');
   const [tags, setTags] = useState('');
   const [recurrence, setRecurrence] = useState<{
@@ -87,6 +88,7 @@ export default function NewTaskPage() {
           priority,
           tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
           dueDate: dueDate ? new Date(dueDate) : null,
+          dueTime: dueTime || null,
           recurrence: convertToFirestoreRecurrence(recurrence),
         })
       );
@@ -118,6 +120,7 @@ export default function NewTaskPage() {
         title={title}
         description={description}
         dueDate={dueDate}
+        dueTime={dueTime}
         priority={priority}
         tags={tags}
         error={error}
@@ -126,6 +129,7 @@ export default function NewTaskPage() {
         onTitleChange={setTitle}
         onDescriptionChange={setDescription}
         onDueDateChange={setDueDate}
+        onDueTimeChange={setDueTime}
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
         submitButtonText="Create Task"

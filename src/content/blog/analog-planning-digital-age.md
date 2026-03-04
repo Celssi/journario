@@ -1,7 +1,7 @@
 ---
 title: 'Analog Planning in a Digital Age: Why Paper Systems Still Outperform Apps for Many People'
 date: '2025-01-25'
-description: "Explore the cognitive, emotional, and practical benefits of physical planning systems in our screen-saturated world, and why the humble paper planner continues to thrive in the digital era."
+description: 'Explore the cognitive, emotional, and practical benefits of physical planning systems in our screen-saturated world, and why the humble paper planner continues to thrive in the digital era.'
 author: 'Journario Team'
 image: '/blog/analog.jpg'
 tags: ['productivity', 'planning', 'paper systems', 'digital minimalism']
@@ -96,4 +96,4 @@ For many of us, paper planning creates a essential counterbalance in increasingl
 
 As I close my planner and return it to my bag, I reflect on the curious resilience of paper in our digital world. Perhaps its persistence isn't so surprising after all. In a culture optimized for distraction and constant connectivity, the humble paper planner offers something increasingly precious: a quiet space to think about what matters and how we want to spend our limited time.
 
-The most powerful productivity tool isn't necessarily the most technologically advanced—it's the one that works with our human tendencies rather than against them. For many of us, despite all the digital alternatives available, that tool still involves pen, paper, and the unique cognitive magic that happens when they combine. 
+The most powerful productivity tool isn't necessarily the most technologically advanced—it's the one that works with our human tendencies rather than against them. For many of us, despite all the digital alternatives available, that tool still involves pen, paper, and the unique cognitive magic that happens when they combine.

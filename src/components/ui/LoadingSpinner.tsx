@@ -5,7 +5,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 interface LoadingSpinnerProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  color?: 'teal' | 'rose' | 'indigo';
+  color?: 'teal' | 'rose' | 'indigo' | 'earth';
   showText?: boolean;
 }
 
@@ -29,6 +29,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
     teal: 'border-teal-400 dark:border-teal-300',
     rose: 'border-rose-400 dark:border-rose-300',
     indigo: 'border-indigo-400 dark:border-indigo-300',
+    earth: 'border-earth-primary dark:border-earth-primary-dark',
   };
 
   // Text color classes
@@ -36,6 +37,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
     teal: 'text-teal-600/70 dark:text-teal-200/70',
     rose: 'text-rose-600/70 dark:text-rose-200/70',
     indigo: 'text-indigo-600/70 dark:text-indigo-200/70',
+    earth: 'text-earth-primary/70 dark:text-earth-primary-dark/70',
   };
 
   return (

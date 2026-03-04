@@ -58,7 +58,7 @@ export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => 
 
   return (
     <Card
-      className={`bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border border-indigo-100/20 dark:border-indigo-700/20 ${className || ''}`}
+      className={`bg-earth-surface dark:bg-earth-surface-dark shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border-earth-accent/40 dark:border-earth-accent-dark/40 ${className || ''}`}
     >
       <CardContent className="p-3">
         <div className="flex items-center justify-between gap-2">
@@ -68,15 +68,15 @@ export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => 
                 type="text"
                 value={TagStore.editingTag.new}
                 onChange={e => TagStore.updateEditingTagName(e.target.value)}
-                className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-violet-500 dark:focus:border-violet-500 text-gray-800 dark:text-gray-100 placeholder-gray-700 dark:placeholder-gray-400"
+                className="bg-white/90 dark:bg-gray-800/90 border-gray-300 dark:border-gray-800 text-gray-800 dark:text-gray-100 placeholder-gray-700 dark:placeholder:text-gray-300"
               />
             ) : (
-              <h3 className="text-base font-medium text-indigo-700 dark:text-indigo-200 truncate">
+              <h3 className="text-base font-medium text-earth-primary dark:text-earth-primary-dark truncate">
                 {tag.name}
               </h3>
             )}
             {TagStore.editingTag?.original !== tag.name && (
-              <div className="text-xs text-indigo-600/70 dark:text-indigo-300/70 mt-0.5 space-x-2">
+              <div className="text-xs text-earth-primary/80 dark:text-gray-300 mt-0.5 space-x-2">
                 <span>{t('app.tags.usedIn.journal', { count: tag.usedIn.journal })}</span>
                 <span>·</span>
                 <span>{t('app.tags.usedIn.tasks', { count: tag.usedIn.tasks })}</span>
@@ -99,7 +99,7 @@ export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => 
                   variant="text"
                   size="sm"
                   onClick={cancelRenameTag}
-                  className="h-7 px-2 text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300"
+                  className="h-7 px-2 text-earth-secondary hover:text-earth-secondary-dark dark:text-earth-secondary-dark dark:hover:text-earth-secondary"
                 >
                   {t('common.cancel')}
                 </Button>
@@ -110,7 +110,7 @@ export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => 
                   variant="text"
                   size="sm"
                   onClick={() => startRenameTag(tag.name)}
-                  className="h-10 w-10 text-indigo-500/70 hover:text-indigo-600 dark:text-indigo-400 dark:hover:text-indigo-300"
+                  className="h-10 w-10 text-gray-500 hover:text-blue-500"
                 >
                   <Pencil className="h-5 w-5" />
                 </Button>
@@ -119,7 +119,7 @@ export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => 
                   size="sm"
                   onClick={() => deleteTag(tag.name)}
                   disabled={TagStore.isCreating}
-                  className="h-10 w-10 text-indigo-500/70 hover:text-rose-500 dark:text-indigo-400 dark:hover:text-rose-400"
+                  className="h-10 w-10 text-gray-500 hover:text-red-500"
                 >
                   <Trash2 className="h-5 w-5" />
                 </Button>

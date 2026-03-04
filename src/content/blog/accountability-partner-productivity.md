@@ -1,7 +1,7 @@
 ---
 title: 'The Accountability Partner Method: How Shared Commitments Transform Personal Productivity'
 date: '2025-01-25'
-description: "Discover how the right accountability relationship can overcome procrastination and amplify motivation through structured sharing and mutual support."
+description: 'Discover how the right accountability relationship can overcome procrastination and amplify motivation through structured sharing and mutual support.'
 author: 'Journario Team'
 image: '/blog/accountability.jpg'
 tags: ['productivity', 'accountability', 'habits', 'collaboration']
@@ -105,4 +105,4 @@ Schedule a partnership review after the initial trial period. Discuss what's wor
 
 The accountability partnership approach offers a powerful middle path between isolated productivity struggles and more intensive solutions like coaching or therapy. By leveraging our social nature and creating structures for mutual support, these partnerships can transform how we approach our most important work and goals.
 
-As Sophia and I approach our one-year anniversary as accountability partners, I'm struck by how this relationship has transformed my relationship with procrastination and productivity. What began as an emergency intervention for a single project has evolved into one of my most valued professional relationships—a consistent source of perspective, encouragement, and genuine accountability that helps me bring my best work into the world. 
+As Sophia and I approach our one-year anniversary as accountability partners, I'm struck by how this relationship has transformed my relationship with procrastination and productivity. What began as an emergency intervention for a single project has evolved into one of my most valued professional relationships—a consistent source of perspective, encouragement, and genuine accountability that helps me bring my best work into the world.

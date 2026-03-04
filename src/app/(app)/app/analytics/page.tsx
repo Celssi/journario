@@ -1,6 +1,7 @@
 'use client';
 
 import { BarChart3, Tags } from 'lucide-react';
+import { toJS } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import {
   CartesianGrid,
@@ -66,7 +67,7 @@ export default observer(function AnalyticsPage() {
   if (AnalyticsStore.loading) {
     return (
       <div className="min-h-[60vh]">
-        <LoadingSpinner size="md" color="indigo" />
+        <LoadingSpinner size="md" color="earth" />
       </div>
     );
   }
@@ -78,7 +79,7 @@ export default observer(function AnalyticsPage() {
           <h2 className="text-xl text-gray-700 dark:text-gray-300 mb-4">
             Unable to load analytics
           </h2>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-gray-600 dark:text-gray-300">
             Please try again later or contact support if the issue persists.
           </p>
         </div>
@@ -89,20 +90,14 @@ export default observer(function AnalyticsPage() {
   const { analytics } = AnalyticsStore;
 
   return (
-    <div className="flex flex-col gap-8 mt-8 sm:mt-12">
-      <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
-        <div className="flex items-center gap-3">
-          <BarChart3 className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-            Analytics
-          </h1>
-        </div>
-        <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
-          Track your progress and insights
-        </h2>
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
+          Analytics
+        </h1>
       </div>
 
-      <div className="container mx-auto px-4 py-4 space-y-8">
+      <div className="space-y-8 mt-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Mood Score Card */}
           <MoodScoreMiniCard />
@@ -111,7 +106,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Total Journal Entries"
             value={analytics.totalJournalEntries}
-            color="rose"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +128,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Total Tasks"
             value={analytics.totalTasks}
-            color="teal"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -157,7 +150,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Active Tasks"
             value={analytics.totalTasks - analytics.completedTasks}
-            color="amber"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -180,7 +172,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Completed Tasks"
             value={analytics.completedTasks}
-            color="violet"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -203,7 +194,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Skipped Tasks"
             value={analytics.skippedTasks}
-            color="amber"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -226,7 +216,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Task Completion Rate"
             value={`${analytics.taskCompletionRate.toFixed(1)}%`}
-            color="amber"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -249,7 +238,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Task Skip Rate"
             value={`${analytics.taskSkipRate.toFixed(1)}%`}
-            color="amber"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -272,7 +260,6 @@ export default observer(function AnalyticsPage() {
           <MiniCard
             title="Avg. Entries/Week"
             value={analytics.averageJournalEntriesPerWeek.toFixed(1)}
-            color="violet"
             icon={
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -294,13 +281,13 @@ export default observer(function AnalyticsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Journal Entries by Month */}
-          <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
+          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-rose-200/50 dark:bg-rose-200/10 rounded-full">
-                  <BarChart3 className="h-5 w-5 text-rose-700 dark:text-rose-200" />
+                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
+                  <BarChart3 className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark" />
                 </div>
-                <CardTitle className="text-xl font-bold text-rose-700 dark:text-rose-200">
+                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
                   Journal Entries by Month
                 </CardTitle>
               </div>
@@ -312,8 +299,12 @@ export default observer(function AnalyticsPage() {
                   .sort((a, b) => new Date(b[0]).getTime() - new Date(a[0]).getTime())
                   .map(([month, count]) => (
                     <div key={month} className="flex items-center justify-between">
-                      <span className="text-rose-600/70 dark:text-rose-200/70">{month}</span>
-                      <span className="font-medium text-rose-700 dark:text-rose-200">{count}</span>
+                      <span className="text-earth-primary dark:text-earth-primary-dark">
+                        {month}
+                      </span>
+                      <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                        {count}
+                      </span>
                     </div>
                   ))}
               </div>
@@ -321,13 +312,13 @@ export default observer(function AnalyticsPage() {
           </Card>
 
           {/* Journal Entries by Mood */}
-          <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
+          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-teal-200/50 dark:bg-teal-200/10 rounded-full">
+                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 text-teal-700 dark:text-teal-200"
+                    className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -340,7 +331,7 @@ export default observer(function AnalyticsPage() {
                     />
                   </svg>
                 </div>
-                <CardTitle className="text-xl font-bold text-teal-700 dark:text-teal-200">
+                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
                   Journal Entries by Mood
                 </CardTitle>
               </div>
@@ -353,11 +344,13 @@ export default observer(function AnalyticsPage() {
                       <span className="text-2xl" role="img" aria-label={mood}>
                         {moodEmojis[mood.toLowerCase()] || '😐'}
                       </span>
-                      <span className="text-teal-600/70 dark:text-teal-200/70 capitalize">
+                      <span className="text-earth-primary dark:text-earth-primary-dark capitalize">
                         {mood}
                       </span>
                     </div>
-                    <span className="font-medium text-teal-700 dark:text-teal-200">{count}</span>
+                    <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                      {count}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -365,13 +358,13 @@ export default observer(function AnalyticsPage() {
           </Card>
 
           {/* Tasks by Priority */}
-          <Card className="bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/10 shadow-lg shadow-amber-100/50 dark:shadow-amber-900/30 hover:shadow-xl hover:shadow-amber-100/60 dark:hover:shadow-amber-900/40 transition-all duration-300 rounded-2xl border-none">
+          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-amber-200/50 dark:bg-amber-200/10 rounded-full">
+                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 text-amber-700 dark:text-amber-200"
+                    className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -384,7 +377,7 @@ export default observer(function AnalyticsPage() {
                     />
                   </svg>
                 </div>
-                <CardTitle className="text-xl font-bold text-amber-700 dark:text-amber-200">
+                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
                   Tasks by Priority
                 </CardTitle>
               </div>
@@ -393,10 +386,12 @@ export default observer(function AnalyticsPage() {
               <div className="space-y-4">
                 {Object.entries(analytics.tasksByPriority).map(([priority, count]) => (
                   <div key={priority} className="flex items-center justify-between">
-                    <span className="text-amber-600/70 dark:text-amber-200/70 capitalize">
+                    <span className="text-earth-primary dark:text-earth-primary-dark capitalize">
                       {priority}
                     </span>
-                    <span className="font-medium text-amber-700 dark:text-amber-200">{count}</span>
+                    <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                      {count}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -404,13 +399,13 @@ export default observer(function AnalyticsPage() {
           </Card>
 
           {/* Tags Usage */}
-          <Card className="bg-gradient-to-br from-violet-50 to-violet-100/50 dark:from-violet-900/20 dark:to-violet-800/10 shadow-lg shadow-violet-100/50 dark:shadow-violet-900/30 hover:shadow-xl hover:shadow-violet-100/60 dark:hover:shadow-violet-900/40 transition-all duration-300 rounded-2xl border-none">
+          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-violet-200/50 dark:bg-violet-200/10 rounded-full">
-                  <Tags className="h-5 w-5 text-violet-700 dark:text-violet-200" />
+                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
+                  <Tags className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark" />
                 </div>
-                <CardTitle className="text-xl font-bold text-violet-700 dark:text-violet-200">
+                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
                   Most Used Tags
                 </CardTitle>
               </div>
@@ -423,8 +418,8 @@ export default observer(function AnalyticsPage() {
                   .slice(0, 5)
                   .map(([tag, count]) => (
                     <div key={tag} className="flex items-center justify-between">
-                      <span className="text-violet-600/70 dark:text-violet-200/70">{tag}</span>
-                      <span className="font-medium text-violet-700 dark:text-violet-200">
+                      <span className="text-earth-primary dark:text-earth-primary-dark">{tag}</span>
+                      <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
                         {count}
                       </span>
                     </div>
@@ -436,9 +431,9 @@ export default observer(function AnalyticsPage() {
 
         {/* Mental Health Analysis Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100/50 dark:from-indigo-900/20 dark:to-indigo-800/10 shadow-lg shadow-indigo-100/50 dark:shadow-indigo-900/30 hover:shadow-xl hover:shadow-indigo-100/60 dark:hover:shadow-indigo-900/40 transition-all duration-300 rounded-2xl border-none">
+          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-indigo-700 dark:text-indigo-200">
+              <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
                 Mood Trend Over Time
               </CardTitle>
             </CardHeader>
@@ -446,7 +441,7 @@ export default observer(function AnalyticsPage() {
               <div className="h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart
-                    data={analytics.moodTrend}
+                    data={toJS(analytics.moodTrend)}
                     margin={{ left: 5, right: 5, top: 5, bottom: 25 }}
                   >
                     <CartesianGrid
@@ -526,10 +521,10 @@ export default observer(function AnalyticsPage() {
                     <Line
                       type="monotone"
                       dataKey="moodValue"
-                      stroke="#8b5cf6"
+                      stroke="#5a6b4a"
                       strokeWidth={2}
-                      dot={{ fill: '#8b5cf6', strokeWidth: 2 }}
-                      activeDot={{ r: 6, fill: '#8b5cf6' }}
+                      dot={{ fill: '#5a6b4a', strokeWidth: 2 }}
+                      activeDot={{ r: 6, fill: '#5a6b4a' }}
                       name="Mood"
                     />
                   </LineChart>
@@ -538,9 +533,9 @@ export default observer(function AnalyticsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-900/20 dark:to-purple-800/10 shadow-lg shadow-purple-100/50 dark:shadow-purple-900/30 hover:shadow-xl hover:shadow-purple-100/60 dark:hover:shadow-purple-900/40 transition-all duration-300 rounded-2xl border-none">
+          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-purple-700 dark:text-purple-200">
+              <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
                 Mood Distribution
               </CardTitle>
             </CardHeader>
@@ -549,11 +544,13 @@ export default observer(function AnalyticsPage() {
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
-                      data={Object.entries(analytics.journalEntriesByMood).map(([mood, count]) => ({
-                        name: mood,
-                        value: count,
-                        emoji: moodEmojis[mood.toLowerCase()] || '😐',
-                      }))}
+                      data={toJS(
+                        Object.entries(analytics.journalEntriesByMood).map(([mood, count]) => ({
+                          name: mood,
+                          value: count,
+                          emoji: moodEmojis[mood.toLowerCase()] || '😐',
+                        }))
+                      )}
                       cx="50%"
                       cy="50%"
                       labelLine={true}
@@ -613,15 +610,15 @@ export default observer(function AnalyticsPage() {
           </Card>
         </div>
 
-        <Card className="bg-gradient-to-br from-cyan-50 to-cyan-100/50 dark:from-cyan-900/20 dark:to-cyan-800/10 shadow-lg shadow-cyan-100/50 dark:shadow-cyan-900/30 hover:shadow-xl hover:shadow-cyan-100/60 dark:hover:shadow-cyan-900/40 transition-all duration-300 rounded-2xl border-none mb-6">
+        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20 mb-6">
           <CardHeader>
-            <CardTitle className="text-xl font-bold text-cyan-700 dark:text-cyan-200">
+            <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
               Mood Impact Analysis
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {analytics.moodTaskCorrelation
+              {toJS(analytics.moodTaskCorrelation)
                 .slice()
                 .sort((a, b) => {
                   const moodValues: Record<string, number> = {
@@ -646,37 +643,37 @@ export default observer(function AnalyticsPage() {
                       <span className="text-2xl">
                         {moodEmojis[data.mood.toLowerCase()] || '😐'}
                       </span>
-                      <span className="font-medium capitalize text-cyan-700 dark:text-cyan-200">
+                      <span className="font-medium capitalize text-earth-primary dark:text-earth-primary-dark">
                         {data.mood}
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-4 pl-9">
                       <div className="space-y-1">
-                        <p className="text-xs text-cyan-600/70 dark:text-cyan-300/70">
+                        <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
                           Tasks Completed
                         </p>
-                        <p className="font-medium text-cyan-700 dark:text-cyan-200">
+                        <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
                           {Math.round(data.completionRate)}
                         </p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs text-cyan-600/70 dark:text-cyan-300/70">
+                        <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
                           Tasks Created
                         </p>
-                        <p className="font-medium text-cyan-700 dark:text-cyan-200">
+                        <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
                           {data.averageTasksCreated.toFixed(1)}/day
                         </p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs text-cyan-600/70 dark:text-cyan-300/70">
+                        <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
                           Avg. Journal Length
                         </p>
-                        <p className="font-medium text-cyan-700 dark:text-cyan-200">
+                        <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
                           {data.averageJournalLength} chars
                         </p>
                       </div>
                     </div>
-                    <div className="h-[2px] bg-gradient-to-r from-cyan-200/50 to-transparent dark:from-cyan-700/30"></div>
+                    <div className="h-[2px] bg-gradient-to-r from-earth-primary/30 to-transparent dark:from-earth-primary-dark/20"></div>
                   </div>
                 ))}
             </div>

@@ -38,12 +38,12 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
             value={searchQuery}
             onChange={e => JournalStore.setSearchQuery(e.target.value)}
             fullWidth
-            className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-rose-500 dark:focus:border-rose-500 placeholder-gray-700 dark:placeholder-gray-400 h-9 px-3"
+            className="bg-white/90 dark:bg-gray-800/90 border-gray-300 dark:border-gray-700 placeholder-gray-700 dark:placeholder:text-gray-300 h-9 px-3"
           />
 
           <div className="hidden md:flex items-center gap-3">
             {selectedDate && (
-              <div className="text-sm text-rose-600 dark:text-rose-300 flex items-center gap-1">
+              <div className="text-sm text-earth-primary dark:text-earth-primary-dark flex items-center gap-1">
                 <span>{selectedDate.toLocaleDateString()}</span>
                 <Button
                   variant="text"
@@ -74,7 +74,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
               onClick={onToggleCalendar}
               className={
                 showCalendar
-                  ? 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300'
+                  ? 'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark'
                   : ''
               }
             >
@@ -142,7 +142,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
 
               <div className="mt-4 w-full">
                 {selectedDate && (
-                  <div className="mb-2 text-sm text-rose-600 dark:text-rose-300 flex items-center justify-between">
+                  <div className="mb-2 text-sm text-earth-primary dark:text-earth-primary-dark flex items-center justify-between">
                     <span>Selected date: {selectedDate.toLocaleDateString()}</span>
                     <Button
                       variant="text"
@@ -171,7 +171,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                   variant="outline"
                   size="sm"
                   onClick={onToggleCalendar}
-                  className={`w-full justify-center ${showCalendar ? 'bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300' : ''}`}
+                  className={`w-full justify-center ${showCalendar ? 'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark' : ''}`}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"

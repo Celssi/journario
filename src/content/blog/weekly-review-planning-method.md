@@ -40,6 +40,7 @@ Many practitioners find that categorical collection works best—methodically ga
 ### 2. Processing: Clarifying What Everything Means
 
 Once collected, each item must be clarified through decisive processing. This means determining:
+
 - What exactly is this item?
 - Is it actionable or just reference?
 - If actionable, what's the next physical action required?
@@ -54,6 +55,7 @@ For many practitioners, the processing phase reveals a surprising pattern: what 
 ### 3. Review: Acknowledging Progress and Gaps
 
 With a clear inventory of actions and commitments, the review phase evaluates:
+
 - What was accomplished in the previous week
 - What remains uncompleted
 - Whether previous priorities still align with current goals
@@ -70,6 +72,7 @@ Many practitioners find that categorizing uncompleted items adds valuable insigh
 ### 4. Planning: Designing the Week Ahead
 
 With clear awareness of current commitments and previous patterns, the planning phase involves:
+
 - Identifying key priorities for the coming week
 - Allocating specific time blocks for important work
 - Establishing realistic commitments given known constraints
@@ -86,6 +89,7 @@ Realistic planning also requires what some productivity experts call "defensive 
 ### 5. Reflection: Extracting Wisdom from Experience
 
 The final component moves beyond tactical processing to higher-level learning:
+
 - What patterns emerged in the past week?
 - What worked well that should be continued?
 - What systems need adjustment based on recent experience?
@@ -122,6 +126,7 @@ The most sustainable checklists incorporate personalization that reflects indivi
 ### Create the Right Environment
 
 Design physical and digital conditions that support focused review:
+
 - Minimize distractions and interruptions
 - Gather all necessary information beforehand
 - Establish sensory cues that signal "review mode"
@@ -204,6 +209,7 @@ Effective quarterly reviews often incorporate visualization techniques that make
 Even the most committed practitioners encounter obstacles to consistent weekly review. These strategies address common challenges:
 
 ### Challenge: "I don't have time for a weekly review"
+
 **Solution**: Start with a 30-minute version focusing only on the most essential elements. As the benefits become apparent, gradually expand to the full practice.
 
 This approach addresses the paradox that those who would benefit most from the weekly review often feel they have the least time for it. Research in habit formation suggests that starting with a "minimum viable habit"—a version so small it feels almost trivial—creates momentum that can later support expansion to the full practice.
@@ -211,6 +217,7 @@ This approach addresses the paradox that those who would benefit most from the w
 Many practitioners find that even a minimal review creates immediate benefits through reduced cognitive load and increased clarity, providing motivation for continued practice. The key is ensuring that even the abbreviated version includes elements of all five components rather than omitting entire dimensions of the review.
 
 ### Challenge: "My review becomes an endless processing session"
+
 **Solution**: Set clear time boundaries for each component of the review. Use timers to prevent any single section from consuming the entire period.
 
 This time-bounding addresses what productivity experts call "Parkinson's Law"—the tendency for work to expand to fill the time available. Without clear constraints, processing can consume the entire review period, leaving no space for the equally important planning and reflection components.
@@ -218,6 +225,7 @@ This time-bounding addresses what productivity experts call "Parkinson's Law"—
 Effective time allocation often follows a pattern of increasing abstraction—moving from concrete processing to higher-level planning and reflection as the review progresses. This sequence aligns with cognitive research showing that concrete thinking creates a foundation for later abstract thinking, while attempting to begin with abstraction often proves difficult.
 
 ### Challenge: "I struggle to maintain the habit consistently"
+
 **Solution**: Create accountability through commitment devices—scheduled sessions with a colleague, public tracking of review completion, or rewards linked to consistent practice.
 
 This approach leverages what behavioral economists call "commitment devices"—structures that increase the cost of not following through on intentions. Research shows that social accountability particularly enhances follow-through, as the prospect of explaining missed commitments to others provides motivation beyond purely internal drivers.
@@ -225,6 +233,7 @@ This approach leverages what behavioral economists call "commitment devices"—s
 Many practitioners enhance consistency through what's called "habit stacking"—linking the new habit of weekly review to established habits that already have strong environmental or temporal cues. For example, scheduling the review immediately after a regular Friday team meeting or immediately before a standing lunch appointment creates contextual triggers that support consistent implementation.
 
 ### Challenge: "My review feels mechanical rather than insightful"
+
 **Solution**: Introduce varied reflection prompts that prevent the review from becoming rote. Different questions elicit different insights and maintain engagement with the process.
 
 This approach addresses what psychologists call "adaptation"—the tendency for repeated experiences to lose their impact over time. By introducing novelty within a consistent structure, practitioners can maintain both the benefits of routine and the engagement that comes from fresh perspectives.

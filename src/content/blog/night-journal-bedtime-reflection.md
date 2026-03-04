@@ -1,7 +1,7 @@
 ---
 title: 'The Night Journal: How Bedtime Reflection Transforms Your Sleep and Dreams'
 date: '2025-03-15'
-description: "Discover how evening journaling can improve sleep quality, reduce anxiety, and help you tap into the wisdom of your subconscious mind."
+description: 'Discover how evening journaling can improve sleep quality, reduce anxiety, and help you tap into the wisdom of your subconscious mind.'
 author: 'Journario Team'
 image: '/blog/night.jpg'
 tags: ['journaling', 'sleep', 'dreams', 'reflection']
@@ -77,4 +77,4 @@ Perhaps most importantly, night journaling helps us honor the natural rhythm of 
 
 As I close my journal each night and place it on my nightstand, I feel a sense of completion—as though I've properly honored the day's journey before releasing it. This simple act has transformed not just my sleep but my relationship with time itself, allowing each day to be fully lived, processed, and peacefully concluded before the next begins.
 
-The night journal awaits your thoughts too—those twilight reflections that might contain exactly the wisdom you've been seeking. 
+The night journal awaits your thoughts too—those twilight reflections that might contain exactly the wisdom you've been seeking.

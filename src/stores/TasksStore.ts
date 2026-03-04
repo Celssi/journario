@@ -189,6 +189,7 @@ class TasksStore {
             : data.dueDate?.toDate?.()
               ? data.dueDate.toDate()
               : data.dueDate,
+        dueTime: data.dueTime || null,
         priority: data.priority,
         tags: data.tags,
         createdAt:

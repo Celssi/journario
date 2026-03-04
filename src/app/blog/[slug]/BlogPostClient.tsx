@@ -39,7 +39,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
           <Breadcrumbs title={post.title} />
           <Link
             href="/blog"
-            className="inline-flex items-center mb-6 px-4 py-2 rounded-lg bg-blueGray-light dark:bg-blueGray-dark text-gray-800 dark:text-white hover:bg-skyBlue-light dark:hover:bg-skyBlue-dark transition-colors shadow-sm hover:shadow-md"
+            className="inline-flex items-center mb-6 px-4 py-2 rounded-lg bg-earth-primary dark:bg-earth-primary-dark text-white hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90 transition-colors shadow-sm hover:shadow-md"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

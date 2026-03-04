@@ -93,7 +93,6 @@ export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMini
       <MiniCard
         title={title}
         value="..."
-        color="violet"
         icon={
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -119,7 +118,6 @@ export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMini
       <MiniCard
         title={title}
         value={`${score} ${getMoodEmoji(score)}`}
-        color="violet"
         icon={
           <svg
             xmlns="http://www.w3.org/2000/svg"

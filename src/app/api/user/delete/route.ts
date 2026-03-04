@@ -14,9 +14,7 @@ const BATCH_SIZE = 100;
 /**
  * Recursively delete a collection in batches (Firestore does not auto-delete subcollections)
  */
-async function deleteCollection(
-  collectionRef: ReturnType<typeof db.collection>
-): Promise<void> {
+async function deleteCollection(collectionRef: ReturnType<typeof db.collection>): Promise<void> {
   const snapshot = await collectionRef.limit(BATCH_SIZE).get();
   if (snapshot.empty) return;
 

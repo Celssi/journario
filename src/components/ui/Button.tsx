@@ -30,12 +30,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant styles
     const variantStyles = {
       primary:
-        'bg-blueGray-light dark:bg-blueGray-dark text-gray-800 dark:text-white hover:bg-skyBlue-light dark:hover:bg-skyBlue-dark',
+        'bg-earth-primary dark:bg-earth-primary-dark text-white hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90',
       secondary:
-        'bg-skyBlue-light dark:bg-skyBlue-dark text-gray-800 dark:text-white hover:bg-mintGreen-light dark:hover:bg-mintGreen-dark',
+        'bg-earth-secondary dark:bg-earth-secondary-dark text-white hover:bg-earth-secondary/90 dark:hover:bg-earth-secondary-dark/90',
       outline:
-        'bg-white/80 dark:bg-gray-900/80 border-2 border-blueGray-light dark:border-blueGray-dark text-gray-800 dark:text-white hover:bg-blueGray-light/10 dark:hover:bg-blueGray-dark/10',
-      text: 'bg-transparent text-gray-800 dark:text-white hover:bg-blueGray-light/10 dark:hover:bg-blueGray-dark/10 shadow-none hover:shadow-none',
+        'bg-white/80 dark:bg-gray-800/90 border-2 border-earth-primary dark:border-earth-accent dark:text-earth-accent text-earth-primary hover:bg-earth-primary/10 dark:hover:bg-earth-accent/10',
+      text: 'bg-transparent text-gray-800 dark:text-white hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10 shadow-none hover:shadow-none',
     };
 
     // Size styles

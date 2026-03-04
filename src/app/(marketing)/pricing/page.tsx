@@ -52,7 +52,7 @@ export default function PricingPage() {
           <div className="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-10 h-10 text-indigo-700 dark:text-indigo-400"
+              className="w-10 h-10 text-earth-primary dark:text-earth-primary-dark"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -64,7 +64,7 @@ export default function PricingPage() {
                 d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <h1 className="text-5xl font-bold text-gray-900 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-purple-700 dark:from-indigo-400 dark:to-purple-400">
+            <h1 className="text-5xl font-bold text-earth-primary dark:text-earth-primary-dark">
               {t('pricing.title')}
             </h1>
           </div>
@@ -263,7 +263,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-3 mb-4">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="w-8 h-8 text-indigo-700 dark:text-indigo-400"
+                  className="w-8 h-8 text-earth-primary dark:text-earth-primary-dark"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"

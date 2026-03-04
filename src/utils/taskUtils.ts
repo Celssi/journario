@@ -22,6 +22,19 @@ export const formatDueDate = (date: Date): string => {
 };
 
 /**
+ * Formats a date with optional time to a user-friendly format
+ * @param date The date to format
+ * @param dueTime Optional time string in HH:mm format
+ * @returns Formatted string (e.g. "Today at 2:00 PM", "Mar 4, 2025 at 2:00 PM")
+ */
+export const formatDueDateTime = (date: Date, dueTime?: string | null): string => {
+  const dateStr = formatDueDate(date);
+  if (!dueTime) return dateStr;
+  const timeStr = formatTime(dueTime);
+  return timeStr ? `${dateStr} at ${timeStr}` : dateStr;
+};
+
+/**
  * Formats a time to a user-friendly format
  * @param timeString Time string in HH:mm format
  * @returns Formatted time string

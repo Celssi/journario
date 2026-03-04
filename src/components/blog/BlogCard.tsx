@@ -23,7 +23,7 @@ export function BlogCard({ post }: BlogCardProps) {
       <div className="flex flex-1 flex-col p-6">
         <div className="flex-1">
           <Link href={`/blog/${post.slug}`} className="mt-3 block">
-            <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-primary-500">
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-earth-primary dark:group-hover:text-earth-primary-dark">
               {post.title}
             </h3>
           </Link>
@@ -40,10 +40,9 @@ export function BlogCard({ post }: BlogCardProps) {
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag, index) => {
               const colorClasses = [
-                'bg-blueGray-light dark:bg-blueGray-dark text-gray-700 dark:text-gray-200',
-                'bg-skyBlue-light dark:bg-skyBlue-dark text-gray-700 dark:text-gray-200',
-                'bg-mintGreen-light dark:bg-mintGreen-dark text-gray-700 dark:text-gray-200',
-                'bg-creamYellow-light dark:bg-creamYellow-dark text-gray-700 dark:text-gray-200',
+                'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark',
+                'bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary dark:text-earth-secondary-dark',
+                'bg-earth-accent/20 dark:bg-earth-accent-dark/20 text-earth-accent-dark dark:text-earth-accent',
               ];
               const colorClass = colorClasses[index % colorClasses.length];
 

@@ -2,6 +2,7 @@ import { isBefore, isToday, isTomorrow, startOfDay } from 'date-fns';
 
 import { Group } from '@/models/group';
 import { Task } from '@/models/task';
+import { formatDueDateTime } from '@/utils/taskUtils';
 
 export type { Task };
 
@@ -26,11 +27,15 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
       });
     } else {
       const dueDate = startOfDay(task.dueDate);
+      const dueStr = formatDueDateTime(
+        task.dueDate instanceof Date ? task.dueDate : new Date(task.dueDate),
+        task.dueTime
+      );
       if (isBefore(dueDate, today)) {
         groups[0].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${task.dueDate.toLocaleDateString()}`,
+          subtitle: `Due: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });
@@ -38,7 +43,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[1].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${task.dueDate.toLocaleDateString()}`,
+          subtitle: `Due: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });
@@ -46,7 +51,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[2].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${task.dueDate.toLocaleDateString()}`,
+          subtitle: `Due: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });
@@ -54,7 +59,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[3].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${task.dueDate.toLocaleDateString()}`,
+          subtitle: `Due: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });

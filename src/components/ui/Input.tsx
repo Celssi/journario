@@ -25,10 +25,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           className={cn(
             'rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm',
-            'focus:border-blueGray-dark focus:outline-none focus:ring-1 focus:ring-blueGray-dark',
+            'focus:border-earth-primary focus:outline-none focus:ring-1 focus:ring-earth-primary dark:focus:border-earth-primary-dark dark:focus:ring-earth-primary-dark',
             'dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100',
             'text-gray-700 dark:text-gray-100',
-            'placeholder:text-gray-500 dark:placeholder:text-gray-500',
+            'placeholder:text-gray-500 dark:placeholder:text-gray-300',
             'disabled:opacity-75 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-700 dark:disabled:bg-gray-800 dark:disabled:text-gray-400',
             error && 'border-red-500 focus:border-red-500 focus:ring-red-500',
             fullWidth ? 'w-full' : '',

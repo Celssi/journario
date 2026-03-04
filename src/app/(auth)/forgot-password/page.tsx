@@ -42,8 +42,8 @@ const ForgotPasswordPage = observer(() => {
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-md">
         <div className="flex flex-col items-center justify-center gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <Key className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-4xl font-bold text-center text-gray-800 dark:text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <Key className="w-10 h-10 text-earth-primary dark:text-earth-primary-dark" />
+            <h1 className="text-4xl font-bold text-center text-earth-primary dark:text-earth-primary-dark">
               {t('auth.resetPassword.title')}
             </h1>
           </div>
@@ -86,7 +86,10 @@ const ForgotPasswordPage = observer(() => {
 
             <p className="text-center text-gray-600 dark:text-gray-400">
               {t('auth.resetPassword.rememberPassword')}{' '}
-              <a href="/login" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+              <a
+                href="/login"
+                className="text-earth-primary dark:text-earth-primary-dark hover:underline"
+              >
                 {t('auth.resetPassword.signIn')}
               </a>
             </p>

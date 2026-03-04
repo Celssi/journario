@@ -58,16 +58,16 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(({ className }
             value={newTaskTitle}
             onChange={e => setNewTaskTitle(e.target.value)}
             placeholder={t('app.tasks.addPlaceholder')}
-            className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 focus:border-emerald-500 dark:focus:border-emerald-500 h-12 px-3"
+            className="bg-white/90 dark:bg-gray-800/90 border-gray-300 dark:border-gray-800 h-12 px-3"
             fullWidth
           />
           <Button
             type="submit"
             disabled={addingTask || !newTaskTitle.trim()}
-            className="flex items-center gap-2 bg-teal-200 hover:bg-teal-300 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-800 dark:text-teal-200 h-12 px-5"
+            className="flex items-center gap-2 h-12 px-5"
           >
             {addingTask ? (
-              <span className="animate-spin h-4 w-4 border-2 border-teal-700 dark:border-teal-300 border-t-transparent dark:border-t-transparent rounded-full"></span>
+              <span className="animate-spin h-4 w-4 border-2 border-earth-primary dark:border-earth-primary-dark border-t-transparent rounded-full"></span>
             ) : (
               <svg
                 xmlns="http://www.w3.org/2000/svg"

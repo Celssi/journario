@@ -10,8 +10,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { auth, db } from '@/lib/firebase';
 import { showError } from '@/lib/toast';
 
-type ColorTheme = 'rose' | 'teal' | 'amber' | 'violet';
-
 interface RecentListProps {
   title: string;
   viewAllText: string;
@@ -44,69 +42,23 @@ interface RecentListProps {
   createFirstText: string;
   createFirstHref: string;
   icon: ReactNode;
-  color: ColorTheme;
   onTaskUpdate?: () => void;
 }
 
-const colorThemes = {
-  rose: {
-    iconBg: 'bg-rose-500/10 dark:bg-rose-200/10',
-    iconText: 'text-rose-600 dark:text-rose-200',
-    title: 'text-rose-700 dark:text-rose-200',
-    button: 'text-rose-600 hover:text-rose-700 dark:text-rose-200/70 dark:hover:text-rose-200',
-    cardBg:
-      'bg-gradient-to-br from-rose-100 to-rose-50/80 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-200/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-200/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl',
-    cardBorder: 'border border-rose-200/50 dark:border-rose-200/10',
-    itemBg: 'bg-white/90 dark:bg-white/5',
-    itemBorder: 'border border-rose-200 dark:border-rose-200/10',
-    itemHoverBorder: 'hover:border-rose-300 dark:hover:border-rose-300/20',
-    itemTitle: 'text-rose-700 dark:text-rose-200',
-    itemSubtitle: 'text-rose-600 dark:text-rose-200/70',
-  },
-  teal: {
-    iconBg: 'bg-teal-200/50 dark:bg-teal-200/10',
-    iconText: 'text-teal-700 dark:text-teal-200',
-    title: 'text-teal-700 dark:text-teal-200',
-    button: 'text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200',
-    cardBg:
-      'bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-200/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-200/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl',
-    cardBorder: 'border-none',
-    itemBg: 'bg-white/80 dark:bg-white/5',
-    itemBorder: 'border border-teal-300 dark:border-teal-200/10',
-    itemHoverBorder: 'hover:border-teal-400 dark:hover:border-teal-300/20',
-    itemTitle: 'text-teal-700 dark:text-teal-200',
-    itemSubtitle: 'text-teal-600 dark:text-teal-200/70',
-  },
-  amber: {
-    iconBg: 'bg-amber-200/50 dark:bg-amber-200/10',
-    iconText: 'text-amber-700 dark:text-amber-200',
-    title: 'text-amber-700 dark:text-amber-200',
-    button:
-      'text-amber-600/70 hover:text-amber-700 dark:text-amber-200/70 dark:hover:text-amber-200',
-    cardBg:
-      'bg-gradient-to-br from-amber-50 to-amber-100/50 dark:from-amber-900/20 dark:to-amber-800/10 shadow-lg shadow-amber-100/50 dark:shadow-amber-900/30 hover:shadow-xl hover:shadow-amber-100/60 dark:hover:shadow-amber-900/40 transition-all duration-300 rounded-2xl',
-    cardBorder: 'border-none',
-    itemBg: 'bg-white/80 dark:bg-white/5',
-    itemBorder: 'border border-amber-200 dark:border-amber-200/10',
-    itemHoverBorder: 'hover:border-amber-300 dark:hover:border-amber-300/20',
-    itemTitle: 'text-amber-700 dark:text-amber-200',
-    itemSubtitle: 'text-amber-600 dark:text-amber-200/70',
-  },
-  violet: {
-    iconBg: 'bg-violet-200/50 dark:bg-violet-200/10',
-    iconText: 'text-violet-700 dark:text-violet-200',
-    title: 'text-violet-700 dark:text-violet-200',
-    button:
-      'text-violet-600/70 hover:text-violet-700 dark:text-violet-200/70 dark:hover:text-violet-200',
-    cardBg:
-      'bg-gradient-to-br from-violet-50 to-violet-100/50 dark:from-violet-900/20 dark:to-violet-800/10 shadow-lg shadow-violet-100/50 dark:shadow-violet-900/30 hover:shadow-xl hover:shadow-violet-100/60 dark:hover:shadow-violet-900/40 transition-all duration-300 rounded-2xl',
-    cardBorder: 'border-none',
-    itemBg: 'bg-white/80 dark:bg-white/5',
-    itemBorder: 'border border-violet-200 dark:border-violet-200/10',
-    itemHoverBorder: 'hover:border-violet-300 dark:hover:border-violet-300/20',
-    itemTitle: 'text-violet-700 dark:text-violet-200',
-    itemSubtitle: 'text-violet-600 dark:text-violet-200/70',
-  },
+const earthTheme = {
+  iconBg: 'bg-earth-primary/20 dark:bg-earth-primary-dark/20',
+  iconText: 'text-earth-primary dark:text-earth-primary-dark',
+  title: 'text-earth-primary dark:text-earth-primary-dark',
+  button:
+    'text-earth-primary hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark',
+  cardBg:
+    'bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl',
+  cardBorder: 'border border-earth-primary/20 dark:border-earth-primary-dark/20',
+  itemBg: 'bg-white/90 dark:bg-white/10',
+  itemBorder: 'border border-earth-primary/20 dark:border-earth-primary-dark/10',
+  itemHoverBorder: 'hover:border-earth-primary/30 dark:hover:border-earth-primary-dark/20',
+  itemTitle: 'text-earth-primary dark:text-earth-primary-dark',
+  itemSubtitle: 'text-earth-primary/80 dark:text-gray-300',
 };
 
 export function RecentList({
@@ -118,10 +70,9 @@ export function RecentList({
   createFirstText,
   createFirstHref,
   icon,
-  color,
   onTaskUpdate,
 }: RecentListProps) {
-  const theme = colorThemes[color];
+  const theme = earthTheme;
   const [user] = useAuthState(auth);
 
   const toggleTaskComplete = async (taskId: string, currentStatus: boolean) => {
@@ -197,10 +148,9 @@ export function RecentList({
             <div className="flex flex-wrap gap-1">
               {item.tags.map((tag: string, index: number) => {
                 const colors = [
-                  'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
-                  'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
-                  'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
-                  'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+                  'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/30 dark:ring-earth-primary-dark/30',
+                  'bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/30 dark:ring-earth-secondary-dark/30',
+                  'bg-earth-accent/20 dark:bg-earth-accent-dark/20 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/30 dark:ring-earth-accent-dark/30',
                 ];
                 return (
                   <span

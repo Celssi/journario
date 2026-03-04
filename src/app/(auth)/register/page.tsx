@@ -76,8 +76,8 @@ const RegisterPage = observer(() => {
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-md">
         <div className="flex flex-col items-center justify-center gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <UserPlus className="w-10 h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-5xl text-center font-bold text-gray-800 dark:text-white bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <UserPlus className="w-10 h-10 text-earth-primary dark:text-earth-primary-dark" />
+            <h1 className="text-5xl text-center font-bold text-earth-primary dark:text-earth-primary-dark">
               {t('auth.register.title')}
             </h1>
           </div>
@@ -186,10 +186,10 @@ const RegisterPage = observer(() => {
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-indigo-200 dark:border-indigo-800"></div>
+                <div className="w-full border-t border-earth-primary/30 dark:border-earth-primary-dark/30"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white/80 dark:bg-gray-900/80 text-indigo-400 dark:text-indigo-300">
+                <span className="px-2 bg-white/80 dark:bg-gray-900/80 text-earth-primary dark:text-earth-primary-dark">
                   {t('auth.register.orContinueWith')}
                 </span>
               </div>
@@ -198,7 +198,7 @@ const RegisterPage = observer(() => {
             <Button
               type="button"
               variant="outline"
-              className="w-full bg-white/80 dark:bg-gray-900/80 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/80 border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400"
+              className="w-full bg-white/80 dark:bg-gray-900/80 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10 border-earth-primary/30 dark:border-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark"
               onClick={handleGoogleRegister}
               disabled={authLoading}
             >
@@ -227,7 +227,10 @@ const RegisterPage = observer(() => {
 
             <p className="text-center text-gray-600 dark:text-gray-400">
               {t('auth.register.haveAccount')}{' '}
-              <a href="/login" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+              <a
+                href="/login"
+                className="text-earth-primary dark:text-earth-primary-dark hover:underline"
+              >
                 {t('auth.register.signIn')}
               </a>
             </p>

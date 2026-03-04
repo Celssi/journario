@@ -212,11 +212,9 @@ export const TagInput = observer(
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="bg-white/50 dark:bg-white/5 border-indigo-200/50 dark:border-indigo-200/10 focus:border-indigo-300 dark:focus:border-indigo-300/20"
+          className="bg-white/50 dark:bg-white/5"
         />
-        <p className="mt-1 text-xs text-indigo-600/70 dark:text-indigo-200/70 py-2">
-          {placeholder}
-        </p>
+        <p className="mt-1 text-xs text-gray-600 dark:text-gray-400 py-2">{placeholder}</p>
         <TagSuggestions
           currentTags={currentInputValue}
           onTagSelect={handleTagSelect}

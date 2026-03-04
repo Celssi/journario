@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
 import { Newspaper } from 'lucide-react';
+
+import { useEffect, useRef, useState } from 'react';
 
 import { BlogCard } from '@/components/blog/BlogCard';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -45,13 +46,13 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
 
   const loadMorePosts = () => {
     setLoading(true);
-    
+
     // Simulate API call delay
     setTimeout(() => {
       const startIndex = page * postsPerPage;
       const endIndex = startIndex + postsPerPage;
       const newPosts = initialPosts.slice(startIndex, endIndex);
-      
+
       setPosts(prevPosts => [...prevPosts, ...newPosts]);
       setPage(prevPage => prevPage + 1);
       setHasMore(endIndex < initialPosts.length);
@@ -76,7 +77,7 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
             <Newspaper className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-indigo-600 dark:text-indigo-400">
               {t('app.landing.blog.title')}
             </h1>
           </div>
@@ -92,10 +93,7 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
         </div>
 
         {hasMore && (
-          <div 
-            ref={loaderRef} 
-            className="flex justify-center py-8"
-          >
+          <div ref={loaderRef} className="flex justify-center py-8">
             {loading ? (
               <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
             ) : (
@@ -106,4 +104,4 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
       </div>
     </>
   );
-} 
+}

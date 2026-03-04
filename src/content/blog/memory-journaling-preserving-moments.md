@@ -1,5 +1,5 @@
 ---
-title: 'Memory Journaling: Preserving Life''s Fleeting Moments Through Intentional Documentation'
+title: "Memory Journaling: Preserving Life's Fleeting Moments Through Intentional Documentation"
 date: '2025-02-02'
 description: "Explore how dedicated memory journaling creates a personal archive of your life's most meaningful experiences, preserving details that would otherwise be lost to time."
 author: 'Journario Team'
@@ -85,4 +85,4 @@ Start with whatever feels manageable—perhaps one detailed memory entry each we
 
 Most importantly, remember that memory journaling isn't about creating a highlight reel of exceptional experiences. Some of my most treasured entries document ordinary days—the quality of morning light in my kitchen, a mundane conversation that revealed something new about a longtime friend, the satisfaction of completing a household project. These everyday moments, strung together, constitute the actual texture of our lives—precisely what our brains tend to discard first.
 
-By creating external records of our experiences, we perform a small act of defiance against time's erosion. We declare that our ordinary moments matter, that the particularity of our lives deserves preservation, that the fleeting nature of experience doesn't diminish its value. In saving our memories, we save ourselves. 
+By creating external records of our experiences, we perform a small act of defiance against time's erosion. We declare that our ordinary moments matter, that the particularity of our lives deserves preservation, that the fleeting nature of experience doesn't diminish its value. In saving our memories, we save ourselves.

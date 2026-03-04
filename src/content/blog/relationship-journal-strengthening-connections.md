@@ -1,7 +1,7 @@
 ---
 title: 'The Relationship Journal: Strengthening Connections Through Reflective Writing'
 date: '2025-02-20'
-description: "Discover how dedicated journaling about your relationships can deepen understanding, resolve conflicts, and cultivate gratitude for the important people in your life."
+description: 'Discover how dedicated journaling about your relationships can deepen understanding, resolve conflicts, and cultivate gratitude for the important people in your life.'
 author: 'Journario Team'
 image: '/blog/relationship.jpg'
 tags: ['journaling', 'relationships', 'communication', 'emotional intelligence']
@@ -97,4 +97,4 @@ If I imagine this situation from their perspective, what might they be experienc
 
 What qualities do I most appreciate about this person? What recent interactions have demonstrated these qualities?
 
-The relationship journal ultimately becomes a testament to the truth that meaningful connection requires attention. By creating space to reflect on our relationships with intention and care, we honor their importance in our lives. We develop the capacity to see beneath surface interactions to the deeper currents that shape our connections. We become more conscious participants in the intricate dance of human relationship—more aware of our steps, more appreciative of our partners, and more capable of moving together with grace through both harmony and discord. 
+The relationship journal ultimately becomes a testament to the truth that meaningful connection requires attention. By creating space to reflect on our relationships with intention and care, we honor their importance in our lives. We develop the capacity to see beneath surface interactions to the deeper currents that shape our connections. We become more conscious participants in the intricate dance of human relationship—more aware of our steps, more appreciative of our partners, and more capable of moving together with grace through both harmony and discord.

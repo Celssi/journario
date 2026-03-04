@@ -96,6 +96,7 @@ Many practitioners find that the narrative approach creates better integration b
 ## Practical Implementation: Getting Started
 
 To begin practicing this method, you'll need:
+
 - A journal or digital document for your daily entries
 - 10-15 minutes at the beginning, middle, and end of your day
 - An openness to exploring different narrative styles
@@ -144,4 +145,4 @@ This narrative awareness extends beyond work to enrich how you experience all as
 
 In a world increasingly focused on optimization and efficiency, the narrative approach reminds us that productivity ultimately serves the larger story of our lives—and that story should be not just efficient, but meaningful, engaging, and worth telling.
 
-For other productivity journaling methods that complement this approach, explore our articles on time blocking, the weekly review process, and other reflective practices. 
+For other productivity journaling methods that complement this approach, explore our articles on time blocking, the weekly review process, and other reflective practices.

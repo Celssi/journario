@@ -1,7 +1,7 @@
 ---
 title: 'Single-Tasking: The Lost Art of Focus in a Distracted World'
 date: '2025-01-10'
-description: "Discover how limiting yourself to one task at a time creates deeper engagement, reduces stress, and paradoxically makes you more productive in our hyper-connected world."
+description: 'Discover how limiting yourself to one task at a time creates deeper engagement, reduces stress, and paradoxically makes you more productive in our hyper-connected world.'
 author: 'Journario Team'
 image: '/blog/focus.jpg'
 tags: ['productivity', 'focus', 'mindfulness', 'work habits']
@@ -91,4 +91,4 @@ Swimming against this powerful current requires conviction—the belief that our
 
 For me, recommitting to single-tasking has been an act of reclaiming my cognitive autonomy. It's a daily practice of choosing depth over breadth, effectiveness over busyness, and presence over dispersed attention. The rewards—better work, clearer thinking, reduced stress, and greater satisfaction—have confirmed what neurologists, productivity experts, and contemplative traditions have long understood: the human mind functions best when it focuses on one thing at a time.
 
-In our age of unprecedented distraction, single-tasking might be the most radical productivity strategy available to us—the counter-intuitive truth that doing less at once allows us to accomplish more of what matters. 
+In our age of unprecedented distraction, single-tasking might be the most radical productivity strategy available to us—the counter-intuitive truth that doing less at once allows us to accomplish more of what matters.

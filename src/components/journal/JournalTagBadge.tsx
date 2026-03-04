@@ -8,10 +8,9 @@ interface JournalTagBadgeProps {
 
 export const JournalTagBadge: React.FC<JournalTagBadgeProps> = ({ tag, index = 0, className }) => {
   const colors = [
-    'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
-    'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
-    'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
-    'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+    'bg-earth-primary/20 dark:bg-earth-primary-dark/10 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/30 dark:ring-earth-primary-dark/20',
+    'bg-earth-secondary/20 dark:bg-earth-secondary-dark/10 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/30 dark:ring-earth-secondary-dark/20',
+    'bg-earth-accent/20 dark:bg-earth-accent-dark/10 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/30 dark:ring-earth-accent-dark/20',
   ];
 
   return (

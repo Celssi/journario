@@ -18,6 +18,7 @@ interface TaskFormProps {
   title: string;
   description: string;
   dueDate: string;
+  dueTime: string;
   priority: Priority;
   tags: string;
   error?: string;
@@ -26,6 +27,7 @@ interface TaskFormProps {
   onTitleChange: (value: string) => void;
   onDescriptionChange: (value: string) => void;
   onDueDateChange: (value: string) => void;
+  onDueTimeChange: (value: string) => void;
   onPriorityChange: (value: Priority) => void;
   onTagsChange: (value: string | Tag[]) => void;
   submitButtonText: string;
@@ -48,6 +50,7 @@ export function TaskForm({
   title,
   description,
   dueDate,
+  dueTime = '',
   priority,
   tags,
   error,
@@ -56,6 +59,7 @@ export function TaskForm({
   onTitleChange,
   onDescriptionChange,
   onDueDateChange,
+  onDueTimeChange,
   onPriorityChange,
   onTagsChange,
   submitButtonText,
@@ -81,20 +85,20 @@ export function TaskForm({
     if (priority === value) {
       switch (value) {
         case 'low':
-          return `${baseClasses} bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200 ring-2 ring-emerald-300 dark:ring-emerald-300/20`;
+          return `${baseClasses} bg-earth-surface dark:bg-earth-surface-dark text-gray-700 dark:text-gray-300 ring-2 ring-earth-primary/30 dark:ring-earth-primary-dark/20`;
         case 'medium':
-          return `${baseClasses} bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200 ring-2 ring-amber-300 dark:ring-amber-300/20`;
+          return `${baseClasses} bg-earth-accent/30 text-earth-accent-dark dark:bg-earth-accent-dark/30 dark:text-earth-accent ring-2 ring-earth-accent/40 dark:ring-earth-accent-dark/30`;
         case 'high':
-          return `${baseClasses} bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200 ring-2 ring-rose-300 dark:ring-rose-300/20`;
+          return `${baseClasses} bg-earth-secondary/30 text-earth-secondary-dark dark:bg-earth-secondary-dark/30 dark:text-earth-secondary ring-2 ring-earth-secondary/40 dark:ring-earth-secondary-dark/30`;
       }
     } else {
       switch (value) {
         case 'low':
-          return `${baseClasses} bg-white/50 dark:bg-white/5 text-emerald-600/70 dark:text-emerald-200/70 hover:bg-emerald-100/50 dark:hover:bg-emerald-200/10`;
+          return `${baseClasses} bg-white/50 dark:bg-white/5 text-gray-600/70 dark:text-gray-300/70 hover:bg-earth-surface/50 dark:hover:bg-earth-surface-dark/50`;
         case 'medium':
-          return `${baseClasses} bg-white/50 dark:bg-white/5 text-amber-600/70 dark:text-amber-200/70 hover:bg-amber-100/50 dark:hover:bg-amber-200/10`;
+          return `${baseClasses} bg-white/50 dark:bg-white/5 text-earth-accent-dark/70 dark:text-earth-accent/70 hover:bg-earth-accent/20 dark:hover:bg-earth-accent-dark/20`;
         case 'high':
-          return `${baseClasses} bg-white/50 dark:bg-white/5 text-rose-600/70 dark:text-rose-200/70 hover:bg-rose-100/50 dark:hover:bg-rose-200/10`;
+          return `${baseClasses} bg-white/50 dark:bg-white/5 text-earth-secondary-dark/70 dark:text-earth-secondary/70 hover:bg-earth-secondary/20 dark:hover:bg-earth-secondary-dark/20`;
       }
     }
   };
@@ -106,11 +110,11 @@ export function TaskForm({
         onClose={() => setShowLimitDialog(false)}
         limitType="task"
       />
-      <Card className="bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 transition-all duration-300 rounded-2xl border-none">
+      <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
         <CardContent className="p-2 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
             {error && (
-              <div className="bg-rose-100/50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-200 p-3 rounded-lg text-sm">
+              <div className="bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary-dark dark:text-earth-secondary p-3 rounded-lg text-sm">
                 {error}
               </div>
             )}
@@ -118,9 +122,9 @@ export function TaskForm({
             <div>
               <label
                 htmlFor="title"
-                className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+                className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
               >
-                {t('app.tasks.form.title')} <span className="text-rose-500">*</span>
+                {t('app.tasks.form.title')} <span className="text-earth-secondary">*</span>
               </label>
               <Input
                 id="title"
@@ -129,35 +133,36 @@ export function TaskForm({
                 onChange={e => onTitleChange(e.target.value)}
                 placeholder={t('app.tasks.form.titlePlaceholder')}
                 required
-                className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50"
+                className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 placeholder-gray-500 dark:placeholder-gray-400"
               />
             </div>
 
             <div>
               <label
                 htmlFor="description"
-                className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+                className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
               >
                 {t('app.tasks.form.description')}
               </label>
               <TiptapEditor
                 value={description}
                 onChange={onDescriptionChange}
-                className="bg-white/90 dark:bg-white/5 border border-teal-300 dark:border-teal-200/10 focus-within:border-teal-400 dark:focus-within:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 rounded-md min-h-[100px]"
+                className="bg-white/90 dark:bg-white/5 border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 placeholder-gray-500 dark:placeholder-gray-400 rounded-md min-h-[100px]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="recurrence"
-                className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+                className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
               >
                 {t('app.tasks.form.recurrenceLabel')}
               </label>
-              <div className="flex items-center gap-4">
+              <div className="space-y-4">
                 <Select
                   id="recurrence"
                   value={recurrence.frequency}
+                  fullWidth
                   onChange={e =>
                     onRecurrenceChange?.({
                       ...recurrence,
@@ -176,11 +181,11 @@ export function TaskForm({
                     { value: 'monthly', label: t('app.tasks.form.recurrence.monthly') },
                     { value: 'yearly', label: t('app.tasks.form.recurrence.yearly') },
                   ]}
-                  className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200"
+                  className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200"
                 />
                 {recurrence.frequency !== 'none' && (
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-teal-700 dark:text-teal-200">
+                    <span className="text-sm text-earth-primary dark:text-earth-primary-dark">
                       {t('app.tasks.form.recurrence.repeatEvery')}
                     </span>
                     <Input
@@ -190,9 +195,9 @@ export function TaskForm({
                       onChange={e =>
                         onRecurrenceChange?.({ ...recurrence, interval: parseInt(e.target.value) })
                       }
-                      className="w-20 bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200"
+                      className="w-20 bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200"
                     />
-                    <span className="text-sm text-teal-700 dark:text-teal-200">
+                    <span className="text-sm text-earth-primary dark:text-earth-primary-dark">
                       {t(`app.tasks.form.recurrence.${recurrence.frequency}Unit`, {
                         count: recurrence.interval || 1,
                       })}
@@ -203,7 +208,7 @@ export function TaskForm({
               {recurrence.frequency !== 'none' && (
                 <>
                   <div className="mt-4">
-                    <label className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1">
+                    <label className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1">
                       {t('app.tasks.form.recurrence.scheduleTypeLabel')}
                     </label>
                     <div className="flex gap-4">
@@ -221,9 +226,9 @@ export function TaskForm({
                               scheduleType: e.target.value as 'fromDueDate' | 'fromCompletion',
                             })
                           }
-                          className="text-teal-600 focus:ring-teal-500"
+                          className="text-earth-primary focus:ring-earth-primary dark:focus:ring-earth-primary-dark"
                         />
-                        <span className="text-sm text-teal-700 dark:text-teal-200">
+                        <span className="text-sm text-earth-primary dark:text-earth-primary-dark">
                           {t('app.tasks.form.recurrence.fromDueDate')}
                         </span>
                       </label>
@@ -239,9 +244,9 @@ export function TaskForm({
                               scheduleType: e.target.value as 'fromDueDate' | 'fromCompletion',
                             })
                           }
-                          className="text-teal-600 focus:ring-teal-500"
+                          className="text-earth-primary focus:ring-earth-primary dark:focus:ring-earth-primary-dark"
                         />
-                        <span className="text-sm text-teal-700 dark:text-teal-200">
+                        <span className="text-sm text-earth-primary dark:text-earth-primary-dark">
                           {t('app.tasks.form.recurrence.fromCompletion')}
                         </span>
                       </label>
@@ -251,30 +256,49 @@ export function TaskForm({
               )}
             </div>
 
-            <div>
-              <label
-                htmlFor="dueDate"
-                className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
-              >
-                {recurrence.frequency === 'none'
-                  ? t('app.tasks.form.dueDate')
-                  : t('app.tasks.form.firstOccurrence')}
-              </label>
-              <Input
-                id="dueDate"
-                type="date"
-                value={dueDate}
-                onChange={e => onDueDateChange(e.target.value)}
-                min={new Date().toISOString().split('T')[0]}
-                className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 [color-scheme:light_dark]"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="dueDate"
+                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
+                >
+                  {recurrence.frequency === 'none'
+                    ? t('app.tasks.form.dueDate')
+                    : t('app.tasks.form.firstOccurrence')}
+                </label>
+                <Input
+                  id="dueDate"
+                  type="date"
+                  value={dueDate}
+                  onChange={e => onDueDateChange(e.target.value)}
+                  min={new Date().toISOString().split('T')[0]}
+                  fullWidth
+                  className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 placeholder-gray-500 dark:placeholder-gray-400 [color-scheme:light_dark]"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="dueTime"
+                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
+                >
+                  {t('app.tasks.form.dueTime')}
+                </label>
+                <Input
+                  id="dueTime"
+                  type="time"
+                  value={dueTime}
+                  onChange={e => onDueTimeChange(e.target.value)}
+                  fullWidth
+                  className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 placeholder-gray-500 dark:placeholder-gray-400 [color-scheme:light_dark]"
+                />
+              </div>
             </div>
 
             {recurrence.frequency !== 'none' && (
               <div>
                 <label
                   htmlFor="endDate"
-                  className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
                   {t('app.tasks.form.endDate')}
                 </label>
@@ -289,13 +313,13 @@ export function TaskForm({
                     })
                   }
                   min={dueDate}
-                  className="bg-white/90 dark:bg-white/5 border-teal-300 dark:border-teal-200/10 focus:border-teal-400 dark:focus:border-teal-300/20 text-teal-800 dark:text-teal-200 placeholder-teal-600 dark:placeholder-teal-300/50 [color-scheme:light_dark]"
+                  className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 text-gray-800 dark:text-gray-200 placeholder-gray-500 dark:placeholder-gray-400 [color-scheme:light_dark]"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1">
+              <label className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1">
                 {t('app.tasks.form.priorityLabel')}
               </label>
               <div className="flex gap-2">
@@ -326,7 +350,7 @@ export function TaskForm({
             <div>
               <label
                 htmlFor="tags"
-                className="block text-sm font-medium text-teal-700 dark:text-teal-200 mb-1"
+                className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
               >
                 {t('app.tasks.form.tags')}
               </label>
@@ -343,7 +367,7 @@ export function TaskForm({
                   <Button
                     type="button"
                     variant="outline"
-                    className="border-teal-200 hover:border-teal-300 text-teal-700 dark:text-teal-200"
+                    className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
                   >
                     {t('common.cancel')}
                   </Button>
@@ -352,7 +376,7 @@ export function TaskForm({
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-teal-100 hover:bg-teal-200 dark:bg-teal-200/10 dark:hover:bg-teal-200/20 text-teal-700 dark:text-teal-200"
+                className="bg-earth-primary/20 hover:bg-earth-primary/30 dark:bg-earth-primary-dark/20 dark:hover:bg-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark"
               >
                 {isSubmitting ? t('common.saving') : submitButtonText}
               </Button>

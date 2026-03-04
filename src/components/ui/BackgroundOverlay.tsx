@@ -24,7 +24,7 @@ export function BackgroundOverlay({
         }}
       >
         <div
-          className={`absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/70 dark:to-black/80 backdrop-blur-sm ${className}`}
+          className={`absolute inset-0 bg-gradient-to-br from-white/80 via-white/70 to-white/80 dark:from-black/80 dark:via-black/75 dark:to-black/80 backdrop-blur-sm ${className}`}
         />
       </div>
       {children}

@@ -76,7 +76,7 @@ export default function JournalEntryPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="rose" showText={true} />
+        <LoadingSpinner size="lg" color="earth" showText={true} />
       </div>
     );
   }
@@ -84,15 +84,12 @@ export default function JournalEntryPage() {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg rounded-2xl border-none">
+        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
           <CardContent className="p-6">
             <div className="text-center py-8">
-              <p className="text-rose-600/70 dark:text-rose-200/70">{error}</p>
+              <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
               <Link href="/app/journal">
-                <Button
-                  variant="text"
-                  className="mt-4 text-rose-700 dark:text-rose-200 hover:text-rose-800 dark:hover:text-rose-100"
-                >
+                <Button variant="text" className="mt-4">
                   Return to Journal
                 </Button>
               </Link>
@@ -109,14 +106,14 @@ export default function JournalEntryPage() {
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
       <JournalDetailHeader entryId={entry.id} showEditButton />
 
-      <Card className="bg-gradient-to-br from-rose-50 to-rose-100/50 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-100/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-100/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl border-none">
+      <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
         <CardContent className="p-6 space-y-6">
           <div>
-            <h1 className="text-3xl font-bold text-rose-700 dark:text-rose-200 mb-4">
+            <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark mb-4">
               {entry.title}
             </h1>
 
-            <div className="flex flex-wrap gap-4 text-sm text-rose-600/70 dark:text-rose-200/70">
+            <div className="flex flex-wrap gap-4 text-sm text-earth-primary/70 dark:text-earth-primary-dark/70">
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
                 <span>{formatJournalDate(entry.createdAt)}</span>
@@ -143,7 +140,7 @@ export default function JournalEntryPage() {
             </div>
           </div>
 
-          <div className="prose prose-rose dark:prose-invert max-w-none prose-detail">
+          <div className="prose dark:prose-invert max-w-none prose-detail">
             {entry.content && entry.content.trim() !== '<p></p>' ? (
               <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(entry.content) }}></div>
             ) : null}

@@ -1,7 +1,7 @@
 ---
 title: 'Journaling Through Transition: How Writing Helps Navigate Major Life Changes'
 date: '2024-12-25'
-description: "Discover how journaling can help you process emotions, gain clarity, and find meaning during career shifts, moves, relationship changes, and other significant life transitions."
+description: 'Discover how journaling can help you process emotions, gain clarity, and find meaning during career shifts, moves, relationship changes, and other significant life transitions.'
 author: 'Journario Team'
 image: '/blog/transition.jpg'
 tags: ['journaling', 'life transitions', 'personal growth', 'change management']
@@ -44,6 +44,7 @@ Regardless of the specific transition type, I discovered that the most effective
 Through trial and error, I developed a flexible journaling framework specifically designed for major life changes. This approach combines several evidence-based writing techniques, adapted to address the unique challenges of transitional periods.
 
 The foundation is regular check-ins with three core questions:
+
 - What am I leaving behind, and what needs acknowledgment or completion?
 - Where am I right now in this process, and what does this moment require?
 - What possibilities are emerging, even if they're not yet clear?
@@ -102,4 +103,4 @@ Balance looking backward, inward, and forward. Effective transition journaling i
 
 Practice self-compassion in your writing. Transitions naturally involve confusion, regression, and messy emotions. When these appear in your journal, treat them with kindness rather than judgment. Remember that disorientation is a normal part of the transition process, not evidence that you're handling it poorly.
 
-As you begin, remember that the transition journal is both witness and guide—it observes your journey while simultaneously helping create it. Through the simple act of documenting your experience amid change, you transform yourself from passive recipient of transition to active author of your evolving story. 
+As you begin, remember that the transition journal is both witness and guide—it observes your journey while simultaneously helping create it. Through the simple act of documenting your experience amid change, you transform yourself from passive recipient of transition to active author of your evolving story.

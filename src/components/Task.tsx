@@ -11,6 +11,7 @@ import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError, showSuccess } from '@/lib/toast';
 import { ErrorStore, TasksStore, UIStore } from '@/stores';
+import { formatDueDateTime } from '@/utils/taskUtils';
 
 interface TaskProps {
   task: {
@@ -20,6 +21,7 @@ interface TaskProps {
     completedAt?: Date;
     skipped: boolean;
     dueDate?: string | Date | null;
+    dueTime?: string | null;
     description?: string;
     tags?: string[];
     priority?: 'low' | 'medium' | 'high';
@@ -100,6 +102,7 @@ export function Task({ task, onUpdate }: TaskProps) {
             completed: false,
             skipped: false,
             dueDate: nextDueDate,
+            dueTime: task.dueTime,
           });
 
           // Mark the current task as skipped - we'll handle it differently
@@ -162,6 +165,7 @@ export function Task({ task, onUpdate }: TaskProps) {
             completed: false,
             skipped: false,
             dueDate: nextDueDate,
+            dueTime: task.dueTime,
           });
 
           // Mark the current task as completed
@@ -223,35 +227,19 @@ export function Task({ task, onUpdate }: TaskProps) {
   const getPriorityColor = () => {
     switch (task.priority) {
       case 'high':
-        return 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200';
+        return 'bg-earth-secondary/30 text-earth-secondary-dark dark:bg-earth-secondary-dark/30 dark:text-earth-secondary';
       case 'medium':
-        return 'bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200';
+        return 'bg-earth-accent/30 text-earth-accent-dark dark:bg-earth-accent-dark/30 dark:text-earth-accent';
       case 'low':
-        return 'bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200';
+        return 'bg-earth-surface dark:bg-earth-surface-dark text-gray-700 dark:text-gray-300';
       default:
         return 'bg-gray-100/50 text-gray-700 dark:bg-gray-200/10 dark:text-gray-200';
     }
   };
 
-  const formatDueDate = (dateInput: string | Date) => {
-    const date = typeof dateInput === 'string' ? new Date(dateInput) : dateInput;
-
-    const today = new Date();
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-
-    const isToday = date.toDateString() === today.toDateString();
-    const isTomorrow = date.toDateString() === tomorrow.toDateString();
-
-    if (isToday) return 'Today';
-    if (isTomorrow) return 'Tomorrow';
-
-    return date.toLocaleDateString();
-  };
-
   return (
     <Card
-      className={`group transition-all duration-300 bg-gradient-to-br from-teal-50 to-teal-100/50 dark:from-teal-900/20 dark:to-teal-800/10 shadow-lg shadow-teal-100/50 dark:shadow-teal-900/30 hover:shadow-xl hover:shadow-teal-100/60 dark:hover:shadow-teal-900/40 rounded-2xl border-none ${
+      className={`group transition-all duration-300 bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20 ${
         isCompleted || isSkipped ? 'opacity-60' : ''
       }`}
     >
@@ -265,7 +253,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 </span>
               )}
               {task.recurrence && (
-                <span className="text-xs bg-teal-100/50 dark:bg-teal-200/10 text-teal-700 dark:text-teal-200 px-2 py-1 rounded-full">
+                <span className="text-xs bg-earth-accent/20 dark:bg-earth-accent-dark/20 text-earth-accent-dark dark:text-earth-accent px-2 py-1 rounded-full">
                   {task.recurrence.frequency.charAt(0).toUpperCase() +
                     task.recurrence.frequency.slice(1)}
                   {task.recurrence.interval > 1 &&
@@ -279,7 +267,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 onClick={toggleComplete}
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
                   isCompleted
-                    ? 'bg-emerald-500 border-emerald-500'
+                    ? 'bg-earth-primary border-earth-primary dark:bg-earth-primary-dark dark:border-earth-primary-dark'
                     : 'border-gray-300 dark:border-gray-600'
                 }`}
               >
@@ -301,7 +289,7 @@ export function Task({ task, onUpdate }: TaskProps) {
               </button>
               <Link href={`/app/tasks/${task.id}`} className="hover:underline">
                 <span
-                  className={`text-teal-700 dark:text-teal-200 font-semibold ${
+                  className={`text-earth-primary dark:text-earth-primary-dark font-semibold ${
                     isCompleted || isSkipped ? 'line-through text-gray-500' : ''
                   }`}
                 >
@@ -313,8 +301,11 @@ export function Task({ task, onUpdate }: TaskProps) {
 
           <div className="flex flex-col items-end gap-4">
             {task.dueDate && (
-              <div className="text-xs text-teal-600/70 dark:text-teal-200/70">
-                {formatDueDate(task.dueDate)}
+              <div className="text-xs text-earth-primary/80 dark:text-gray-300">
+                {formatDueDateTime(
+                  typeof task.dueDate === 'string' ? new Date(task.dueDate) : task.dueDate,
+                  task.dueTime
+                )}
               </div>
             )}
             <div className="flex items-center gap-2">
@@ -322,7 +313,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 <Button
                   variant="text"
                   size="sm"
-                  className="text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200"
+                  className="h-10 w-10 text-gray-500 hover:text-blue-500"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -345,7 +336,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 size="sm"
                 onClick={deleteTask}
                 disabled={isDeleting}
-                className="text-rose-600/70 hover:text-rose-700 dark:text-rose-200/70 dark:hover:text-rose-200"
+                className="h-10 w-10 text-gray-500 hover:text-red-500"
               >
                 {isDeleting ? (
                   <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
@@ -374,8 +365,8 @@ export function Task({ task, onUpdate }: TaskProps) {
         {task.description && task.description.trim() !== '<p></p>' && (
           <CollapsibleContent
             content={task.description}
-            className="text-teal-600/70 dark:text-teal-200/70 text-sm prose prose-sm dark:prose-invert"
-            buttonClassName="mt-1 text-xs font-medium text-teal-700 dark:text-teal-300 hover:underline"
+            className="text-gray-600 dark:text-gray-300 text-sm prose prose-sm dark:prose-invert"
+            buttonClassName="mt-1 text-xs font-medium text-earth-primary dark:text-earth-primary-dark hover:underline"
           />
         )}
         <div className="flex flex-col gap-4 mt-4">
@@ -384,10 +375,9 @@ export function Task({ task, onUpdate }: TaskProps) {
               <div className="flex flex-wrap gap-1">
                 {task.tags.map((tag: string, index: number) => {
                   const colors = [
-                    'bg-blueGray-light/30 dark:bg-blueGray-dark/10 text-blueGray-dark dark:text-blueGray-light ring-1 ring-blueGray-light/50 dark:ring-blueGray-dark/20',
-                    'bg-skyBlue-light/30 dark:bg-skyBlue-dark/10 text-skyBlue-dark dark:text-skyBlue-light ring-1 ring-skyBlue-light/50 dark:ring-skyBlue-dark/20',
-                    'bg-mintGreen-light/30 dark:bg-mintGreen-dark/10 text-mintGreen-dark dark:text-mintGreen-light ring-1 ring-mintGreen-light/50 dark:ring-mintGreen-dark/20',
-                    'bg-creamYellow-light/30 dark:bg-creamYellow-dark/10 text-creamYellow-dark dark:text-creamYellow-light ring-1 ring-creamYellow-light/50 dark:ring-creamYellow-dark/20',
+                    'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/30 dark:ring-earth-primary-dark/30',
+                    'bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/30 dark:ring-earth-secondary-dark/30',
+                    'bg-earth-accent/20 dark:bg-earth-accent-dark/20 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/30 dark:ring-earth-accent-dark/30',
                   ];
                   return (
                     <span
@@ -408,7 +398,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                     variant="outline"
                     size="sm"
                     onClick={skipTask}
-                    className="text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200 border-teal-300 dark:border-teal-200/10 hover:bg-teal-100/50 dark:hover:bg-teal-200/10"
+                    className="text-earth-primary/70 hover:text-earth-primary dark:text-earth-primary-dark/70 dark:hover:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10"
                   >
                     Skip
                   </Button>
@@ -419,8 +409,8 @@ export function Task({ task, onUpdate }: TaskProps) {
                   onClick={toggleComplete}
                   className={`${
                     isCompleted
-                      ? 'text-emerald-600 dark:text-emerald-400 border-emerald-300 dark:border-emerald-200/10 hover:bg-emerald-100/50 dark:hover:bg-emerald-200/10'
-                      : 'text-teal-600/70 hover:text-teal-700 dark:text-teal-200/70 dark:hover:text-teal-200 border-teal-300 dark:border-teal-200/10 hover:bg-teal-100/50 dark:hover:bg-teal-200/10'
+                      ? 'text-earth-primary dark:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10'
+                      : 'text-earth-primary/70 hover:text-earth-primary dark:text-earth-primary-dark/70 dark:hover:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10'
                   }`}
                 >
                   {isCompleted ? 'Completed' : 'Complete'}

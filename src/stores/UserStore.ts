@@ -226,14 +226,9 @@ class UserStore {
     if (!auth.currentUser) return false;
 
     try {
-      const isEmailUser = auth.currentUser.providerData.some(
-        p => p.providerId === 'password'
-      );
+      const isEmailUser = auth.currentUser.providerData.some(p => p.providerId === 'password');
       if (isEmailUser && auth.currentUser.email) {
-        const credential = EmailAuthProvider.credential(
-          auth.currentUser.email,
-          currentPassword
-        );
+        const credential = EmailAuthProvider.credential(auth.currentUser.email, currentPassword);
         await reauthenticateWithCredential(auth.currentUser, credential);
       }
 

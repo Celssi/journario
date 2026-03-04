@@ -11,11 +11,11 @@ export const TaskPriorityBadge: React.FC<TaskPriorityBadgeProps> = ({ priority, 
   const getPriorityColor = () => {
     switch (priority) {
       case 'high':
-        return 'bg-rose-100/50 text-rose-700 dark:bg-rose-200/10 dark:text-rose-200';
+        return 'bg-earth-secondary/30 text-earth-secondary-dark dark:bg-earth-secondary-dark/30 dark:text-earth-secondary';
       case 'medium':
-        return 'bg-amber-100/50 text-amber-700 dark:bg-amber-200/10 dark:text-amber-200';
+        return 'bg-earth-accent/30 text-earth-accent-dark dark:bg-earth-accent-dark/30 dark:text-earth-accent';
       case 'low':
-        return 'bg-emerald-100/50 text-emerald-700 dark:bg-emerald-200/10 dark:text-emerald-200';
+        return 'bg-earth-surface dark:bg-earth-surface-dark text-gray-700 dark:text-gray-300';
       default:
         return 'bg-gray-100/50 text-gray-700 dark:bg-gray-200/10 dark:text-gray-200';
     }

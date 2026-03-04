@@ -27,7 +27,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
       const filePath = path.join(postsDirectory, filename);
       const fileContents = fs.readFileSync(filePath, 'utf8');
       const { data, content } = matter(fileContents);
-      
+
       const wordCount = calculateWordCount(content);
       const readingTime = calculateReadingTime(wordCount);
 

@@ -106,23 +106,23 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
 
         {filteredEntries.length === 0 ? (
           <div className="text-center py-8">
-            <p className="text-gray-500 dark:text-gray-400">{t('app.journal.search.noResults')}</p>
+            <p className="text-gray-500 dark:text-gray-300">{t('app.journal.search.noResults')}</p>
           </div>
         ) : (
           Object.entries(groupedEntries).map(([date, dateEntries]) => (
             <div key={date}>
-              <h2 className="text-xl font-semibold text-rose-700 dark:text-rose-200 mb-4">
+              <h2 className="text-xl font-semibold text-earth-primary dark:text-earth-primary-dark mb-4">
                 {formatDate(date)}
               </h2>
               <div className="space-y-4">
                 {dateEntries.map(entry => (
                   <Card
                     key={entry.id}
-                    className="group bg-gradient-to-br from-rose-100 to-rose-50/80 dark:from-rose-900/20 dark:to-rose-800/10 shadow-lg shadow-rose-200/50 dark:shadow-rose-900/30 hover:shadow-xl hover:shadow-rose-200/60 dark:hover:shadow-rose-900/40 transition-all duration-300 rounded-2xl"
+                    className="group bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20"
                   >
                     <CardHeader>
                       <div className="flex items-center justify-between gap-4">
-                        <CardTitle className="text-lg text-rose-700 dark:text-rose-200">
+                        <CardTitle className="text-lg text-earth-primary dark:text-earth-primary-dark">
                           {entry.title || t('app.journal.untitled')}
                         </CardTitle>
                         <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                         <CollapsibleContent
                           content={entry.content}
                           className="text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert"
-                          buttonClassName="mt-1 text-xs font-medium text-rose-700 dark:text-rose-300 hover:underline"
+                          buttonClassName="mt-1 text-xs font-medium text-earth-primary dark:text-earth-primary-dark hover:underline"
                         />
                         {entry.tags && entry.tags.length > 0 && (
                           <div className="mt-4 flex flex-wrap gap-1">
@@ -194,7 +194,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                             ))}
                           </div>
                         )}
-                        <div className="mt-4 flex items-center justify-between text-xs text-gray-700 dark:text-gray-400">
+                        <div className="mt-4 flex items-center justify-between text-xs text-gray-700 dark:text-gray-300">
                           <span>{formatDate(entry.createdAt.toISOString())}</span>
                           {entry.mood && (
                             <span className="text-xl" title={entry.mood}>

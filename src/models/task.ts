@@ -16,6 +16,7 @@ export interface Task {
   completed: boolean;
   skipped: boolean;
   dueDate?: Date | null;
+  dueTime?: string | null;
   priority?: Priority;
   tags?: string[];
   createdAt: Date;

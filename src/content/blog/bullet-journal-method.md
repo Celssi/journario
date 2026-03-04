@@ -54,6 +54,7 @@ The system is especially valuable for those who struggle with information overlo
 ## Getting Started: Building Your Foundation
 
 To begin your Bullet Journal practice, you'll need:
+
 - A notebook (any type will work, though many prefer dotted pages)
 - A pen
 - A few minutes to set up your initial system
@@ -113,4 +114,4 @@ Your Bullet Journal journey will likely include periods of enthusiasm and experi
 
 What separates long-term practitioners from those who abandon the method is often the willingness to adapt rather than perfect. The most sustainable Bullet Journal practice focuses on functionality over aesthetics, personal value over external validation, and evolution over rigidity.
 
-For more productivity journaling methods, explore our other guides covering techniques like time blocking, Pomodoro journaling, and weekly reviews. Each offers different strengths that may complement your Bullet Journal practice or better suit certain aspects of your productivity needs. 
+For more productivity journaling methods, explore our other guides covering techniques like time blocking, Pomodoro journaling, and weekly reviews. Each offers different strengths that may complement your Bullet Journal practice or better suit certain aspects of your productivity needs.

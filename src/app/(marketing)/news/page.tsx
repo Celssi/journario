@@ -28,7 +28,7 @@ export default function NewsPage() {
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
             <Newspaper className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 dark:text-white bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-indigo-600 dark:text-indigo-400">
               {t('news.title')}
             </h1>
           </div>
@@ -62,9 +62,7 @@ function NewsItem({ title, date, children }: NewsItemProps) {
     <Card className="overflow-hidden group hover:shadow-lg transition-shadow duration-200">
       <CardContent className="p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
-          <h2 className="text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400">
-            {title}
-          </h2>
+          <h2 className="text-2xl font-semibold text-indigo-600 dark:text-indigo-400">{title}</h2>
           <span className="text-sm text-gray-500 mt-1 md:mt-0">{date}</span>
         </div>
         <div>{children}</div>

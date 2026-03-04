@@ -27,7 +27,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <select
             className={cn(
               'h-9 w-full rounded-md border border-gray-300 bg-white pl-3 pr-10 py-0 text-sm shadow-sm appearance-none text-gray-800',
-              'focus:border-blueGray-dark focus:outline-none focus:ring-1 focus:ring-blueGray-dark h-9',
+              'focus:border-earth-primary focus:outline-none focus:ring-1 focus:ring-earth-primary dark:focus:border-earth-primary-dark dark:focus:ring-earth-primary-dark h-9',
               'dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100',
               'disabled:cursor-not-allowed disabled:opacity-50',
               error && 'border-red-500 focus:border-red-500 focus:ring-red-500',
@@ -45,7 +45,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <div className="absolute inset-y-0 right-2 flex items-center pointer-events-none">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4 text-gray-600 dark:text-gray-400"
+              className="h-4 w-4 text-gray-600 dark:text-gray-300"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
