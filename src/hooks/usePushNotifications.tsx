@@ -79,6 +79,33 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
       }
 
       const registration = await navigator.serviceWorker.ready;
+      const existing = await registration.pushManager.getSubscription();
+
+      if (existing) {
+        try {
+          const user = auth.currentUser;
+          if (user) {
+            const idToken = await user.getIdToken();
+            await fetch('/api/push/unregister', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${idToken}`,
+              },
+              body: JSON.stringify({ endpoint: existing.endpoint }),
+            });
+          }
+        } catch {
+          // Ignore backend cleanup errors; we'll still unsubscribe locally
+        }
+
+        try {
+          await existing.unsubscribe();
+        } catch {
+          // Ignore unsubscribe errors and try to resubscribe anyway
+        }
+      }
+
       const publicKey =
         process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
       if (!publicKey) {
