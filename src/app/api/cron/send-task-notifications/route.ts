@@ -43,7 +43,7 @@ function getNowInTimezone(timezone: string): { dateStr: string; timeStr: string 
   };
 }
 
-function getDateStrInTimezone(date: Date, timezone: string): string {
+function getDateInTimezone(date: Date, timezone: string): string {
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: timezone,
     year: 'numeric',
@@ -135,10 +135,9 @@ export async function POST(request: Request) {
 
         if (!dueDate || !dueTime) continue;
 
-        const dueDateTimestamp =
-          dueDate instanceof admin.firestore.Timestamp ? dueDate : dueDate;
+        const dueDateTimestamp = dueDate instanceof admin.firestore.Timestamp ? dueDate : dueDate;
         const dueDateObj = dueDateTimestamp.toDate();
-        const dueDateStr = getDateStrInTimezone(dueDateObj, timezone);
+        const dueDateStr = getDateInTimezone(dueDateObj, timezone);
 
         if (!isDueTimeInWindow(dueTime, nowTimeStr, todayStr, dueDateStr)) continue;
 
