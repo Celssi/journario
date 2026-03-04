@@ -16,7 +16,7 @@ Journaling has been proven to have numerous benefits for mental health and perso
 - Process emotions and experiences
 - Track personal growth
 - Improve self-awareness
-- Enhance creativity
+- Improve creativity
 - Reduce stress and anxiety
 
 ## Key Features

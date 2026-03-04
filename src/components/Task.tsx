@@ -227,13 +227,13 @@ export function Task({ task, onUpdate }: TaskProps) {
   const getPriorityColor = () => {
     switch (task.priority) {
       case 'high':
-        return 'bg-earth-secondary/30 text-earth-secondary-dark dark:bg-earth-secondary-dark/30 dark:text-earth-secondary';
+        return 'bg-earth-secondary/45 dark:bg-earth-secondary-dark/40 text-earth-secondary-dark dark:text-earth-secondary ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold';
       case 'medium':
-        return 'bg-earth-accent/30 text-earth-accent-dark dark:bg-earth-accent-dark/30 dark:text-earth-accent';
+        return 'bg-earth-accent/50 dark:bg-earth-accent-dark/40 text-gray-800 dark:text-earth-accent ring-1 ring-amber-700/40 dark:ring-earth-accent-dark/45 font-semibold';
       case 'low':
-        return 'bg-earth-surface dark:bg-earth-surface-dark text-gray-700 dark:text-gray-300';
+        return 'bg-earth-primary/35 dark:bg-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/40 dark:ring-earth-primary-dark/35 font-semibold';
       default:
-        return 'bg-gray-100/50 text-gray-700 dark:bg-gray-200/10 dark:text-gray-200';
+        return 'bg-gray-300/60 dark:bg-gray-600/40 text-gray-800 dark:text-gray-200 ring-1 ring-gray-400/40 dark:ring-gray-500/35 font-semibold';
     }
   };
 
@@ -253,7 +253,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 </span>
               )}
               {task.recurrence && (
-                <span className="text-xs bg-earth-accent/20 dark:bg-earth-accent-dark/20 text-earth-accent-dark dark:text-earth-accent px-2 py-1 rounded-full">
+                <span className="text-xs font-semibold bg-earth-accent/40 dark:bg-earth-accent-dark/35 text-earth-accent-dark dark:text-earth-accent px-2 py-1 rounded-full ring-1 ring-earth-accent/50 dark:ring-earth-accent-dark/45">
                   {task.recurrence.frequency.charAt(0).toUpperCase() +
                     task.recurrence.frequency.slice(1)}
                   {task.recurrence.interval > 1 &&
@@ -375,9 +375,9 @@ export function Task({ task, onUpdate }: TaskProps) {
               <div className="flex flex-wrap gap-1">
                 {task.tags.map((tag: string, index: number) => {
                   const colors = [
-                    'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/30 dark:ring-earth-primary-dark/30',
-                    'bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/30 dark:ring-earth-secondary-dark/30',
-                    'bg-earth-accent/20 dark:bg-earth-accent-dark/20 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/30 dark:ring-earth-accent-dark/30',
+                    'bg-earth-primary/40 dark:bg-earth-primary-dark/35 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/50 dark:ring-earth-primary-dark/45 font-semibold',
+                    'bg-earth-secondary/40 dark:bg-earth-secondary-dark/35 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold',
+                    'bg-earth-accent/40 dark:bg-earth-accent-dark/35 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/50 dark:ring-earth-accent-dark/45 font-semibold',
                   ];
                   return (
                     <span
@@ -391,29 +391,15 @@ export function Task({ task, onUpdate }: TaskProps) {
               </div>
             )}
 
-            {!isCompleted && !isSkipped && (
+            {!isCompleted && !isSkipped && task.recurrence && (
               <div className="flex gap-2">
-                {task.recurrence && (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={skipTask}
-                    className="text-earth-primary/70 hover:text-earth-primary dark:text-earth-primary-dark/70 dark:hover:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10"
-                  >
-                    Skip
-                  </Button>
-                )}
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={toggleComplete}
-                  className={`${
-                    isCompleted
-                      ? 'text-earth-primary dark:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10'
-                      : 'text-earth-primary/70 hover:text-earth-primary dark:text-earth-primary-dark/70 dark:hover:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10'
-                  }`}
+                  onClick={skipTask}
+                  className="text-earth-primary/70 hover:text-earth-primary dark:text-earth-primary-dark/70 dark:hover:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10"
                 >
-                  {isCompleted ? 'Completed' : 'Complete'}
+                  Skip
                 </Button>
               </div>
             )}

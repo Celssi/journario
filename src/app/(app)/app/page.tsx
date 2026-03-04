@@ -353,13 +353,13 @@ export default observer(function DashboardPage() {
               const getPriorityColor = () => {
                 switch (task.priority) {
                   case 'high':
-                    return 'bg-earth-secondary/30 text-earth-secondary-dark dark:bg-earth-secondary-dark/30 dark:text-earth-secondary';
+                    return 'bg-earth-secondary/45 dark:bg-earth-secondary-dark/40 text-earth-secondary-dark dark:text-earth-secondary ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold';
                   case 'medium':
-                    return 'bg-earth-accent/30 text-earth-accent-dark dark:bg-earth-accent-dark/30 dark:text-earth-accent';
+                    return 'bg-earth-accent/50 dark:bg-earth-accent-dark/40 text-gray-800 dark:text-earth-accent ring-1 ring-amber-700/40 dark:ring-earth-accent-dark/45 font-semibold';
                   case 'low':
-                    return 'bg-earth-surface dark:bg-earth-surface-dark text-gray-700 dark:text-gray-300';
+                    return 'bg-earth-primary/35 dark:bg-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/40 dark:ring-earth-primary-dark/35 font-semibold';
                   default:
-                    return 'bg-gray-300/70 text-gray-800 dark:bg-gray-600/40 dark:text-gray-200';
+                    return 'bg-gray-300/60 dark:bg-gray-600/40 text-gray-800 dark:text-gray-200 ring-1 ring-gray-400/40 dark:ring-gray-500/35 font-semibold';
                 }
               };
 

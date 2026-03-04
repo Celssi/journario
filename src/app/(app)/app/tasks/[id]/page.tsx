@@ -152,7 +152,7 @@ export default function TaskPage() {
               {task.tags?.map(tag => (
                 <span
                   key={tag}
-                  className="px-2 py-1 bg-earth-primary/20 text-earth-primary dark:bg-earth-primary-dark/10 dark:text-earth-primary-dark rounded text-xs"
+                  className="px-2 py-1 bg-earth-primary/40 dark:bg-earth-primary-dark/35 text-earth-primary dark:text-earth-primary-dark rounded text-xs font-semibold ring-1 ring-earth-primary/50 dark:ring-earth-primary-dark/45"
                 >
                   {tag}
                 </span>

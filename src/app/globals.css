@@ -1,29 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Earthy palette */
+  /* Earthy palette - static colors */
   --color-earth-primary: #5a6b4a;
-  --color-earth-primary-dark: #6b7c5a;
   --color-earth-secondary: #b86f50;
-  --color-earth-secondary-dark: #c48265;
   --color-earth-surface: #ebe7e1;
   --color-earth-surface-dark: #262626;
   --color-earth-accent: #c4a574;
-  --color-earth-accent-dark: #8b7355;
   /* Aliases for backward compatibility (map to earth) */
   --color-blueGray-light: #5a6b4a;
-  --color-blueGray-dark: #6b7c5a;
   --color-skyBlue-light: #b86f50;
-  --color-skyBlue-dark: #c48265;
   --color-mintGreen-light: #c4a574;
-  --color-mintGreen-dark: #8b7355;
   --color-creamYellow-light: #ebe7e1;
   --color-creamYellow-dark: #262626;
+}
+
+/* Dark-mode palette - use CSS vars for better contrast on dark backgrounds */
+@theme inline {
+  --color-earth-primary-dark: var(--earth-primary-dark);
+  --color-earth-secondary-dark: var(--earth-secondary-dark);
+  --color-earth-accent-dark: var(--earth-accent-dark);
+  --color-blueGray-dark: var(--earth-primary-dark);
+  --color-skyBlue-dark: var(--earth-secondary-dark);
+  --color-mintGreen-dark: var(--earth-accent-dark);
+  --color-pineGreen-dark: var(--earth-primary-dark);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  /* Dark-mode earth palette (used via @theme inline) */
+  --earth-primary-dark: #6b7c5a;
+  --earth-secondary-dark: #c48265;
+  --earth-accent-dark: #8b7355;
   /* Base colors */
   --background: #f7f5f1;
   --foreground: #2d2a26;
@@ -51,6 +60,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Brighter earth palette for better contrast on dark backgrounds */
+    --earth-primary-dark: #9cb87a;
+    --earth-secondary-dark: #e5a090;
+    --earth-accent-dark: #d4b896;
     /* Base colors - neutral dark gray instead of blue/brown */
     --background: #171717;
     --foreground: #e8e6e3;
@@ -66,13 +79,17 @@
     --text-tertiary: #b8b4ae;
 
     /* Accent colors */
-    --accent-1: #6b7c5a;
-    --accent-2: #c48265;
-    --accent-3: #8b7355;
+    --accent-1: #9cb87a;
+    --accent-2: #e5a090;
+    --accent-3: #d4b896;
   }
 }
 
 .dark {
+  /* Brighter earth palette for better contrast on dark backgrounds */
+  --earth-primary-dark: #9cb87a;
+  --earth-secondary-dark: #e5a090;
+  --earth-accent-dark: #d4b896;
   --background: #171717;
   --foreground: #e8e6e3;
   --surface-1: #262626;
@@ -81,9 +98,9 @@
   --text-primary: #e8e6e3;
   --text-secondary: #d4d1cc;
   --text-tertiary: #b8b4ae;
-  --accent-1: #6b7c5a;
-  --accent-2: #c48265;
-  --accent-3: #8b7355;
+  --accent-1: #9cb87a;
+  --accent-2: #e5a090;
+  --accent-3: #d4b896;
 }
 
 body {
