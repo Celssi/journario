@@ -18,7 +18,7 @@ export function Disclosure({ title, children, defaultOpen = false, className }: 
     <div className={cn('w-full', className)}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between p-3 bg-white/90 dark:bg-white/5 border border-gray-300 dark:border-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-200"
+        className="w-full flex items-center justify-between h-10 px-3 bg-white/90 dark:bg-white/5 border border-gray-300 dark:border-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 transition-colors duration-200"
       >
         <span className="font-medium text-gray-800 dark:text-gray-200">{title}</span>
         <ChevronDown

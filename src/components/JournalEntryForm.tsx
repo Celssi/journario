@@ -191,7 +191,7 @@ export const JournalEntryForm = observer(
                   onChange={e => handleTitleChange(e.target.value)}
                   placeholder="Give your entry a title"
                   required={isEdit}
-                  className="bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200"
+                  className="bg-white/90 dark:bg-white/5 text-gray-800 dark:text-gray-200"
                 />
               </div>
 
@@ -205,7 +205,7 @@ export const JournalEntryForm = observer(
                 <TiptapEditor
                   value={formContent}
                   onChange={handleContentChange}
-                  className="bg-white/90 dark:bg-gray-800/90 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 rounded-md min-h-[250px]"
+                  className="bg-white/90 dark:bg-white/5 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 rounded-md min-h-[250px]"
                 />
               </div>
 

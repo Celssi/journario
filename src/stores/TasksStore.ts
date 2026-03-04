@@ -58,14 +58,17 @@ class TasksStore {
 
   setShowCompleted(showCompleted: boolean) {
     this.showCompleted = showCompleted;
+    this.fetchTasks();
   }
 
   setSortBy(sortBy: 'createdAt' | 'dueDate' | 'priority') {
     this.sortBy = sortBy;
+    this.fetchTasks();
   }
 
   setSortOrder(sortOrder: 'asc' | 'desc') {
     this.sortOrder = sortOrder;
+    this.fetchTasks();
   }
 
   setTasks(tasks: Task[]) {

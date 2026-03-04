@@ -4,11 +4,18 @@
 importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js');
 
-firebase.initializeApp({"apiKey":"dummy","authDomain":"dummy","projectId":"dummy","storageBucket":"dummy","messagingSenderId":"dummy","appId":"dummy"});
+firebase.initializeApp({
+  apiKey: 'dummy',
+  authDomain: 'dummy',
+  projectId: 'dummy',
+  storageBucket: 'dummy',
+  messagingSenderId: 'dummy',
+  appId: 'dummy',
+});
 
 const messaging = firebase.messaging();
 
-messaging.onBackgroundMessage(function(payload) {
+messaging.onBackgroundMessage(function (payload) {
   const notificationTitle = payload.notification?.title || 'Task reminder';
   const notificationOptions = {
     body: payload.notification?.body || '',
@@ -16,18 +23,18 @@ messaging.onBackgroundMessage(function(payload) {
     badge: '/icons/icon-72x72.png',
     tag: payload.data?.taskId || 'task-due',
     data: payload.data || {},
-    requireInteraction: false
+    requireInteraction: false,
   };
 
   self.registration.showNotification(notificationTitle, notificationOptions);
 });
 
-self.addEventListener('notificationclick', function(event) {
+self.addEventListener('notificationclick', function (event) {
   event.notification.close();
   const taskId = event.notification.data?.taskId;
   const url = taskId ? '/app/tasks/' + taskId : '/app/tasks';
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(clientList) {
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
       for (var i = 0; i < clientList.length; i++) {
         var client = clientList[i];
         if (client.url.indexOf(self.location.origin) === 0 && 'focus' in client) {
@@ -56,27 +63,27 @@ const urlsToCache = [
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
   '/background.jpg',
-  '/globals.css'
+  '/globals.css',
 ];
 
-self.addEventListener('install', function(event) {
+self.addEventListener('install', function (event) {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
+    caches.open(CACHE_NAME).then(function (cache) {
       return cache.addAll(urlsToCache);
     })
   );
 });
 
-self.addEventListener('fetch', function(event) {
+self.addEventListener('fetch', function (event) {
   event.respondWith(
-    caches.match(event.request).then(function(response) {
+    caches.match(event.request).then(function (response) {
       if (response) return response;
-      return fetch(event.request).then(function(response) {
+      return fetch(event.request).then(function (response) {
         if (!response || response.status !== 200 || response.type !== 'basic') {
           return response;
         }
         var responseToCache = response.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
+        caches.open(CACHE_NAME).then(function (cache) {
           cache.put(event.request, responseToCache);
         });
         return response;
@@ -85,11 +92,11 @@ self.addEventListener('fetch', function(event) {
   );
 });
 
-self.addEventListener('activate', function(event) {
+self.addEventListener('activate', function (event) {
   event.waitUntil(
-    caches.keys().then(function(cacheNames) {
+    caches.keys().then(function (cacheNames) {
       return Promise.all(
-        cacheNames.map(function(cacheName) {
+        cacheNames.map(function (cacheName) {
           if (cacheName !== CACHE_NAME) {
             return caches.delete(cacheName);
           }

@@ -60,7 +60,7 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
               placeholder={t('app.tags.newTagPlaceholder')}
               value={newTagName}
               onChange={e => setNewTagName(e.target.value)}
-              className="flex-1 bg-white/90 dark:bg-gray-800/90 text-gray-800 dark:text-gray-200 placeholder-gray-600/70 dark:placeholder:text-gray-300 min-w-100"
+              className="flex-1 bg-white/90 dark:bg-white/5 text-gray-800 dark:text-gray-200 placeholder-gray-600/70 dark:placeholder:text-gray-300 min-w-100"
             />
             <div className="flex gap-2">
               <Button onClick={createNewTag} disabled={!newTagName.trim()} className="px-6">

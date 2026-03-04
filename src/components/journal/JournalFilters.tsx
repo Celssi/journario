@@ -31,14 +31,14 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
 
     return (
       <div className={`space-y-4 ${className || ''}`}>
-        <div className="flex flex-col sm:flex-row justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <Input
             type="text"
             placeholder={t('app.journal.search.placeholder')}
             value={searchQuery}
             onChange={e => JournalStore.setSearchQuery(e.target.value)}
             fullWidth
-            className="bg-white/90 dark:bg-gray-800/90 border-gray-300 dark:border-gray-700 placeholder-gray-700 dark:placeholder:text-gray-300 h-9 px-3"
+            className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-700 placeholder-gray-700 dark:placeholder:text-gray-300 h-10 px-3"
           />
 
           <div className="hidden md:flex items-center gap-3">

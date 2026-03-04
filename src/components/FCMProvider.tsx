@@ -1,8 +1,7 @@
 'use client';
 
-import { useFCM } from '@/hooks/useFCM';
+import { FCMProvider as FCMProviderInner } from '@/hooks/useFCM';
 
 export function FCMProvider({ children }: { children: React.ReactNode }) {
-  useFCM();
-  return <>{children}</>;
+  return <FCMProviderInner>{children}</FCMProviderInner>;
 }
