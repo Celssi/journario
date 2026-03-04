@@ -28,17 +28,24 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email not found' }, { status: 400 });
     }
 
-    // Create or get Stripe customer
+    // Create or get Stripe customer scoped to this app.
+    // Both apps share one Stripe account but need separate customers so that
+    // a subscription in the other app doesn't trigger Stripe's "you already
+    // have a subscription" guard on this app's checkout page.
+    const APP_NAME = process.env.STRIPE_APP_NAME || 'journario';
     const customers = await stripe.customers.list({ email });
-    let customer;
 
-    if (customers.data.length > 0) {
-      customer = customers.data[0];
-    } else {
+    // Prefer a customer explicitly tagged for this app.
+    let customer = customers.data.find(
+      c => !('deleted' in c) && c.metadata?.appName === APP_NAME
+    ) as Stripe.Customer | undefined;
+
+    if (!customer) {
       customer = await stripe.customers.create({
         email,
         metadata: {
           firebaseUID: userId,
+          appName: APP_NAME,
         },
       });
     }
