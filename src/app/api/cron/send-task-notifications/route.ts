@@ -43,6 +43,20 @@ function getNowInTimezone(timezone: string): { dateStr: string; timeStr: string 
   };
 }
 
+function getDateStrInTimezone(date: Date, timezone: string): string {
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const parts = formatter.formatToParts(date);
+  const year = parts.find(p => p.type === 'year')?.value || '';
+  const month = parts.find(p => p.type === 'month')?.value || '';
+  const day = parts.find(p => p.type === 'day')?.value || '';
+  return `${year}-${month}-${day}`;
+}
+
 function isDueTimeInWindow(
   dueTime: string,
   currentTimeStr: string,
@@ -121,9 +135,10 @@ export async function POST(request: Request) {
 
         if (!dueDate || !dueTime) continue;
 
-        const dueDateTimestamp = dueDate instanceof admin.firestore.Timestamp ? dueDate : dueDate;
+        const dueDateTimestamp =
+          dueDate instanceof admin.firestore.Timestamp ? dueDate : dueDate;
         const dueDateObj = dueDateTimestamp.toDate();
-        const dueDateStr = dueDateObj.toISOString().split('T')[0];
+        const dueDateStr = getDateStrInTimezone(dueDateObj, timezone);
 
         if (!isDueTimeInWindow(dueTime, nowTimeStr, todayStr, dueDateStr)) continue;
 
