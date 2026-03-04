@@ -15,10 +15,13 @@ export interface PatreonUser {
 }
 
 export function getPatreonAuthUrl(): string {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_BASE_URL ?? process.env.NEXT_PUBLIC_SITE_URL!;
+
   const params = new URLSearchParams({
     response_type: "code",
     client_id: process.env.PATREON_CLIENT_ID!,
-    redirect_uri: `${process.env.NEXT_PUBLIC_SITE_URL}/api/auth/patreon/callback`,
+    redirect_uri: `${siteUrl}/api/auth/patreon/callback`,
     scope: "identity identity.memberships",
     state: crypto.randomUUID(),
   });
@@ -29,6 +32,9 @@ export function getPatreonAuthUrl(): string {
 export async function exchangeCodeForTokens(
   code: string
 ): Promise<PatreonTokens> {
+  const siteUrl =
+    process.env.NEXT_PUBLIC_BASE_URL ?? process.env.NEXT_PUBLIC_SITE_URL!;
+
   const response = await fetch(PATREON_TOKEN_URL, {
     method: "POST",
     headers: {
@@ -39,7 +45,7 @@ export async function exchangeCodeForTokens(
       grant_type: "authorization_code",
       client_id: process.env.PATREON_CLIENT_ID!,
       client_secret: process.env.PATREON_CLIENT_SECRET!,
-      redirect_uri: `${process.env.NEXT_PUBLIC_SITE_URL}/api/auth/patreon/callback`,
+      redirect_uri: `${siteUrl}/api/auth/patreon/callback`,
     }),
   });
 
