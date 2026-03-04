@@ -66,6 +66,8 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
                 fill
                 className="object-cover"
                 priority
+                fetchPriority="high"
+                sizes="(max-width: 768px) 100vw, 768px"
               />
             </div>
             <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-white">{post.title}</h1>
