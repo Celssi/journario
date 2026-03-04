@@ -402,8 +402,8 @@ const ProfilePage = observer(() => {
               <Button
                 onClick={handleDeleteAccount}
                 disabled={(!isGoogleUser && !currentPassword) || confirmDeleteText !== 'DELETE'}
-                className="w-full bg-red-500 hover:bg-red-600 text-white dark:bg-red-600 dark:hover:bg-red-700"
-                variant="outline"
+                className="w-full bg-red-600 hover:bg-red-700 text-white dark:bg-red-600 dark:hover:bg-red-700 font-semibold tracking-wide"
+                variant="primary"
               >
                 {t('auth.profile.deleteAccount.deleteAccount')}
               </Button>
