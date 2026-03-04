@@ -85,14 +85,6 @@ availableSecrets:
       env: FIREBASE_PRIVATE_KEY
     - versionName: projects/$_AR_PROJECT_ID/secrets/JOURNARIO_BASE_URL/versions/latest
       env: NEXT_PUBLIC_BASE_URL
-    - versionName: projects/$_AR_PROJECT_ID/secrets/JOURNARIO_PATREON_CLIENT_ID/versions/latest
-      env: PATREON_CLIENT_ID
-    - versionName: projects/$_AR_PROJECT_ID/secrets/JOURNARIO_PATREON_CLIENT_SECRET/versions/latest
-      env: PATREON_CLIENT_SECRET
-    - versionName: projects/$_AR_PROJECT_ID/secrets/JOURNARIO_PATREON_CAMPAIGN_ID/versions/latest
-      env: PATREON_CAMPAIGN_ID
-    - versionName: projects/$_AR_PROJECT_ID/secrets/JOURNARIO_SESSION_SECRET/versions/latest
-      env: SESSION_SECRET
 options:
   substitutionOption: ALLOW_LOOSE
   logging: CLOUD_LOGGING_ONLY
