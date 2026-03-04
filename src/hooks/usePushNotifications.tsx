@@ -30,7 +30,51 @@ const PushNotificationContext = createContext<{
   unsubscribe: async () => false,
 });
 
-function urlBase64ToUint8Array(base64String: string): Uint8Array {
+async function getServiceWorkerRegistration(timeoutMs = 10000): Promise<ServiceWorkerRegistration> {
+  const readyPromise = navigator.serviceWorker.ready as Promise<ServiceWorkerRegistration>;
+
+  const timeoutPromise = new Promise<never>((_, reject) => {
+    setTimeout(() => {
+      reject(new Error('Service worker not ready. Please refresh the page and try again.'));
+    }, timeoutMs);
+  });
+
+  return (await Promise.race([readyPromise, timeoutPromise])) as ServiceWorkerRegistration;
+}
+
+function requestPermissionWithTimeout(timeoutMs = 10000): Promise<NotificationPermission> {
+  // Newer browsers: Promise-based API
+  if (Notification.requestPermission.length === 0) {
+    const permissionPromise = Notification.requestPermission();
+    const timeoutPromise = new Promise<NotificationPermission>((_, reject) => {
+      setTimeout(() => {
+        reject(new Error('Notification permission request timed out. Please try again.'));
+      }, timeoutMs);
+    });
+    return Promise.race([permissionPromise, timeoutPromise]) as Promise<NotificationPermission>;
+  }
+
+  // Older browsers (legacy callback API)
+  return new Promise((resolve, reject) => {
+    let settled = false;
+
+    // Cast for legacy callback-style API
+    (Notification.requestPermission as (callback: (permission: NotificationPermission) => void) => void)(
+      (permission: NotificationPermission) => {
+      if (settled) return;
+      settled = true;
+      resolve(permission);
+    });
+
+    setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      reject(new Error('Notification permission request timed out. Please try again.'));
+    }, timeoutMs);
+  });
+}
+
+function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
   const rawData = atob(base64);
@@ -63,22 +107,24 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
   const subscribe = useCallback(async (): Promise<boolean> => {
     if (!state.isSupported) return false;
-    if (Notification.permission === 'denied') return false;
+    if (Notification.permission === 'denied') {
+      updateState({ permission: 'denied' });
+      return false;
+    }
 
     updateState({ isLoading: true, error: null });
 
     try {
       let permission: NotificationPermission = Notification.permission;
       if (permission !== 'granted') {
-        permission = await Notification.requestPermission();
+        permission = await requestPermissionWithTimeout();
         updateState({ permission });
       }
       if (permission !== 'granted') {
-        updateState({ isLoading: false });
         return false;
       }
 
-      const registration = await navigator.serviceWorker.ready;
+      const registration = await getServiceWorkerRegistration();
       const existing = await registration.pushManager.getSubscription();
 
       if (existing) {
@@ -110,7 +156,6 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
         process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
       if (!publicKey) {
         updateState({
-          isLoading: false,
           error: 'Push not configured',
         });
         return false;
@@ -123,7 +168,6 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
       const user = auth.currentUser;
       if (!user) {
-        updateState({ isLoading: false });
         return false;
       }
 
@@ -144,16 +188,16 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
       updateState({
         isRegistered: true,
-        isLoading: false,
         error: null,
       });
       return true;
     } catch (err) {
       updateState({
-        isLoading: false,
         error: err instanceof Error ? err.message : 'Failed to enable notifications',
       });
       return false;
+    } finally {
+      updateState({ isLoading: false });
     }
   }, [state.isSupported, updateState]);
 
@@ -163,7 +207,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
     updateState({ isLoading: true, error: null });
 
     try {
-      const registration = await navigator.serviceWorker.ready;
+      const registration = await getServiceWorkerRegistration();
       const subscription = await registration.pushManager.getSubscription();
       const user = auth.currentUser;
 
@@ -182,17 +226,17 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
       updateState({
         isRegistered: false,
-        isLoading: false,
         error: null,
         permission: Notification.permission,
       });
       return true;
     } catch (err) {
       updateState({
-        isLoading: false,
         error: err instanceof Error ? err.message : 'Failed to disable notifications',
       });
       return false;
+    } finally {
+      updateState({ isLoading: false });
     }
   }, [state.isSupported, updateState]);
 
@@ -202,7 +246,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
     const check = async () => {
       try {
-        const registration = await navigator.serviceWorker.ready;
+        const registration = await getServiceWorkerRegistration();
         const subscription = await registration.pushManager.getSubscription();
         updateState({
           isRegistered: !!subscription,
