@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 interface PatreonButtonProps {
   className?: string;
@@ -8,7 +9,10 @@ export default function PatreonButton({ className = "" }: PatreonButtonProps) {
   return (
     <Link
       href="/api/auth/patreon"
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600 ${className}`}
+      className={cn(
+        "inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-earth-primary text-white font-medium px-4 shadow-sm transition-all duration-200 hover:bg-earth-primary/90 hover:shadow-md hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:bg-earth-primary-dark dark:hover:bg-earth-primary-dark/90",
+        className
+      )}
     >
       <svg
         className="h-5 w-5 text-[#FF424D]"
