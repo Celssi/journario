@@ -27,11 +27,8 @@ class UserStore {
   saveSuccess = '';
   passwordError = '';
   passwordSuccess = '';
-  subscriptionSuccess = '';
   isSaving = false;
   isChangingPassword = false;
-  isLoadingPortal = false;
-  isSubscribing = false;
 
   // Authentication state
   isAuthenticated = false;
@@ -63,6 +60,9 @@ class UserStore {
             };
             this.loading = false;
           });
+
+          // Sync Patreon-based premium status
+          await this.syncPatreonStatus();
         } catch (err) {
           console.error('Error in auth state listener:', err);
           runInAction(() => {
@@ -108,11 +108,35 @@ class UserStore {
     this.saveSuccess = '';
     this.passwordError = '';
     this.passwordSuccess = '';
-    this.subscriptionSuccess = '';
     this.loginError = '';
     this.registerError = '';
     this.resetPasswordError = '';
     this.resetPasswordSuccess = false;
+  };
+
+  syncPatreonStatus = async () => {
+    try {
+      const response = await fetch('/api/auth/status', {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+      });
+
+      if (!response.ok) return;
+
+      const data: { isPatron?: boolean } = await response.json();
+
+      runInAction(() => {
+        if (this.currentUser) {
+          this.currentUser.isPremium = !!data.isPatron;
+        }
+      });
+    } catch (error) {
+      // Ignore Patreon status errors and keep existing premium flag
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Failed to sync Patreon status:', error);
+      }
+    }
   };
 
   get isGoogleUser() {
@@ -258,54 +282,6 @@ class UserStore {
       }
       showError(errorMessage);
       return false;
-    }
-  };
-
-  customerPortal = async () => {
-    if (!this.currentUser || !auth.currentUser) return null;
-
-    this.isLoadingPortal = true;
-    try {
-      const idToken = await auth.currentUser.getIdToken();
-      const response = await fetch('/api/stripe/customer-portal', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ idToken }),
-      });
-
-      const data = await response.json();
-      if (data.error) {
-        throw new Error(data.error);
-      }
-
-      this.isLoadingPortal = false;
-      return data.url;
-    } catch (error) {
-      console.error('Error accessing customer portal:', error);
-      this.isLoadingPortal = false;
-      return null;
-    }
-  };
-
-  cancelSubscription = async () => {
-    if (!this.currentUser || !auth.currentUser) return false;
-
-    this.isSubscribing = true;
-    try {
-      // Redirect to Billing Portal for user-initiated cancellation
-      // so users can choose cancel at period end, reactivate, update payment method, etc.
-      const url = await this.customerPortal();
-      if (url) {
-        window.location.href = url;
-        return true;
-      }
-      return false;
-    } finally {
-      runInAction(() => {
-        this.isSubscribing = false;
-      });
     }
   };
 

@@ -1,13 +1,7 @@
-import Stripe from 'stripe';
-
 import { NextRequest, NextResponse } from 'next/server';
 
 import { auth, db } from '@/lib/firebase-admin';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2026-02-25.clover',
-});
 
 const BATCH_SIZE = 100;
 
@@ -39,19 +33,6 @@ export async function POST(request: NextRequest) {
     const decodedToken = await auth.verifyIdToken(idToken);
     const userId = decodedToken.uid;
     const userRef = db.collection('users').doc(userId);
-
-    const userDoc = await userRef.get();
-    const userData = userDoc.data();
-
-    if (userData?.subscriptionId) {
-      try {
-        await stripe.subscriptions.cancel(userData.subscriptionId);
-      } catch (stripeError) {
-        console.error('Error canceling Stripe subscription during account deletion:', stripeError);
-        // Continue with deletion - user is informed; consider surfacing partial failure
-        // or having support clean up orphaned subscription
-      }
-    }
 
     // Delete subcollections first (journal, tasks, tags)
     const subcollections = ['journal', 'tasks', 'tags'];

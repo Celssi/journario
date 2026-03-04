@@ -1,6 +1,4 @@
 'use client';
-
-import { useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
@@ -8,41 +6,13 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Heading } from '@/components/ui/Heading';
+import PatreonButton from '@/components/PatreonButton';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 
 export default function PricingPage() {
   const [user] = useAuthState(auth);
-  const [loading, setLoading] = useState(false);
   const { t } = useTranslation();
-
-  const handleUpgrade = async () => {
-    if (!user) return;
-
-    setLoading(true);
-    try {
-      const idToken = await user.getIdToken();
-      const response = await fetch('/api/stripe/create-subscription', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ idToken }),
-      });
-
-      const data = await response.json();
-      if (data.error) {
-        throw new Error(data.error);
-      }
-
-      // Redirect to Stripe Checkout
-      window.location.href = data.url;
-    } catch (error) {
-      console.error('Error creating checkout session:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="relative min-h-screen">
@@ -238,14 +208,7 @@ export default function PricingPage() {
             </CardContent>
             <CardFooter className="mt-auto">
               {user ? (
-                <Button
-                  className="w-full"
-                  variant="primary"
-                  onClick={handleUpgrade}
-                  disabled={loading}
-                >
-                  {loading ? t('pricing.premium.cta.loading') : t('pricing.premium.cta.upgrade')}
-                </Button>
+                <PatreonButton className="w-full" />
               ) : (
                 <Link href="/register" className="w-full">
                   <Button className="w-full" variant="primary">

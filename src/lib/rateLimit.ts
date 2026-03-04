@@ -153,7 +153,7 @@ export function rateLimitMiddleware(
  * Rate limit configurations for different endpoints
  */
 export const RATE_LIMITS = {
-  // Stripe webhook - more lenient since it's from Stripe servers
+  // External webhook endpoints - more lenient since they come from servers
   webhook: {
     maxRequests: 100,
     windowMs: 60000, // 1 minute
@@ -161,11 +161,6 @@ export const RATE_LIMITS = {
   // User operations - moderate limit
   user: {
     maxRequests: 20,
-    windowMs: 60000, // 1 minute
-  },
-  // Stripe operations - stricter limit
-  stripe: {
-    maxRequests: 15,
     windowMs: 60000, // 1 minute
   },
   // Default for other endpoints

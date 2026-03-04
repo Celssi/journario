@@ -39,18 +39,13 @@ const ProfilePage = observer(() => {
     saveSuccess,
     passwordError,
     passwordSuccess,
-    subscriptionSuccess,
     isSaving,
     isChangingPassword,
-    isLoadingPortal,
-    isSubscribing,
     isGoogleUser,
     loading: storeLoading,
     updateProfile,
     changePassword,
     deleteAccount,
-    customerPortal,
-    cancelSubscription,
     resetMessages,
   } = UserStore;
 
@@ -98,13 +93,6 @@ const ProfilePage = observer(() => {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-    }
-  };
-
-  const handleCustomerPortal = async () => {
-    const url = await customerPortal();
-    if (url) {
-      window.location.href = url;
     }
   };
 
@@ -319,54 +307,43 @@ const ProfilePage = observer(() => {
             </Card>
           )}
 
-          {/* Subscription Management */}
+          {/* Subscription / Patreon Support */}
           <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
             <CardHeader>
               <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
             </CardHeader>
             <CardContent>
-              {subscriptionSuccess && (
-                <div className="mb-4 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-lg">
-                  {subscriptionSuccess}
-                </div>
-              )}
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
                   <p className="text-lg font-semibold capitalize text-gray-700 dark:text-gray-100">
-                    {currentUser.subscriptionStatus}
+                    {currentUser.isPremium ? 'premium' : 'free'}
+                  </p>
+                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                    Subscriptions are handled via Patreon. You can upgrade or manage your
+                    membership on Patreon.
                   </p>
                 </div>
-                {currentUser.subscriptionStatus === 'premium' ? (
-                  <div className="space-y-2 w-full">
-                    <Button
-                      className="w-full"
-                      variant="primary"
-                      onClick={handleCustomerPortal}
-                      disabled={isLoadingPortal}
+                <div className="space-y-2 w-full">
+                  {currentUser.isPremium ? (
+                    <a
+                      href="https://www.patreon.com/StoriesbyLauri"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full block"
                     >
-                      {isLoadingPortal
-                        ? t('auth.profile.subscription.loading')
-                        : t('auth.profile.subscription.manageSubscription')}
-                    </Button>
-                    <Button
-                      className="w-full"
-                      variant="outline"
-                      onClick={cancelSubscription}
-                      disabled={isSubscribing}
-                    >
-                      {isSubscribing
-                        ? t('auth.profile.subscription.processing')
-                        : t('auth.profile.subscription.cancelSubscription')}
-                    </Button>
-                  </div>
-                ) : (
-                  <Link href="/pricing" className="w-full block">
-                    <Button className="w-full" variant="primary">
-                      {t('auth.profile.subscription.upgradeToPremium')}
-                    </Button>
-                  </Link>
-                )}
+                      <Button className="w-full" variant="primary">
+                        {t('auth.profile.subscription.manageSubscription')}
+                      </Button>
+                    </a>
+                  ) : (
+                    <Link href="/pricing" className="w-full block">
+                      <Button className="w-full" variant="primary">
+                        {t('auth.profile.subscription.upgradeToPremium')}
+                      </Button>
+                    </Link>
+                  )}
+                </div>
               </div>
             </CardContent>
           </Card>
