@@ -1,4 +1,4 @@
-const CACHE_NAME = 'journario-v1';
+const CACHE_NAME = 'journario-v2';
 const urlsToCache = [
   '/',
   '/blog',
@@ -20,6 +20,8 @@ self.addEventListener('install', event => {
       return cache.addAll(urlsToCache);
     })
   );
+  // Activate updated service worker immediately
+  self.skipWaiting();
 });
 
 self.addEventListener('fetch', event => {
@@ -44,15 +46,19 @@ self.addEventListener('fetch', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(cacheNames => {
-      return Promise.all(
-        cacheNames.map(cacheName => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    Promise.all([
+      caches.keys().then(cacheNames => {
+        return Promise.all(
+          cacheNames.map(cacheName => {
+            if (cacheName !== CACHE_NAME) {
+              return caches.delete(cacheName);
+            }
+          })
+        );
+      }),
+      // Ensure new worker starts controlling existing clients ASAP
+      self.clients.claim(),
+    ])
   );
 });
 
