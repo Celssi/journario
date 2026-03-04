@@ -91,6 +91,7 @@ class UserStore {
           isPremium: data.isPremium || false,
           subscriptionStatus: data.subscriptionStatus || 'free',
           fcmTokens: data.fcmTokens || [],
+          pushSubscriptions: data.pushSubscriptions || [],
           createdAt: data.createdAt?.toDate(),
           updatedAt: data.updatedAt?.toDate(),
         };

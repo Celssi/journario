@@ -13,6 +13,7 @@ import { LoadingIndicator } from '@/components/ui/LoadingIndicator';
 import { ToastContainerWrapper } from '@/components/ui/ToastContainerWrapper';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ConfirmProvider } from '@/hooks/useConfirm';
+import { PushNotificationProvider } from '@/hooks/usePushNotifications';
 import { StoreProvider } from '@/providers/StoreProvider';
 
 import './globals.css';
@@ -105,7 +106,8 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col`}
       >
         <StoreProvider>
-          <I18nProvider>
+          <PushNotificationProvider>
+            <I18nProvider>
               <ThemeProvider>
                 <ConfirmProvider>
                   <ErrorHandler />
@@ -118,6 +120,7 @@ export default function RootLayout({
                 </ConfirmProvider>
               </ThemeProvider>
             </I18nProvider>
+          </PushNotificationProvider>
         </StoreProvider>
         <script
           dangerouslySetInnerHTML={{

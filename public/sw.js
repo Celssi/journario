@@ -55,3 +55,45 @@ self.addEventListener('activate', event => {
     })
   );
 });
+
+self.addEventListener('push', event => {
+  if (!event.data) return;
+  let payload;
+  try {
+    payload = event.data.json();
+  } catch {
+    return;
+  }
+  const title = payload.title || 'Task reminder';
+  const body = payload.body || '';
+  const taskId = payload.data?.taskId;
+  const options = {
+    body: body,
+    icon: '/icons/icon-192x192.png',
+    badge: '/icons/icon-72x72.png',
+    tag: taskId || 'task-due',
+    data: payload.data || {},
+    requireInteraction: false,
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const taskId = event.notification.data?.taskId;
+  const url = taskId ? '/app/tasks/' + taskId : '/app/tasks';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if (client.url.indexOf(self.location.origin) === 0 && 'focus' in client) {
+          client.navigate(url);
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(url);
+      }
+    })
+  );
+});

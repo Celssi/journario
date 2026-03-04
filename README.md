@@ -50,6 +50,35 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the application.
 
+### Web Push Task Notifications (Optional)
+
+Task due notifications use the Web Push API. To enable:
+
+1. **Generate VAPID keys** (one-time):
+
+   ```bash
+   npx web-push generate-vapid-keys
+   ```
+
+2. **Local development**: Add to `.env.local`:
+   - `VAPID_PRIVATE_KEY` – private key from step 1
+   - `CRON_SECRET` – random string to protect the cron endpoint
+   - Use `NEXT_PUBLIC_FIREBASE_VAPID_KEY` or `NEXT_PUBLIC_VAPID_PUBLIC_KEY` for the public key (client)
+
+3. **Production (GCP Secret Manager)**: Create secrets and wire them in Cloud Build:
+   - `JOURNARIO_VAPID_PRIVATE_KEY` – private key from step 1
+   - `JOURNARIO_CRON_SECRET` – random string
+
+4. **Cloud Scheduler** (celssi project): Create the cron job to hit your Cloud Run URL:
+   ```bash
+   gcloud scheduler jobs create http send-task-notifications \
+     --schedule="*/15 * * * *" \
+     --uri="https://<YOUR_CLOUD_RUN_URL>/api/cron/send-task-notifications" \
+     --http-method=POST \
+     --headers="X-Cron-Secret=<CRON_SECRET>" \
+     --location=europe-north1
+   ```
+
 ## Project Structure
 
 - `src/app` - Next.js app router pages
