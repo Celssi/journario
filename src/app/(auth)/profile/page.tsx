@@ -27,6 +27,7 @@ const ProfilePage = observer(() => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmDeleteText, setConfirmDeleteText] = useState('');
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
   const { state: pushState, subscribe, unsubscribe } = usePushNotifications();
@@ -74,6 +75,15 @@ const ProfilePage = observer(() => {
     if (searchParams.get('success') === 'true') {
       // Subscription success is now handled in the UserStore
     }
+  }, []);
+
+  // Only show push notifications section on mobile devices / PWA
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const ua = window.navigator.userAgent || '';
+    const mobile =
+      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    setIsMobileDevice(mobile);
   }, []);
 
   const handleSaveProfile = async () => {
@@ -196,8 +206,8 @@ const ProfilePage = observer(() => {
             </CardContent>
           </Card>
 
-          {/* Notifications */}
-          {pushState.isSupported && (
+          {/* Notifications (mobile / PWA only) */}
+          {pushState.isSupported && isMobileDevice && (
             <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
               <CardHeader>
                 <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>

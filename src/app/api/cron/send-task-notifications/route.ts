@@ -101,6 +101,7 @@ export async function POST(request: Request) {
   webpush.setVapidDetails('mailto:support@journario.com', vapidPublic, vapidPrivate);
 
   try {
+    console.log('[cron] send-task-notifications start');
     const usersSnapshot = await db.collection('users').get();
 
     for (const userDoc of usersSnapshot.docs) {
@@ -109,9 +110,22 @@ export async function POST(request: Request) {
       const pushSubscriptions: PushSubscription[] = userData.pushSubscriptions || [];
       const timezone = userData.timezone || 'UTC';
 
-      if (pushSubscriptions.length === 0) continue;
+      if (pushSubscriptions.length === 0) {
+        continue;
+      }
 
       const { dateStr: todayStr, timeStr: nowTimeStr } = getNowInTimezone(timezone);
+      console.log(
+        '[cron] user',
+        uid,
+        'tz',
+        timezone,
+        'subs',
+        pushSubscriptions.length,
+        'now',
+        todayStr,
+        nowTimeStr
+      );
 
       const tasksSnapshot = await db
         .collection('users')
@@ -139,7 +153,16 @@ export async function POST(request: Request) {
         const dueDateObj = dueDateTimestamp.toDate();
         const dueDateStr = getDateInTimezone(dueDateObj, timezone);
 
-        if (!isDueTimeInWindow(dueTime, nowTimeStr, todayStr, dueDateStr)) continue;
+        const inWindow = isDueTimeInWindow(dueTime, nowTimeStr, todayStr, dueDateStr);
+        if (!inWindow) continue;
+
+        console.log('[cron] due task', {
+          uid,
+          taskId: taskDoc.id,
+          title: data.title,
+          dueDateStr,
+          dueTime,
+        });
 
         const [hour, min] = dueTime.split(':').map(Number);
         const hour12 = hour === 0 ? 12 : hour > 12 ? hour - 12 : hour;
@@ -162,6 +185,8 @@ export async function POST(request: Request) {
         }
       }
 
+      console.log('[cron] notifications to send for user', uid, notifications.length);
+
       const invalidEndpoints: string[] = [];
 
       for (const notif of notifications) {
@@ -174,6 +199,11 @@ export async function POST(request: Request) {
               data: notif.data,
             })
           );
+          console.log('[cron] sent notification', {
+            uid,
+            endpoint: notif.subscription.endpoint,
+            data: notif.data,
+          });
         } catch (err: unknown) {
           const status =
             err && typeof err === 'object' && 'statusCode' in err
