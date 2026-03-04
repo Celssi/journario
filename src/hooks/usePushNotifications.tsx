@@ -183,6 +183,16 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
+
+        if (res.status === 409) {
+          updateState({
+            error:
+              data.error ||
+              'Notifications are already enabled on another device. Please disable them there first.',
+          });
+          return false;
+        }
+
         throw new Error(data.error || 'Failed to register');
       }
 

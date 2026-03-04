@@ -55,14 +55,23 @@ export async function POST(request: Request) {
       pushSubscriptions = userDoc.data()?.pushSubscriptions || [];
     }
 
-    const existingIndex = pushSubscriptions.findIndex(s => s.endpoint === endpoint);
-    if (existingIndex >= 0) {
-      pushSubscriptions[existingIndex] = newSubscription;
-    } else {
-      pushSubscriptions.push(newSubscription);
+    const otherSubscriptions = pushSubscriptions.filter(s => s.endpoint !== endpoint);
+
+    if (otherSubscriptions.length > 0) {
+      return NextResponse.json(
+        {
+          error:
+            'Notifications are already enabled on another device. Please disable them there first.',
+        },
+        { status: 409 }
+      );
     }
 
-    await userRef.set({ pushSubscriptions, updatedAt: new Date() }, { merge: true });
+    // Always keep at most one subscription per user (this one)
+    await userRef.set(
+      { pushSubscriptions: [newSubscription], updatedAt: new Date() },
+      { merge: true }
+    );
 
     return NextResponse.json({ success: true });
   } catch (error) {
