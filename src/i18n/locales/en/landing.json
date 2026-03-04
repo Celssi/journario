@@ -117,9 +117,9 @@
         "manageSubscription": "Manage your subscription"
       },
       "features": {
-        "journalEntries": "Unlimited Journal entries",
-        "taskItems": "Unlimited Todo items",
-        "tags": "Unlimited tags"
+        "journalEntries": "Journal entries",
+        "taskItems": "Todo items",
+        "tags": "tags"
       }
     },
     "faq": {

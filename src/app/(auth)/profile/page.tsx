@@ -14,7 +14,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Select } from '@/components/ui/Select';
-import { useFCMContext } from '@/hooks/useFCM';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { UserStore } from '@/stores';
@@ -29,14 +28,6 @@ const ProfilePage = observer(() => {
   const [confirmDeleteText, setConfirmDeleteText] = useState('');
   const router = useRouter();
   const { t } = useTranslation();
-  const {
-    isSupported: isNotificationsSupported,
-    isRegistered: isNotificationsEnabled,
-    isLoading: isNotificationsLoading,
-    permission: notificationPermission,
-    register: registerNotifications,
-    unregister: unregisterNotifications,
-  } = useFCMContext();
 
   // Use MobX store
   const {
@@ -202,53 +193,6 @@ const ProfilePage = observer(() => {
               {saveSuccess && <p className="text-green-500 text-sm">{saveSuccess}</p>}
             </CardContent>
           </Card>
-
-          {/* Notifications */}
-          {isNotificationsSupported && (
-            <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
-              <CardHeader>
-                <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  {t('auth.profile.notifications.description')}
-                </p>
-                {notificationPermission === 'denied' && (
-                  <p className="text-amber-600 dark:text-amber-400 text-sm mb-4">
-                    {t('auth.profile.notifications.permissionDenied')}
-                  </p>
-                )}
-                <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                    {isNotificationsEnabled
-                      ? t('auth.profile.notifications.notificationsEnabled')
-                      : t('auth.profile.notifications.currentDevice')}
-                  </p>
-                  {isNotificationsEnabled ? (
-                    <Button
-                      variant="outline"
-                      onClick={unregisterNotifications}
-                      disabled={isNotificationsLoading}
-                    >
-                      {isNotificationsLoading
-                        ? t('auth.profile.notifications.requesting')
-                        : t('auth.profile.notifications.disableOnThisDevice')}
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="primary"
-                      onClick={registerNotifications}
-                      disabled={isNotificationsLoading || notificationPermission === 'denied'}
-                    >
-                      {isNotificationsLoading
-                        ? t('auth.profile.notifications.requesting')
-                        : t('auth.profile.notifications.enableNotifications')}
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          )}
 
           {/* Change Password */}
           {!isGoogleUser && (

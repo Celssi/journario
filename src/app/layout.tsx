@@ -5,7 +5,6 @@ import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 
 import { ErrorHandler } from '@/components/ErrorHandler';
-import { FCMProvider } from '@/components/FCMProvider';
 import { I18nProvider } from '@/components/I18nProvider';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
@@ -106,8 +105,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col`}
       >
         <StoreProvider>
-          <FCMProvider>
-            <I18nProvider>
+          <I18nProvider>
               <ThemeProvider>
                 <ConfirmProvider>
                   <ErrorHandler />
@@ -120,14 +118,13 @@ export default function RootLayout({
                 </ConfirmProvider>
               </ThemeProvider>
             </I18nProvider>
-          </FCMProvider>
         </StoreProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/firebase-messaging-sw.js', { scope: '/' }).catch(function() {});
+                  navigator.serviceWorker.register('/sw.js').catch(function() {});
                 });
               }
             `,
