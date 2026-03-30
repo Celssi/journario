@@ -1,0 +1,9 @@
+{
+  "title": "Evästeiden suostumus",
+  "description": "Käytämme evästeitä parantaaksemme selauskokemustasi, analysoidaksemme sivuston liikennettä ja personoidaksemme sisältöä. Klikkaamalla \"Hyväksy kaikki\" hyväksyt evästeiden käytön. Voit lukea lisää evästekäytännöstämme.",
+  "policyLink": "Evästekäytäntö",
+  "buttons": {
+    "essential": "Vain välttämättömät",
+    "acceptAll": "Hyväksy kaikki"
+  }
+}

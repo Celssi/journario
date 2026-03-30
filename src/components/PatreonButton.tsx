@@ -1,14 +1,15 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import Link from 'next/link';
+
+import { Button } from '@/components/ui/Button';
+import { cn } from '@/lib/utils';
 
 interface PatreonButtonProps {
   className?: string;
 }
 
-export default function PatreonButton({ className = "" }: PatreonButtonProps) {
+export default function PatreonButton({ className = '' }: PatreonButtonProps) {
   return (
-    <Link href="/api/auth/patreon" className={cn("w-full", className)}>
+    <Link href="/api/auth/patreon" className={cn('w-full', className)}>
       <Button
         type="button"
         className="w-full flex items-center justify-center gap-2"
@@ -27,4 +28,3 @@ export default function PatreonButton({ className = "" }: PatreonButtonProps) {
     </Link>
   );
 }
-

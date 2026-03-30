@@ -1,0 +1,262 @@
+{
+  "dashboard": {
+    "title": "Tervetuloa",
+    "newEntry": "Uusi merkintä",
+    "newTask": "Uusi tehtävä",
+    "stats": {
+      "title": "Yhteenveto",
+      "journalEntries": "Päiväkirjamerkinnät",
+      "completedTasks": "Valmiit tehtävät",
+      "pendingTasks": "Avoimet tehtävät",
+      "streak": "Päiväputki"
+    },
+    "recentEntries": {
+      "title": "Viimeisimmät merkinnät",
+      "noEntries": "Ei vielä päiväkirjamerkintöjä",
+      "createFirst": "Luo ensimmäinen merkintäsi",
+      "untitled": "Nimetön merkintä",
+      "viewAll": "Näytä kaikki"
+    },
+    "pendingTasks": {
+      "title": "Avoimet tehtävät",
+      "noTasks": "Ei avoimia tehtäviä",
+      "createFirst": "Luo ensimmäinen tehtäväsi",
+      "viewAll": "Näytä kaikki",
+      "noDueDate": "Ei määräpäivää"
+    }
+  },
+  "landing": {
+    "blog": {
+      "title": "Blogi",
+      "subtitle": "Lue uusimmat artikkelimme ja päivitykset",
+      "backToBlog": "Takaisin blogiin",
+      "ctaTitle": "Valmis aloittamaan?",
+      "ctaSubtitle": "Kokeile Journarioa ilmaiseksi ja aloita päiväkirjamatkasi tänään.",
+      "ctaButton": "Kokeile Journarioa ilmaiseksi",
+      "listCtaTitle": "Opi ja harjoittele",
+      "listCtaSubtitle": "Tutustu päiväkirjatekniikoihin — ja vie ne käytäntöön Journariossa.",
+      "listCtaButton": "Kokeile Journarioa ilmaiseksi"
+    }
+  },
+  "journal": {
+    "title": "Päiväkirja",
+    "newEntry": "Uusi merkintä",
+    "delete": "Poista",
+    "deleteTitle": "Poista päiväkirjamerkintä",
+    "deleteError": "Päiväkirjamerkinnän poistaminen epäonnistui. Yritä uudelleen.",
+    "filters": {
+      "title": "Suodatus ja lajittelu",
+      "allTags": "Kaikki tunnisteet",
+      "allMoods": "Kaikki mielialat",
+      "tag": "Tunniste",
+      "mood": "Mieliala",
+      "sortNewest": "Uusin ensin",
+      "sortOldest": "Vanhin ensin",
+      "calendar": "Kalenteri"
+    },
+    "calendar": {
+      "title": "Kalenteri",
+      "today": "Tänään",
+      "selectDate": "Valitse päivä"
+    },
+    "date": {
+      "today": "Tänään",
+      "yesterday": "Eilen",
+      "tomorrow": "Huomenna"
+    },
+    "entry": {
+      "delete": "Poista",
+      "deleteTitle": "Poista päiväkirjamerkintä",
+      "deleteConfirm": "Haluatko varmasti poistaa tämän merkinnän?",
+      "deleteError": "Päiväkirjamerkinnän poistaminen epäonnistui. Yritä uudelleen.",
+      "untitled": "Nimetön merkintä"
+    },
+    "new": {
+      "title": "Uusi päiväkirjamerkintä",
+      "titlePlaceholder": "Syötä otsikko (valinnainen)",
+      "content": "Sisältö",
+      "contentPlaceholder": "Kirjoita ajatuksesi tähän...",
+      "mood": "Mieliala",
+      "moodPlaceholder": "Miltä sinusta tuntuu?",
+      "tags": "Tunnisteet",
+      "tagsPlaceholder": "kiitollisuus, pohdinta, kohokohta",
+      "tagsHelp": "Erota tunnisteet pilkuilla",
+      "cancel": "Peruuta",
+      "save": "Tallenna merkintä",
+      "saving": "Tallennetaan...",
+      "errors": {
+        "notLoggedIn": "Sinun täytyy olla kirjautunut luodaksesi päiväkirjamerkinnän",
+        "contentRequired": "Päiväkirjan sisältö on pakollinen",
+        "saveError": "Päiväkirjamerkinnän tallentaminen epäonnistui. Yritä uudelleen."
+      }
+    },
+    "edit": {
+      "button": "Muokkaa",
+      "title": "Muokkaa päiväkirjamerkintää",
+      "save": "Tallenna muutokset",
+      "saving": "Tallennetaan...",
+      "cancel": "Peruuta"
+    },
+    "viewAll": "Näytä kaikki",
+    "moods": {
+      "happy": "Iloinen",
+      "excited": "Innostunut",
+      "grateful": "Kiitollinen",
+      "calm": "Rauhallinen",
+      "neutral": "Neutraali",
+      "tired": "Väsynyt",
+      "anxious": "Ahdistunut",
+      "sad": "Surullinen",
+      "angry": "Vihainen"
+    },
+    "search": {
+      "placeholder": "Hae päiväkirjamerkintöjä...",
+      "noResults": "Ei merkintöjä"
+    }
+  },
+  "tasks": {
+    "title": "Tehtävät",
+    "newTask": "Uusi tehtävä",
+    "add": "Lisää",
+    "adding": "Lisätään...",
+    "addPlaceholder": "Mitä pitää tehdä?",
+    "noTasks": "Ei tehtäviä",
+    "createTaskHint": "Luo uusi tehtävä aloittaaksesi",
+    "search": {
+      "noResults": "Ei tehtäviä"
+    },
+    "stats": {
+      "total": "Tehtäviä yhteensä",
+      "active": "Aktiiviset tehtävät",
+      "completed": "Valmiit tehtävät"
+    },
+    "showCompleted": "Näytä valmiit",
+    "hideCompleted": "Piilota valmiit",
+    "sortByCreated": "Lajittele luontipäivän mukaan",
+    "sortByDue": "Lajittele määräpäivän mukaan",
+    "sortByPriority": "Lajittele prioriteetin mukaan",
+    "sortOrderAsc": "Nouseva",
+    "sortOrderDesc": "Laskeva",
+    "sortBy": "Lajittelu",
+    "sortOrder": "Järjestys",
+    "filters": {
+      "title": "Suodatus ja lajittelu",
+      "allTags": "Kaikki tehtävät"
+    },
+    "groups": {
+      "overdue": "Myöhässä",
+      "today": "Tänään",
+      "tomorrow": "Huomenna",
+      "future": "Tulevat",
+      "noDueDate": "Ei määräpäivää"
+    },
+    "form": {
+      "title": "Otsikko",
+      "titlePlaceholder": "Mitä pitää tehdä?",
+      "description": "Kuvaus",
+      "descriptionPlaceholder": "Lisää tehtävään yksityiskohtia...",
+      "recurrenceLabel": "Toistuvuus",
+      "dueDate": "Määräpäivä",
+      "dueTime": "Määräaika",
+      "firstOccurrence": "Ensimmäinen kerta",
+      "endDate": "Päättymispäivä (valinnainen)",
+      "notificationTime": "Lähetä ilmoituksia",
+      "priorityLabel": "Prioriteetti",
+      "tags": "Tunnisteet",
+      "tagsPlaceholder": "työ, henkilökohtainen, kiireellinen",
+      "recurrence": {
+        "none": "Ei toistuvuutta",
+        "daily": "Päivittäin",
+        "weekly": "Viikoittain",
+        "monthly": "Kuukausittain",
+        "yearly": "Vuosittain",
+        "repeatEvery": "Toista joka",
+        "dailyUnit": "päivä",
+        "weeklyUnit": "viikko",
+        "monthlyUnit": "kuukausi",
+        "yearlyUnit": "vuosi",
+        "scheduleTypeLabel": "Aikataulun tyyppi",
+        "fromDueDate": "Seuraa aikataulua",
+        "fromCompletion": "Valmistumispäivästä"
+      },
+      "priority": {
+        "low": "Matala",
+        "medium": "Keskitaso",
+        "high": "Korkea"
+      }
+    },
+    "delete": "Poista",
+    "deleteTitle": "Poista tehtävä",
+    "deleteConfirm": "Haluatko varmasti poistaa tämän tehtävän?",
+    "deleteError": "Tehtävän poistaminen epäonnistui. Yritä uudelleen."
+  },
+  "tags": {
+    "title": "Tunnisteet",
+    "newTag": "Uusi tunniste",
+    "create": "Luo",
+    "rename": "Nimeä uudelleen",
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "newName": "Uusi nimi",
+    "newTagPlaceholder": "Syötä uuden tunnisteen nimi",
+    "search": {
+      "placeholder": "Hae tunnisteita...",
+      "noResults": "Ei tunnisteita"
+    },
+    "totalUses": "käyttökertaa",
+    "inJournal": "päiväkirjassa",
+    "inTasks": "tehtävissä",
+    "usedIn": {
+      "journal": "{{count}} päiväkirjassa",
+      "tasks": "{{count}} tehtävissä"
+    },
+    "delete": "Poista",
+    "deleteTitle": "Poista tunniste",
+    "deleteConfirm": "Haluatko varmasti poistaa tämän tunnisteen? Se poistetaan kaikista päiväkirjamerkinnöistä ja tehtävistä.",
+    "deleteError": "Tunnisteen poistaminen epäonnistui. Yritä uudelleen.",
+    "error": {
+      "tagExists": "Tämä tunniste on jo olemassa",
+      "createFailed": "Tunnisteen luominen epäonnistui. Yritä uudelleen."
+    }
+  },
+  "analytics": {
+    "title": "Analytiikka",
+    "overview": {
+      "title": "Yleiskatsaus",
+      "totalEntries": "Päiväkirjamerkintöjä yhteensä",
+      "totalTasks": "Tehtäviä yhteensä",
+      "completionRate": "Tehtävien valmistumisaste",
+      "averageMood": "Keskimääräinen mieliala"
+    },
+    "mood": {
+      "title": "Mielialaseuranta",
+      "happy": "Iloinen",
+      "excited": "Innostunut",
+      "grateful": "Kiitollinen",
+      "calm": "Rauhallinen",
+      "neutral": "Neutraali",
+      "tired": "Väsynyt",
+      "anxious": "Ahdistunut",
+      "sad": "Surullinen",
+      "angry": "Vihainen"
+    },
+    "productivity": {
+      "title": "Tuottavuus",
+      "tasksCompleted": "Valmiit tehtävät",
+      "tasksCreated": "Luodut tehtävät",
+      "completionRate": "Valmistumisaste"
+    },
+    "time": {
+      "title": "Aika-analyysi",
+      "mostActive": "Aktiivisin aika",
+      "weekday": "Arkipäivä",
+      "weekend": "Viikonloppu"
+    },
+    "tags": {
+      "title": "Käytetyimmät tunnisteet",
+      "journal": "Päiväkirjatunnisteet",
+      "tasks": "Tehtävätunnisteet"
+    },
+    "noData": "Valitulle ajanjaksolle ei ole dataa"
+  }
+}

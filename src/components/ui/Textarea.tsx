@@ -24,7 +24,11 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
         <textarea
           className={cn(
-            'flex min-h-[80px] w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blueGray-dark focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-700 dark:bg-gray-800 dark:ring-offset-gray-950 dark:placeholder:text-gray-400 dark:focus-visible:ring-blueGray-light',
+            'flex min-h-[80px] w-full rounded-md border px-3 py-2 text-sm shadow-sm',
+            'border-surface bg-white text-gray-900 placeholder:text-gray-500',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-earth-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+            'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-50',
+            'dark:border-gray-700 dark:bg-white/5 dark:text-gray-100 dark:placeholder:text-gray-300 dark:focus-visible:ring-earth-primary-dark dark:focus-visible:ring-offset-gray-950 dark:disabled:bg-gray-800',
             error && 'border-red-500 focus:border-red-500 focus:ring-red-500',
             fullWidth ? 'w-full' : '',
             className

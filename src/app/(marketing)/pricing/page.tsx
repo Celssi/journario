@@ -3,10 +3,10 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
+import PatreonButton from '@/components/PatreonButton';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Heading } from '@/components/ui/Heading';
-import PatreonButton from '@/components/PatreonButton';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 

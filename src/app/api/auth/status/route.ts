@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
-import { getPatreonUser, refreshAccessToken } from "@/lib/patreon";
+import { NextResponse } from 'next/server';
+
+import { getPatreonUser, refreshAccessToken } from '@/lib/patreon';
+import { getSession } from '@/lib/session';
 
 export async function GET() {
   const session = await getSession();
@@ -51,4 +52,3 @@ export async function GET() {
     userName: session.patreonUserName,
   });
 }
-

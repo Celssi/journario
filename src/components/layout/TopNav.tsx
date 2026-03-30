@@ -11,6 +11,7 @@ import { usePathname } from 'next/navigation';
 
 import { useTheme } from '@/context/ThemeContext';
 import { auth } from '@/lib/firebase';
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 
 export function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -149,6 +150,8 @@ export function TopNav() {
                 </svg>
               )}
             </button>
+
+            <LanguageSwitcher />
           </div>
 
           {/* Mobile menu button */}
@@ -351,6 +354,8 @@ export function TopNav() {
                   </svg>
                 )}
               </button>
+
+              <LanguageSwitcher />
             </div>
           </div>
         )}

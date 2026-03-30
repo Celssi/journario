@@ -1,0 +1,145 @@
+{
+  "cookiePolicy": {
+    "title": "Evästekäytäntö",
+    "subtitle": "Lue, miten käytämme evästeitä parantaaksemme kokemustasi",
+    "resetPreferences": "Voit myös nollata evästeasetuksesi milloin tahansa:",
+    "resetButton": "Nollaa evästeasetukset",
+    "sections": {
+      "whatAreCookies": {
+        "title": "1. Mitä evästeet ovat",
+        "content": "Evästeet ovat pieniä tekstitiedostoja, jotka tallennetaan tietokoneellesi tai mobiililaitteellesi, kun vierailet verkkosivustollamme. Ne auttavat meitä tarjoamaan paremman kokemuksen esimerkiksi seuraamalla, mitkä sivut koet hyödyllisiksi ja mitkä et."
+      },
+      "howWeUseCookies": {
+        "title": "2. Miten käytämme evästeitä",
+        "intro": "Käytämme evästeitä seuraaviin tarkoituksiin:",
+        "purposes": [
+          "Välttämättömät evästeet: Tarvitaan sivuston toiminnan kannalta",
+          "Analytiikkaevästeet: Auttaa meitä ymmärtämään, miten kävijät käyttävät sivustoa",
+          "Asetusevästeet: Muistaa asetuksesi ja valintasi",
+          "Tunnistautumisevästeet: Pitää sinut kirjautuneena tilillesi"
+        ]
+      },
+      "typesOfCookies": {
+        "title": "3. Evästeiden tyypit, joita käytämme",
+        "types": [
+          {
+            "title": "Välttämättömät evästeet",
+            "description": "Nämä evästeet ovat tarpeen sivuston toimimiseksi. Ne mahdollistavat ydintoiminnot, kuten turvallisuuden, verkonhallinnan ja saavutettavuuden."
+          },
+          {
+            "title": "Analytiikkaevästeet",
+            "description": "Käytämme analytiikkaevästeitä ymmärtääksemme, miten kävijät ovat vuorovaikutuksessa sivustomme kanssa. Tämä auttaa meitä parantamaan palveluitamme ja käyttökokemusta."
+          },
+          {
+            "title": "Asetusevästeet",
+            "description": "Nämä evästeet muistavat asetuksesi ja valintasi parantaakseen käyttökokemustasi sivustollamme."
+          }
+        ]
+      },
+      "managingCookies": {
+        "title": "4. Evästeiden hallinta",
+        "content": "Voit hallita ja/tai poistaa evästeitä haluamallasi tavalla. Voit poistaa kaikki tietokoneellasi olevat evästeet ja asettaa useimmat selaimet estämään niiden tallentamisen. Huomaa kuitenkin, että jos teet näin, saatat joutua säätämään asetuksia manuaalisesti joka kerta sivustolla käydessäsi, ja osa palveluista ja toiminnoista ei välttämättä toimi."
+      },
+      "contact": {
+        "title": "5. Ota yhteyttä",
+        "intro": "Jos sinulla on kysyttävää evästeiden käytöstämme, ota yhteyttä:",
+        "email": "Sähköposti: info@esotericwitch.com"
+      }
+    }
+  },
+  "privacyPolicy": {
+    "title": "Tietosuojakäytäntö",
+    "subtitle": "Miten suojaamme ja käsittelemme tietojasi",
+    "sections": {
+      "introduction": {
+        "title": "1. Johdanto",
+        "content": "Journariossa suhtaudumme yksityisyyteesi vakavasti. Tämä tietosuojakäytäntö kertoo, miten keräämme, käytämme, luovutamme ja suojaamme tietojasi, kun käytät palveluamme."
+      },
+      "informationWeCollect": {
+        "title": "2. Keräämämme tiedot",
+        "content": "Keräämme tietoja, jotka annat meille suoraan, mukaan lukien (mutta ei rajoittuen) nimesi, sähköpostiosoitteesi ja muut tiedot, jotka haluat antaa."
+      },
+      "howWeUseYourInformation": {
+        "title": "3. Miten käytämme tietojasi",
+        "content": "Käytämme keräämiämme tietoja palveluidemme tarjoamiseen, ylläpitoon ja parantamiseen, viestintään kanssasi sekä oikeuksiemme suojaamiseen."
+      },
+      "informationSharing": {
+        "title": "4. Tietojen jakaminen",
+        "content": "Emme myy tai vuokraa henkilötietojasi kolmansille osapuolille. Voimme jakaa tietojasi palveluntarjoajille, jotka auttavat palvelumme tuottamisessa."
+      },
+      "dataSecurity": {
+        "title": "5. Tietoturva",
+        "content": "Käytämme asianmukaisia turvatoimia suojataksemme henkilötietojasi luvattomalta käytöltä, muuttamiselta, luovuttamiselta tai tuhoamiselta."
+      },
+      "contact": {
+        "title": "6. Ota yhteyttä",
+        "intro": "Jos sinulla on kysyttävää tästä tietosuojakäytännöstä, ota yhteyttä:",
+        "email": "Sähköposti: info@esotericwitch.com"
+      }
+    }
+  },
+  "termsOfService": {
+    "title": "Käyttöehdot",
+    "subtitle": "Journarion käyttöehdot",
+    "sections": {
+      "agreement": {
+        "title": "1. Ehtojen hyväksyminen",
+        "content": "Käyttämällä Journarioa hyväksyt nämä käyttöehdot sekä sovellettavat lait ja määräykset."
+      },
+      "useLicense": {
+        "title": "2. Käyttölupa",
+        "content": "Myönnämme luvan käyttää Journarioa tilapäisesti henkilökohtaiseen, ei-kaupalliseen käyttöön. Lupa ei sisällä Journarion tai sen sisällön jälleenmyyntiä tai kaupallista käyttöä."
+      },
+      "userResponsibilities": {
+        "title": "3. Käyttäjän vastuut",
+        "content": "Olet vastuussa tilisi luottamuksellisuuden säilyttämisestä ja kaikesta toiminnasta, joka tapahtuu tilisi kautta."
+      },
+      "contentGuidelines": {
+        "title": "4. Sisältöohjeet",
+        "content": "Käyttäjät eivät saa julkaista laitonta, loukkaavaa tai kolmansien osapuolten oikeuksia rikkovaa sisältöä."
+      },
+      "termination": {
+        "title": "5. Palvelun päättäminen",
+        "content": "Pidätämme oikeuden lopettaa tai keskeyttää tilisi ja pääsysi Journarioon oman harkintamme mukaan ilman ennakkoilmoitusta."
+      },
+      "contact": {
+        "title": "6. Ota yhteyttä",
+        "intro": "Jos sinulla on kysyttävää näistä käyttöehdoista, ota yhteyttä:",
+        "email": "Sähköposti: info@esotericwitch.com"
+      }
+    }
+  },
+  "changelog": {
+    "title": "Muutosloki",
+    "subtitle": "Mitä muuttui ja milloin?",
+    "versions": {
+      "v0_2_0": {
+        "title": "Versio 0.2.0",
+        "date": "Heinäkuu 2024",
+        "intro": "Toinen julkaisu uusilla ominaisuuksilla ja parannuksilla:",
+        "features": {
+          "enhancedUI": "Parannettu käyttöliittymä ja käyttökokemus",
+          "journalFilters": "Laajennetut päiväkirjan suodatusvaihtoehdot",
+          "analytics": "Parannettu analytiikkasivu",
+          "performance": "Parannettu suorituskyky ja vakaus"
+        }
+      },
+      "v0_1_0": {
+        "title": "Versio 0.1.0",
+        "date": "Maaliskuu 2024",
+        "intro": "Journarion ensimmäinen versio julkaistu! Tämä ensijulkaisu sisältää:",
+        "features": {
+          "basicJournal": "Peruspäiväkirjamerkintöjen luonti ja hallinta",
+          "authentication": "Käyttäjätunnistus ja tilinhallinta",
+          "darkMode": "Tumman tilan tuki",
+          "responsive": "Responsiivinen suunnittelu kaikille laitteille",
+          "search": "Perushaku"
+        }
+      }
+    },
+    "futureUpdates": {
+      "title": "Tulevat päivitykset",
+      "content": "Kehitämme Journarioa jatkuvasti. Pysy kuulolla — lisää ominaisuuksia ja parannuksia on tulossa tulevissa päivityksissä!"
+    }
+  }
+}

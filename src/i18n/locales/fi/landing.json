@@ -1,0 +1,170 @@
+{
+  "hero": {
+    "title": "Upea digitaalinen päiväkirjasi ja tehtävähallintasi",
+    "subtitle": "Tallenna ajatuksesi, seuraa mielialaasi ja järjestä tehtäväsi yhdessä rauhallisessa tilassa, joka on suunniteltu tietoisuuteen ja tuottavuuteen.",
+    "cta": {
+      "getStarted": "Aloita ilmaiseksi",
+      "signIn": "Kirjaudu sisään",
+      "manageSubscription": "Hallinnoi tilaustasi"
+    }
+  },
+  "journalPreview": {
+    "title": "Tämän päivän päiväkirja",
+    "mood": "Rauhallinen",
+    "content": "Tänään oli rauhallinen päivä. Kävin aamukävelyllä ja nautin auringonpaisteesta. Näiden pienten hetkien ottaminen itselleni on tehnyt suuren eron kokonaisvaltaiseen hyvinvointiini.",
+    "tags": {
+      "gratitude": "kiitollisuus",
+      "nature": "luonto",
+      "selfCare": "itsestä huolehtiminen"
+    }
+  },
+  "features": {
+    "title": "Mikä tekee Journariosta erityisen?",
+    "items": {
+      "journal": {
+        "title": "Päiväkirja mielialaseurannalla",
+        "description": "Tallenna päivittäiset ajatuksesi, kokemuksesi ja pohdintasi sekä seuraa tunnetilaasi ajan myötä."
+      },
+      "tasks": {
+        "title": "Harkittu tehtävienhallinta",
+        "description": "Järjestä tehtäväsi prioriteeteilla, määräajoilla ja kategorioilla — pidä kaikki samalla yksinkertaisena ja keskittyneenä."
+      },
+      "tags": {
+        "title": "Älykäs tunnistejärjestelmä",
+        "description": "Tunnisteilla yhdistät helposti ajatuksia, projekteja ja teemoja päiväkirjamerkintöjen ja tehtävälistojen välillä."
+      },
+      "analytics": {
+        "title": "Oivaltava analytiikka",
+        "description": "Saa arvokkaita näkemyksiä tavoistasi, mielialoistasi ja tuottavuusmalleistasi kauniiden visualisointien avulla."
+      },
+      "responsive": {
+        "title": "Responsiivinen suunnittelu",
+        "description": "Käytä Journarioa saumattomasti millä tahansa laitteella — puhelimesta työpöydälle. Käyttöliittymä mukautuu täydellisesti näytön kokoon."
+      },
+      "darkMode": {
+        "title": "Mukava tumma tila",
+        "description": "Silmäystävällinen tumma tila, joka mukautuu järjestelmäasetuksiisi, jotta käyttö on miellyttävää päivällä ja yöllä."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Miten se toimii",
+    "steps": {
+      "step1": {
+        "title": "Luo tili",
+        "description": "Rekisteröidy ilmaiseksi ja aloita matkasi Journarion kanssa. Aloittaminen vie vain hetken."
+      },
+      "step2": {
+        "title": "Aloita päiväkirjailu",
+        "description": "Kirjoita ensimmäinen merkintäsi. Seuraa mielialaasi, lisää tunnisteita ja järjestä ajatuksesi kauniissa, häiriöttömässä ympäristössä."
+      },
+      "step3": {
+        "title": "Seuraa kehitystäsi",
+        "description": "Näe matkasi avautuvan analytiikan ja oivallusten avulla. Katso, miten mielialasi muuttuu ja seuraa henkilökohtaista kasvuasi."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Mitä käyttäjämme sanovat",
+    "items": {
+      "user1": {
+        "quote": "Journario on muuttanut tapaani pysähtyä päivän äärelle. Mielialaseuranta auttoi minua huomaamaan kuvioita, joita en aiemmin nähnyt.",
+        "author": "Emma L.",
+        "title": "Päiväkirjan kirjoittaja"
+      },
+      "user2": {
+        "quote": "Pidän järjestelmällisyydestä, ja tunnistejärjestelmä on täydellinen ajatusten ja tehtävien yhdistämiseen. Kaikki tuntuu niin yhtenäiseltä.",
+        "author": "Michael T.",
+        "title": "Projektipäällikkö"
+      },
+      "user3": {
+        "quote": "Puhdas, häiriötön käyttöliittymä tekee kirjoittamisesta iloista. Tämä on ensimmäinen päiväkirjasovellus, jota olen käyttänyt johdonmukaisesti.",
+        "author": "Sarah K.",
+        "title": "Kirjoittaja"
+      }
+    }
+  },
+  "pricing": {
+    "title": "Selkeä ja läpinäkyvä hinnoittelu",
+    "subtitle": "Yksi Patreon-jäsenyys, kolme upeaa kokemusta — Journario, Wryterio ja fantasiatarinani sivustolla laurimukkala.com.",
+    "unlimited": "Rajaton",
+    "free": {
+      "title": "Ilmainen",
+      "subtitle": "Satunnaiseen päiväkirjailuun",
+      "price": "€0",
+      "period": "Aina ilmainen",
+      "cta": {
+        "currentPlan": "Nykyinen suunnitelma",
+        "getStarted": "Aloita",
+        "manageSubscription": "Hallinnoi tilaustasi"
+      },
+      "features": {
+        "journalEntries": "5 päiväkirjamerkintää",
+        "taskItems": "10 tehtävää",
+        "tags": "5 tunnistetta"
+      }
+    },
+    "premium": {
+      "title": "Premium",
+      "subtitle": "Päivittäiseen päiväkirjaan ja tehtävien hallintaan kaikissa sovelluksissani",
+      "badge": "Suosittu",
+      "price": "€5",
+      "period": "kuukausi",
+      "cta": {
+        "upgrade": "Päivitä nyt",
+        "loading": "Ladataan...",
+        "getStarted": "Aloita",
+        "manageSubscription": "Hallinnoi tilaustasi"
+      },
+      "features": {
+        "journalEntries": "Päiväkirjamerkinnät",
+        "taskItems": "Tehtävät",
+        "tags": "Tunnisteet"
+      }
+    },
+    "faq": {
+      "title": "Usein kysytyt kysymykset",
+      "upgrade": {
+        "question": "Voinko päivittää tai alentaa tilausta milloin vain?",
+        "answer": "Kyllä, voit päivittää Premiumiin milloin tahansa. Jos vaihdat takaisin ilmaiseen, Premium pysyy käytössä laskutuskauden loppuun asti."
+      },
+      "cancel": {
+        "question": "Miten perun tilaukseni?",
+        "answer": "Voit perua tilauksesi milloin tahansa tilisi asetuksista. Tilauksesi pysyy aktiivisena nykyisen laskutuskauden loppuun asti."
+      },
+      "downgrade": {
+        "question": "Mitä datalleni tapahtuu, jos vaihdan ilmaiseen?",
+        "answer": "Kun vaihdat ilmaiseen, kaikki olemassa oleva data säilyy käytettävissä. Uusien merkintöjen luontia rajoitetaan vasta, kun saavutat ilmaisen suunnitelman rajat (5 päiväkirjamerkintää ja 10 tehtävää)."
+      },
+      "bundle": {
+        "question": "Saanko pääsyn muihin sovelluksiin?",
+        "answer": "Kyllä! Premium-tilaus avaa myös Wryterion (kirjoitussovellus kirjailijoille) sekä fantasiatarinani sivustolla laurimukkala.com. Nauti Journariosta, Wryteriosta ja laurimukkala.comista samalla €5/kk-hinnalla."
+      }
+    },
+    "plans": {
+      "free": {
+        "name": "Ilmainen",
+        "features": {
+          "journalEntries": "5 päiväkirjamerkintää",
+          "taskItems": "10 tehtävää",
+          "tags": "5 tunnistetta"
+        }
+      },
+      "premium": {
+        "name": "Premium",
+        "features": {
+          "journalEntries": "Rajattomasti päiväkirjamerkintöjä",
+          "taskItems": "Rajattomasti tehtäviä",
+          "tags": "Rajattomasti tunnisteita"
+        }
+      }
+    }
+  },
+  "cta": {
+    "title": "Valmis aloittamaan matkasi?",
+    "subtitle": "Liity tuhansien käyttäjien joukkoon, jotka ovat löytäneet täydellisen digitaalisen kumppanin päiväkirjailuun ja tehtävien hallintaan.",
+    "button": "Aloita ilmaiseksi",
+    "manageSubscription": "Hallinnoi tilaustasi",
+    "note": "Ei luottokorttia. Peru milloin tahansa."
+  }
+}

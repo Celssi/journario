@@ -59,8 +59,11 @@ function requestPermissionWithTimeout(timeoutMs = 10000): Promise<NotificationPe
     let settled = false;
 
     // Cast for legacy callback-style API
-    (Notification.requestPermission as (callback: (permission: NotificationPermission) => void) => void)(
-      (permission: NotificationPermission) => {
+    (
+      Notification.requestPermission as (
+        callback: (permission: NotificationPermission) => void
+      ) => void
+    )((permission: NotificationPermission) => {
       if (settled) return;
       settled = true;
       resolve(permission);

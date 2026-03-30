@@ -22,9 +22,7 @@ export const TaskPriorityBadge: React.FC<TaskPriorityBadgeProps> = ({ priority, 
   };
 
   return (
-    <span
-      className={`px-2 py-1 rounded-full text-xs ${getPriorityColor()} ${className || ''}`}
-    >
+    <span className={`px-2 py-1 rounded-full text-xs ${getPriorityColor()} ${className || ''}`}>
       {priority || 'None'}
     </span>
   );

@@ -1,0 +1,63 @@
+{
+  "title": "Selkeä ja läpinäkyvä hinnoittelu",
+  "subtitle": "Yksi Patreon-jäsenyys, kolme upeaa kokemusta — Journario, Wryterio ja fantasiatarinani sivustolla laurimukkala.com.",
+  "free": {
+    "title": "Ilmainen",
+    "subtitle": "Satunnaiseen päiväkirjailuun",
+    "price": "€0",
+    "period": "Aina ilmainen",
+    "cta": {
+      "currentPlan": "Nykyinen suunnitelma",
+      "getStarted": "Aloita"
+    }
+  },
+  "premium": {
+    "title": "Premium",
+    "subtitle": "Päivittäiseen päiväkirjaan ja tehtävien hallintaan kaikissa sovelluksissani",
+    "badge": "Suosittu",
+    "price": "€5",
+    "period": "kuukausi",
+    "cta": {
+      "upgrade": "Päivitä nyt",
+      "loading": "Ladataan...",
+      "getStarted": "Aloita"
+    }
+  },
+  "faq": {
+    "title": "Usein kysytyt kysymykset",
+    "upgrade": {
+      "question": "Voinko päivittää tai alentaa tilausta milloin vain?",
+      "answer": "Kyllä, voit päivittää Premiumiin milloin tahansa. Jos vaihdat takaisin ilmaiseen, Premium pysyy käytössä laskutuskauden loppuun asti."
+    },
+    "cancel": {
+      "question": "Miten perun tilaukseni?",
+      "answer": "Voit perua tilauksesi milloin tahansa tilisi asetuksista. Tilauksesi pysyy aktiivisena nykyisen laskutuskauden loppuun asti."
+    },
+    "downgrade": {
+      "question": "Mitä datalleni tapahtuu, jos vaihdan ilmaiseen?",
+      "answer": "Kun vaihdat ilmaiseen, kaikki olemassa oleva data säilyy käytettävissä. Uusien merkintöjen luontia rajoitetaan vasta, kun saavutat ilmaisen suunnitelman rajat (5 päiväkirjamerkintää ja 10 tehtävää)."
+    },
+    "bundle": {
+      "question": "Saanko pääsyn muihin sovelluksiin?",
+      "answer": "Kyllä! Premium-tilaus avaa myös Wryterion (kirjoitussovellus kirjailijoille) sekä fantasiatarinani sivustolla laurimukkala.com. Nauti Journariosta, Wryteriosta ja laurimukkala.comista samalla €5/kk-hinnalla."
+    }
+  },
+  "plans": {
+    "free": {
+      "name": "Ilmainen",
+      "features": {
+        "journalEntries": "5 päiväkirjamerkintää",
+        "taskItems": "10 tehtävää",
+        "tags": "5 tunnistetta"
+      }
+    },
+    "premium": {
+      "name": "Premium",
+      "features": {
+        "journalEntries": "Rajattomasti päiväkirjamerkintöjä",
+        "taskItems": "Rajattomasti tehtäviä",
+        "tags": "Rajattomasti tunnisteita"
+      }
+    }
+  }
+}

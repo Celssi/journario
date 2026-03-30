@@ -1,5 +1,6 @@
-import { getIronSession, SessionOptions } from "iron-session";
-import { cookies } from "next/headers";
+import { SessionOptions, getIronSession } from 'iron-session';
+
+import { cookies } from 'next/headers';
 
 export interface SessionData {
   isLoggedIn: boolean;
@@ -13,11 +14,11 @@ export interface SessionData {
 
 export const sessionOptions: SessionOptions = {
   password: process.env.SESSION_SECRET!,
-  cookieName: "patreon_session",
+  cookieName: 'patreon_session',
   cookieOptions: {
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV === 'production',
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: 'lax',
     maxAge: 60 * 60 * 24 * 30, // 30 days
   },
 };
@@ -29,10 +30,7 @@ export const defaultSession: SessionData = {
 
 export async function getSession() {
   const cookieStore = await cookies();
-  const session = await getIronSession<SessionData>(
-    cookieStore,
-    sessionOptions
-  );
+  const session = await getIronSession<SessionData>(cookieStore, sessionOptions);
 
   if (!session.isLoggedIn) {
     session.isLoggedIn = defaultSession.isLoggedIn;
@@ -41,4 +39,3 @@ export async function getSession() {
 
   return session;
 }
-

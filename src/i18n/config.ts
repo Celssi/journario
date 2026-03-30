@@ -1,15 +1,17 @@
-import i18n from 'i18next';
+import i18n, { type InitOptions } from 'i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
 
 import { initReactI18next } from 'react-i18next';
 
-// Import English translations
 import { combineTranslations } from './utils';
 
-// Combine English translations
-const enTranslations = combineTranslations();
+const enTranslations = combineTranslations('en');
+const fiTranslations = combineTranslations('fi');
 
-i18n.use(initReactI18next).init({
-  lng: 'en',
+i18n.use(LanguageDetector).use(initReactI18next);
+
+const options: InitOptions = {
+  supportedLngs: ['en', 'fi'],
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false,
@@ -18,7 +20,17 @@ i18n.use(initReactI18next).init({
     en: {
       translation: enTranslations,
     },
+    fi: {
+      translation: fiTranslations,
+    },
   },
-});
+  // Provided by i18next-browser-languagedetector
+  detection: {
+    order: ['localStorage', 'navigator'],
+    caches: ['localStorage'],
+  } as unknown as InitOptions['detection'],
+};
+
+i18n.init(options);
 
 export default i18n;

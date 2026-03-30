@@ -180,8 +180,8 @@ export function Footer() {
             Your amazing digital space for journaling and task management.
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-4 text-sm">
-            Premium on Journario also unlocks Wryterio, our companion writing app for authors, and my
-            fantasy stories at{' '}
+            Premium on Journario also unlocks Wryterio, our companion writing app for authors, and
+            my fantasy stories at{' '}
             <a
               href="https://laurimukkala.com"
               target="_blank"

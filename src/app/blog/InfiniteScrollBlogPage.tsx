@@ -3,6 +3,7 @@
 import { Newspaper } from 'lucide-react';
 
 import { useEffect, useRef, useState } from 'react';
+
 import Link from 'next/link';
 
 import { BlogCard } from '@/components/blog/BlogCard';

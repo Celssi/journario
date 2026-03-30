@@ -1,11 +1,4 @@
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  getDocs,
-  query,
-  updateDoc,
-} from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, getDocs, query, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
@@ -307,9 +300,7 @@ class TagStore {
         });
 
       // Update tagPresets if this was a standalone tag
-      const tagPresetsQuery = query(
-        collection(db, 'users', user.uid, 'tagPresets')
-      );
+      const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
       const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
       const presetToUpdate = tagPresetsSnapshot.docs.find(
         d => d.data().name === this.editingTag!.original
@@ -319,11 +310,7 @@ class TagStore {
         : Promise.resolve();
 
       // Wait for all updates to complete
-      await Promise.all([
-        ...journalPromises,
-        ...tasksPromises,
-        presetUpdatePromise,
-      ]);
+      await Promise.all([...journalPromises, ...tasksPromises, presetUpdatePromise]);
 
       // Show success notification
       const originalTagName = this.editingTag.original;
@@ -374,13 +361,9 @@ class TagStore {
       });
 
       // Remove from tagPresets (persisted standalone tags)
-      const tagPresetsQuery = query(
-        collection(db, 'users', user.uid, 'tagPresets')
-      );
+      const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
       const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
-      const presetToDelete = tagPresetsSnapshot.docs.find(
-        d => d.data().name === tagName
-      );
+      const presetToDelete = tagPresetsSnapshot.docs.find(d => d.data().name === tagName);
       if (presetToDelete) {
         await deleteDoc(presetToDelete.ref);
       }

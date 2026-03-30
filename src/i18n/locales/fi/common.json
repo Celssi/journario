@@ -1,0 +1,11 @@
+{
+  "welcome": "Tervetuloa",
+  "loading": "Ladataan...",
+  "error": "Virhe",
+  "success": "Onnistui",
+  "save": "Tallenna",
+  "saving": "Tallennetaan...",
+  "cancel": "Peruuta",
+  "confirm": "Vahvista",
+  "add": "Lisää"
+}

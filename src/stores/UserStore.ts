@@ -15,6 +15,7 @@ import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { auth, db } from '@/lib/firebase';
+import { hasFullAccessEmail } from '@/lib/fullAccessAllowlist';
 import { showError, showSuccess } from '@/lib/toast';
 import { User } from '@/models/user';
 
@@ -116,6 +117,15 @@ class UserStore {
 
   syncPatreonStatus = async () => {
     try {
+      if (this.currentUser && hasFullAccessEmail(this.currentUser.email)) {
+        runInAction(() => {
+          if (this.currentUser) {
+            this.currentUser.isPremium = true;
+          }
+        });
+        return;
+      }
+
       const response = await fetch('/api/auth/status', {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },

@@ -76,8 +76,7 @@ const ProfilePage = observer(() => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const ua = window.navigator.userAgent || '';
-    const mobile =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    const mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
     setIsMobileDevice(mobile);
   }, []);
 
@@ -320,8 +319,8 @@ const ProfilePage = observer(() => {
                     {currentUser.isPremium ? 'premium' : 'free'}
                   </p>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    Subscriptions are handled via Patreon. You can upgrade or manage your
-                    membership on Patreon.
+                    Subscriptions are handled via Patreon. You can upgrade or manage your membership
+                    on Patreon.
                   </p>
                 </div>
                 <div className="space-y-2 w-full">
