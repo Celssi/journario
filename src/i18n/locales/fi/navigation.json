@@ -1,5 +1,40 @@
 {
   "home": "Etusivu",
   "about": "Tietoa",
-  "contact": "Yhteystiedot"
+  "contact": "Yhteystiedot",
+  "topNav": {
+    "dashboard": "Yhteenveto",
+    "journal": "Päiväkirja",
+    "tasks": "Tehtävät",
+    "tags": "Tunnisteet",
+    "analytics": "Analytiikka",
+    "news": "Uutiset",
+    "blog": "Blogi",
+    "frontpage": "Etusivu",
+    "pricing": "Hinnoittelu",
+    "profile": "Profiili",
+    "logout": "Kirjaudu ulos",
+    "login": "Kirjaudu"
+  },
+  "actions": {
+    "toggleMenu": "Avaa valikko",
+    "switchToLightMode": "Vaihda vaaleaan tilaan",
+    "switchToDarkMode": "Vaihda tummaan tilaan"
+  },
+  "footer": {
+    "product": "Tuote",
+    "resources": "Resurssit",
+    "legal": "Ehdot",
+    "otherProjects": "Muut projektit",
+    "documentation": "Dokumentaatio",
+    "changelog": "Muutosloki",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "termsOfService": "Käyttöehdot",
+    "cookiePolicy": "Evästekäytäntö",
+    "tagline": "Upea digitaalinen tila päiväkirjailuun ja tehtävien hallintaan.",
+    "bundleNotePrefix": "Journarion Premium avaa myös Wryterion (kirjoitussovellus kirjailijoille) sekä fantasiatarinani osoitteessa",
+    "bundleNoteLinkText": "laurimukkala.com",
+    "bundleNoteSuffix": ".",
+    "copyright": "© {{year}} Journario. Kaikki oikeudet pidätetään."
+  }
 }

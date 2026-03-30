@@ -10,20 +10,21 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
+import { useTranslation } from '@/hooks/useTranslation';
 import { Tag } from '@/models/tag';
 import { ErrorStore, FormStore, UIStore } from '@/stores';
 
 // Define mood options with emojis
 export const moods = [
-  { value: 'happy', label: 'Happy', emoji: '😊' },
-  { value: 'excited', label: 'Excited', emoji: '🤩' },
-  { value: 'grateful', label: 'Grateful', emoji: '🙏' },
-  { value: 'calm', label: 'Calm', emoji: '😌' },
-  { value: 'neutral', label: 'Neutral', emoji: '😐' },
-  { value: 'tired', label: 'Tired', emoji: '😴' },
-  { value: 'anxious', label: 'Anxious', emoji: '😰' },
-  { value: 'sad', label: 'Sad', emoji: '😢' },
-  { value: 'angry', label: 'Angry', emoji: '😠' },
+  { value: 'happy', emoji: '😊' },
+  { value: 'excited', emoji: '🤩' },
+  { value: 'grateful', emoji: '🙏' },
+  { value: 'calm', emoji: '😌' },
+  { value: 'neutral', emoji: '😐' },
+  { value: 'tired', emoji: '😴' },
+  { value: 'anxious', emoji: '😰' },
+  { value: 'sad', emoji: '😢' },
+  { value: 'angry', emoji: '😠' },
 ];
 
 interface JournalEntryFormProps {
@@ -65,6 +66,7 @@ export const JournalEntryForm = observer(
     formId,
   }: JournalEntryFormProps) => {
     const [showLimitDialog, setShowLimitDialog] = useState(false);
+    const { t } = useTranslation();
 
     // Initialize the form in the FormStore if formId is provided
     useEffect(() => {
@@ -182,14 +184,14 @@ export const JournalEntryForm = observer(
                   htmlFor="title"
                   className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
-                  Title {isEdit && <span className="text-earth-secondary">*</span>}
+                  {t('app.journal.new.title')} {isEdit && <span className="text-earth-secondary">*</span>}
                 </label>
                 <Input
                   id="title"
                   type="text"
                   value={formTitle}
                   onChange={e => handleTitleChange(e.target.value)}
-                  placeholder="Give your entry a title"
+                  placeholder={t('app.journal.new.titlePlaceholder')}
                   required={isEdit}
                   className="bg-white/90 dark:bg-white/5 text-gray-800 dark:text-gray-200"
                 />
@@ -200,7 +202,7 @@ export const JournalEntryForm = observer(
                   htmlFor="content"
                   className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
-                  Content <span className="text-earth-secondary">*</span>
+                  {t('app.journal.new.content')} <span className="text-earth-secondary">*</span>
                 </label>
                 <TiptapEditor
                   value={formContent}
@@ -211,7 +213,7 @@ export const JournalEntryForm = observer(
 
               <div>
                 <label className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-2">
-                  Mood
+                  {t('app.journal.new.mood')}
                 </label>
                 <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
                   {moods.map(moodOption => (
@@ -226,7 +228,7 @@ export const JournalEntryForm = observer(
                       }`}
                     >
                       <span className="text-2xl mb-1">{moodOption.emoji}</span>
-                      <span>{moodOption.label}</span>
+                      <span>{t(`app.journal.moods.${moodOption.value}`)}</span>
                     </button>
                   ))}
                 </div>
@@ -237,12 +239,12 @@ export const JournalEntryForm = observer(
                   htmlFor="tags"
                   className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
                 >
-                  Tags
+                  {t('app.journal.new.tags')}
                 </label>
                 <TagInput
                   value={formTags}
                   onChange={handleTagsChange}
-                  placeholder="personal, thoughts, ideas"
+                  placeholder={t('app.journal.new.tagsPlaceholder')}
                   formId={formId}
                   fieldName="tags"
                 />
@@ -260,7 +262,7 @@ export const JournalEntryForm = observer(
                 </Button>
               </a>
               <Button type="submit" disabled={formIsSubmitting}>
-                {formIsSubmitting ? 'Saving...' : submitButtonText}
+                {formIsSubmitting ? t('app.journal.new.saving') : submitButtonText}
               </Button>
             </CardFooter>
           </form>

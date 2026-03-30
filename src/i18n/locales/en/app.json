@@ -221,6 +221,10 @@
   },
   "analytics": {
     "title": "Analytics",
+    "errors": {
+      "unableToLoad": "Unable to load analytics",
+      "tryAgainLater": "Please try again later or contact support if the issue persists."
+    },
     "overview": {
       "title": "Overview",
       "totalEntries": "Total Journal Entries",
@@ -245,6 +249,28 @@
       "tasksCompleted": "Tasks Completed",
       "tasksCreated": "Tasks Created",
       "completionRate": "Completion Rate"
+    },
+    "cards": {
+      "activeTasks": "Active Tasks",
+      "completedTasks": "Completed Tasks",
+      "skippedTasks": "Skipped Tasks",
+      "taskSkipRate": "Task Skip Rate",
+      "avgEntriesPerWeek": "Avg. Entries/Week",
+      "avgJournalLength": "Avg. Journal Length"
+    },
+    "sections": {
+      "journalEntriesByMonth": "Journal Entries by Month",
+      "journalEntriesByMood": "Journal Entries by Mood",
+      "tasksByPriority": "Tasks by Priority",
+      "mostUsedTags": "Most Used Tags",
+      "moodTrendOverTime": "Mood Trend Over Time",
+      "moodDistribution": "Mood Distribution",
+      "moodImpactAnalysis": "Mood Impact Analysis"
+    },
+    "units": {
+      "perDay": "{{value}}/day",
+      "chars": "{{count}} chars",
+      "entriesWithPercent": "{{count}} entries ({{percent}}%)"
     },
     "time": {
       "title": "Time Analysis",

@@ -221,6 +221,10 @@
   },
   "analytics": {
     "title": "Analytiikka",
+    "errors": {
+      "unableToLoad": "Analytiikan lataaminen epäonnistui",
+      "tryAgainLater": "Yritä myöhemmin uudelleen tai ota yhteyttä tukeen, jos ongelma jatkuu."
+    },
     "overview": {
       "title": "Yleiskatsaus",
       "totalEntries": "Päiväkirjamerkintöjä yhteensä",
@@ -245,6 +249,28 @@
       "tasksCompleted": "Valmiit tehtävät",
       "tasksCreated": "Luodut tehtävät",
       "completionRate": "Valmistumisaste"
+    },
+    "cards": {
+      "activeTasks": "Aktiiviset tehtävät",
+      "completedTasks": "Valmiit tehtävät",
+      "skippedTasks": "Ohitetut tehtävät",
+      "taskSkipRate": "Ohitusaste",
+      "avgEntriesPerWeek": "Keskim. merkintöjä / viikko",
+      "avgJournalLength": "Keskim. merkinnän pituus"
+    },
+    "sections": {
+      "journalEntriesByMonth": "Päiväkirjamerkinnät kuukausittain",
+      "journalEntriesByMood": "Päiväkirjamerkinnät mielialoittain",
+      "tasksByPriority": "Tehtävät prioriteeteittain",
+      "mostUsedTags": "Käytetyimmät tunnisteet",
+      "moodTrendOverTime": "Mielialan trendi ajan myötä",
+      "moodDistribution": "Mielialajakauma",
+      "moodImpactAnalysis": "Mielialan vaikutus"
+    },
+    "units": {
+      "perDay": "{{value}}/päivä",
+      "chars": "{{count}} merkkiä",
+      "entriesWithPercent": "{{count}} merkintää ({{percent}}%)"
     },
     "time": {
       "title": "Aika-analyysi",

@@ -1,7 +1,12 @@
+'use client';
+
 import Link from 'next/link';
+
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useTranslation();
 
   return (
     <footer className="bg-white dark:bg-neutral-900 border-t border-gray-200 dark:border-neutral-800 backdrop-blur-sm">
@@ -9,14 +14,16 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           {/* Product Column */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Product</h4>
+            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
+              {t('navigation.footer.product')}
+            </h4>
             <ul className="space-y-1.5">
               <li>
                 <Link
                   href="/app/dashboard"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Dashboard
+                  {t('navigation.topNav.dashboard')}
                 </Link>
               </li>
               <li>
@@ -24,7 +31,7 @@ export function Footer() {
                   href="/app/journal"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Journal
+                  {t('navigation.topNav.journal')}
                 </Link>
               </li>
               <li>
@@ -32,7 +39,7 @@ export function Footer() {
                   href="/app/tasks"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Tasks
+                  {t('navigation.topNav.tasks')}
                 </Link>
               </li>
               <li>
@@ -40,7 +47,7 @@ export function Footer() {
                   href="/app/analytics"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Analytics
+                  {t('navigation.topNav.analytics')}
                 </Link>
               </li>
             </ul>
@@ -48,14 +55,16 @@ export function Footer() {
 
           {/* Resources Column */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Resources</h4>
+            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
+              {t('navigation.footer.resources')}
+            </h4>
             <ul className="space-y-1.5">
               <li>
                 <Link
                   href="/docs"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Documentation
+                  {t('navigation.footer.documentation')}
                 </Link>
               </li>
               <li>
@@ -63,7 +72,7 @@ export function Footer() {
                   href="/blog"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Blog
+                  {t('navigation.topNav.blog')}
                 </Link>
               </li>
               <li>
@@ -71,7 +80,7 @@ export function Footer() {
                   href="/news"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  News
+                  {t('navigation.topNav.news')}
                 </Link>
               </li>
               <li>
@@ -79,7 +88,7 @@ export function Footer() {
                   href="/changelog"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Changelog
+                  {t('navigation.footer.changelog')}
                 </Link>
               </li>
               <li>
@@ -87,7 +96,7 @@ export function Footer() {
                   href="/pricing"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Pricing
+                  {t('navigation.topNav.pricing')}
                 </Link>
               </li>
             </ul>
@@ -95,14 +104,16 @@ export function Footer() {
 
           {/* Legal Column */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Legal</h4>
+            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
+              {t('navigation.footer.legal')}
+            </h4>
             <ul className="space-y-1.5">
               <li>
                 <Link
                   href="/privacy-policy"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Privacy Policy
+                  {t('navigation.footer.privacyPolicy')}
                 </Link>
               </li>
               <li>
@@ -110,7 +121,7 @@ export function Footer() {
                   href="/terms-of-service"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Terms of Service
+                  {t('navigation.footer.termsOfService')}
                 </Link>
               </li>
               <li>
@@ -118,7 +129,7 @@ export function Footer() {
                   href="/cookie-policy"
                   className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
                 >
-                  Cookie Policy
+                  {t('navigation.footer.cookiePolicy')}
                 </Link>
               </li>
             </ul>
@@ -126,7 +137,9 @@ export function Footer() {
 
           {/* Other Projects Column */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Other Projects</h4>
+            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
+              {t('navigation.footer.otherProjects')}
+            </h4>
             <ul className="space-y-1.5">
               <li>
                 <a
@@ -177,23 +190,22 @@ export function Footer() {
             Journario
           </h3>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-2">
-            Your amazing digital space for journaling and task management.
+            {t('navigation.footer.tagline')}
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-4 text-sm">
-            Premium on Journario also unlocks Wryterio, our companion writing app for authors, and
-            my fantasy stories at{' '}
+            {t('navigation.footer.bundleNotePrefix')}{' '}
             <a
               href="https://laurimukkala.com"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-earth-primary dark:hover:text-earth-primary-dark"
             >
-              laurimukkala.com
+              {t('navigation.footer.bundleNoteLinkText')}
             </a>
-            .
+            {t('navigation.footer.bundleNoteSuffix')}
           </p>
           <p className="text-center text-gray-600 dark:text-gray-400">
-            © {currentYear} Journario. All rights reserved.
+            {t('navigation.footer.copyright', { year: currentYear })}
           </p>
         </div>
       </div>

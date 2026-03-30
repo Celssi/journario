@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation';
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
 import { JournalStore } from '@/stores';
@@ -15,6 +16,7 @@ import { JournalStore } from '@/stores';
 export default function NewJournalEntryPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [showLimitDialog, setShowLimitDialog] = useState(false);
@@ -38,12 +40,12 @@ export default function NewJournalEntryPage() {
     e.preventDefault();
 
     if (!user) {
-      setError('You must be logged in to create a journal entry');
+      setError(t('app.journal.new.errors.notLoggedIn'));
       return;
     }
 
     if (!content.trim()) {
-      setError('Journal content is required');
+      setError(t('app.journal.new.errors.contentRequired'));
       return;
     }
 
@@ -62,7 +64,7 @@ export default function NewJournalEntryPage() {
       router.push('/app/journal');
     } catch (error) {
       console.error('Error adding journal entry:', error);
-      setError('Failed to save journal entry. Please try again.');
+      setError(t('app.journal.new.errors.saveError'));
       setIsSubmitting(false);
     }
   };
@@ -74,7 +76,7 @@ export default function NewJournalEntryPage() {
         onClose={() => setShowLimitDialog(false)}
         limitType="journal"
       />
-      <JournalDetailHeader title="New Journal Entry" />
+      <JournalDetailHeader title={t('app.journal.new.title')} />
 
       <JournalEntryForm
         title={title}
@@ -88,8 +90,8 @@ export default function NewJournalEntryPage() {
         onContentChangeAction={setContent}
         onMoodChangeAction={setMood}
         onTagsChangeAction={handleTagChange}
-        submitButtonText="Save Entry"
-        cancelButtonText="Cancel"
+        submitButtonText={t('app.journal.new.save')}
+        cancelButtonText={t('app.journal.new.cancel')}
         cancelButtonHref="/app/journal"
       />
     </div>

@@ -1,5 +1,40 @@
 {
   "home": "Home",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "topNav": {
+    "dashboard": "Dashboard",
+    "journal": "Journal",
+    "tasks": "Tasks",
+    "tags": "Tags",
+    "analytics": "Analytics",
+    "news": "News",
+    "blog": "Blog",
+    "frontpage": "Frontpage",
+    "pricing": "Pricing",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login"
+  },
+  "actions": {
+    "toggleMenu": "Toggle menu",
+    "switchToLightMode": "Switch to Light Mode",
+    "switchToDarkMode": "Switch to Dark Mode"
+  },
+  "footer": {
+    "product": "Product",
+    "resources": "Resources",
+    "legal": "Legal",
+    "otherProjects": "Other Projects",
+    "documentation": "Documentation",
+    "changelog": "Changelog",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "cookiePolicy": "Cookie Policy",
+    "tagline": "Your amazing digital space for journaling and task management.",
+    "bundleNotePrefix": "Premium on Journario also unlocks Wryterio, our companion writing app for authors, and my fantasy stories at",
+    "bundleNoteLinkText": "laurimukkala.com",
+    "bundleNoteSuffix": ".",
+    "copyright": "© {{year}} Journario. All rights reserved."
+  }
 }

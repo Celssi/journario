@@ -9,15 +9,17 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { useTheme } from '@/context/ThemeContext';
 import { auth } from '@/lib/firebase';
-import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [user] = useAuthState(auth);
+  const { t } = useTranslation();
 
   const isActive = (path: string) => {
     return pathname === path
@@ -48,40 +50,40 @@ export function TopNav() {
               {user ? (
                 <>
                   <Link href="/app" className={isActive('/app')}>
-                    Dashboard
+                    {t('navigation.topNav.dashboard')}
                   </Link>
                   <Link href="/app/journal" className={isActive('/app/journal')}>
-                    Journal
+                    {t('navigation.topNav.journal')}
                   </Link>
                   <Link href="/app/tasks" className={isActive('/app/tasks')}>
-                    Tasks
+                    {t('navigation.topNav.tasks')}
                   </Link>
                   <Link href="/app/tags" className={isActive('/app/tags')}>
-                    Tags
+                    {t('navigation.topNav.tags')}
                   </Link>
                   <Link href="/app/analytics" className={isActive('/app/analytics')}>
-                    Analytics
+                    {t('navigation.topNav.analytics')}
                   </Link>
                   <Link href="/news" className={isActive('/news')}>
-                    News
+                    {t('navigation.topNav.news')}
                   </Link>
                   <Link href="/blog" className={isActive('/blog')}>
-                    Blog
+                    {t('navigation.topNav.blog')}
                   </Link>
                 </>
               ) : (
                 <>
                   <Link href="/home" className={isActive('/home')}>
-                    Frontpage
+                    {t('navigation.topNav.frontpage')}
                   </Link>
                   <Link href="/blog" className={isActive('/blog')}>
-                    Blog
+                    {t('navigation.topNav.blog')}
                   </Link>
                   <Link href="/news" className={isActive('/news')}>
-                    News
+                    {t('navigation.topNav.news')}
                   </Link>
                   <Link href="/pricing" className={isActive('/pricing')}>
-                    Pricing
+                    {t('navigation.topNav.pricing')}
                   </Link>
                 </>
               )}
@@ -94,14 +96,14 @@ export function TopNav() {
                   className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-colors duration-200"
                 >
                   <User className="w-4 h-4" />
-                  Profile
+                  {t('navigation.topNav.profile')}
                 </Link>
                 <button
                   onClick={() => signOut(auth)}
                   className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-colors duration-200"
                 >
                   <LogOut className="w-4 h-4" />
-                  Logout
+                  {t('navigation.topNav.logout')}
                 </button>
               </>
             ) : (
@@ -109,14 +111,18 @@ export function TopNav() {
                 href="/login"
                 className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-earth-primary hover:bg-earth-primary/90 dark:bg-earth-primary-dark dark:hover:bg-earth-primary-dark/90 rounded-md transition-colors duration-200"
               >
-                Login
+                {t('navigation.topNav.login')}
               </Link>
             )}
 
             <button
               onClick={() => toggleTheme()}
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark transition-all duration-200"
-              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={
+                theme === 'dark'
+                  ? t('navigation.actions.switchToLightMode')
+                  : t('navigation.actions.switchToDarkMode')
+              }
             >
               {theme === 'dark' ? (
                 <svg
@@ -159,7 +165,7 @@ export function TopNav() {
             <button
               onClick={toggleMenu}
               className="p-2 rounded-md text-gray-600 hover:text-earth-primary dark:text-gray-300 dark:hover:text-earth-primary-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200"
-              aria-label="Toggle menu"
+              aria-label={t('navigation.actions.toggleMenu')}
             >
               {isMenuOpen ? (
                 <svg
@@ -203,49 +209,49 @@ export function TopNav() {
                     className={`block ${isActive('/app')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Dashboard
+                    {t('navigation.topNav.dashboard')}
                   </Link>
                   <Link
                     href="/app/journal"
                     className={`block ${isActive('/app/journal')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Journal
+                    {t('navigation.topNav.journal')}
                   </Link>
                   <Link
                     href="/app/tasks"
                     className={`block ${isActive('/app/tasks')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Tasks
+                    {t('navigation.topNav.tasks')}
                   </Link>
                   <Link
                     href="/app/tags"
                     className={`block ${isActive('/app/tags')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Tags
+                    {t('navigation.topNav.tags')}
                   </Link>
                   <Link
                     href="/app/analytics"
                     className={`block ${isActive('/app/analytics')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Analytics
+                    {t('navigation.topNav.analytics')}
                   </Link>
                   <Link
                     href="/news"
                     className={`block ${isActive('/news')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    News
+                    {t('navigation.topNav.news')}
                   </Link>
                   <Link
                     href="/blog"
                     className={`block ${isActive('/blog')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Blog
+                    {t('navigation.topNav.blog')}
                   </Link>
                 </>
               ) : (
@@ -255,28 +261,28 @@ export function TopNav() {
                     className={`block ${isActive('/home')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Frontpage
+                    {t('navigation.topNav.frontpage')}
                   </Link>
                   <Link
                     href="/blog"
                     className={`block ${isActive('/blog')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Blog
+                    {t('navigation.topNav.blog')}
                   </Link>
                   <Link
                     href="/news"
                     className={`block ${isActive('/news')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    News
+                    {t('navigation.topNav.news')}
                   </Link>
                   <Link
                     href="/pricing"
                     className={`block ${isActive('/pricing')}`}
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Pricing
+                    {t('navigation.topNav.pricing')}
                   </Link>
                 </>
               )}
@@ -289,7 +295,7 @@ export function TopNav() {
                   >
                     <div className="flex items-center gap-2">
                       <User className="hidden w-4 h-4" />
-                      Profile
+                      {t('navigation.topNav.profile')}
                     </div>
                   </Link>
                   <button
@@ -301,7 +307,7 @@ export function TopNav() {
                   >
                     <div className="flex items-center gap-2">
                       <LogOut className="hidden w-4 h-4" />
-                      Logout
+                      {t('navigation.topNav.logout')}
                     </div>
                   </button>
                 </>
@@ -311,7 +317,7 @@ export function TopNav() {
                   className="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md transition-colors duration-200"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  Login
+                  {t('navigation.topNav.login')}
                 </Link>
               )}
             </nav>
@@ -320,7 +326,11 @@ export function TopNav() {
               <button
                 onClick={() => toggleTheme()}
                 className="p-2 rounded-full hover:bg-surface-2 text-secondary hover:text-primary transition-all duration-200"
-                aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                aria-label={
+                  theme === 'dark'
+                    ? t('navigation.actions.switchToLightMode')
+                    : t('navigation.actions.switchToDarkMode')
+                }
               >
                 {theme === 'dark' ? (
                   <svg

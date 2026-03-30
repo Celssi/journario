@@ -25,8 +25,10 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { useTheme } from '@/context/ThemeContext';
+import i18n from '@/i18n/config';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
+import { useTranslation } from '@/hooks/useTranslation';
 import { AnalyticsStore, ErrorStore } from '@/stores';
 
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
@@ -45,6 +47,7 @@ const MOOD_COLORS: Record<string, string> = {
 export default observer(function AnalyticsPage() {
   const [user] = useAuthState(auth);
   const { theme } = useTheme();
+  const { t } = useTranslation();
 
   // Determine colors based on theme
   const tickFillColor = theme === 'dark' ? '#e5e7eb' : '#111827'; // gray-200 : gray-900
@@ -77,10 +80,10 @@ export default observer(function AnalyticsPage() {
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center p-8">
           <h2 className="text-xl text-gray-700 dark:text-gray-300 mb-4">
-            Unable to load analytics
+            {t('app.analytics.errors.unableToLoad')}
           </h2>
           <p className="text-gray-600 dark:text-gray-300">
-            Please try again later or contact support if the issue persists.
+            {t('app.analytics.errors.tryAgainLater')}
           </p>
         </div>
       </div>
@@ -93,7 +96,7 @@ export default observer(function AnalyticsPage() {
     <div className="container mx-auto px-4 py-8 max-w-6xl">
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
-          Analytics
+          {t('app.analytics.title')}
         </h1>
       </div>
 
@@ -104,7 +107,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Journal Stats */}
           <MiniCard
-            title="Total Journal Entries"
+            title={t('app.analytics.overview.totalEntries')}
             value={analytics.totalJournalEntries}
             icon={
               <svg
@@ -126,7 +129,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Total Tasks */}
           <MiniCard
-            title="Total Tasks"
+            title={t('app.analytics.overview.totalTasks')}
             value={analytics.totalTasks}
             icon={
               <svg
@@ -148,7 +151,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Active Tasks */}
           <MiniCard
-            title="Active Tasks"
+            title={t('app.analytics.cards.activeTasks')}
             value={analytics.totalTasks - analytics.completedTasks}
             icon={
               <svg
@@ -170,7 +173,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Completed Tasks */}
           <MiniCard
-            title="Completed Tasks"
+            title={t('app.analytics.cards.completedTasks')}
             value={analytics.completedTasks}
             icon={
               <svg
@@ -192,7 +195,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Skipped Tasks */}
           <MiniCard
-            title="Skipped Tasks"
+            title={t('app.analytics.cards.skippedTasks')}
             value={analytics.skippedTasks}
             icon={
               <svg
@@ -214,7 +217,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Completion Rate */}
           <MiniCard
-            title="Task Completion Rate"
+            title={t('app.analytics.overview.completionRate')}
             value={`${analytics.taskCompletionRate.toFixed(1)}%`}
             icon={
               <svg
@@ -236,7 +239,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Task Skip Rate */}
           <MiniCard
-            title="Task Skip Rate"
+            title={t('app.analytics.cards.taskSkipRate')}
             value={`${analytics.taskSkipRate.toFixed(1)}%`}
             icon={
               <svg
@@ -258,7 +261,7 @@ export default observer(function AnalyticsPage() {
 
           {/* Average Entries */}
           <MiniCard
-            title="Avg. Entries/Week"
+            title={t('app.analytics.cards.avgEntriesPerWeek')}
             value={analytics.averageJournalEntriesPerWeek.toFixed(1)}
             icon={
               <svg
@@ -288,7 +291,7 @@ export default observer(function AnalyticsPage() {
                   <BarChart3 className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark" />
                 </div>
                 <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-                  Journal Entries by Month
+                  {t('app.analytics.sections.journalEntriesByMonth')}
                 </CardTitle>
               </div>
             </CardHeader>
@@ -332,7 +335,7 @@ export default observer(function AnalyticsPage() {
                   </svg>
                 </div>
                 <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-                  Journal Entries by Mood
+                  {t('app.analytics.sections.journalEntriesByMood')}
                 </CardTitle>
               </div>
             </CardHeader>
@@ -378,7 +381,7 @@ export default observer(function AnalyticsPage() {
                   </svg>
                 </div>
                 <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-                  Tasks by Priority
+                  {t('app.analytics.sections.tasksByPriority')}
                 </CardTitle>
               </div>
             </CardHeader>
@@ -406,7 +409,7 @@ export default observer(function AnalyticsPage() {
                   <Tags className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark" />
                 </div>
                 <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-                  Most Used Tags
+                  {t('app.analytics.sections.mostUsedTags')}
                 </CardTitle>
               </div>
             </CardHeader>
@@ -434,7 +437,7 @@ export default observer(function AnalyticsPage() {
           <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader>
               <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-                Mood Trend Over Time
+                {t('app.analytics.sections.moodTrendOverTime')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -455,7 +458,7 @@ export default observer(function AnalyticsPage() {
                       tickLine={{ stroke: tickLineColor }}
                       tickFormatter={value => {
                         const date = new Date(value);
-                        return date.toLocaleDateString('en-US', {
+                        return date.toLocaleDateString(i18n.language, {
                           month: 'short',
                           day: 'numeric',
                         });
@@ -474,18 +477,21 @@ export default observer(function AnalyticsPage() {
                       width={80}
                       tickMargin={4}
                       tickFormatter={value => {
-                        const moodLabels = {
-                          8: '🤩 Excited',
-                          7: '😊 Happy',
-                          6: '🙏 Grateful',
-                          5: '😌 Calm',
-                          4: '😐 Neutral',
-                          3: '😴 Tired',
-                          2: '😰 Anxious',
-                          1: '😢 Sad',
-                          0: '😠 Angry',
+                        const moodKeyByValue: Record<number, keyof typeof moodEmojis> = {
+                          8: 'excited',
+                          7: 'happy',
+                          6: 'grateful',
+                          5: 'calm',
+                          4: 'neutral',
+                          3: 'tired',
+                          2: 'anxious',
+                          1: 'sad',
+                          0: 'angry',
                         };
-                        return moodLabels[value as keyof typeof moodLabels] || '';
+                        const key = moodKeyByValue[value as number];
+                        if (!key) return '';
+                        const emoji = moodEmojis[key] || '😐';
+                        return `${emoji} ${t(`app.analytics.mood.${key}`)}`;
                       }}
                     />
                     <Tooltip
@@ -504,7 +510,7 @@ export default observer(function AnalyticsPage() {
                                 </span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
-                                {date.toLocaleDateString('en-US', {
+                                {date.toLocaleDateString(i18n.language, {
                                   weekday: 'long',
                                   year: 'numeric',
                                   month: 'long',
@@ -536,7 +542,7 @@ export default observer(function AnalyticsPage() {
           <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
             <CardHeader>
               <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-                Mood Distribution
+                {t('app.analytics.sections.moodDistribution')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -586,16 +592,17 @@ export default observer(function AnalyticsPage() {
                                 </span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
-                                {data.value} entries (
-                                {(
-                                  (data.value /
-                                    Object.values(analytics.journalEntriesByMood).reduce(
-                                      (a, b) => a + b,
-                                      0
-                                    )) *
-                                  100
-                                ).toFixed(1)}
-                                %)
+                                {t('app.analytics.units.entriesWithPercent', {
+                                  count: data.value,
+                                  percent: (
+                                    (data.value /
+                                      Object.values(analytics.journalEntriesByMood).reduce(
+                                        (a, b) => a + b,
+                                        0
+                                      )) *
+                                    100
+                                  ).toFixed(1),
+                                })}
                               </p>
                             </div>
                           );
@@ -613,7 +620,7 @@ export default observer(function AnalyticsPage() {
         <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20 mb-6">
           <CardHeader>
             <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
-              Mood Impact Analysis
+              {t('app.analytics.sections.moodImpactAnalysis')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -650,7 +657,7 @@ export default observer(function AnalyticsPage() {
                     <div className="grid grid-cols-3 gap-4 pl-9">
                       <div className="space-y-1">
                         <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
-                          Tasks Completed
+                          {t('app.analytics.productivity.tasksCompleted')}
                         </p>
                         <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
                           {Math.round(data.completionRate)}
@@ -658,18 +665,20 @@ export default observer(function AnalyticsPage() {
                       </div>
                       <div className="space-y-1">
                         <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
-                          Tasks Created
+                          {t('app.analytics.productivity.tasksCreated')}
                         </p>
                         <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
-                          {data.averageTasksCreated.toFixed(1)}/day
+                          {t('app.analytics.units.perDay', {
+                            value: data.averageTasksCreated.toFixed(1),
+                          })}
                         </p>
                       </div>
                       <div className="space-y-1">
                         <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
-                          Avg. Journal Length
+                          {t('app.analytics.cards.avgJournalLength')}
                         </p>
                         <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
-                          {data.averageJournalLength} chars
+                          {t('app.analytics.units.chars', { count: data.averageJournalLength })}
                         </p>
                       </div>
                     </div>
