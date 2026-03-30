@@ -64,23 +64,11 @@ export function TopNav() {
                   <Link href="/app/analytics" className={isActive('/app/analytics')}>
                     {t('navigation.topNav.analytics')}
                   </Link>
-                  <Link href="/news" className={isActive('/news')}>
-                    {t('navigation.topNav.news')}
-                  </Link>
-                  <Link href="/blog" className={isActive('/blog')}>
-                    {t('navigation.topNav.blog')}
-                  </Link>
                 </>
               ) : (
                 <>
                   <Link href="/home" className={isActive('/home')}>
                     {t('navigation.topNav.frontpage')}
-                  </Link>
-                  <Link href="/blog" className={isActive('/blog')}>
-                    {t('navigation.topNav.blog')}
-                  </Link>
-                  <Link href="/news" className={isActive('/news')}>
-                    {t('navigation.topNav.news')}
                   </Link>
                   <Link href="/pricing" className={isActive('/pricing')}>
                     {t('navigation.topNav.pricing')}
@@ -239,20 +227,6 @@ export function TopNav() {
                   >
                     {t('navigation.topNav.analytics')}
                   </Link>
-                  <Link
-                    href="/news"
-                    className={`block ${isActive('/news')}`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {t('navigation.topNav.news')}
-                  </Link>
-                  <Link
-                    href="/blog"
-                    className={`block ${isActive('/blog')}`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {t('navigation.topNav.blog')}
-                  </Link>
                 </>
               ) : (
                 <>
@@ -262,20 +236,6 @@ export function TopNav() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {t('navigation.topNav.frontpage')}
-                  </Link>
-                  <Link
-                    href="/blog"
-                    className={`block ${isActive('/blog')}`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {t('navigation.topNav.blog')}
-                  </Link>
-                  <Link
-                    href="/news"
-                    className={`block ${isActive('/news')}`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {t('navigation.topNav.news')}
                   </Link>
                   <Link
                     href="/pricing"

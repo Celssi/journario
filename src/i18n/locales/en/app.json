@@ -40,6 +40,7 @@
   },
   "journal": {
     "title": "Journal",
+    "backToJournal": "Back to Journal",
     "newEntry": "New Entry",
     "delete": "Delete",
     "deleteTitle": "Delete Journal Entry",

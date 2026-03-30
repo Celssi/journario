@@ -5,6 +5,7 @@ import React from 'react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface JournalDetailHeaderProps {
   entryId?: string;
@@ -21,6 +22,8 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
   className,
   backUrl = '/app/journal',
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div className={`flex flex-col gap-4 ${className || ''}`}>
       <div className="flex items-center justify-between">
@@ -30,7 +33,7 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
             className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Journal
+            {t('app.journal.backToJournal')}
           </Button>
         </Link>
 
