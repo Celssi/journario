@@ -19,6 +19,7 @@ import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { Task } from '@/models/task';
 import { ErrorStore } from '@/stores';
 import { formatDueDateTime } from '@/utils/taskUtils';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function TaskPage() {
   const [user] = useAuthState(auth);
@@ -26,6 +27,7 @@ export default function TaskPage() {
   const [task, setTask] = useState<Task | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchTask = async () => {
@@ -99,7 +101,7 @@ export default function TaskPage() {
               <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
               <Link href="/app/tasks">
                 <Button variant="text" className="mt-4">
-                  Return to Tasks
+                  {t('app.tasks.backToTasks')}
                 </Button>
               </Link>
             </div>

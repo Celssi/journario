@@ -4,22 +4,12 @@ import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { auth, db } from '@/lib/firebase';
+import { useTranslation } from '@/hooks/useTranslation';
 
 import { MiniCard } from './MiniCard';
 
 interface MoodScoreMiniCardProps {
   title?: string;
-}
-
-function getMoodLabel(score: number): string {
-  if (score >= 7) return 'Very Positive';
-  if (score >= 6) return 'Positive';
-  if (score >= 5) return 'Calm';
-  if (score >= 4) return 'Neutral';
-  if (score >= 3) return 'Tired';
-  if (score >= 2) return 'Anxious';
-  if (score >= 1) return 'Sad';
-  return 'Very Low';
 }
 
 function getMoodEmoji(score: number): string {
@@ -33,10 +23,24 @@ function getMoodEmoji(score: number): string {
   return '😠';
 }
 
-export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMiniCardProps) {
+export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
   const [user] = useAuthState(auth);
   const [score, setScore] = useState<number>(0);
   const [loading, setLoading] = useState(true);
+  const { t } = useTranslation();
+
+  const resolvedTitle = title ?? t('app.analytics.cards.moodScore30d');
+
+  const getMoodLabel = (value: number): string => {
+    if (value >= 7) return t('app.analytics.moodScore.labels.veryPositive');
+    if (value >= 6) return t('app.analytics.moodScore.labels.positive');
+    if (value >= 5) return t('app.analytics.moodScore.labels.calm');
+    if (value >= 4) return t('app.analytics.moodScore.labels.neutral');
+    if (value >= 3) return t('app.analytics.moodScore.labels.tired');
+    if (value >= 2) return t('app.analytics.moodScore.labels.anxious');
+    if (value >= 1) return t('app.analytics.moodScore.labels.sad');
+    return t('app.analytics.moodScore.labels.veryLow');
+  };
 
   useEffect(() => {
     async function calculateMoodScore() {
@@ -91,7 +95,7 @@ export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMini
   if (loading) {
     return (
       <MiniCard
-        title={title}
+        title={resolvedTitle}
         value="..."
         icon={
           <svg
@@ -116,7 +120,7 @@ export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMini
   return (
     <div className="group relative">
       <MiniCard
-        title={title}
+        title={resolvedTitle}
         value={`${score} ${getMoodEmoji(score)}`}
         icon={
           <svg
@@ -145,9 +149,7 @@ export function MoodScoreMiniCard({ title = '30-Day Mood Score' }: MoodScoreMini
             </p>
             <div className="text-sm text-gray-600 dark:text-gray-300">
               <p className="text-xs leading-relaxed">
-                This score represents your average emotional state over the last 30 days, where
-                excited (🤩) is the highest and angry (😠) is the lowest. A higher score indicates
-                more positive emotional states.
+                {t('app.analytics.moodScore.description')}
               </p>
             </div>
           </div>

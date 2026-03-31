@@ -363,13 +363,18 @@ export default observer(function DashboardPage() {
                 }
               };
 
+              const getPriorityLabel = () => {
+                if (!task.priority) return '';
+                return t(`app.tasks.form.priority.${task.priority}`);
+              };
+
               return {
                 ...item,
                 completed: task.completed,
                 isTask: true,
                 icon: task.priority ? (
                   <span className={`px-2 py-0.5 text-xs rounded-full ${getPriorityColor()}`}>
-                    {task.priority}
+                    {getPriorityLabel()}
                   </span>
                 ) : undefined,
               };

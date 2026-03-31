@@ -92,6 +92,36 @@ export default observer(function AnalyticsPage() {
 
   const { analytics } = AnalyticsStore;
 
+  const getMoodLabel = (mood: string) => {
+    const key = mood.toLowerCase();
+    switch (key) {
+      case 'happy':
+      case 'excited':
+      case 'grateful':
+      case 'calm':
+      case 'neutral':
+      case 'tired':
+      case 'anxious':
+      case 'sad':
+      case 'angry':
+        return t(`app.analytics.mood.${key}`);
+      default:
+        return mood;
+    }
+  };
+
+  const getPriorityLabel = (priority: string) => {
+    const key = priority.toLowerCase();
+    switch (key) {
+      case 'low':
+      case 'medium':
+      case 'high':
+        return t(`app.tasks.form.priority.${key}`);
+      default:
+        return priority;
+    }
+  };
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
       <div className="flex items-center justify-between">
@@ -299,11 +329,14 @@ export default observer(function AnalyticsPage() {
               <div className="space-y-4">
                 {Object.entries(analytics.journalEntriesByMonth)
                   .slice()
-                  .sort((a, b) => new Date(b[0]).getTime() - new Date(a[0]).getTime())
+                  .sort((a, b) => b[0].localeCompare(a[0])) // keys are YYYY-MM
                   .map(([month, count]) => (
                     <div key={month} className="flex items-center justify-between">
                       <span className="text-earth-primary dark:text-earth-primary-dark">
-                        {month}
+                        {new Date(`${month}-01`).toLocaleDateString(i18n.language, {
+                          month: 'long',
+                          year: 'numeric',
+                        })}
                       </span>
                       <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
                         {count}
@@ -348,7 +381,7 @@ export default observer(function AnalyticsPage() {
                         {moodEmojis[mood.toLowerCase()] || '😐'}
                       </span>
                       <span className="text-earth-primary dark:text-earth-primary-dark capitalize">
-                        {mood}
+                        {getMoodLabel(mood)}
                       </span>
                     </div>
                     <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
@@ -390,7 +423,7 @@ export default observer(function AnalyticsPage() {
                 {Object.entries(analytics.tasksByPriority).map(([priority, count]) => (
                   <div key={priority} className="flex items-center justify-between">
                     <span className="text-earth-primary dark:text-earth-primary-dark capitalize">
-                      {priority}
+                      {getPriorityLabel(priority)}
                     </span>
                     <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
                       {count}
@@ -506,7 +539,7 @@ export default observer(function AnalyticsPage() {
                                   {moodEmojis[data.mood.toLowerCase()] || '😐'}
                                 </span>
                                 <span className="font-medium capitalize text-gray-900 dark:text-gray-200">
-                                  {data.mood}
+                                  {getMoodLabel(data.mood)}
                                 </span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
@@ -531,7 +564,7 @@ export default observer(function AnalyticsPage() {
                       strokeWidth={2}
                       dot={{ fill: '#5a6b4a', strokeWidth: 2 }}
                       activeDot={{ r: 6, fill: '#5a6b4a' }}
-                      name="Mood"
+                      name={t('app.analytics.legend.mood')}
                     />
                   </LineChart>
                 </ResponsiveContainer>
@@ -562,7 +595,7 @@ export default observer(function AnalyticsPage() {
                       labelLine={true}
                       label={(props: any) => {
                         const { name, percent, emoji } = props;
-                        return `${emoji} ${name} (${((percent ?? 0) * 100).toFixed(0)}%)`;
+                        return `${emoji} ${getMoodLabel(name)} (${((percent ?? 0) * 100).toFixed(0)}%)`;
                       }}
                       outerRadius={100}
                       innerRadius={60}
@@ -588,7 +621,7 @@ export default observer(function AnalyticsPage() {
                               <p className="text-lg mb-1">
                                 <span className="mr-2">{data.emoji}</span>
                                 <span className="font-medium capitalize text-gray-900 dark:text-gray-200">
-                                  {data.name}
+                                  {getMoodLabel(data.name)}
                                 </span>
                               </p>
                               <p className="text-gray-600 dark:text-gray-300">
@@ -651,7 +684,7 @@ export default observer(function AnalyticsPage() {
                         {moodEmojis[data.mood.toLowerCase()] || '😐'}
                       </span>
                       <span className="font-medium capitalize text-earth-primary dark:text-earth-primary-dark">
-                        {data.mood}
+                        {getMoodLabel(data.mood)}
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-4 pl-9">

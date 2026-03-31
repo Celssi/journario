@@ -165,11 +165,10 @@ class AnalyticsStore {
       // Calculate entries by month
       const entriesByMonth: { [key: string]: number } = {};
       journalEntries.forEach(entry => {
-        const monthYear = entry.createdAt.toLocaleDateString('en-US', {
-          month: 'long',
-          year: 'numeric',
-        });
-        entriesByMonth[monthYear] = (entriesByMonth[monthYear] || 0) + 1;
+        const year = entry.createdAt.getFullYear();
+        const month = String(entry.createdAt.getMonth() + 1).padStart(2, '0');
+        const monthKey = `${year}-${month}`; // YYYY-MM (locale-independent)
+        entriesByMonth[monthKey] = (entriesByMonth[monthKey] || 0) + 1;
       });
 
       // Calculate entries by mood

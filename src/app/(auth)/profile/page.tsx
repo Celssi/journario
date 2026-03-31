@@ -319,8 +319,7 @@ const ProfilePage = observer(() => {
                     {currentUser.isPremium ? 'premium' : 'free'}
                   </p>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    Subscriptions are handled via Patreon. You can upgrade or manage your membership
-                    on Patreon.
+                    {t('auth.profile.subscription.patreonInfo')}
                   </p>
                 </div>
                 <div className="space-y-2 w-full">

@@ -117,7 +117,10 @@
   },
   "tasks": {
     "title": "Tehtävät",
+    "backToTasks": "Takaisin tehtäviin",
+    "editTask": "Muokkaa tehtävää",
     "newTask": "Uusi tehtävä",
+    "createTask": "Luo tehtävä",
     "add": "Lisää",
     "adding": "Lisätään...",
     "addPlaceholder": "Mitä pitää tehdä?",
@@ -222,6 +225,9 @@
   },
   "analytics": {
     "title": "Analytiikka",
+    "legend": {
+      "mood": "Mieliala"
+    },
     "errors": {
       "unableToLoad": "Analytiikan lataaminen epäonnistui",
       "tryAgainLater": "Yritä myöhemmin uudelleen tai ota yhteyttä tukeen, jos ongelma jatkuu."
@@ -252,12 +258,26 @@
       "completionRate": "Valmistumisaste"
     },
     "cards": {
+      "moodScore30d": "30 päivän mielialapisteet",
       "activeTasks": "Aktiiviset tehtävät",
       "completedTasks": "Valmiit tehtävät",
       "skippedTasks": "Ohitetut tehtävät",
       "taskSkipRate": "Ohitusaste",
       "avgEntriesPerWeek": "Keskim. merkintöjä / viikko",
       "avgJournalLength": "Keskim. merkinnän pituus"
+    },
+    "moodScore": {
+      "labels": {
+        "veryPositive": "Erittäin hyvä",
+        "positive": "Hyvä",
+        "calm": "Rauhallinen",
+        "neutral": "Neutraali",
+        "tired": "Väsynyt",
+        "anxious": "Ahdistunut",
+        "sad": "Surullinen",
+        "veryLow": "Erittäin matala"
+      },
+      "description": "Tämä piste kuvaa keskimääräistä mielialaasi viimeisen 30 päivän ajalta. Asteikossa innostunut (🤩) on korkein ja vihainen (😠) matalin. Mitä korkeampi arvo, sitä positiivisempi keskimääräinen tunnetila."
     },
     "sections": {
       "journalEntriesByMonth": "Päiväkirjamerkinnät kuukausittain",

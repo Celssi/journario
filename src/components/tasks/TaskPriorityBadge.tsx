@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { Priority } from '@/models/task';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface TaskPriorityBadgeProps {
   priority?: Priority;
@@ -8,6 +9,12 @@ interface TaskPriorityBadgeProps {
 }
 
 export const TaskPriorityBadge: React.FC<TaskPriorityBadgeProps> = ({ priority, className }) => {
+  const { t } = useTranslation();
+
+  if (!priority) {
+    return null;
+  }
+
   const getPriorityColor = () => {
     switch (priority) {
       case 'high':
@@ -23,7 +30,7 @@ export const TaskPriorityBadge: React.FC<TaskPriorityBadgeProps> = ({ priority, 
 
   return (
     <span className={`px-2 py-1 rounded-full text-xs ${getPriorityColor()} ${className || ''}`}>
-      {priority || 'None'}
+      {t(`app.tasks.form.priority.${priority}`)}
     </span>
   );
 };

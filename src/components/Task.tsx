@@ -237,6 +237,11 @@ export function Task({ task, onUpdate }: TaskProps) {
     }
   };
 
+  const getPriorityLabel = () => {
+    if (!task.priority) return '';
+    return t(`app.tasks.form.priority.${task.priority}`);
+  };
+
   return (
     <Card
       className={`group transition-all duration-300 bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20 ${
@@ -249,7 +254,7 @@ export function Task({ task, onUpdate }: TaskProps) {
             <div className="flex items-center gap-2">
               {task.priority && (
                 <span className={`px-2 py-1 text-xs rounded-full w-fit ${getPriorityColor()}`}>
-                  {task.priority}
+                  {getPriorityLabel()}
                 </span>
               )}
               {task.recurrence && (

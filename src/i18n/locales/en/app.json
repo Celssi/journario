@@ -117,7 +117,10 @@
   },
   "tasks": {
     "title": "Tasks",
+    "backToTasks": "Back to Tasks",
+    "editTask": "Edit Task",
     "newTask": "New Task",
+    "createTask": "Create Task",
     "add": "Add",
     "adding": "Adding...",
     "addPlaceholder": "What needs to be done?",
@@ -222,6 +225,9 @@
   },
   "analytics": {
     "title": "Analytics",
+    "legend": {
+      "mood": "Mood"
+    },
     "errors": {
       "unableToLoad": "Unable to load analytics",
       "tryAgainLater": "Please try again later or contact support if the issue persists."
@@ -252,12 +258,26 @@
       "completionRate": "Completion Rate"
     },
     "cards": {
+      "moodScore30d": "30-Day Mood Score",
       "activeTasks": "Active Tasks",
       "completedTasks": "Completed Tasks",
       "skippedTasks": "Skipped Tasks",
       "taskSkipRate": "Task Skip Rate",
       "avgEntriesPerWeek": "Avg. Entries/Week",
       "avgJournalLength": "Avg. Journal Length"
+    },
+    "moodScore": {
+      "labels": {
+        "veryPositive": "Very Positive",
+        "positive": "Positive",
+        "calm": "Calm",
+        "neutral": "Neutral",
+        "tired": "Tired",
+        "anxious": "Anxious",
+        "sad": "Sad",
+        "veryLow": "Very Low"
+      },
+      "description": "This score represents your average emotional state over the last 30 days, where excited (🤩) is the highest and angry (😠) is the lowest. A higher score indicates more positive emotional states."
     },
     "sections": {
       "journalEntriesByMonth": "Journal Entries by Month",

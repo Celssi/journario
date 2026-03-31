@@ -5,6 +5,7 @@ import React from 'react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface TaskDetailHeaderProps {
   taskId?: string;
@@ -19,6 +20,8 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
   title,
   className,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div className={`flex flex-col gap-4 ${className || ''}`}>
       <div className="flex items-center justify-between">
@@ -28,7 +31,7 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
             className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
           >
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Tasks
+            {t('app.tasks.backToTasks')}
           </Button>
         </Link>
 
@@ -39,7 +42,7 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
               className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
             >
               <Edit2 className="h-4 w-4 mr-2" />
-              Edit Task
+              {t('app.tasks.editTask')}
             </Button>
           </Link>
         )}

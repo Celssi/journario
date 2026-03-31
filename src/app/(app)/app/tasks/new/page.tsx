@@ -13,10 +13,12 @@ import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { Tag } from '@/models/tag';
 import { Priority, RecurrenceFrequency } from '@/models/task';
 import { TasksStore } from '@/stores';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export default function NewTaskPage() {
   const [user] = useAuthState(auth);
   const router = useRouter();
+  const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [showLimitDialog, setShowLimitDialog] = useState(false);
@@ -114,7 +116,7 @@ export default function NewTaskPage() {
         onClose={() => setShowLimitDialog(false)}
         limitType="task"
       />
-      <TaskDetailHeader title="New Task" />
+      <TaskDetailHeader title={t('app.tasks.newTask')} />
 
       <TaskForm
         title={title}
@@ -132,7 +134,7 @@ export default function NewTaskPage() {
         onDueTimeChange={setDueTime}
         onPriorityChange={setPriority}
         onTagsChange={handleTagsChange}
-        submitButtonText="Create Task"
+        submitButtonText={t('app.tasks.createTask')}
         recurrence={recurrence}
         onRecurrenceChange={setRecurrence}
       />
