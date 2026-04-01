@@ -235,7 +235,7 @@ export const JournalEntryForm = observer(
                         className={`py-2.5 px-2 rounded-lg text-xs flex flex-col items-center gap-1 transition-all duration-200 ${
                           formMood === moodOption.value
                             ? 'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 ring-2 ring-blue-500/30 dark:ring-blue-400/30'
-                            : 'bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8'
+                            : 'bg-gray-50 dark:bg-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8'
                         }`}
                       >
                         <span className="text-2xl">{moodOption.emoji}</span>
