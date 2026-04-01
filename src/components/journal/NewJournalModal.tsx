@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
@@ -87,6 +87,13 @@ export function NewJournalModal({ isOpen, onClose }: NewJournalModalProps) {
     }
   };
 
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
   if (!isOpen) return null;
 
   return (
@@ -103,9 +110,9 @@ export function NewJournalModal({ isOpen, onClose }: NewJournalModalProps) {
 
         {/* Modal */}
         <div className="relative min-h-full flex items-end sm:items-start justify-center sm:p-4 sm:pt-[8vh]">
-          <div className="relative w-full sm:max-w-3xl bg-white dark:bg-slate-50-dark sm:rounded-xl shadow-xl border-t sm:border border-gray-200 dark:border-gray-700/50 max-h-[95vh] sm:max-h-[85vh] overflow-y-auto">
+          <div className="relative w-full sm:max-w-3xl bg-white dark:bg-slate-800 sm:rounded-xl shadow-xl border-t sm:border border-gray-200 dark:border-gray-700/50 max-h-[95vh] sm:max-h-[85vh] overflow-y-auto">
             {/* Header */}
-            <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-50-dark">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-800">
               <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {t('app.journal.new.title')}
               </h2>
