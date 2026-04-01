@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { TaskForm } from '@/components/tasks/TaskForm';
@@ -116,6 +116,13 @@ export function NewTaskModal({ isOpen, onClose }: NewTaskModalProps) {
       setIsSubmitting(false);
     }
   };
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
 
   if (!isOpen) return null;
 
