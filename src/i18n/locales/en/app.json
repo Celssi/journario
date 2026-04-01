@@ -82,6 +82,8 @@
       "tags": "Tags",
       "tagsPlaceholder": "gratitude, reflection, highlight",
       "tagsHelp": "Separate tags with commas",
+      "entryDate": "Date",
+      "entryDateHint": "Leave empty for today",
       "cancel": "Cancel",
       "save": "Save Entry",
       "saving": "Saving...",

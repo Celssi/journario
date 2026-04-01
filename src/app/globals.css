@@ -1,56 +1,56 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Earthy palette - static colors */
-  --color-earth-primary: #5a6b4a;
-  --color-earth-secondary: #b86f50;
-  --color-earth-surface: #ebe7e1;
-  --color-earth-surface-dark: #262626;
-  --color-earth-accent: #c4a574;
-  /* Aliases for backward compatibility (map to earth) */
-  --color-blueGray-light: #5a6b4a;
-  --color-skyBlue-light: #b86f50;
-  --color-mintGreen-light: #c4a574;
-  --color-creamYellow-light: #ebe7e1;
-  --color-creamYellow-dark: #262626;
+  /* Clean modern palette */
+  --color-brand-primary: #2563eb;
+  --color-brand-secondary: #8b5cf6;
+  --color-brand-surface: #f8fafc;
+  --color-brand-surface-dark: #1e293b;
+  --color-brand-accent: #f59e0b;
+  /* Legacy aliases */
+  --color-blueGray-light: #2563eb;
+  --color-skyBlue-light: #8b5cf6;
+  --color-mintGreen-light: #f59e0b;
+  --color-creamYellow-light: #f8fafc;
+  --color-creamYellow-dark: #1e293b;
 }
 
-/* Dark-mode palette - use CSS vars for better contrast on dark backgrounds */
+/* Dark-mode palette */
 @theme inline {
-  --color-earth-primary-dark: var(--earth-primary-dark);
-  --color-earth-secondary-dark: var(--earth-secondary-dark);
-  --color-earth-accent-dark: var(--earth-accent-dark);
-  --color-blueGray-dark: var(--earth-primary-dark);
-  --color-skyBlue-dark: var(--earth-secondary-dark);
-  --color-mintGreen-dark: var(--earth-accent-dark);
-  --color-pineGreen-dark: var(--earth-primary-dark);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-secondary-dark: var(--brand-secondary-dark);
+  --color-brand-accent-dark: var(--brand-accent-dark);
+  --color-blueGray-dark: var(--brand-primary-dark);
+  --color-skyBlue-dark: var(--brand-secondary-dark);
+  --color-mintGreen-dark: var(--brand-accent-dark);
+  --color-pineGreen-dark: var(--brand-primary-dark);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Dark-mode earth palette (used via @theme inline) */
-  --earth-primary-dark: #6b7c5a;
-  --earth-secondary-dark: #c48265;
-  --earth-accent-dark: #8b7355;
+  /* Dark-mode brand palette (used via @theme inline) */
+  --brand-primary-dark: #60a5fa;
+  --brand-secondary-dark: #a78bfa;
+  --brand-accent-dark: #fbbf24;
   /* Base colors */
-  --background: #f7f5f1;
-  --foreground: #2d2a26;
+  --background: #ffffff;
+  --foreground: #0f172a;
 
   /* Surface colors */
-  --surface-1: #f7f5f1;
-  --surface-2: #ebe7e1;
-  --surface-3: #d4cfc7;
+  --surface-1: #f8fafc;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
 
   /* Text colors */
-  --text-primary: #2d2a26;
-  --text-secondary: #5a5652;
-  --text-tertiary: #6b6560;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
 
-  /* Accent colors (earth palette) */
-  --accent-1: #5a6b4a;
-  --accent-2: #b86f50;
-  --accent-3: #c4a574;
+  /* Accent colors */
+  --accent-1: #2563eb;
+  --accent-2: #8b5cf6;
+  --accent-3: #f59e0b;
 }
 
 @theme inline {
@@ -58,55 +58,39 @@
   --color-foreground: var(--foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Brighter earth palette for better contrast on dark backgrounds */
-    --earth-primary-dark: #9cb87a;
-    --earth-secondary-dark: #e5a090;
-    --earth-accent-dark: #d4b896;
-    /* Base colors - neutral dark gray instead of blue/brown */
-    --background: #171717;
-    --foreground: #e8e6e3;
-
-    /* Surface colors - neutral dark grays */
-    --surface-1: #262626;
-    --surface-2: #333333;
-    --surface-3: #404040;
-
-    /* Text colors - lighter for better contrast */
-    --text-primary: #e8e6e3;
-    --text-secondary: #d4d1cc;
-    --text-tertiary: #b8b4ae;
-
-    /* Accent colors */
-    --accent-1: #9cb87a;
-    --accent-2: #e5a090;
-    --accent-3: #d4b896;
-  }
-}
+/* Dark tokens only when .dark is on <html> (ThemeContext + system theme).
+   Do not use prefers-color-scheme on :root — it overrides explicit light mode when OS is dark. */
 
 .dark {
-  /* Brighter earth palette for better contrast on dark backgrounds */
-  --earth-primary-dark: #9cb87a;
-  --earth-secondary-dark: #e5a090;
-  --earth-accent-dark: #d4b896;
-  --background: #171717;
-  --foreground: #e8e6e3;
-  --surface-1: #262626;
-  --surface-2: #333333;
-  --surface-3: #404040;
-  --text-primary: #e8e6e3;
-  --text-secondary: #d4d1cc;
-  --text-tertiary: #b8b4ae;
-  --accent-1: #9cb87a;
-  --accent-2: #e5a090;
-  --accent-3: #d4b896;
+  --brand-primary-dark: #60a5fa;
+  --brand-secondary-dark: #a78bfa;
+  --brand-accent-dark: #fbbf24;
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --surface-1: #1e293b;
+  --surface-2: #334155;
+  --surface-3: #475569;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --accent-1: #60a5fa;
+  --accent-2: #a78bfa;
+  --accent-3: #fbbf24;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: 'Winky Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth transitions for interactive elements */
+*,
+*::before,
+*::after {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .text-primary {
@@ -115,9 +99,17 @@ body {
 .text-secondary {
   color: var(--text-secondary);
 }
+.text-tertiary {
+  color: var(--text-tertiary);
+}
 
 .border-surface {
   border-color: var(--surface-3);
+}
+
+/* Focus ring utility */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50 dark:focus-visible:ring-brand-primary-dark/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
 }
 
 /* Typography styles for blog posts */

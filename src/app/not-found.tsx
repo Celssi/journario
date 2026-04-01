@@ -6,9 +6,7 @@ export default function NotFound() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="mb-2 text-6xl font-bold text-earth-primary dark:text-earth-primary-dark">
-          404
-        </h1>
+        <h1 className="mb-2 text-6xl font-bold text-blue-600 dark:text-blue-400">404</h1>
         <h2 className="mb-4 text-2xl font-bold text-gray-800 dark:text-gray-100">Page not found</h2>
         <p className="mb-8 text-gray-600 dark:text-gray-400">
           The page you are looking for does not exist or has been moved.

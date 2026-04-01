@@ -59,7 +59,7 @@ export const TagSuggestions = observer(
             key={tag.name}
             type="button" // Explicitly set to button type to avoid form submission
             onClick={() => onTagSelect(tag.name)}
-            className="px-2 py-1 text-xs font-semibold rounded-full bg-earth-primary/40 dark:bg-earth-primary-dark/35 text-earth-primary dark:text-earth-primary-dark hover:bg-earth-primary/50 dark:hover:bg-earth-primary-dark/45 ring-1 ring-earth-primary/50 dark:ring-earth-primary-dark/45 transition-colors"
+            className="px-2 py-1 text-xs font-semibold rounded-full bg-blue-600/40 dark:bg-blue-400/35 text-blue-600 dark:text-blue-400 hover:bg-blue-700/50 dark:hover:bg-blue-400/45 ring-1 ring-blue-500/50 dark:ring-blue-400/45 transition-colors"
           >
             {tag.name}
           </button>

@@ -28,10 +28,7 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
     <div className={`flex flex-col gap-4 ${className || ''}`}>
       <div className="flex items-center justify-between">
         <Link href={backUrl}>
-          <Button
-            variant="outline"
-            className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
-          >
+          <Button variant="outline" className="">
             <ArrowLeft className="h-4 w-4 mr-2" />
             {t('app.journal.backToJournal')}
           </Button>
@@ -39,10 +36,7 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
 
         {showEditButton && entryId && (
           <Link href={`/app/journal/${entryId}/edit`}>
-            <Button
-              variant="outline"
-              className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
-            >
+            <Button variant="outline" className="">
               <Edit2 className="h-4 w-4 mr-2" />
               Edit Entry
             </Button>
@@ -50,11 +44,7 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
         )}
       </div>
 
-      {title && (
-        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
-          {title}
-        </h1>
-      )}
+      {title && <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{title}</h1>}
     </div>
   );
 };

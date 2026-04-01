@@ -23,7 +23,7 @@ export function BlogCard({ post }: BlogCardProps) {
       <div className="flex flex-1 flex-col p-6">
         <div className="flex-1">
           <Link href={`/blog/${post.slug}`} className="mt-3 block">
-            <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-earth-primary dark:group-hover:text-earth-primary-dark">
+            <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
               {post.title}
             </h3>
           </Link>
@@ -40,9 +40,9 @@ export function BlogCard({ post }: BlogCardProps) {
           <div className="flex flex-wrap gap-2">
             {post.tags.map((tag, index) => {
               const colorClasses = [
-                'bg-earth-primary/40 dark:bg-earth-primary-dark/35 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/50 dark:ring-earth-primary-dark/45 font-semibold',
-                'bg-earth-secondary/40 dark:bg-earth-secondary-dark/35 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold',
-                'bg-earth-accent/40 dark:bg-earth-accent-dark/35 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/50 dark:ring-earth-accent-dark/45 font-semibold',
+                'bg-blue-600/40 dark:bg-blue-400/35 text-blue-600 dark:text-blue-400 ring-1 ring-blue-500/50 dark:ring-blue-400/45 font-semibold',
+                'bg-violet-600/40 dark:bg-violet-400/35 text-violet-600 dark:text-violet-400 ring-1 ring-violet-500/50 dark:ring-violet-400/45 font-semibold',
+                'bg-amber-500/40 dark:bg-amber-400/35 text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/50 dark:ring-amber-400/45 font-semibold',
               ];
               const colorClass = colorClasses[index % colorClasses.length];
 

@@ -129,8 +129,8 @@ const ProfilePage = observer(() => {
       <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
-            <User className="w-8 h-8 sm:w-10 sm:h-10 text-earth-primary dark:text-earth-primary-dark" />
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-earth-primary dark:text-earth-primary-dark">
+            <User className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600 dark:text-blue-400" />
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
               {t('auth.profile.title')}
             </h1>
           </div>
@@ -141,7 +141,7 @@ const ProfilePage = observer(() => {
 
         <div className="space-y-6">
           {/* Profile Information */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+          <Card className="border-gray-200 dark:border-gray-800">
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">{t('auth.profile.displayName')}</Label>
@@ -195,7 +195,7 @@ const ProfilePage = observer(() => {
 
           {/* Notifications (mobile / PWA only) */}
           {pushState.isSupported && isMobileDevice && (
-            <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+            <Card className="border-gray-200 dark:border-gray-800">
               <CardHeader>
                 <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
               </CardHeader>
@@ -239,7 +239,7 @@ const ProfilePage = observer(() => {
 
           {/* Change Password */}
           {!isGoogleUser && (
-            <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+            <Card className="border-gray-200 dark:border-gray-800">
               <CardHeader>
                 <CardTitle>{t('auth.profile.changePassword.title')}</CardTitle>
               </CardHeader>
@@ -307,7 +307,7 @@ const ProfilePage = observer(() => {
           )}
 
           {/* Subscription / Patreon Support */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+          <Card className="border-gray-200 dark:border-gray-800">
             <CardHeader>
               <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
             </CardHeader>
@@ -347,7 +347,7 @@ const ProfilePage = observer(() => {
           </Card>
 
           {/* Delete Account */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+          <Card className="border-gray-200 dark:border-gray-800">
             <CardHeader>
               <CardTitle className="text-red-600 dark:text-red-400">
                 {t('auth.profile.deleteAccount.title')}

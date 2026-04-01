@@ -82,6 +82,8 @@
       "tags": "Tunnisteet",
       "tagsPlaceholder": "kiitollisuus, pohdinta, kohokohta",
       "tagsHelp": "Erota tunnisteet pilkuilla",
+      "entryDate": "Päivämäärä",
+      "entryDateHint": "Jätä tyhjäksi tämän päivän merkinnälle",
       "cancel": "Peruuta",
       "save": "Tallenna merkintä",
       "saving": "Tallennetaan...",

@@ -52,22 +52,21 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(({ className }
         limitType="task"
       />
       <form onSubmit={handleAddTask} className={`flex gap-3 ${className || ''}`}>
-        <div className="flex gap-2 w-full max-w-2xl items-center justify-between">
+        <div className="flex gap-2 w-full max-w-2xl items-center">
           <Input
             type="text"
             value={newTaskTitle}
             onChange={e => setNewTaskTitle(e.target.value)}
             placeholder={t('app.tasks.addPlaceholder')}
-            className="bg-white/90 dark:bg-white/5 border-gray-300 dark:border-gray-800 h-10 px-3"
             fullWidth
           />
           <Button
             type="submit"
             disabled={addingTask || !newTaskTitle.trim()}
-            className="flex items-center gap-2 h-10 px-5"
+            className="flex items-center gap-2 flex-shrink-0"
           >
             {addingTask ? (
-              <span className="animate-spin h-4 w-4 border-2 border-earth-primary dark:border-earth-primary-dark border-t-transparent rounded-full"></span>
+              <span className="animate-spin h-4 w-4 border-2 border-blue-600 dark:border-blue-400 border-t-transparent rounded-full"></span>
             ) : (
               <svg
                 xmlns="http://www.w3.org/2000/svg"

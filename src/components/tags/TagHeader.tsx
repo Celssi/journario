@@ -22,9 +22,7 @@ export const TagHeader: React.FC<TagHeaderProps> = ({ className, onCreateTag }) 
 
   return (
     <div className={`flex items-center justify-between ${className || ''}`}>
-      <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
-        {t('app.tags.title')}
-      </h1>
+      <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{t('app.tags.title')}</h1>
       <Button variant="primary" className="flex items-center gap-2" onClick={handleCreateClick}>
         <svg
           xmlns="http://www.w3.org/2000/svg"

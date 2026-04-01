@@ -76,8 +76,8 @@ const RegisterPage = observer(() => {
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-md">
         <div className="flex flex-col items-center justify-center gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <UserPlus className="w-10 h-10 text-earth-primary dark:text-earth-primary-dark" />
-            <h1 className="text-5xl text-center font-bold text-earth-primary dark:text-earth-primary-dark">
+            <UserPlus className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+            <h1 className="text-4xl text-center font-bold text-gray-900 dark:text-gray-100">
               {t('auth.register.title')}
             </h1>
           </div>
@@ -86,7 +86,7 @@ const RegisterPage = observer(() => {
           </h2>
         </div>
 
-        <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
+        <Card>
           <form onSubmit={handleEmailRegister} className="space-y-6">
             {registerError && (
               <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm">
@@ -186,10 +186,10 @@ const RegisterPage = observer(() => {
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-earth-primary/30 dark:border-earth-primary-dark/30"></div>
+                <div className="w-full border-t border-blue-600/30 dark:border-blue-400/30"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white/80 dark:bg-gray-900/80 text-earth-primary dark:text-earth-primary-dark">
+                <span className="px-2 bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400">
                   {t('auth.register.orContinueWith')}
                 </span>
               </div>
@@ -198,7 +198,7 @@ const RegisterPage = observer(() => {
             <Button
               type="button"
               variant="outline"
-              className="w-full bg-white/80 dark:bg-gray-900/80 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10 border-earth-primary/30 dark:border-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark"
+              className="w-full hover:bg-blue-600/10 dark:hover:bg-blue-600-dark/10 border-blue-600/30 dark:border-blue-400/30 text-blue-600 dark:text-blue-400"
               onClick={handleGoogleRegister}
               disabled={authLoading}
             >
@@ -227,10 +227,7 @@ const RegisterPage = observer(() => {
 
             <p className="text-center text-gray-600 dark:text-gray-400">
               {t('auth.register.haveAccount')}{' '}
-              <a
-                href="/login"
-                className="text-earth-primary dark:text-earth-primary-dark hover:underline"
-              >
+              <a href="/login" className="text-blue-600 dark:text-blue-400 hover:underline">
                 {t('auth.register.signIn')}
               </a>
             </p>

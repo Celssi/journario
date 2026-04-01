@@ -25,10 +25,10 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { useTheme } from '@/context/ThemeContext';
+import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { useTranslation } from '@/hooks/useTranslation';
 import { AnalyticsStore, ErrorStore } from '@/stores';
 
 const COLORS = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
@@ -125,7 +125,7 @@ export default observer(function AnalyticsPage() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
           {t('app.analytics.title')}
         </h1>
       </div>
@@ -314,13 +314,13 @@ export default observer(function AnalyticsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Journal Entries by Month */}
-          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
-                  <BarChart3 className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark" />
+                <div className="p-2 bg-blue-600/10 dark:bg-blue-400/15 rounded-xl">
+                  <BarChart3 className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                 </div>
-                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+                <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                   {t('app.analytics.sections.journalEntriesByMonth')}
                 </CardTitle>
               </div>
@@ -331,14 +331,14 @@ export default observer(function AnalyticsPage() {
                   .slice()
                   .sort((a, b) => b[0].localeCompare(a[0])) // keys are YYYY-MM
                   .map(([month, count]) => (
-                    <div key={month} className="flex items-center justify-between">
-                      <span className="text-earth-primary dark:text-earth-primary-dark">
+                    <div key={month} className="flex items-center justify-between py-1">
+                      <span className="text-sm text-gray-900 dark:text-gray-100">
                         {new Date(`${month}-01`).toLocaleDateString(i18n.language, {
                           month: 'long',
                           year: 'numeric',
                         })}
                       </span>
-                      <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                      <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
                         {count}
                       </span>
                     </div>
@@ -348,13 +348,13 @@ export default observer(function AnalyticsPage() {
           </Card>
 
           {/* Journal Entries by Mood */}
-          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
+                <div className="p-2 bg-blue-600/10 dark:bg-blue-400/15 rounded-xl">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark"
+                    className="h-5 w-5 text-blue-600 dark:text-blue-400"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -367,7 +367,7 @@ export default observer(function AnalyticsPage() {
                     />
                   </svg>
                 </div>
-                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+                <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                   {t('app.analytics.sections.journalEntriesByMood')}
                 </CardTitle>
               </div>
@@ -375,16 +375,16 @@ export default observer(function AnalyticsPage() {
             <CardContent>
               <div className="space-y-4">
                 {Object.entries(analytics.journalEntriesByMood).map(([mood, count]) => (
-                  <div key={mood} className="flex items-center justify-between">
+                  <div key={mood} className="flex items-center justify-between py-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-2xl" role="img" aria-label={mood}>
+                      <span className="text-xl" role="img" aria-label={mood}>
                         {moodEmojis[mood.toLowerCase()] || '😐'}
                       </span>
-                      <span className="text-earth-primary dark:text-earth-primary-dark capitalize">
+                      <span className="text-sm text-gray-900 dark:text-gray-100 capitalize">
                         {getMoodLabel(mood)}
                       </span>
                     </div>
-                    <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                    <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
                       {count}
                     </span>
                   </div>
@@ -394,13 +394,13 @@ export default observer(function AnalyticsPage() {
           </Card>
 
           {/* Tasks by Priority */}
-          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
+                <div className="p-2 bg-blue-600/10 dark:bg-blue-400/15 rounded-xl">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark"
+                    className="h-5 w-5 text-blue-600 dark:text-blue-400"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -413,7 +413,7 @@ export default observer(function AnalyticsPage() {
                     />
                   </svg>
                 </div>
-                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+                <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                   {t('app.analytics.sections.tasksByPriority')}
                 </CardTitle>
               </div>
@@ -421,11 +421,11 @@ export default observer(function AnalyticsPage() {
             <CardContent>
               <div className="space-y-4">
                 {Object.entries(analytics.tasksByPriority).map(([priority, count]) => (
-                  <div key={priority} className="flex items-center justify-between">
-                    <span className="text-earth-primary dark:text-earth-primary-dark capitalize">
+                  <div key={priority} className="flex items-center justify-between py-1">
+                    <span className="text-sm text-gray-900 dark:text-gray-100 capitalize">
                       {getPriorityLabel(priority)}
                     </span>
-                    <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                    <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
                       {count}
                     </span>
                   </div>
@@ -435,13 +435,13 @@ export default observer(function AnalyticsPage() {
           </Card>
 
           {/* Tags Usage */}
-          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-earth-primary/20 dark:bg-earth-primary-dark/20 rounded-full">
-                  <Tags className="h-5 w-5 text-earth-primary dark:text-earth-primary-dark" />
+                <div className="p-2 bg-blue-600/10 dark:bg-blue-400/15 rounded-xl">
+                  <Tags className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                 </div>
-                <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+                <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                   {t('app.analytics.sections.mostUsedTags')}
                 </CardTitle>
               </div>
@@ -453,9 +453,9 @@ export default observer(function AnalyticsPage() {
                   .sort((a, b) => b[1] - a[1])
                   .slice(0, 5)
                   .map(([tag, count]) => (
-                    <div key={tag} className="flex items-center justify-between">
-                      <span className="text-earth-primary dark:text-earth-primary-dark">{tag}</span>
-                      <span className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                    <div key={tag} className="flex items-center justify-between py-1">
+                      <span className="text-sm text-gray-900 dark:text-gray-100">{tag}</span>
+                      <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
                         {count}
                       </span>
                     </div>
@@ -467,9 +467,9 @@ export default observer(function AnalyticsPage() {
 
         {/* Mental Health Analysis Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+              <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {t('app.analytics.sections.moodTrendOverTime')}
               </CardTitle>
             </CardHeader>
@@ -572,9 +572,9 @@ export default observer(function AnalyticsPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <Card className="hover:shadow-md transition-shadow duration-200">
             <CardHeader>
-              <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+              <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                 {t('app.analytics.sections.moodDistribution')}
               </CardTitle>
             </CardHeader>
@@ -650,9 +650,9 @@ export default observer(function AnalyticsPage() {
           </Card>
         </div>
 
-        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20 mb-6">
+        <Card className="hover:shadow-md transition-shadow duration-200 mb-6">
           <CardHeader>
-            <CardTitle className="text-xl font-bold text-earth-primary dark:text-earth-primary-dark">
+            <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
               {t('app.analytics.sections.moodImpactAnalysis')}
             </CardTitle>
           </CardHeader>
@@ -683,39 +683,39 @@ export default observer(function AnalyticsPage() {
                       <span className="text-2xl">
                         {moodEmojis[data.mood.toLowerCase()] || '😐'}
                       </span>
-                      <span className="font-medium capitalize text-earth-primary dark:text-earth-primary-dark">
+                      <span className="font-medium capitalize text-gray-900 dark:text-gray-100">
                         {getMoodLabel(data.mood)}
                       </span>
                     </div>
                     <div className="grid grid-cols-3 gap-4 pl-9">
                       <div className="space-y-1">
-                        <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
                           {t('app.analytics.productivity.tasksCompleted')}
                         </p>
-                        <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                        <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                           {Math.round(data.completionRate)}
                         </p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
                           {t('app.analytics.productivity.tasksCreated')}
                         </p>
-                        <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                        <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                           {t('app.analytics.units.perDay', {
                             value: data.averageTasksCreated.toFixed(1),
                           })}
                         </p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs text-earth-primary dark:text-earth-primary-dark">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
                           {t('app.analytics.cards.avgJournalLength')}
                         </p>
-                        <p className="font-medium text-earth-primary dark:text-earth-primary-dark">
+                        <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
                           {t('app.analytics.units.chars', { count: data.averageJournalLength })}
                         </p>
                       </div>
                     </div>
-                    <div className="h-[2px] bg-gradient-to-r from-earth-primary/30 to-transparent dark:from-earth-primary-dark/20"></div>
+                    <div className="h-px bg-gray-200 dark:bg-gray-700/50"></div>
                   </div>
                 ))}
             </div>

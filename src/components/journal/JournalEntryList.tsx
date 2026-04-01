@@ -111,30 +111,30 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
         ) : (
           Object.entries(groupedEntries).map(([date, dateEntries]) => (
             <div key={date}>
-              <h2 className="text-xl font-semibold text-earth-primary dark:text-earth-primary-dark mb-4">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                 {formatDate(date)}
               </h2>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {dateEntries.map(entry => (
                   <Card
                     key={entry.id}
-                    className="group bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20"
+                    className="group hover:shadow-md transition-shadow duration-200"
                   >
                     <CardHeader>
                       <div className="flex items-center justify-between gap-4">
-                        <CardTitle className="text-lg text-earth-primary dark:text-earth-primary-dark">
+                        <CardTitle className="text-base font-medium text-gray-900 dark:text-gray-100">
                           {entry.title || t('app.journal.untitled')}
                         </CardTitle>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                           <Link href={`/app/journal/${entry.id}/edit`}>
                             <Button
                               variant="text"
                               size="sm"
-                              className="h-10 w-10 text-gray-500 hover:text-blue-500"
+                              className="h-8 w-8 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                className="h-5 w-5"
+                                className="h-4 w-4"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
@@ -156,7 +156,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                               e.stopPropagation();
                               handleDeleteEntry(entry.id);
                             }}
-                            className="h-10 w-10 text-gray-500 hover:text-red-500"
+                            className="h-8 w-8 text-gray-400 hover:text-red-500"
                           >
                             {isDeleting ? (
                               <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
@@ -185,19 +185,19 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                         <CollapsibleContent
                           content={entry.content}
                           className="text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert"
-                          buttonClassName="mt-1 text-xs font-medium text-earth-primary dark:text-earth-primary-dark hover:underline"
+                          buttonClassName="mt-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
                         />
                         {entry.tags && entry.tags.length > 0 && (
-                          <div className="mt-4 flex flex-wrap gap-1">
+                          <div className="mt-3 flex flex-wrap gap-1.5">
                             {entry.tags.map((tag, index) => (
                               <JournalTagBadge key={tag} tag={tag} index={index} />
                             ))}
                           </div>
                         )}
-                        <div className="mt-4 flex items-center justify-between text-xs text-gray-700 dark:text-gray-300">
+                        <div className="mt-3 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
                           <span>{formatDate(entry.createdAt.toISOString())}</span>
                           {entry.mood && (
-                            <span className="text-xl" title={entry.mood}>
+                            <span className="text-lg" title={entry.mood}>
                               {moodEmojis[entry.mood.toLowerCase()]}
                             </span>
                           )}

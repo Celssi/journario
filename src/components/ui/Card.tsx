@@ -11,19 +11,14 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Card({ className, children, variant = 'default', ...props }: CardProps) {
   const variantStyles = {
-    default:
-      'bg-earth-surface dark:bg-earth-surface-dark backdrop-blur-sm border border-earth-primary/20 dark:border-earth-primary-dark/20 shadow-lg hover:shadow-xl transition-all duration-300',
+    default: 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm',
     outlined:
-      'border-2 border-earth-primary/30 dark:border-earth-primary-dark/30 bg-transparent hover:bg-earth-primary/5 dark:hover:bg-earth-primary-dark/5 transition-colors duration-200',
-    filled:
-      'bg-earth-surface dark:bg-earth-surface-dark shadow-md hover:shadow-lg transition-all duration-300',
+      'border border-slate-200 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200',
+    filled: 'bg-slate-50 dark:bg-slate-800 shadow-sm',
   };
 
   return (
-    <div
-      className={cn('rounded-lg p-4 backdrop-blur-sm', variantStyles[variant], className)}
-      {...props}
-    >
+    <div className={cn('rounded-xl p-4', variantStyles[variant], className)} {...props}>
       {children}
     </div>
   );
@@ -48,7 +43,7 @@ interface CardTitleProps extends HTMLAttributes<HTMLHeadingElement> {
 export function CardTitle({ className, children, ...props }: CardTitleProps) {
   return (
     <h3
-      className={cn('text-lg font-semibold text-gray-900 dark:text-gray-100', className)}
+      className={cn('text-lg font-semibold text-slate-900 dark:text-slate-100', className)}
       {...props}
     >
       {children}

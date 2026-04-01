@@ -11,11 +11,7 @@ const normalizeLang = (lng: string): SupportedLang => {
   return base === 'fi' ? 'fi' : 'en';
 };
 
-export function LanguageSwitcher({
-  variant = 'compact',
-}: {
-  variant?: 'compact' | 'full';
-}) {
+export function LanguageSwitcher({ variant = 'compact' }: { variant?: 'compact' | 'full' }) {
   const [lang, setLang] = useState<SupportedLang>(() => normalizeLang(i18n.language || 'en'));
 
   useEffect(() => {
@@ -42,4 +38,3 @@ export function LanguageSwitcher({
     </button>
   );
 }
-

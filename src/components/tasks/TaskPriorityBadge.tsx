@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { Priority } from '@/models/task';
 import { useTranslation } from '@/hooks/useTranslation';
+import { Priority } from '@/models/task';
 
 interface TaskPriorityBadgeProps {
   priority?: Priority;
@@ -18,13 +18,13 @@ export const TaskPriorityBadge: React.FC<TaskPriorityBadgeProps> = ({ priority, 
   const getPriorityColor = () => {
     switch (priority) {
       case 'high':
-        return 'bg-earth-secondary/45 dark:bg-earth-secondary-dark/40 text-earth-secondary-dark dark:text-earth-secondary ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold';
+        return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 font-medium';
       case 'medium':
-        return 'bg-earth-accent/50 dark:bg-earth-accent-dark/40 text-gray-800 dark:text-earth-accent ring-1 ring-amber-700/40 dark:ring-earth-accent-dark/45 font-semibold';
+        return 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 font-medium';
       case 'low':
-        return 'bg-earth-primary/35 dark:bg-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/40 dark:ring-earth-primary-dark/35 font-semibold';
+        return 'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 font-medium';
       default:
-        return 'bg-gray-300/60 dark:bg-gray-600/40 text-gray-800 dark:text-gray-200 ring-1 ring-gray-400/40 dark:ring-gray-500/35 font-semibold';
+        return 'bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium';
     }
   };
 

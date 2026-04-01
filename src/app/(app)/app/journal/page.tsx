@@ -4,10 +4,9 @@ import { observer } from 'mobx-react-lite';
 
 import { MouseEvent, useEffect, useState } from 'react';
 
-import { useRouter } from 'next/navigation';
-
 import { JournalEntryList } from '@/components/journal/JournalEntryList';
 import { JournalFilters } from '@/components/journal/JournalFilters';
+import { NewJournalModal } from '@/components/journal/NewJournalModal';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
@@ -18,8 +17,8 @@ import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 const JournalPage = observer(() => {
   const { t } = useTranslation();
   const { entries, loading } = JournalStore;
-  const router = useRouter();
   const [showLimitDialog, setShowLimitDialog] = useState(false);
+  const [showNewModal, setShowNewModal] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
 
   // Fetch entries when component mounts
@@ -30,11 +29,10 @@ const JournalPage = observer(() => {
 
   const handleCreateNewClick = (e: MouseEvent) => {
     e.preventDefault();
-    // Check if user has reached journal limit
     if (hasReachedJournalLimit(entries.length, UserStore.currentUser?.isPremium)) {
       setShowLimitDialog(true);
     } else {
-      router.push('/app/journal/new');
+      setShowNewModal(true);
     }
   };
 
@@ -59,13 +57,14 @@ const JournalPage = observer(() => {
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
+      <NewJournalModal isOpen={showNewModal} onClose={() => setShowNewModal(false)} />
       <SubscriptionLimitDialog
         isOpen={showLimitDialog}
         onClose={() => setShowLimitDialog(false)}
         limitType="journal"
       />
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
           {t('app.journal.title')}
         </h1>
         <Button

@@ -14,12 +14,12 @@ import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { Task } from '@/models/task';
 import { ErrorStore } from '@/stores';
 import { formatDueDateTime } from '@/utils/taskUtils';
-import { useTranslation } from '@/hooks/useTranslation';
 
 export default function TaskPage() {
   const [user] = useAuthState(auth);
@@ -95,10 +95,10 @@ export default function TaskPage() {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+        <Card>
           <CardContent className="p-6">
             <div className="text-center py-8">
-              <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
+              <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href="/app/tasks">
                 <Button variant="text" className="mt-4">
                   {t('app.tasks.backToTasks')}
@@ -117,7 +117,7 @@ export default function TaskPage() {
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
       <TaskDetailHeader taskId={task.id} showEditButton />
 
-      <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+      <Card className="hover:shadow-md transition-shadow duration-200">
         <CardContent className="p-6 space-y-6">
           <div>
             <div className="flex items-center gap-2 mb-4">
@@ -154,7 +154,7 @@ export default function TaskPage() {
               {task.tags?.map(tag => (
                 <span
                   key={tag}
-                  className="px-2 py-1 bg-earth-primary/40 dark:bg-earth-primary-dark/35 text-earth-primary dark:text-earth-primary-dark rounded text-xs font-semibold ring-1 ring-earth-primary/50 dark:ring-earth-primary-dark/45"
+                  className="px-2 py-0.5 bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 rounded-full text-xs font-medium"
                 >
                   {tag}
                 </span>

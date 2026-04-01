@@ -4,8 +4,7 @@ import { observer } from 'mobx-react-lite';
 
 import { MouseEvent, useEffect, useState } from 'react';
 
-import { useRouter } from 'next/navigation';
-
+import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { QuickAddTask } from '@/components/tasks/QuickAddTask';
 import { TaskFilters } from '@/components/tasks/TaskFilters';
 import { TaskGroups } from '@/components/tasks/TaskGroups';
@@ -19,8 +18,8 @@ import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 const TasksPage = observer(() => {
   const { t } = useTranslation();
   const { tasks, loading } = TasksStore;
-  const router = useRouter();
   const [showLimitDialog, setShowLimitDialog] = useState(false);
+  const [showNewModal, setShowNewModal] = useState(false);
 
   // Fetch tasks when component mounts
   useEffect(() => {
@@ -30,11 +29,10 @@ const TasksPage = observer(() => {
 
   const handleCreateNewClick = (e: MouseEvent) => {
     e.preventDefault();
-    // Check if user has reached task limit
     if (hasReachedTaskLimit(tasks.length, UserStore.currentUser?.isPremium)) {
       setShowLimitDialog(true);
     } else {
-      router.push('/app/tasks/new');
+      setShowNewModal(true);
     }
   };
 
@@ -48,13 +46,14 @@ const TasksPage = observer(() => {
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
+      <NewTaskModal isOpen={showNewModal} onClose={() => setShowNewModal(false)} />
       <SubscriptionLimitDialog
         isOpen={showLimitDialog}
         onClose={() => setShowLimitDialog(false)}
         limitType="task"
       />
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
           {t('app.tasks.title')}
         </h1>
         <Button

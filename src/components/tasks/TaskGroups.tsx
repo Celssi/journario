@@ -43,9 +43,7 @@ export const TaskGroups: React.FC<TaskGroupsProps> = observer(({ className }) =>
     <div className={`space-y-8 ${className || ''}`}>
       {taskGroups.map(group => (
         <div key={group.title} className="space-y-4">
-          <h2 className="text-2xl font-semibold text-earth-primary dark:text-earth-primary-dark">
-            {group.title}
-          </h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">{group.title}</h2>
           <div className="space-y-4 task-content-list">
             {group.tasks.map(task => (
               <Task key={task.id} task={task} onUpdate={() => TasksStore.fetchTasks()} />

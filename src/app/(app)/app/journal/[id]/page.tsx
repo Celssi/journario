@@ -84,10 +84,10 @@ export default function JournalEntryPage() {
   if (error) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+        <Card>
           <CardContent className="p-6">
             <div className="text-center py-8">
-              <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
+              <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href="/app/journal">
                 <Button variant="text" className="mt-4">
                   Return to Journal
@@ -106,14 +106,14 @@ export default function JournalEntryPage() {
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
       <JournalDetailHeader entryId={entry.id} showEditButton />
 
-      <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+      <Card className="hover:shadow-md transition-shadow duration-200">
         <CardContent className="p-6 space-y-6">
           <div>
-            <h1 className="text-3xl font-bold text-earth-primary dark:text-earth-primary-dark mb-4">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
               {entry.title}
             </h1>
 
-            <div className="flex flex-wrap gap-4 text-sm text-earth-primary/70 dark:text-earth-primary-dark/70">
+            <div className="flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
                 <span>{formatJournalDate(entry.createdAt)}</span>

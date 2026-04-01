@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
+import { cn } from '@/lib/utils';
 import { showSuccess } from '@/lib/toast';
 import { TagStore } from '@/stores';
 
@@ -46,10 +47,18 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
         limitType="tag"
       />
       <Card
-        className={`bg-earth-surface dark:bg-earth-surface-dark shadow-sm hover:shadow-md transition-all duration-300 rounded-lg border-earth-accent/40 dark:border-earth-accent-dark/40 ${className || ''}`}
+        className={cn(
+          'rounded-lg border-slate-200 dark:border-slate-700',
+          'shadow-[0_1px_2px_-1px_rgb(15_23_42_/_0.07),0_1px_3px_0_rgb(15_23_42_/_0.05)]',
+          'dark:shadow-[0_1px_2px_-1px_rgb(0_0_0_/_0.28),0_1px_3px_0_rgb(0_0_0_/_0.22)]',
+          'hover:shadow-[0_4px_6px_-2px_rgb(15_23_42_/_0.08),0_2px_4px_-2px_rgb(15_23_42_/_0.05)]',
+          'dark:hover:shadow-[0_4px_6px_-2px_rgb(0_0_0_/_0.35),0_2px_4px_-2px_rgb(0_0_0_/_0.25)]',
+          'transition-shadow duration-300',
+          className,
+        )}
       >
         <CardHeader className="pb-2">
-          <CardTitle className="text-xl font-medium text-earth-primary dark:text-earth-primary-dark">
+          <CardTitle className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             {t('app.tags.newTag')}
           </CardTitle>
         </CardHeader>
@@ -60,17 +69,13 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
               placeholder={t('app.tags.newTagPlaceholder')}
               value={newTagName}
               onChange={e => setNewTagName(e.target.value)}
-              className="flex-1 bg-white/90 dark:bg-white/5 text-gray-800 dark:text-gray-200 placeholder-gray-600/70 dark:placeholder:text-gray-300 min-w-100"
+              className="flex-1 min-w-100 w-full"
             />
             <div className="flex gap-2">
               <Button onClick={createNewTag} disabled={!newTagName.trim()} className="px-6">
                 {t('app.tags.create')}
               </Button>
-              <Button
-                variant="outline"
-                onClick={() => TagStore.setIsCreating(false)}
-                className="border-earth-primary hover:border-earth-primary/80 text-earth-primary dark:border-earth-primary-dark dark:text-earth-primary-dark"
-              >
+              <Button variant="outline" onClick={() => TagStore.setIsCreating(false)}>
                 {t('common.cancel')}
               </Button>
             </div>

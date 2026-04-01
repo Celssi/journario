@@ -9,7 +9,7 @@ export function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-white dark:bg-neutral-900 border-t border-gray-200 dark:border-neutral-800 backdrop-blur-sm">
+    <footer className="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 backdrop-blur-sm">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
           {/* Product Column */}
@@ -21,7 +21,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/app/dashboard"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.dashboard')}
                 </Link>
@@ -29,7 +29,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/app/journal"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.journal')}
                 </Link>
@@ -37,7 +37,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/app/tasks"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.tasks')}
                 </Link>
@@ -45,7 +45,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/app/analytics"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.analytics')}
                 </Link>
@@ -62,7 +62,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/docs"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.footer.documentation')}
                 </Link>
@@ -70,7 +70,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/blog"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.blog')}
                 </Link>
@@ -78,7 +78,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/news"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.news')}
                 </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/changelog"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.footer.changelog')}
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/pricing"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.topNav.pricing')}
                 </Link>
@@ -111,7 +111,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.footer.privacyPolicy')}
                 </Link>
@@ -119,7 +119,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms-of-service"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.footer.termsOfService')}
                 </Link>
@@ -127,7 +127,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/cookie-policy"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   {t('navigation.footer.cookiePolicy')}
                 </Link>
@@ -146,7 +146,7 @@ export function Footer() {
                   href="https://laurimukkala.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   LauriMukkala.com — fantasy stories & webbooks.
                 </a>
@@ -156,7 +156,7 @@ export function Footer() {
                   href="https://wryterio.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   Wryterio
                 </a>
@@ -166,7 +166,7 @@ export function Footer() {
                   href="https://esotericwitch.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   Esoteric Witch
                 </a>
@@ -176,7 +176,7 @@ export function Footer() {
                   href="https://celssi.fi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-earth-primary dark:text-gray-400 dark:hover:text-earth-primary-dark inline-block"
+                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
                 >
                   Celssi
                 </a>
@@ -198,7 +198,7 @@ export function Footer() {
               href="https://laurimukkala.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-earth-primary dark:hover:text-earth-primary-dark"
+              className="underline hover:text-blue-600 dark:hover:text-blue-400"
             >
               {t('navigation.footer.bundleNoteLinkText')}
             </a>

@@ -227,13 +227,13 @@ export function Task({ task, onUpdate }: TaskProps) {
   const getPriorityColor = () => {
     switch (task.priority) {
       case 'high':
-        return 'bg-earth-secondary/45 dark:bg-earth-secondary-dark/40 text-earth-secondary-dark dark:text-earth-secondary ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold';
+        return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 font-medium';
       case 'medium':
-        return 'bg-earth-accent/50 dark:bg-earth-accent-dark/40 text-gray-800 dark:text-earth-accent ring-1 ring-amber-700/40 dark:ring-earth-accent-dark/45 font-semibold';
+        return 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 font-medium';
       case 'low':
-        return 'bg-earth-primary/35 dark:bg-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/40 dark:ring-earth-primary-dark/35 font-semibold';
+        return 'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 font-medium';
       default:
-        return 'bg-gray-300/60 dark:bg-gray-600/40 text-gray-800 dark:text-gray-200 ring-1 ring-gray-400/40 dark:ring-gray-500/35 font-semibold';
+        return 'bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium';
     }
   };
 
@@ -244,21 +244,21 @@ export function Task({ task, onUpdate }: TaskProps) {
 
   return (
     <Card
-      className={`group transition-all duration-300 bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20 ${
-        isCompleted || isSkipped ? 'opacity-60' : ''
+      className={`group transition-opacity duration-200 ${
+        isCompleted || isSkipped ? 'opacity-50' : ''
       }`}
     >
       <CardHeader>
-        <div className="flex w-full items-center justify-between">
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2">
+        <div className="flex w-full items-center justify-between gap-4">
+          <div className="flex flex-col gap-3 min-w-0 flex-1">
+            <div className="flex items-center gap-2 flex-wrap">
               {task.priority && (
-                <span className={`px-2 py-1 text-xs rounded-full w-fit ${getPriorityColor()}`}>
+                <span className={`px-2 py-0.5 text-xs rounded-full w-fit ${getPriorityColor()}`}>
                   {getPriorityLabel()}
                 </span>
               )}
               {task.recurrence && (
-                <span className="text-xs font-semibold bg-earth-accent/40 dark:bg-earth-accent-dark/35 text-earth-accent-dark dark:text-earth-accent px-2 py-1 rounded-full ring-1 ring-earth-accent/50 dark:ring-earth-accent-dark/45">
+                <span className="text-xs font-medium bg-amber-500/15 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full">
                   {task.recurrence.frequency.charAt(0).toUpperCase() +
                     task.recurrence.frequency.slice(1)}
                   {task.recurrence.interval > 1 &&
@@ -267,13 +267,13 @@ export function Task({ task, onUpdate }: TaskProps) {
                 </span>
               )}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <button
                 onClick={toggleComplete}
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
+                className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
                   isCompleted
-                    ? 'bg-earth-primary border-earth-primary dark:bg-earth-primary-dark dark:border-earth-primary-dark'
-                    : 'border-gray-300 dark:border-gray-600'
+                    ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-400'
+                    : 'border-gray-300 dark:border-gray-600 hover:border-blue-500/50 dark:hover:border-blue-400/50'
                 }`}
               >
                 {isCompleted && (
@@ -292,10 +292,10 @@ export function Task({ task, onUpdate }: TaskProps) {
                   </svg>
                 )}
               </button>
-              <Link href={`/app/tasks/${task.id}`} className="hover:underline">
+              <Link href={`/app/tasks/${task.id}`} className="hover:underline min-w-0">
                 <span
-                  className={`text-earth-primary dark:text-earth-primary-dark font-semibold ${
-                    isCompleted || isSkipped ? 'line-through text-gray-500' : ''
+                  className={`font-medium text-gray-900 dark:text-gray-100 ${
+                    isCompleted || isSkipped ? 'line-through text-gray-400 dark:text-gray-500' : ''
                   }`}
                 >
                   {task.title}
@@ -304,21 +304,21 @@ export function Task({ task, onUpdate }: TaskProps) {
             </div>
           </div>
 
-          <div className="flex flex-col items-end gap-4">
+          <div className="flex flex-col items-end gap-3 flex-shrink-0">
             {task.dueDate && (
-              <div className="text-xs text-earth-primary/80 dark:text-gray-300">
+              <div className="text-xs text-gray-500 dark:text-gray-400">
                 {formatDueDateTime(
                   typeof task.dueDate === 'string' ? new Date(task.dueDate) : task.dueDate,
                   task.dueTime
                 )}
               </div>
             )}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
               <Link href={`/app/tasks/${task.id}/edit`}>
                 <Button
                   variant="text"
                   size="sm"
-                  className="h-10 w-10 text-gray-500 hover:text-blue-500"
+                  className="h-8 w-8 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -341,7 +341,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 size="sm"
                 onClick={deleteTask}
                 disabled={isDeleting}
-                className="h-10 w-10 text-gray-500 hover:text-red-500"
+                className="h-8 w-8 text-gray-400 hover:text-red-500"
               >
                 {isDeleting ? (
                   <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
@@ -371,44 +371,35 @@ export function Task({ task, onUpdate }: TaskProps) {
           <CollapsibleContent
             content={task.description}
             className="text-gray-600 dark:text-gray-300 text-sm prose prose-sm dark:prose-invert"
-            buttonClassName="mt-1 text-xs font-medium text-earth-primary dark:text-earth-primary-dark hover:underline"
+            buttonClassName="mt-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
           />
         )}
-        <div className="flex flex-col gap-4 mt-4">
-          <div className="flex items-center justify-between">
-            {task.tags && task.tags.length > 0 && (
-              <div className="flex flex-wrap gap-1">
-                {task.tags.map((tag: string, index: number) => {
-                  const colors = [
-                    'bg-earth-primary/40 dark:bg-earth-primary-dark/35 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/50 dark:ring-earth-primary-dark/45 font-semibold',
-                    'bg-earth-secondary/40 dark:bg-earth-secondary-dark/35 text-earth-secondary dark:text-earth-secondary-dark ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold',
-                    'bg-earth-accent/40 dark:bg-earth-accent-dark/35 text-earth-accent-dark dark:text-earth-accent ring-1 ring-earth-accent/50 dark:ring-earth-accent-dark/45 font-semibold',
-                  ];
-                  return (
-                    <span
-                      key={tag}
-                      className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
-                    >
-                      {tag}
-                    </span>
-                  );
-                })}
-              </div>
-            )}
+        <div className="flex items-center justify-between mt-3">
+          {task.tags && task.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {task.tags.map((tag: string, index: number) => {
+                const colors = [
+                  'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400',
+                  'bg-violet-600/15 dark:bg-violet-400/20 text-violet-600 dark:text-violet-400',
+                  'bg-amber-500/20 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400',
+                ];
+                return (
+                  <span
+                    key={tag}
+                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
+                  >
+                    {tag}
+                  </span>
+                );
+              })}
+            </div>
+          )}
 
-            {!isCompleted && !isSkipped && task.recurrence && (
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={skipTask}
-                  className="text-earth-primary/70 hover:text-earth-primary dark:text-earth-primary-dark/70 dark:hover:text-earth-primary-dark border-earth-primary/30 dark:border-earth-primary-dark/30 hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10"
-                >
-                  Skip
-                </Button>
-              </div>
-            )}
-          </div>
+          {!isCompleted && !isSkipped && task.recurrence && (
+            <Button variant="outline" size="sm" onClick={skipTask}>
+              Skip
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>

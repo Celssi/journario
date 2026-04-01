@@ -174,10 +174,10 @@ export default function EditTaskPage() {
   if (error && !saving) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
+        <Card>
           <CardContent className="p-6">
             <div className="text-center py-8">
-              <p className="text-earth-primary/70 dark:text-earth-primary-dark/70">{error}</p>
+              <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}>
                 <Button variant="text" className="mt-4">
                   Return to Task

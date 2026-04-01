@@ -135,15 +135,15 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
                 className={`
                   h-10 w-10 mx-auto flex items-center justify-center text-sm rounded-full
                   text-gray-700 dark:text-gray-300
-                  ${isToday ? 'ring-2 ring-earth-primary/50 dark:ring-earth-primary-dark/50' : ''}
-                  ${isSelected ? 'bg-earth-primary text-white dark:bg-earth-primary-dark' : ''}
-                  ${hasEntries && !isSelected ? 'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark hover:text-gray-900 dark:hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'}
+                  ${isToday ? 'ring-2 ring-blue-500/50 dark:ring-blue-400/50' : ''}
+                  ${isSelected ? 'bg-blue-600 text-white dark:bg-blue-500' : ''}
+                  ${hasEntries && !isSelected ? 'bg-blue-600/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 hover:text-gray-900 dark:hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'}
                 `}
                 onClick={() => onDateSelect(day)}
               >
                 {format(day, 'd')}
                 {hasEntries && !isSelected && (
-                  <span className="absolute bottom-1 h-1 w-1 rounded-full bg-earth-primary dark:bg-earth-primary-dark"></span>
+                  <span className="absolute bottom-1 h-1 w-1 rounded-full bg-blue-600 dark:bg-blue-500"></span>
                 )}
               </Button>
             );

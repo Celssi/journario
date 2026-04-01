@@ -6,8 +6,8 @@ import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import { useRouter } from 'next/navigation';
-
+import { NewJournalModal } from '@/components/journal/NewJournalModal';
+import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { Button } from '@/components/ui/Button';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
@@ -23,11 +23,12 @@ import { Task, groupTasks } from '@/utils/tasks';
 
 export default observer(function DashboardPage() {
   const [user] = useAuthState(auth);
-  const router = useRouter();
   const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
   const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [showJournalLimitDialog, setShowJournalLimitDialog] = useState(false);
+  const [showNewJournalModal, setShowNewJournalModal] = useState(false);
+  const [showNewTaskModal, setShowNewTaskModal] = useState(false);
   const [showTaskLimitDialog, setShowTaskLimitDialog] = useState(false);
   const { t } = useTranslation();
 
@@ -141,7 +142,7 @@ export default observer(function DashboardPage() {
     if (hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
       setShowJournalLimitDialog(true);
     } else {
-      router.push('/app/journal/new');
+      setShowNewJournalModal(true);
     }
   };
 
@@ -149,7 +150,7 @@ export default observer(function DashboardPage() {
     if (hasReachedTaskLimit(TasksStore.tasks.length, UserStore.currentUser?.isPremium)) {
       setShowTaskLimitDialog(true);
     } else {
-      router.push('/app/tasks/new');
+      setShowNewTaskModal(true);
     }
   };
 
@@ -157,10 +158,8 @@ export default observer(function DashboardPage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-earth-primary dark:border-earth-primary-dark mx-auto"></div>
-          <p className="mt-4 text-earth-primary/70 dark:text-earth-primary-dark/70">
-            {t('common.loading')}
-          </p>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600 dark:border-blue-400 mx-auto"></div>
+          <p className="mt-4 text-blue-600/70 dark:text-blue-400/70">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -169,7 +168,9 @@ export default observer(function DashboardPage() {
   const { analytics } = AnalyticsStore;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8">
+    <div className="container mx-auto px-4 py-8 space-y-8 max-w-7xl">
+      <NewJournalModal isOpen={showNewJournalModal} onClose={() => setShowNewJournalModal(false)} />
+      <NewTaskModal isOpen={showNewTaskModal} onClose={() => setShowNewTaskModal(false)} />
       <SubscriptionLimitDialog
         isOpen={showJournalLimitDialog}
         onClose={() => setShowJournalLimitDialog(false)}
@@ -180,20 +181,22 @@ export default observer(function DashboardPage() {
         onClose={() => setShowTaskLimitDialog(false)}
         limitType="task"
       />
-      <div className="flex items-center justify-between flex-col sm:flex-row gap-8 sm:gap-4 py-4 sm:py-0">
-        <h1 className="text-4xl sm:text-3xl font-bold text-earth-primary dark:text-earth-primary-dark">
-          {t('app.dashboard.title')}
-          {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
-        </h1>
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-4 w-full sm:w-auto">
+      <div className="flex items-center justify-between flex-col sm:flex-row gap-6 sm:gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+            {t('app.dashboard.title')}
+            {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
+          </h1>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
           <Button
             variant="primary"
-            className="flex min-w-35 items-center gap-2 w-full shadow-sm"
+            className="flex items-center gap-2 w-full sm:w-auto"
             onClick={handleCreateJournalEntry}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
+              className="h-4 w-4"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -209,12 +212,12 @@ export default observer(function DashboardPage() {
           </Button>
           <Button
             variant="outline"
-            className="flex items-center gap-2 w-full shadow-sm"
+            className="flex items-center gap-2 w-full sm:w-auto"
             onClick={handleCreateTask}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
+              className="h-4 w-4"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -320,7 +323,8 @@ export default observer(function DashboardPage() {
           }))}
           emptyText={t('app.dashboard.recentEntries.noEntries')}
           createFirstText={t('app.dashboard.recentEntries.createFirst')}
-          createFirstHref="/app/journal/new"
+          createFirstHref="/app/journal"
+          onCreateFirst={handleCreateJournalEntry}
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -353,13 +357,13 @@ export default observer(function DashboardPage() {
               const getPriorityColor = () => {
                 switch (task.priority) {
                   case 'high':
-                    return 'bg-earth-secondary/45 dark:bg-earth-secondary-dark/40 text-earth-secondary-dark dark:text-earth-secondary ring-1 ring-earth-secondary/50 dark:ring-earth-secondary-dark/45 font-semibold';
+                    return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 font-medium';
                   case 'medium':
-                    return 'bg-earth-accent/50 dark:bg-earth-accent-dark/40 text-gray-800 dark:text-earth-accent ring-1 ring-amber-700/40 dark:ring-earth-accent-dark/45 font-semibold';
+                    return 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 font-medium';
                   case 'low':
-                    return 'bg-earth-primary/35 dark:bg-earth-primary-dark/30 text-earth-primary dark:text-earth-primary-dark ring-1 ring-earth-primary/40 dark:ring-earth-primary-dark/35 font-semibold';
+                    return 'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 font-medium';
                   default:
-                    return 'bg-gray-300/60 dark:bg-gray-600/40 text-gray-800 dark:text-gray-200 ring-1 ring-gray-400/40 dark:ring-gray-500/35 font-semibold';
+                    return 'bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium';
                 }
               };
 
@@ -382,7 +386,8 @@ export default observer(function DashboardPage() {
           }))}
           emptyText={t('app.dashboard.pendingTasks.noTasks')}
           createFirstText={t('app.dashboard.pendingTasks.createFirst')}
-          createFirstHref="/app/tasks/new"
+          createFirstHref="/app/tasks"
+          onCreateFirst={handleCreateTask}
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"

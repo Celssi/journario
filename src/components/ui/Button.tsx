@@ -5,7 +5,7 @@ import React, { ButtonHTMLAttributes, forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'text';
+  variant?: 'primary' | 'secondary' | 'outline' | 'text' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
 }
@@ -23,26 +23,25 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    // Base button styles
     const baseStyles =
-      'inline-flex items-center justify-center whitespace-nowrap overflow-hidden text-ellipsis rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none shadow-sm hover:shadow-md transform hover:scale-105';
+      'inline-flex items-center justify-center whitespace-nowrap overflow-hidden text-ellipsis rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
 
-    // Variant styles
     const variantStyles = {
       primary:
-        'bg-earth-primary dark:bg-earth-primary-dark text-white hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90',
+        'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm hover:shadow dark:bg-blue-500 dark:hover:bg-blue-600',
       secondary:
-        'bg-earth-secondary dark:bg-earth-secondary-dark text-white hover:bg-earth-secondary/90 dark:hover:bg-earth-secondary-dark/90',
+        'bg-violet-600 text-white hover:bg-violet-700 active:bg-violet-800 shadow-sm hover:shadow dark:bg-violet-500 dark:hover:bg-violet-600',
       outline:
-        'bg-white/80 dark:bg-gray-800/90 border-2 border-earth-primary dark:border-earth-accent dark:text-earth-accent text-earth-primary hover:bg-earth-primary/10 dark:hover:bg-earth-accent/10',
-      text: 'bg-transparent text-gray-800 dark:text-white hover:bg-earth-primary/10 dark:hover:bg-earth-primary-dark/10 shadow-none hover:shadow-none',
+        'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 active:bg-slate-100 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700',
+      text: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100',
+      danger:
+        'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm dark:bg-red-500 dark:hover:bg-red-600',
     };
 
-    // Size styles
     const sizeStyles = {
-      sm: 'h-8 px-3 text-sm',
-      md: 'h-10 px-4',
-      lg: 'h-12 px-6 text-lg',
+      sm: 'h-8 px-3 text-sm gap-1.5',
+      md: 'h-10 px-4 gap-2',
+      lg: 'h-12 px-6 text-lg gap-2',
     };
 
     return (

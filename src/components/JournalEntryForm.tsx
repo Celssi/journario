@@ -43,7 +43,11 @@ interface JournalEntryFormProps {
   cancelButtonText: string;
   cancelButtonHref: string;
   isEdit?: boolean;
-  formId?: string; // Add formId to use with FormStore
+  formId?: string;
+  entryDate?: string;
+  onEntryDateChange?: (value: string) => void;
+  inModal?: boolean;
+  onCancelClick?: () => void;
 }
 
 export const JournalEntryForm = observer(
@@ -64,6 +68,10 @@ export const JournalEntryForm = observer(
     cancelButtonHref,
     isEdit = false,
     formId,
+    entryDate,
+    onEntryDateChange,
+    inModal = false,
+    onCancelClick,
   }: JournalEntryFormProps) => {
     const [showLimitDialog, setShowLimitDialog] = useState(false);
     const { t } = useTranslation();
@@ -170,103 +178,138 @@ export const JournalEntryForm = observer(
           onClose={() => setShowLimitDialog(false)}
           limitType="journal"
         />
-        <Card className="bg-earth-surface dark:bg-earth-surface-dark shadow-lg hover:shadow-xl transition-all duration-300 rounded-2xl border border-earth-primary/20 dark:border-earth-primary-dark/20">
-          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
-            <CardContent className="p-2 sm:p-6 flex flex-col gap-4">
-              {typeof formError === 'string' && formError && (
-                <div className="bg-earth-secondary/20 dark:bg-earth-secondary-dark/20 text-earth-secondary-dark dark:text-earth-secondary p-3 rounded-lg text-sm">
-                  {formError}
+        <div className={inModal ? '' : undefined}>
+          <Card className={inModal ? 'border-0 shadow-none p-0' : undefined}>
+            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
+              <CardContent
+                className={inModal ? 'p-0 flex flex-col gap-5' : 'p-3 sm:p-6 flex flex-col gap-5'}
+              >
+                {typeof formError === 'string' && formError && (
+                  <div className="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 p-3 rounded-lg text-sm border border-red-200 dark:border-red-800/30">
+                    {formError}
+                  </div>
+                )}
+
+                <div>
+                  <label
+                    htmlFor="title"
+                    className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
+                  >
+                    {t('app.journal.new.title')} {isEdit && <span className="text-red-500">*</span>}
+                  </label>
+                  <Input
+                    id="title"
+                    type="text"
+                    value={formTitle}
+                    onChange={e => handleTitleChange(e.target.value)}
+                    placeholder={t('app.journal.new.titlePlaceholder')}
+                    required={isEdit}
+                    fullWidth
+                  />
                 </div>
-              )}
 
-              <div>
-                <label
-                  htmlFor="title"
-                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
-                >
-                  {t('app.journal.new.title')} {isEdit && <span className="text-earth-secondary">*</span>}
-                </label>
-                <Input
-                  id="title"
-                  type="text"
-                  value={formTitle}
-                  onChange={e => handleTitleChange(e.target.value)}
-                  placeholder={t('app.journal.new.titlePlaceholder')}
-                  required={isEdit}
-                  className="bg-white/90 dark:bg-white/5 text-gray-800 dark:text-gray-200"
-                />
-              </div>
+                <div>
+                  <label
+                    htmlFor="content"
+                    className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
+                  >
+                    {t('app.journal.new.content')} <span className="text-red-500">*</span>
+                  </label>
+                  <TiptapEditor
+                    value={formContent}
+                    onChange={handleContentChange}
+                    className="bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg min-h-[250px]"
+                  />
+                </div>
 
-              <div>
-                <label
-                  htmlFor="content"
-                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
-                >
-                  {t('app.journal.new.content')} <span className="text-earth-secondary">*</span>
-                </label>
-                <TiptapEditor
-                  value={formContent}
-                  onChange={handleContentChange}
-                  className="bg-white/90 dark:bg-white/5 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-200 rounded-md min-h-[250px]"
-                />
-              </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">
+                    {t('app.journal.new.mood')}
+                  </label>
+                  <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2">
+                    {moods.map(moodOption => (
+                      <button
+                        key={moodOption.value}
+                        type="button"
+                        onClick={() => handleMoodChange(moodOption.value)}
+                        className={`py-2.5 px-2 rounded-lg text-xs flex flex-col items-center gap-1 transition-all duration-200 ${
+                          formMood === moodOption.value
+                            ? 'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 ring-2 ring-blue-500/30 dark:ring-blue-400/30'
+                            : 'bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8'
+                        }`}
+                      >
+                        <span className="text-2xl">{moodOption.emoji}</span>
+                        <span className="leading-tight">
+                          {t(`app.journal.moods.${moodOption.value}`)}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-              <div>
-                <label className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-2">
-                  {t('app.journal.new.mood')}
-                </label>
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
-                  {moods.map(moodOption => (
-                    <button
-                      key={moodOption.value}
-                      type="button"
-                      onClick={() => handleMoodChange(moodOption.value)}
-                      className={`py-2 px-3 rounded-md text-sm flex flex-col items-center transition-colors ${
-                        formMood === moodOption.value
-                          ? 'bg-earth-primary/20 dark:bg-earth-primary-dark/20 text-earth-primary dark:text-earth-primary-dark ring-2 ring-earth-primary/40 dark:ring-earth-primary-dark/30'
-                          : 'bg-white/50 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-earth-surface/50 dark:hover:bg-earth-surface-dark/50'
-                      }`}
+                <div>
+                  <label
+                    htmlFor="tags"
+                    className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
+                  >
+                    {t('app.journal.new.tags')}
+                  </label>
+                  <TagInput
+                    value={formTags}
+                    onChange={handleTagsChange}
+                    placeholder={t('app.journal.new.tagsPlaceholder')}
+                    formId={formId}
+                    fieldName="tags"
+                  />
+                </div>
+
+                {!isEdit && onEntryDateChange && (
+                  <div>
+                    <label
+                      htmlFor="entryDate"
+                      className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
                     >
-                      <span className="text-2xl mb-1">{moodOption.emoji}</span>
-                      <span>{t(`app.journal.moods.${moodOption.value}`)}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+                      {t('app.journal.new.entryDate')}
+                    </label>
+                    <Input
+                      id="entryDate"
+                      type="date"
+                      value={entryDate || ''}
+                      onChange={e => onEntryDateChange(e.target.value)}
+                      max={new Date().toISOString().split('T')[0]}
+                      fullWidth
+                      className="[color-scheme:light_dark]"
+                    />
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      {t('app.journal.new.entryDateHint')}
+                    </p>
+                  </div>
+                )}
+              </CardContent>
 
-              <div>
-                <label
-                  htmlFor="tags"
-                  className="block text-sm font-medium text-earth-primary dark:text-earth-primary-dark mb-1"
-                >
-                  {t('app.journal.new.tags')}
-                </label>
-                <TagInput
-                  value={formTags}
-                  onChange={handleTagsChange}
-                  placeholder={t('app.journal.new.tagsPlaceholder')}
-                  formId={formId}
-                  fieldName="tags"
-                />
-              </div>
-            </CardContent>
-
-            <CardFooter className="flex justify-end gap-4 p-6 pt-0">
-              <a href={cancelButtonHref}>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="border-earth-primary/30 hover:border-earth-primary/50 text-earth-primary dark:text-earth-primary-dark"
-                >
-                  {cancelButtonText}
+              <CardFooter
+                className={
+                  inModal ? 'flex justify-end gap-3 pt-4' : 'flex justify-end gap-3 p-6 pt-0'
+                }
+              >
+                {onCancelClick ? (
+                  <Button type="button" variant="outline" onClick={onCancelClick}>
+                    {cancelButtonText}
+                  </Button>
+                ) : (
+                  <a href={cancelButtonHref}>
+                    <Button type="button" variant="outline">
+                      {cancelButtonText}
+                    </Button>
+                  </a>
+                )}
+                <Button type="submit" disabled={formIsSubmitting}>
+                  {formIsSubmitting ? t('app.journal.new.saving') : submitButtonText}
                 </Button>
-              </a>
-              <Button type="submit" disabled={formIsSubmitting}>
-                {formIsSubmitting ? t('app.journal.new.saving') : submitButtonText}
-              </Button>
-            </CardFooter>
-          </form>
-        </Card>
+              </CardFooter>
+            </form>
+          </Card>
+        </div>
       </>
     );
   }

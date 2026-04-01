@@ -39,7 +39,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
           <Breadcrumbs title={post.title} />
           <Link
             href="/blog"
-            className="inline-flex items-center mb-6 px-4 py-2 rounded-lg bg-earth-primary dark:bg-earth-primary-dark text-white hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90 transition-colors shadow-sm hover:shadow-md"
+            className="inline-flex items-center mb-6 px-4 py-2 rounded-lg bg-blue-600 dark:bg-blue-500 text-white hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors shadow-sm hover:shadow-md"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -192,7 +192,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
           </div>
 
           {/* End-of-post CTA */}
-          <div className="mx-8 mb-16 p-6 rounded-xl bg-earth-primary/10 dark:bg-earth-primary-dark/10 border border-earth-primary/20 dark:border-earth-primary-dark/20">
+          <div className="mx-8 mb-16 p-6 rounded-xl bg-blue-600/10 dark:bg-blue-400/10 border border-blue-600/20 dark:border-blue-400/20">
             <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
               {t('app.landing.blog.ctaTitle')}
             </h3>
@@ -201,7 +201,7 @@ export function BlogPostClient({ post }: BlogPostClientProps) {
             </p>
             <Link
               href="/register"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-earth-primary dark:bg-earth-primary-dark text-white font-medium hover:bg-earth-primary/90 dark:hover:bg-earth-primary-dark/90 transition-colors shadow-sm hover:shadow-md"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 dark:bg-blue-500 text-white font-medium hover:bg-blue-700 dark:hover:bg-blue-600 transition-colors shadow-sm hover:shadow-md"
             >
               {t('app.landing.blog.ctaButton')}
             </Link>

@@ -6,7 +6,6 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { useRouter } from 'next/navigation';
 
 import { LandingContent } from '@/components/landing/LandingContent';
-import { BackgroundOverlay } from '@/components/ui/BackgroundOverlay';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 
@@ -34,8 +33,7 @@ export default function RootPage() {
   }
 
   return (
-    <div className="relative min-h-screen">
-      <BackgroundOverlay />
+    <div className="relative min-h-screen bg-background">
       <LandingContent />
     </div>
   );

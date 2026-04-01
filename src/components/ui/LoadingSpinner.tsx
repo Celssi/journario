@@ -5,39 +5,36 @@ import { useTranslation } from '@/hooks/useTranslation';
 interface LoadingSpinnerProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  color?: 'teal' | 'rose' | 'indigo' | 'earth';
+  color?: 'blue' | 'rose' | 'indigo' | 'earth';
   showText?: boolean;
 }
 
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   className = '',
   size = 'md',
-  color = 'teal',
+  color = 'blue',
   showText = true,
 }) => {
   const { t } = useTranslation();
 
-  // Size classes
   const sizeClasses = {
     sm: 'h-8 w-8 border-2',
     md: 'h-12 w-12 border-t-2 border-b-2',
     lg: 'h-16 w-16 border-t-3 border-b-3',
   };
 
-  // Color classes
   const colorClasses = {
-    teal: 'border-teal-400 dark:border-teal-300',
+    blue: 'border-blue-500 dark:border-blue-400',
     rose: 'border-rose-400 dark:border-rose-300',
     indigo: 'border-indigo-400 dark:border-indigo-300',
-    earth: 'border-earth-primary dark:border-earth-primary-dark',
+    earth: 'border-amber-700 dark:border-amber-500',
   };
 
-  // Text color classes
   const textColorClasses = {
-    teal: 'text-teal-600/70 dark:text-teal-200/70',
+    blue: 'text-blue-600/70 dark:text-blue-300/70',
     rose: 'text-rose-600/70 dark:text-rose-200/70',
     indigo: 'text-indigo-600/70 dark:text-indigo-200/70',
-    earth: 'text-earth-primary/70 dark:text-earth-primary-dark/70',
+    earth: 'text-amber-900/70 dark:text-amber-200/70',
   };
 
   return (

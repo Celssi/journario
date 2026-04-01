@@ -3,8 +3,8 @@ import { collection, getDocs } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import { auth, db } from '@/lib/firebase';
 import { useTranslation } from '@/hooks/useTranslation';
+import { auth, db } from '@/lib/firebase';
 
 import { MiniCard } from './MiniCard';
 
@@ -139,19 +139,17 @@ export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
           </svg>
         }
       />
-      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute z-50 left-1/2 -translate-x-1/2 top-full mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
+      <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute z-50 left-1/2 -translate-x-1/2 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
         <div className="relative">
-          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 bg-white dark:bg-gray-800 border-l border-t border-gray-100 dark:border-gray-700"></div>
+          <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-white dark:bg-gray-800 border-l border-t border-gray-200 dark:border-gray-700"></div>
           <div className="px-4 py-3">
-            <p className="text-lg font-semibold mb-2 flex items-center gap-2">
+            <p className="text-base font-semibold mb-1 flex items-center gap-2">
               {getMoodEmoji(score)}
-              <span className="text-gray-900 dark:text-gray-200">{getMoodLabel(score)}</span>
+              <span className="text-gray-900 dark:text-gray-100">{getMoodLabel(score)}</span>
             </p>
-            <div className="text-sm text-gray-600 dark:text-gray-300">
-              <p className="text-xs leading-relaxed">
-                {t('app.analytics.moodScore.description')}
-              </p>
-            </div>
+            <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+              {t('app.analytics.moodScore.description')}
+            </p>
           </div>
         </div>
       </div>

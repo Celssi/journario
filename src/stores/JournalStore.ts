@@ -181,7 +181,7 @@ class JournalStore {
     }
   }
 
-  async addEntry(title: string, content: string, mood: string, tags: string) {
+  async addEntry(title: string, content: string, mood: string, tags: string, entryDate?: Date) {
     const user = auth.currentUser;
     if (!user) {
       this.setError('You must be logged in to create a journal entry');
@@ -203,10 +203,10 @@ class JournalStore {
       this.setError('');
 
       const entryData = {
-        title: title.trim() || `Journal Entry - ${new Date().toLocaleDateString()}`,
+        title: title.trim() || `Journal Entry - ${(entryDate || new Date()).toLocaleDateString()}`,
         content: content.trim(),
         mood: mood || null,
-        createdAt: new Date(),
+        createdAt: entryDate || new Date(),
         updatedAt: new Date(),
         tags: tags.trim() ? tags.split(',').map(tag => tag.trim()) : [],
       };
