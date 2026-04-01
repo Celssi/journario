@@ -96,7 +96,7 @@ export function TaskForm({
           return `${baseClasses} bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 ring-2 ring-red-300 dark:ring-red-700/50`;
       }
     } else {
-      return `${baseClasses} bg-gray-50 dark:bg-transparent text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8`;
+      return `${baseClasses} bg-gray-50 dark:bg-white/5 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/8`;
     }
   };
 
