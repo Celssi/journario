@@ -88,11 +88,12 @@ export function NewJournalModal({ isOpen, onClose }: NewJournalModalProps) {
   };
 
   useEffect(() => {
+    if (!isOpen) return;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
     };
-  }, []);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 

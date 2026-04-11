@@ -103,7 +103,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-dvh`}
       >
         <StoreProvider>
           <PushNotificationProvider>
@@ -112,7 +112,7 @@ export default function RootLayout({
                 <ConfirmProvider>
                   <ErrorHandler />
                   <TopNav />
-                  <main className="flex-grow">{children}</main>
+                  <main className="w-full">{children}</main>
                   <Footer />
                   <CookieConsent />
                   <ToastContainerWrapper />

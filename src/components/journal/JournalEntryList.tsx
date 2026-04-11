@@ -126,19 +126,23 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                         <CardTitle className="text-base font-semibold text-slate-900 dark:text-slate-100">
                           {entry.title || t('app.journal.untitled')}
                         </CardTitle>
-                        <div className="flex items-center gap-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                          <Link href={`/app/journal/${entry.id}/edit`}>
+                        <div className="flex items-center gap-0.5 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100">
+                          <Link
+                            href={`/app/journal/${entry.id}/edit`}
+                            aria-label={t('app.journal.edit.button')}
+                          >
                             <Button
                               variant="text"
                               size="sm"
-                              className="h-8 w-8 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
+                              className="h-11 w-11 shrink-0 p-0 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
+                                className="h-6 w-6"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
+                                aria-hidden
                               >
                                 <path
                                   strokeLinecap="round"
@@ -157,17 +161,19 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                               e.stopPropagation();
                               handleDeleteEntry(entry.id);
                             }}
-                            className="h-8 w-8 text-slate-400 hover:text-red-500"
+                            className="h-11 w-11 shrink-0 p-0 text-slate-400 hover:text-red-500"
+                            aria-label={t('app.journal.entry.delete')}
                           >
                             {isDeleting ? (
-                              <div className="h-4 w-4 animate-spin rounded-full border-current border-t-2 border-b-2"></div>
+                              <div className="h-6 w-6 animate-spin rounded-full border-2 border-current border-t-transparent"></div>
                             ) : (
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
-                                className="h-4 w-4"
+                                className="h-6 w-6"
                                 fill="none"
                                 viewBox="0 0 24 24"
                                 stroke="currentColor"
+                                aria-hidden
                               >
                                 <path
                                   strokeLinecap="round"

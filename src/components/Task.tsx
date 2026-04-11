@@ -310,7 +310,7 @@ export function Task({ task, onUpdate }: TaskProps) {
                 )}
               </div>
             )}
-            <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <div className="flex items-center gap-1 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100">
               <Link href={`/app/tasks/${task.id}/edit`}>
                 <Button
                   variant="text"

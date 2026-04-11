@@ -118,11 +118,12 @@ export function NewTaskModal({ isOpen, onClose }: NewTaskModalProps) {
   };
 
   useEffect(() => {
+    if (!isOpen) return;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
     };
-  }, []);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
