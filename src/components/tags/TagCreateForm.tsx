@@ -7,8 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
-import { cn } from '@/lib/utils';
 import { showSuccess } from '@/lib/toast';
+import { cn } from '@/lib/utils';
 import { TagStore } from '@/stores';
 
 interface TagCreateFormProps {
@@ -54,7 +54,7 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
           'hover:shadow-[0_4px_6px_-2px_rgb(15_23_42_/_0.08),0_2px_4px_-2px_rgb(15_23_42_/_0.05)]',
           'dark:hover:shadow-[0_4px_6px_-2px_rgb(0_0_0_/_0.35),0_2px_4px_-2px_rgb(0_0_0_/_0.25)]',
           'transition-shadow duration-300',
-          className,
+          className
         )}
       >
         <CardHeader className="pb-2">

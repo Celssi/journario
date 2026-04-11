@@ -6,6 +6,7 @@ import { TagInput } from '@/components/TagInput';
 import { TiptapEditor } from '@/components/TiptapEditor';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
@@ -108,17 +109,12 @@ export function TaskForm({
         limitType="task"
       />
       <Card
-        className={
-          inModal ? 'border-0 shadow-none p-0' : 'hover:shadow-md transition-shadow duration-200'
-        }
+        variant={inModal ? 'embedded' : 'default'}
+        className={inModal ? undefined : 'hover:shadow-md transition-shadow duration-200'}
       >
         <CardContent className={inModal ? 'p-0' : 'p-2 sm:p-6'}>
           <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
-            {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 p-3 rounded-lg text-sm border border-red-200 dark:border-red-800/30">
-                {error}
-              </div>
-            )}
+            {error && <FormErrorAlert>{error}</FormErrorAlert>}
 
             <div>
               <label

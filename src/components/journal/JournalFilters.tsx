@@ -31,16 +31,18 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
 
     return (
       <div className={`space-y-4 ${className || ''}`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <Input
-            type="text"
-            placeholder={t('app.journal.search.placeholder')}
-            value={searchQuery}
-            onChange={e => JournalStore.setSearchQuery(e.target.value)}
-            fullWidth
-          />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="min-w-0">
+            <Input
+              type="text"
+              placeholder={t('app.journal.search.placeholder')}
+              value={searchQuery}
+              onChange={e => JournalStore.setSearchQuery(e.target.value)}
+              fullWidth
+            />
+          </div>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex flex-shrink-0 flex-wrap items-center justify-end gap-3">
             {selectedDate && (
               <div className="text-sm text-blue-600 dark:text-blue-400 flex items-center gap-1">
                 <span>{selectedDate.toLocaleDateString()}</span>
@@ -197,39 +199,48 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
         </div>
 
         {/* Desktop filters */}
-        <div className="hidden md:flex flex-wrap gap-4">
-          <Select
-            value={selectedTag || ''}
-            onChange={e => JournalStore.setSelectedTag(e.target.value || null)}
-            options={[
-              { value: '', label: t('app.journal.filters.allTags') },
-              ...uniqueTags.map(tag => ({
-                value: tag,
-                label: tag,
-              })),
-            ]}
-          />
+        <div className="hidden md:flex md:w-full md:gap-3">
+          <div className="min-w-0 flex-1 basis-[10rem]">
+            <Select
+              value={selectedTag || ''}
+              onChange={e => JournalStore.setSelectedTag(e.target.value || null)}
+              options={[
+                { value: '', label: t('app.journal.filters.allTags') },
+                ...uniqueTags.map(tag => ({
+                  value: tag,
+                  label: tag,
+                })),
+              ]}
+              fullWidth
+            />
+          </div>
 
-          <Select
-            value={selectedMood || ''}
-            onChange={e => JournalStore.setSelectedMood(e.target.value || null)}
-            options={[
-              { value: '', label: t('app.journal.filters.allMoods') },
-              ...uniqueMoods.map(mood => ({
-                value: mood,
-                label: `${moodEmojis[mood.toLowerCase()]} ${t(`app.journal.moods.${mood.toLowerCase()}`)}`,
-              })),
-            ]}
-          />
+          <div className="min-w-0 flex-1 basis-[10rem]">
+            <Select
+              value={selectedMood || ''}
+              onChange={e => JournalStore.setSelectedMood(e.target.value || null)}
+              options={[
+                { value: '', label: t('app.journal.filters.allMoods') },
+                ...uniqueMoods.map(mood => ({
+                  value: mood,
+                  label: `${moodEmojis[mood.toLowerCase()]} ${t(`app.journal.moods.${mood.toLowerCase()}`)}`,
+                })),
+              ]}
+              fullWidth
+            />
+          </div>
 
-          <Select
-            value={sortOrder}
-            onChange={e => JournalStore.setSortOrder(e.target.value as 'desc' | 'asc')}
-            options={[
-              { value: 'desc', label: t('app.journal.filters.sortNewest') },
-              { value: 'asc', label: t('app.journal.filters.sortOldest') },
-            ]}
-          />
+          <div className="min-w-0 flex-1 basis-[10rem]">
+            <Select
+              value={sortOrder}
+              onChange={e => JournalStore.setSortOrder(e.target.value as 'desc' | 'asc')}
+              options={[
+                { value: 'desc', label: t('app.journal.filters.sortNewest') },
+                { value: 'asc', label: t('app.journal.filters.sortOldest') },
+              ]}
+              fullWidth
+            />
+          </div>
         </div>
       </div>
     );

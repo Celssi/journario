@@ -328,6 +328,7 @@ class AnalyticsStore {
       };
 
       runInAction(() => {
+        this.error = '';
         this.setAnalytics(updatedAnalytics);
         this.setLoading(false);
       });

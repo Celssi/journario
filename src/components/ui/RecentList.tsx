@@ -7,6 +7,8 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { tagChipClassName } from '@/components/ui/tagChipStyles';
 import { auth, db } from '@/lib/firebase';
 import { showError } from '@/lib/toast';
 
@@ -143,21 +145,11 @@ export function RecentList({
           {item.subtitle && <p className={`text-xs ${theme.itemSubtitle}`}>{item.subtitle}</p>}
           {item.tags && item.tags.length > 0 && (
             <div className="flex flex-wrap gap-1">
-              {item.tags.map((tag: string, index: number) => {
-                const colors = [
-                  'bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300',
-                  'bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300',
-                  'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300',
-                ];
-                return (
-                  <span
-                    key={tag}
-                    className={`px-2 py-0.5 rounded-full text-xs font-medium ${colors[index % colors.length]}`}
-                  >
-                    {tag}
-                  </span>
-                );
-              })}
+              {item.tags.map((tag: string, index: number) => (
+                <span key={tag} className={tagChipClassName(index)}>
+                  {tag}
+                </span>
+              ))}
             </div>
           )}
         </div>
@@ -223,7 +215,7 @@ export function RecentList({
                 ).map(item => renderTaskItem(item))}
           </div>
         ) : (
-          <div className={`text-center py-8 ${theme.itemSubtitle}`}>
+          <EmptyState className={theme.itemSubtitle}>
             <p>{emptyText}</p>
             {onCreateFirst ? (
               <Button variant="text" className="mt-2" onClick={onCreateFirst}>
@@ -236,7 +228,7 @@ export function RecentList({
                 </Button>
               </Link>
             )}
-          </div>
+          </EmptyState>
         )}
       </CardContent>
     </Card>

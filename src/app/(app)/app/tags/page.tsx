@@ -8,6 +8,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { TagCard } from '@/components/tags/TagCard';
 import { TagCreateForm } from '@/components/tags/TagCreateForm';
 import { TagHeader } from '@/components/tags/TagHeader';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
@@ -78,9 +79,7 @@ export default observer(function TagsPage() {
         <TagCreateForm />
 
         {filteredTags.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500 dark:text-gray-300">{t('app.tags.search.noResults')}</p>
-          </div>
+          <EmptyState message={t('app.tags.search.noResults')} />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTags.map(tag => (

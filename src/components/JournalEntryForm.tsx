@@ -8,7 +8,9 @@ import { TagInput } from '@/components/TagInput';
 import { TiptapEditor } from '@/components/TiptapEditor';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter } from '@/components/ui/Card';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
+import { Label } from '@/components/ui/Label';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Tag } from '@/models/tag';
@@ -179,24 +181,20 @@ export const JournalEntryForm = observer(
           limitType="journal"
         />
         <div className={inModal ? '' : undefined}>
-          <Card className={inModal ? 'border-0 shadow-none p-0' : undefined}>
+          <Card variant={inModal ? 'embedded' : 'default'}>
             <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">
               <CardContent
                 className={inModal ? 'p-0 flex flex-col gap-5' : 'p-3 sm:p-6 flex flex-col gap-5'}
               >
                 {typeof formError === 'string' && formError && (
-                  <div className="bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 p-3 rounded-lg text-sm border border-red-200 dark:border-red-800/30">
-                    {formError}
-                  </div>
+                  <FormErrorAlert>{formError}</FormErrorAlert>
                 )}
 
                 <div>
-                  <label
-                    htmlFor="title"
-                    className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
-                  >
-                    {t('app.journal.new.title')} {isEdit && <span className="text-red-500">*</span>}
-                  </label>
+                  <Label htmlFor="title" className="mb-1.5">
+                    {t('app.journal.new.titleLabel')}{' '}
+                    {isEdit && <span className="text-red-500">*</span>}
+                  </Label>
                   <Input
                     id="title"
                     type="text"
@@ -209,23 +207,18 @@ export const JournalEntryForm = observer(
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="content"
-                    className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
-                  >
+                  <Label className="mb-1.5">
                     {t('app.journal.new.content')} <span className="text-red-500">*</span>
-                  </label>
+                  </Label>
                   <TiptapEditor
                     value={formContent}
                     onChange={handleContentChange}
-                    className="bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg min-h-[250px]"
+                    className="min-h-[250px] overflow-hidden rounded-lg border border-slate-300 bg-white text-slate-900 transition-colors focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/20"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-2">
-                    {t('app.journal.new.mood')}
-                  </label>
+                  <Label className="mb-2">{t('app.journal.new.mood')}</Label>
                   <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2">
                     {moods.map(moodOption => (
                       <button
@@ -248,12 +241,7 @@ export const JournalEntryForm = observer(
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="tags"
-                    className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
-                  >
-                    {t('app.journal.new.tags')}
-                  </label>
+                  <Label className="mb-1.5">{t('app.journal.new.tags')}</Label>
                   <TagInput
                     value={formTags}
                     onChange={handleTagsChange}
@@ -265,12 +253,9 @@ export const JournalEntryForm = observer(
 
                 {!isEdit && onEntryDateChange && (
                   <div>
-                    <label
-                      htmlFor="entryDate"
-                      className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1.5"
-                    >
+                    <Label htmlFor="entryDate" className="mb-1.5">
                       {t('app.journal.new.entryDate')}
-                    </label>
+                    </Label>
                     <Input
                       id="entryDate"
                       type="date"
@@ -280,7 +265,7 @@ export const JournalEntryForm = observer(
                       fullWidth
                       className="[color-scheme:light_dark]"
                     />
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                       {t('app.journal.new.entryDateHint')}
                     </p>
                   </div>

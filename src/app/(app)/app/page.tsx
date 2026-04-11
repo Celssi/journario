@@ -11,6 +11,7 @@ import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { Button } from '@/components/ui/Button';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { RecentList } from '@/components/ui/RecentList';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -181,58 +182,60 @@ export default observer(function DashboardPage() {
         onClose={() => setShowTaskLimitDialog(false)}
         limitType="task"
       />
-      <div className="flex items-center justify-between flex-col sm:flex-row gap-6 sm:gap-4">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+      <PageHeader
+        title={
+          <>
             {t('app.dashboard.title')}
             {user?.displayName ? `, ${user.displayName.split(' ')[0]}` : ''}
-          </h1>
-        </div>
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <Button
-            variant="primary"
-            className="flex items-center gap-2 w-full sm:w-auto"
-            onClick={handleCreateJournalEntry}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          </>
+        }
+        actions={
+          <>
+            <Button
+              variant="primary"
+              className="flex w-full items-center gap-2 sm:w-auto"
+              onClick={handleCreateJournalEntry}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            {t('app.dashboard.newEntry')}
-          </Button>
-          <Button
-            variant="outline"
-            className="flex items-center gap-2 w-full sm:w-auto"
-            onClick={handleCreateTask}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+              {t('app.dashboard.newEntry')}
+            </Button>
+            <Button
+              variant="outlineAccent"
+              className="flex w-full items-center gap-2 sm:w-auto"
+              onClick={handleCreateTask}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            {t('app.dashboard.newTask')}
-          </Button>
-        </div>
-      </div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 4v16m8-8H4"
+                />
+              </svg>
+              {t('app.dashboard.newTask')}
+            </Button>
+          </>
+        }
+      />
 
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

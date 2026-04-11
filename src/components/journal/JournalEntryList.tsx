@@ -9,6 +9,7 @@ import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { moodEmojis } from '@/lib/moods';
@@ -94,9 +95,9 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
     };
 
     return (
-      <div className={`space-y-8 ${className || ''}`}>
+      <div className={`space-y-6 ${className || ''}`}>
         {showCalendar && (
-          <div className="mb-8">
+          <div className="mb-6">
             <JournalCalendar
               onDateSelect={handleDateSelect}
               selectedDate={JournalStore.selectedDate}
@@ -105,32 +106,32 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
         )}
 
         {filteredEntries.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-gray-500 dark:text-gray-300">{t('app.journal.search.noResults')}</p>
-          </div>
+          <EmptyState message={t('app.journal.search.noResults')} />
         ) : (
           Object.entries(groupedEntries).map(([date, dateEntries]) => (
             <div key={date}>
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
-                {formatDate(date)}
-              </h2>
+              <div className="mb-3 border-b border-slate-200 pb-2 dark:border-slate-700">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  {formatDate(date)}
+                </h2>
+              </div>
               <div className="space-y-3">
                 {dateEntries.map(entry => (
                   <Card
                     key={entry.id}
-                    className="group hover:shadow-md transition-shadow duration-200"
+                    className="group transition-shadow duration-200 hover:shadow-md focus-within:ring-2 focus-within:ring-blue-500/25 dark:focus-within:ring-blue-400/20"
                   >
                     <CardHeader>
                       <div className="flex items-center justify-between gap-4">
-                        <CardTitle className="text-base font-medium text-gray-900 dark:text-gray-100">
+                        <CardTitle className="text-base font-semibold text-slate-900 dark:text-slate-100">
                           {entry.title || t('app.journal.untitled')}
                         </CardTitle>
-                        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                        <div className="flex items-center gap-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                           <Link href={`/app/journal/${entry.id}/edit`}>
                             <Button
                               variant="text"
                               size="sm"
-                              className="h-8 w-8 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                              className="h-8 w-8 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
                             >
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -156,10 +157,10 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                               e.stopPropagation();
                               handleDeleteEntry(entry.id);
                             }}
-                            className="h-8 w-8 text-gray-400 hover:text-red-500"
+                            className="h-8 w-8 text-slate-400 hover:text-red-500"
                           >
                             {isDeleting ? (
-                              <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
+                              <div className="h-4 w-4 animate-spin rounded-full border-current border-t-2 border-b-2"></div>
                             ) : (
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -184,8 +185,8 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                       <CardContent>
                         <CollapsibleContent
                           content={entry.content}
-                          className="text-gray-600 dark:text-gray-300 prose prose-sm dark:prose-invert"
-                          buttonClassName="mt-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                          className="prose prose-sm text-slate-600 dark:prose-invert dark:text-slate-300"
+                          buttonClassName="mt-1 text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
                         />
                         {entry.tags && entry.tags.length > 0 && (
                           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -194,7 +195,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                             ))}
                           </div>
                         )}
-                        <div className="mt-3 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                        <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                           <span>{formatDate(entry.createdAt.toISOString())}</span>
                           {entry.mood && (
                             <span className="text-lg" title={entry.mood}>

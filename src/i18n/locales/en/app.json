@@ -73,6 +73,8 @@
       "untitled": "Untitled Entry"
     },
     "new": {
+      "heading": "New Journal Entry",
+      "titleLabel": "Title",
       "title": "New Journal Entry",
       "titlePlaceholder": "Enter a title (optional)",
       "content": "Content",

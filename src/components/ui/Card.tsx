@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  variant?: 'default' | 'outlined' | 'filled';
+  variant?: 'default' | 'outlined' | 'filled' | 'embedded';
 }
 
 export function Card({ className, children, variant = 'default', ...props }: CardProps) {
@@ -15,6 +15,7 @@ export function Card({ className, children, variant = 'default', ...props }: Car
     outlined:
       'border border-slate-200 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200',
     filled: 'bg-slate-50 dark:bg-slate-800 shadow-sm',
+    embedded: 'border-0 bg-transparent p-0 shadow-none dark:bg-transparent',
   };
 
   return (

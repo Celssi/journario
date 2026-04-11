@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/Card';
 import { useTranslation } from '@/hooks/useTranslation';
 import { JournalEntry } from '@/models/journal';
 import { JournalStore } from '@/stores';
+import { formatLocalDateKey } from '@/utils/journalUtils';
 
 interface JournalCalendarProps {
   className?: string;
@@ -28,7 +29,7 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
       // Group entries by date
       const groupedEntries: Record<string, JournalEntry[]> = {};
       allEntries.forEach(entry => {
-        const dateStr = entry.createdAt.toISOString().split('T')[0];
+        const dateStr = formatLocalDateKey(entry.createdAt);
         if (!groupedEntries[dateStr]) {
           groupedEntries[dateStr] = [];
         }
@@ -122,7 +123,7 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
             <div key={`empty-start-${index}`} className="h-10" />
           ))}
           {daysInMonth.map(day => {
-            const dateStr = day.toISOString().split('T')[0];
+            const dateStr = formatLocalDateKey(day);
             const hasEntries = Boolean(entriesByDate[dateStr]?.length);
             const isSelected = selectedDate && isSameDay(day, selectedDate);
             const isToday = isSameDay(day, new Date());
@@ -133,7 +134,7 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
                 variant="text"
                 size="sm"
                 className={`
-                  h-10 w-10 mx-auto flex items-center justify-center text-sm rounded-full
+                  relative h-10 w-10 mx-auto flex items-center justify-center text-sm rounded-full
                   text-gray-700 dark:text-gray-300
                   ${isToday ? 'ring-2 ring-blue-500/50 dark:ring-blue-400/50' : ''}
                   ${isSelected ? 'bg-blue-600 text-white dark:bg-blue-500' : ''}

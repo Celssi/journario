@@ -1,10 +1,6 @@
-import { ArrowLeft, Edit2 } from 'lucide-react';
-
 import React from 'react';
 
-import Link from 'next/link';
-
-import { Button } from '@/components/ui/Button';
+import { DetailPageHeader } from '@/components/ui/DetailPageHeader';
 import { useTranslation } from '@/hooks/useTranslation';
 
 interface JournalDetailHeaderProps {
@@ -25,26 +21,13 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
   const { t } = useTranslation();
 
   return (
-    <div className={`flex flex-col gap-4 ${className || ''}`}>
-      <div className="flex items-center justify-between">
-        <Link href={backUrl}>
-          <Button variant="outline" className="">
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            {t('app.journal.backToJournal')}
-          </Button>
-        </Link>
-
-        {showEditButton && entryId && (
-          <Link href={`/app/journal/${entryId}/edit`}>
-            <Button variant="outline" className="">
-              <Edit2 className="h-4 w-4 mr-2" />
-              Edit Entry
-            </Button>
-          </Link>
-        )}
-      </div>
-
-      {title && <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">{title}</h1>}
-    </div>
+    <DetailPageHeader
+      backHref={backUrl}
+      backLabel={t('app.journal.backToJournal')}
+      title={title}
+      className={className}
+      editHref={showEditButton && entryId ? `/app/journal/${entryId}/edit` : undefined}
+      editLabel={showEditButton && entryId ? 'Edit Entry' : undefined}
+    />
   );
 };

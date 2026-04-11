@@ -1,5 +1,10 @@
 import { format } from 'date-fns';
 
+/** Calendar day key in the user's local timezone (aligns with date-fns calendar cells). */
+export function formatLocalDateKey(date: Date): string {
+  return format(date, 'yyyy-MM-dd');
+}
+
 /**
  * Formats a date to a user-friendly format
  * @param date The date to format

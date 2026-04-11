@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "resize-blog-images": "node scripts/resize-blog-images.js",
-    "lint": "next lint",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "format": "prettier --write ."
   },
   "dependencies": {
@@ -58,12 +60,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/web-push": "^3.6.4",
-    "baseline-browser-mapping": "^2.10.12",
+    "baseline-browser-mapping": "^2.10.17",
     "eslint": "^9",
     "eslint-config-next": "16.0.8",
     "prettier": "^3.7.4",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }

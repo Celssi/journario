@@ -50,34 +50,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-### Web Push Task Notifications (Optional)
+### Web Push (Optional)
 
-Task due notifications use the Web Push API. To enable:
+Browser push subscriptions use the Web Push API. Add to `.env.local`:
 
-1. **Generate VAPID keys** (one-time):
+- `VAPID_PRIVATE_KEY` – from `npx web-push generate-vapid-keys`
+- `NEXT_PUBLIC_FIREBASE_VAPID_KEY` or `NEXT_PUBLIC_VAPID_PUBLIC_KEY` – public key for the client
 
-   ```bash
-   npx web-push generate-vapid-keys
-   ```
-
-2. **Local development**: Add to `.env.local`:
-   - `VAPID_PRIVATE_KEY` – private key from step 1
-   - `CRON_SECRET` – random string to protect the cron endpoint
-   - Use `NEXT_PUBLIC_FIREBASE_VAPID_KEY` or `NEXT_PUBLIC_VAPID_PUBLIC_KEY` for the public key (client)
-
-3. **Production (GCP Secret Manager)**: Create secrets and wire them in Cloud Build:
-   - `JOURNARIO_VAPID_PRIVATE_KEY` – private key from step 1
-   - `JOURNARIO_CRON_SECRET` – random string
-
-4. **Cloud Scheduler** (celssi project): Create the cron job to hit your Cloud Run URL:
-   ```bash
-   gcloud scheduler jobs create http send-task-notifications \
-     --schedule="*/15 * * * *" \
-     --uri="https://<YOUR_CLOUD_RUN_URL>/api/cron/send-task-notifications" \
-     --http-method=POST \
-     --headers="X-Cron-Secret=<CRON_SECRET>" \
-     --location=europe-north1
-   ```
+In production, store the private key in your host’s secret manager (for example `JOURNARIO_VAPID_PRIVATE_KEY` in GCP) and wire it into the runtime environment.
 
 ## Project Structure
 

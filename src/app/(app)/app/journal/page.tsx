@@ -9,6 +9,7 @@ import { JournalFilters } from '@/components/journal/JournalFilters';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { PageHeader } from '@/components/ui/PageHeader';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { JournalStore, UserStore } from '@/stores';
@@ -63,27 +64,32 @@ const JournalPage = observer(() => {
         onClose={() => setShowLimitDialog(false)}
         limitType="journal"
       />
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
-          {t('app.journal.title')}
-        </h1>
-        <Button
-          variant="primary"
-          className="flex items-center gap-2"
-          onClick={handleCreateNewClick}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+      <PageHeader
+        title={t('app.journal.title')}
+        actions={
+          <Button
+            variant="primary"
+            className="flex w-full items-center gap-2 sm:w-auto"
+            onClick={handleCreateNewClick}
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
-          {t('app.journal.newEntry')}
-        </Button>
-      </div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            {t('app.journal.newEntry')}
+          </Button>
+        }
+      />
 
       <div className="space-y-6">
         <JournalFilters onToggleCalendar={handleToggleCalendar} showCalendar={showCalendar} />

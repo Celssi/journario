@@ -10,6 +10,7 @@ import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError, showSuccess } from '@/lib/toast';
+import { omitTaskId } from '@/models/task';
 import { ErrorStore, TasksStore, UIStore } from '@/stores';
 import { formatDueDateTime } from '@/utils/taskUtils';
 
@@ -95,10 +96,8 @@ export function Task({ task, onUpdate }: TaskProps) {
           await TasksStore.fetchTasks(); // Refresh tasks
         } else {
           // Create a new instance of the recurring task
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { id, ...taskWithoutId } = task;
           await TasksStore.addTask({
-            ...taskWithoutId,
+            ...omitTaskId(task),
             completed: false,
             skipped: false,
             dueDate: nextDueDate,
@@ -158,10 +157,8 @@ export function Task({ task, onUpdate }: TaskProps) {
           await TasksStore.updateTaskStatus(task.id, true);
         } else {
           // Create a new instance of the recurring task
-          // eslint-disable-next-line @typescript-eslint/no-unused-vars
-          const { id, ...taskWithoutId } = task;
           await TasksStore.addTask({
-            ...taskWithoutId,
+            ...omitTaskId(task),
             completed: false,
             skipped: false,
             dueDate: nextDueDate,

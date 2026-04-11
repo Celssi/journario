@@ -121,7 +121,12 @@ export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
     <div className="group relative">
       <MiniCard
         title={resolvedTitle}
-        value={`${score} ${getMoodEmoji(score)}`}
+        value={score}
+        valueExtra={
+          <span title={getMoodLabel(score)} className="inline-block">
+            {getMoodEmoji(score)}
+          </span>
+        }
         icon={
           <svg
             xmlns="http://www.w3.org/2000/svg"

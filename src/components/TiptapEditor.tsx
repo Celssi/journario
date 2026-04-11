@@ -19,11 +19,11 @@ const TiptapToolbar = () => {
   }
 
   return (
-    <div className="tiptap-toolbar bg-white/50 dark:bg-white/5 p-1 border-b border-gray-200 dark:border-gray-700 flex flex-wrap gap-1">
+    <div className="tiptap-toolbar flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50/80 p-1 dark:border-slate-600 dark:bg-slate-800/50">
       <button
         onClick={() => editor.chain().focus().toggleBold().run()}
-        className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 ${
-          editor.isActive('bold') ? 'bg-gray-200 dark:bg-gray-700' : ''
+        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+          editor.isActive('bold') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
         title="Bold"
         type="button"
@@ -46,8 +46,8 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleItalic().run()}
-        className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 ${
-          editor.isActive('italic') ? 'bg-gray-200 dark:bg-gray-700' : ''
+        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+          editor.isActive('italic') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
         title="Italic"
         type="button"
@@ -71,8 +71,8 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-        className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 ${
-          editor.isActive('heading', { level: 2 }) ? 'bg-gray-200 dark:bg-gray-700' : ''
+        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+          editor.isActive('heading', { level: 2 }) ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
         title="Heading"
         type="button"
@@ -94,8 +94,8 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 ${
-          editor.isActive('bulletList') ? 'bg-gray-200 dark:bg-gray-700' : ''
+        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+          editor.isActive('bulletList') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
         title="Bullet List"
         type="button"
@@ -122,8 +122,8 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 ${
-          editor.isActive('orderedList') ? 'bg-gray-200 dark:bg-gray-700' : ''
+        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+          editor.isActive('orderedList') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
         title="Numbered List"
         type="button"
@@ -150,8 +150,8 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
-        className={`p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-800 ${
-          editor.isActive('blockquote') ? 'bg-gray-200 dark:bg-gray-700' : ''
+        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+          editor.isActive('blockquote') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
         title="Quote"
         type="button"

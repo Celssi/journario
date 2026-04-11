@@ -28,3 +28,10 @@ export interface Task {
 export interface TaskItem extends Task {
   completedAt?: Date;
 }
+
+/** Strip `id` when cloning a task for Firestore `add` (new document id). */
+export function omitTaskId<T extends { id: string }>(task: T): Omit<T, 'id'> {
+  const { id: _omittedId, ...rest } = task;
+  void _omittedId;
+  return rest;
+}

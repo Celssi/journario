@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -88,11 +89,7 @@ const RegisterPage = observer(() => {
 
         <Card>
           <form onSubmit={handleEmailRegister} className="space-y-6">
-            {registerError && (
-              <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm">
-                {registerError}
-              </div>
-            )}
+            {registerError && <FormErrorAlert>{registerError}</FormErrorAlert>}
 
             <div className="space-y-2">
               <Label htmlFor="name">{t('auth.register.fullName')}</Label>

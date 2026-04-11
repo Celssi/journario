@@ -13,6 +13,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
+import { formatLocalDateKey } from '@/utils/journalUtils';
 import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 
 import ErrorStore from './ErrorStore';
@@ -307,9 +308,7 @@ class JournalStore {
       }
 
       if (this.selectedDate) {
-        const entryDate = new Date(entry.createdAt.toISOString().split('T')[0]);
-        const selectedDate = new Date(this.selectedDate.toISOString().split('T')[0]);
-        matchesDate = entryDate.getTime() === selectedDate.getTime();
+        matchesDate = formatLocalDateKey(entry.createdAt) === formatLocalDateKey(this.selectedDate);
       }
 
       return matchesSearch && matchesTag && matchesMood && matchesDate;

@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -65,11 +66,7 @@ const LoginPage = observer(() => {
 
         <Card>
           <form onSubmit={handleEmailLogin} className="space-y-6">
-            {loginError && (
-              <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm">
-                {loginError}
-              </div>
-            )}
+            {loginError && <FormErrorAlert>{loginError}</FormErrorAlert>}
 
             <div className="space-y-2">
               <Label htmlFor="email">{t('auth.login.email')}</Label>

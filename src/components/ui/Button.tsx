@@ -5,7 +5,7 @@ import React, { ButtonHTMLAttributes, forwardRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'text' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'outlineAccent' | 'text' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   isLoading?: boolean;
 }
@@ -33,6 +33,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         'bg-violet-600 text-white hover:bg-violet-700 active:bg-violet-800 shadow-sm hover:shadow dark:bg-violet-500 dark:hover:bg-violet-600',
       outline:
         'bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 active:bg-slate-100 dark:bg-slate-800 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-700',
+      outlineAccent:
+        'border border-blue-600 bg-white text-blue-600 hover:bg-blue-50 active:bg-blue-100/80 dark:border-blue-500 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-blue-500/10 dark:active:bg-blue-500/15',
       text: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100',
       danger:
         'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm dark:bg-red-500 dark:hover:bg-red-600',

@@ -13,6 +13,7 @@ import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
@@ -86,14 +87,14 @@ export default function JournalEntryPage() {
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <Card>
           <CardContent className="p-6">
-            <div className="text-center py-8">
+            <EmptyState>
               <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href="/app/journal">
                 <Button variant="text" className="mt-4">
                   Return to Journal
                 </Button>
               </Link>
-            </div>
+            </EmptyState>
           </CardContent>
         </Card>
       </div>

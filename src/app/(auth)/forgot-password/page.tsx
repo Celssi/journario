@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -54,11 +55,7 @@ const ForgotPasswordPage = observer(() => {
 
         <Card>
           <form onSubmit={handleResetPassword} className="space-y-6">
-            {resetPasswordError && (
-              <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-sm">
-                {resetPasswordError}
-              </div>
-            )}
+            {resetPasswordError && <FormErrorAlert>{resetPasswordError}</FormErrorAlert>}
 
             {resetPasswordSuccess && (
               <div className="p-3 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-sm">

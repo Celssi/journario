@@ -73,6 +73,8 @@
       "untitled": "Nimetön merkintä"
     },
     "new": {
+      "heading": "Uusi päiväkirjamerkintä",
+      "titleLabel": "Otsikko",
       "title": "Uusi päiväkirjamerkintä",
       "titlePlaceholder": "Syötä otsikko (valinnainen)",
       "content": "Sisältö",

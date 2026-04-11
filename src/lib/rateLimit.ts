@@ -128,7 +128,7 @@ export function rateLimitMiddleware(
   const result = checkRateLimit(req, config);
 
   if (!result.allowed) {
-    const resetTimeSeconds = Math.ceil((result.resetTime - Date.now()) / 1000);
+    const resetTimeSeconds = Math.max(0, Math.ceil((result.resetTime - Date.now()) / 1000));
     return NextResponse.json(
       {
         error: 'Too many requests',

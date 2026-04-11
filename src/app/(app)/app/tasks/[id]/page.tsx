@@ -13,6 +13,7 @@ import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
+import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
@@ -97,14 +98,14 @@ export default function TaskPage() {
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <Card>
           <CardContent className="p-6">
-            <div className="text-center py-8">
+            <EmptyState>
               <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href="/app/tasks">
                 <Button variant="text" className="mt-4">
                   {t('app.tasks.backToTasks')}
                 </Button>
               </Link>
-            </div>
+            </EmptyState>
           </CardContent>
         </Card>
       </div>
