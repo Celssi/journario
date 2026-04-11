@@ -1,15 +1,41 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { useTranslation } from '@/hooks/useTranslation';
 
+const COOKIE_BANNER_HEIGHT_VAR = '--cookie-banner-height';
+
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (!isVisible) {
+      root.style.removeProperty(COOKIE_BANNER_HEIGHT_VAR);
+      return;
+    }
+
+    const el = bannerRef.current;
+    if (!el) return;
+
+    const syncHeight = () => {
+      root.style.setProperty(COOKIE_BANNER_HEIGHT_VAR, `${el.offsetHeight}px`);
+    };
+
+    syncHeight();
+    const observer = new ResizeObserver(syncHeight);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty(COOKIE_BANNER_HEIGHT_VAR);
+    };
+  }, [isVisible]);
 
   useEffect(() => {
     // Check if user has already made a cookie choice
@@ -50,7 +76,10 @@ export function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-neutral-900 shadow-lg border-t border-gray-200 dark:border-neutral-800 z-50">
+    <div
+      ref={bannerRef}
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900 pb-[env(safe-area-inset-bottom,0px)]"
+    >
       <div className="container mx-auto px-4 py-4 md:py-6">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex-1">

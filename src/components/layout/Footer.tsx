@@ -8,203 +8,48 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   const { t } = useTranslation();
 
+  const linkClass =
+    'text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400';
+
   return (
-    <footer className="bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 backdrop-blur-sm">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
-          {/* Product Column */}
-          <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
-              {t('navigation.footer.product')}
-            </h4>
-            <ul className="space-y-1.5">
-              <li>
-                <Link
-                  href="/app/dashboard"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.dashboard')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/app/journal"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.journal')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/app/tasks"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.tasks')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/app/analytics"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.analytics')}
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="w-full min-w-0 max-w-full bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 backdrop-blur-sm">
+      <div className="container mx-auto min-w-0 max-w-full px-4 py-4 sm:py-5">
+        <div className="flex w-full min-w-0 max-w-full flex-col items-center justify-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-1">
+          <ul
+            className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-sm"
+            role="list"
+          >
+            <li>
+              <Link href="/blog" className={linkClass}>
+                {t('navigation.topNav.blog')}
+              </Link>
+            </li>
+            <li>
+              <Link href="/pricing" className={linkClass}>
+                {t('navigation.topNav.pricing')}
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy-policy" className={linkClass}>
+                {t('navigation.footer.privacyPolicy')}
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms-of-service" className={linkClass}>
+                {t('navigation.footer.termsOfService')}
+              </Link>
+            </li>
+            <li>
+              <Link href="/cookie-policy" className={linkClass}>
+                {t('navigation.footer.cookiePolicy')}
+              </Link>
+            </li>
+          </ul>
 
-          {/* Resources Column */}
-          <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
-              {t('navigation.footer.resources')}
-            </h4>
-            <ul className="space-y-1.5">
-              <li>
-                <Link
-                  href="/docs"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.footer.documentation')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.blog')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/news"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.news')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/changelog"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.footer.changelog')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pricing"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.topNav.pricing')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal Column */}
-          <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
-              {t('navigation.footer.legal')}
-            </h4>
-            <ul className="space-y-1.5">
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.footer.privacyPolicy')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-of-service"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.footer.termsOfService')}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cookie-policy"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  {t('navigation.footer.cookiePolicy')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Other Projects Column */}
-          <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-3">
-              {t('navigation.footer.otherProjects')}
-            </h4>
-            <ul className="space-y-1.5">
-              <li>
-                <a
-                  href="https://laurimukkala.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  LauriMukkala.com — fantasy stories & webbooks.
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wryterio.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  Wryterio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://esotericwitch.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  Esoteric Witch
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://celssi.fi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 inline-block"
-                >
-                  Celssi
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center mb-2">
-            Journario
-          </h3>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-2">
-            {t('navigation.footer.tagline')}
-          </p>
-          <p className="text-center text-gray-600 dark:text-gray-400 mb-4 text-sm">
-            {t('navigation.footer.bundleNotePrefix')}{' '}
-            <a
-              href="https://laurimukkala.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-blue-600 dark:hover:text-blue-400"
-            >
-              {t('navigation.footer.bundleNoteLinkText')}
-            </a>
-            {t('navigation.footer.bundleNoteSuffix')}
-          </p>
-          <p className="text-center text-gray-600 dark:text-gray-400">
+          <span className="hidden text-gray-400 dark:text-slate-500 sm:inline" aria-hidden>
+            ·
+          </span>
+          <p className="min-w-0 max-w-full shrink text-center text-balance text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
             {t('navigation.footer.copyright', { year: currentYear })}
           </p>
         </div>

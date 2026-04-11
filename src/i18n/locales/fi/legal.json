@@ -108,38 +108,5 @@
         "email": "Sähköposti: info@esotericwitch.com"
       }
     }
-  },
-  "changelog": {
-    "title": "Muutosloki",
-    "subtitle": "Mitä muuttui ja milloin?",
-    "versions": {
-      "v0_2_0": {
-        "title": "Versio 0.2.0",
-        "date": "Heinäkuu 2024",
-        "intro": "Toinen julkaisu uusilla ominaisuuksilla ja parannuksilla:",
-        "features": {
-          "enhancedUI": "Parannettu käyttöliittymä ja käyttökokemus",
-          "journalFilters": "Laajennetut päiväkirjan suodatusvaihtoehdot",
-          "analytics": "Parannettu analytiikkasivu",
-          "performance": "Parannettu suorituskyky ja vakaus"
-        }
-      },
-      "v0_1_0": {
-        "title": "Versio 0.1.0",
-        "date": "Maaliskuu 2024",
-        "intro": "Journarion ensimmäinen versio julkaistu! Tämä ensijulkaisu sisältää:",
-        "features": {
-          "basicJournal": "Peruspäiväkirjamerkintöjen luonti ja hallinta",
-          "authentication": "Käyttäjätunnistus ja tilinhallinta",
-          "darkMode": "Tumman tilan tuki",
-          "responsive": "Responsiivinen suunnittelu kaikille laitteille",
-          "search": "Perushaku"
-        }
-      }
-    },
-    "futureUpdates": {
-      "title": "Tulevat päivitykset",
-      "content": "Kehitämme Journarioa jatkuvasti. Pysy kuulolla — lisää ominaisuuksia ja parannuksia on tulossa tulevissa päivityksissä!"
-    }
   }
 }

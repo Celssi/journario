@@ -103,17 +103,19 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-dvh`}
+        className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-svh`}
       >
         <StoreProvider>
           <PushNotificationProvider>
             <I18nProvider>
               <ThemeProvider>
                 <ConfirmProvider>
-                  <ErrorHandler />
-                  <TopNav />
-                  <main className="w-full">{children}</main>
-                  <Footer />
+                  <div className="flex min-h-svh flex-col pb-[max(env(safe-area-inset-bottom,0px),var(--cookie-banner-height,0px))]">
+                    <ErrorHandler />
+                    <TopNav />
+                    <main className="min-h-0 w-full flex-1">{children}</main>
+                    <Footer />
+                  </div>
                   <CookieConsent />
                   <ToastContainerWrapper />
                   <LoadingIndicator fullScreen />

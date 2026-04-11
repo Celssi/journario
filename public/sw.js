@@ -1,9 +1,8 @@
-const CACHE_NAME = 'journario-v2';
+const CACHE_NAME = 'journario-v3';
 const urlsToCache = [
   '/',
   '/blog',
   '/pricing',
-  '/changelog',
   '/privacy-policy',
   '/terms-of-service',
   '/cookie-policy',

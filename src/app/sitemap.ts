@@ -37,12 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: 'https://journario.com/changelog',
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as ChangeFrequency,
-      priority: 0.6,
-    },
-    {
       url: 'https://journario.com/privacy-policy',
       lastModified: new Date('2025-03-25'),
       changeFrequency: 'monthly' as ChangeFrequency,
