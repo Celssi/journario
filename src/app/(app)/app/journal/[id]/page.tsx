@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
@@ -28,6 +29,7 @@ export default function JournalEntryPage() {
   const [entry, setEntry] = useState<JournalEntry | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const { t } = useTranslation();
 
   useEffect(() => {
     const fetchEntry = async () => {
@@ -41,7 +43,7 @@ export default function JournalEntryPage() {
         const entrySnap = await getDoc(entryRef);
 
         if (!entrySnap.exists()) {
-          setError('Journal entry not found');
+          setError(t('app.journal.errors.notFound'));
           setLoading(false);
           return;
         }
@@ -58,7 +60,7 @@ export default function JournalEntryPage() {
         });
       } catch (error) {
         console.error('Error fetching journal entry:', error);
-        setError('Failed to load journal entry');
+        setError(t('app.journal.errors.loadFailed'));
       } finally {
         setLoading(false);
       }
@@ -91,7 +93,7 @@ export default function JournalEntryPage() {
               <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href="/app/journal">
                 <Button variant="text" className="mt-4">
-                  Return to Journal
+                  {t('app.journal.backToJournal')}
                 </Button>
               </Link>
             </EmptyState>

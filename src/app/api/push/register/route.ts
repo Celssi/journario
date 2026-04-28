@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   try {
     const authHeader = request.headers.get('Authorization');
     if (!authHeader?.startsWith('Bearer ')) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ code: 'unauthorized' }, { status: 401 });
     }
 
     const idToken = authHeader.slice(7);
@@ -28,10 +28,7 @@ export async function POST(request: Request) {
     const { endpoint, expirationTime, keys } = body;
 
     if (!endpoint || !keys?.p256dh || !keys?.auth) {
-      return NextResponse.json(
-        { error: 'Invalid subscription: endpoint and keys required' },
-        { status: 400 }
-      );
+      return NextResponse.json({ code: 'invalid_subscription' }, { status: 400 });
     }
 
     const userRef = db.collection('users').doc(uid);
@@ -60,8 +57,7 @@ export async function POST(request: Request) {
     if (otherSubscriptions.length > 0) {
       return NextResponse.json(
         {
-          error:
-            'Notifications are already enabled on another device. Please disable them there first.',
+          code: 'other_device_conflict',
         },
         { status: 409 }
       );
@@ -76,6 +72,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Push register error:', error);
-    return NextResponse.json({ error: 'Failed to register for notifications' }, { status: 500 });
+    return NextResponse.json({ code: 'internal' }, { status: 500 });
   }
 }

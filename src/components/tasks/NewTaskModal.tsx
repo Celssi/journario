@@ -17,9 +17,10 @@ import { TasksStore } from '@/stores';
 interface NewTaskModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onCreated?: () => void;
 }
 
-export function NewTaskModal({ isOpen, onClose }: NewTaskModalProps) {
+export function NewTaskModal({ isOpen, onClose, onCreated }: NewTaskModalProps) {
   const [user] = useAuthState(auth);
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,12 +78,12 @@ export function NewTaskModal({ isOpen, onClose }: NewTaskModalProps) {
     e.preventDefault();
 
     if (!user) {
-      setError('You must be logged in to add a task');
+      setError(t('app.tasks.errors.mustBeLoggedIn'));
       return;
     }
 
     if (!title.trim()) {
-      setError('Title is required');
+      setError(t('app.tasks.errors.titleRequired'));
       return;
     }
 
@@ -109,10 +110,11 @@ export function NewTaskModal({ isOpen, onClose }: NewTaskModalProps) {
       }
 
       resetForm();
+      onCreated?.();
       onClose();
     } catch (error) {
       console.error('Error adding task:', error);
-      setError('Failed to add task. Please try again.');
+      setError(t('app.tasks.errors.saveFailed'));
       setIsSubmitting(false);
     }
   };

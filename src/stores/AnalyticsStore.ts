@@ -1,6 +1,7 @@
 import { collection, getDocs } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
+import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { stripHtml } from '@/lib/utils';
 import { Analytics } from '@/models/analytics';
@@ -335,7 +336,7 @@ class AnalyticsStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching analytics:', error);
-        this.setError('Failed to load analytics');
+        this.setError(i18n.t('app.analytics.errors.unableToLoad'));
         this.setLoading(false);
       });
     }

@@ -12,6 +12,7 @@ import {
 } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
+import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { showError, showSuccess } from '@/lib/toast';
@@ -154,7 +155,7 @@ class TasksStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching tasks:', error);
-        this.setError('Failed to load tasks');
+        this.setError(i18n.t('app.tasks.errors.loadFailed'));
         this.setLoading(false);
       });
     }
@@ -173,7 +174,7 @@ class TasksStore {
 
       if (!taskSnap.exists()) {
         runInAction(() => {
-          this.setError('Task not found');
+          this.setError(i18n.t('app.tasks.errors.notFound'));
           this.setLoading(false);
         });
         return;
@@ -227,7 +228,7 @@ class TasksStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching task:', error);
-        this.setError('Failed to load task');
+        this.setError(i18n.t('app.tasks.errors.loadFailed'));
         this.setLoading(false);
       });
     }
@@ -236,12 +237,12 @@ class TasksStore {
   async addTask(taskData: Partial<Task>) {
     const user = auth.currentUser;
     if (!user) {
-      this.setError('You must be logged in to create a task');
+      this.setError(i18n.t('app.tasks.errors.mustBeLoggedIn'));
       return null;
     }
 
     if (!taskData.title || !taskData.title.trim()) {
-      this.setError('Task title is required');
+      this.setError(i18n.t('app.tasks.errors.titleRequired'));
       return null;
     }
 
@@ -285,7 +286,7 @@ class TasksStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error adding task:', error);
-        this.setError('Failed to save task');
+        this.setError(i18n.t('app.tasks.errors.saveFailed'));
       });
       return null;
     } finally {
@@ -298,7 +299,7 @@ class TasksStore {
   async updateTaskStatus(taskId: string, completed: boolean) {
     const user = auth.currentUser;
     if (!user) {
-      this.setError('You must be logged in to update a task');
+      this.setError(i18n.t('app.tasks.errors.mustBeLoggedIn'));
       return false;
     }
 
@@ -309,7 +310,7 @@ class TasksStore {
       // Get the task data to retrieve the title for the toast message
       const taskSnap = await getDoc(taskRef);
       const taskData = taskSnap.data();
-      const taskTitle = taskData?.title || 'Task';
+      const taskTitle = taskData?.title || i18n.t('app.tasks.toasts.untitled');
 
       await updateDoc(
         taskRef,
@@ -322,9 +323,9 @@ class TasksStore {
 
       // Show success notification
       if (completed) {
-        showSuccess(`Task "${taskTitle}" marked as completed!`);
+        showSuccess(i18n.t('app.tasks.toasts.completed', { title: taskTitle }));
       } else {
-        showSuccess(`Task "${taskTitle}" marked as not completed.`);
+        showSuccess(i18n.t('app.tasks.toasts.uncompleted', { title: taskTitle }));
       }
 
       runInAction(() => {
@@ -341,8 +342,8 @@ class TasksStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error updating task:', error);
-        this.setError('Failed to update task');
-        showError('Failed to update task status');
+        this.setError(i18n.t('app.tasks.errors.updateFailed'));
+        showError(i18n.t('app.tasks.errors.statusUpdateFailed'));
         this.setLoading(false);
       });
       return false;
@@ -352,7 +353,7 @@ class TasksStore {
   async deleteTask(taskId: string) {
     const user = auth.currentUser;
     if (!user) {
-      this.setError('You must be logged in to delete a task');
+      this.setError(i18n.t('app.tasks.errors.mustBeLoggedIn'));
       return false;
     }
 
@@ -363,13 +364,13 @@ class TasksStore {
       // Get the task data to retrieve the title before deleting
       const taskSnap = await getDoc(taskRef);
       const taskData = taskSnap.data();
-      const taskTitle = taskData?.title || 'Task';
+      const taskTitle = taskData?.title || i18n.t('app.tasks.toasts.untitled');
 
       // Delete the task
       await deleteDoc(taskRef);
 
       // Show success notification
-      showSuccess(`Task "${taskTitle}" deleted successfully!`);
+      showSuccess(i18n.t('app.tasks.toasts.deleted', { title: taskTitle }));
 
       runInAction(() => {
         this.tasks = this.tasks.filter(task => task.id !== taskId);
@@ -380,8 +381,8 @@ class TasksStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error deleting task:', error);
-        this.setError('Failed to delete task');
-        showError('Failed to delete task');
+        this.setError(i18n.t('app.tasks.deleteError'));
+        showError(i18n.t('app.tasks.deleteError'));
         this.setLoading(false);
       });
       return false;

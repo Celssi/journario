@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { showError, showSuccess } from '@/lib/toast';
@@ -30,6 +31,7 @@ interface TaskRecurrence {
 
 export default function EditTaskPage() {
   const [user] = useAuthState(auth);
+  const { t } = useTranslation();
   const router = useRouter();
   const params = useParams();
   const [loading, setLoading] = useState(true);
@@ -74,7 +76,7 @@ export default function EditTaskPage() {
         const taskSnap = await getDoc(taskRef);
 
         if (!taskSnap.exists()) {
-          setError('Task not found');
+          setError(t('app.tasks.errors.notFound'));
           setLoading(false);
           return;
         }
@@ -96,8 +98,8 @@ export default function EditTaskPage() {
         }
       } catch (error) {
         console.error('Error fetching task:', error);
-        setError('Failed to load task');
-        showError('Failed to load task');
+        setError(t('app.tasks.errors.loadFailed'));
+        showError(t('app.tasks.errors.loadFailed'));
       } finally {
         setLoading(false);
       }
@@ -124,12 +126,12 @@ export default function EditTaskPage() {
     e.preventDefault();
 
     if (!user || !params?.id) {
-      setError('You must be logged in to edit a task');
+      setError(t('app.tasks.errors.mustBeLoggedIn'));
       return;
     }
 
     if (!title.trim()) {
-      setError('Title is required');
+      setError(t('app.tasks.errors.titleRequired'));
       return;
     }
 
@@ -153,13 +155,13 @@ export default function EditTaskPage() {
       );
 
       // Show success notification
-      showSuccess(`Task "${title}" updated successfully!`);
+      showSuccess(t('app.tasks.toasts.updated', { title }));
 
       router.push('/app/tasks');
     } catch (error) {
       console.error('Error updating task:', error);
-      setError('Failed to update task. Please try again.');
-      showError('Failed to update task. Please try again.');
+      setError(t('app.tasks.errors.updateFailed'));
+      showError(t('app.tasks.errors.updateFailed'));
       setSaving(false);
     }
   };
@@ -181,7 +183,7 @@ export default function EditTaskPage() {
               <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}>
                 <Button variant="text" className="mt-4">
-                  Return to Task
+                  {t('app.tasks.backToTasks')}
                 </Button>
               </Link>
             </EmptyState>
@@ -193,7 +195,7 @@ export default function EditTaskPage() {
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
-      <TaskDetailHeader title="Edit Task" />
+      <TaskDetailHeader title={t('app.tasks.editTask')} />
 
       <TaskForm
         title={title}
@@ -225,7 +227,7 @@ export default function EditTaskPage() {
             scheduleType: newRecurrence.scheduleType || 'fromDueDate',
           });
         }}
-        submitButtonText="Update Task"
+        submitButtonText={t('common.save')}
       />
     </div>
   );

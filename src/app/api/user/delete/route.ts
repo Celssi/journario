@@ -49,6 +49,6 @@ export async function POST(request: NextRequest) {
     if (process.env.NODE_ENV === 'development') {
       console.error('Error deleting user:', error);
     }
-    return NextResponse.json({ error: 'Error deleting user' }, { status: 500 });
+    return NextResponse.json({ code: 'internal' }, { status: 500 });
   }
 }

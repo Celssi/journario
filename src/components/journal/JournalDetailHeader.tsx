@@ -27,7 +27,7 @@ export const JournalDetailHeader: React.FC<JournalDetailHeaderProps> = ({
       title={title}
       className={className}
       editHref={showEditButton && entryId ? `/app/journal/${entryId}/edit` : undefined}
-      editLabel={showEditButton && entryId ? 'Edit Entry' : undefined}
+      editLabel={showEditButton && entryId ? t('app.journal.edit.button') : undefined}
     />
   );
 };

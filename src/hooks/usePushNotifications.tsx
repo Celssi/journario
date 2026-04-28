@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 
 export type PushNotificationState = {
@@ -35,7 +36,7 @@ async function getServiceWorkerRegistration(timeoutMs = 10000): Promise<ServiceW
 
   const timeoutPromise = new Promise<never>((_, reject) => {
     setTimeout(() => {
-      reject(new Error('Service worker not ready. Please refresh the page and try again.'));
+      reject(new Error('service_worker_not_ready'));
     }, timeoutMs);
   });
 
@@ -48,7 +49,7 @@ function requestPermissionWithTimeout(timeoutMs = 10000): Promise<NotificationPe
     const permissionPromise = Notification.requestPermission();
     const timeoutPromise = new Promise<NotificationPermission>((_, reject) => {
       setTimeout(() => {
-        reject(new Error('Notification permission request timed out. Please try again.'));
+        reject(new Error('permission_timeout'));
       }, timeoutMs);
     });
     return Promise.race([permissionPromise, timeoutPromise]) as Promise<NotificationPermission>;
@@ -72,7 +73,7 @@ function requestPermissionWithTimeout(timeoutMs = 10000): Promise<NotificationPe
     setTimeout(() => {
       if (settled) return;
       settled = true;
-      reject(new Error('Notification permission request timed out. Please try again.'));
+      reject(new Error('permission_timeout'));
     }, timeoutMs);
   });
 }
@@ -93,6 +94,7 @@ export function usePushNotifications() {
 }
 
 export function PushNotificationProvider({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   const [state, setState] = useState<PushNotificationState>(() => ({
     ...defaultState,
     isSupported:
@@ -107,6 +109,32 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
   const updateState = useCallback((updates: Partial<PushNotificationState>) => {
     setState(prev => ({ ...prev, ...updates }));
   }, []);
+
+  const getErrorMessage = useCallback(
+    (code: string) => {
+      switch (code) {
+        case 'service_worker_not_ready':
+          return t('auth.profile.notifications.errors.serviceWorkerNotReady');
+        case 'permission_timeout':
+          return t('auth.profile.notifications.errors.permissionTimeout');
+        case 'push_not_configured':
+          return t('auth.profile.notifications.errors.pushNotConfigured');
+        case 'other_device_conflict':
+          return t('auth.profile.notifications.errors.otherDeviceConflict');
+        case 'unauthorized':
+          return t('auth.profile.notifications.errors.unauthorized');
+        case 'endpoint_required':
+          return t('auth.profile.notifications.error');
+        case 'invalid_subscription':
+          return t('auth.profile.notifications.error');
+        case 'internal':
+          return t('auth.profile.notifications.error');
+        default:
+          return t('auth.profile.notifications.error');
+      }
+    },
+    [t]
+  );
 
   const subscribe = useCallback(async (): Promise<boolean> => {
     if (!state.isSupported) return false;
@@ -159,7 +187,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
         process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
       if (!publicKey) {
         updateState({
-          error: 'Push not configured',
+          error: getErrorMessage('push_not_configured'),
         });
         return false;
       }
@@ -185,18 +213,16 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
       });
 
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-
-        if (res.status === 409) {
-          updateState({
-            error:
-              data.error ||
-              'Notifications are already enabled on another device. Please disable them there first.',
-          });
-          return false;
-        }
-
-        throw new Error(data.error || 'Failed to register');
+        const data = (await res.json().catch(() => ({}))) as { code?: string };
+        const code =
+          data.code ||
+          (res.status === 409
+            ? 'other_device_conflict'
+            : res.status === 401
+              ? 'unauthorized'
+              : 'internal');
+        updateState({ error: getErrorMessage(code) });
+        return false;
       }
 
       updateState({
@@ -205,14 +231,15 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
       });
       return true;
     } catch (err) {
+      const code = err instanceof Error ? err.message : 'internal';
       updateState({
-        error: err instanceof Error ? err.message : 'Failed to enable notifications',
+        error: getErrorMessage(code),
       });
       return false;
     } finally {
       updateState({ isLoading: false });
     }
-  }, [state.isSupported, updateState]);
+  }, [state.isSupported, updateState, getErrorMessage]);
 
   const unsubscribe = useCallback(async (): Promise<boolean> => {
     if (!state.isSupported) return false;
@@ -226,7 +253,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
       if (subscription && user) {
         const idToken = await user.getIdToken();
-        await fetch('/api/push/unregister', {
+        const res = await fetch('/api/push/unregister', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -234,6 +261,12 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
           },
           body: JSON.stringify({ endpoint: subscription.endpoint }),
         });
+        if (!res.ok) {
+          const data = (await res.json().catch(() => ({}))) as { code?: string };
+          const code = data.code || (res.status === 401 ? 'unauthorized' : 'internal');
+          updateState({ error: getErrorMessage(code) });
+          return false;
+        }
         await subscription.unsubscribe();
       }
 
@@ -244,14 +277,15 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
       });
       return true;
     } catch (err) {
+      const code = err instanceof Error ? err.message : 'internal';
       updateState({
-        error: err instanceof Error ? err.message : 'Failed to disable notifications',
+        error: getErrorMessage(code),
       });
       return false;
     } finally {
       updateState({ isLoading: false });
     }
-  }, [state.isSupported, updateState]);
+  }, [state.isSupported, updateState, getErrorMessage]);
 
   // Check if already subscribed (from SW)
   useEffect(() => {

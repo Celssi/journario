@@ -42,7 +42,7 @@ export default function TaskPage() {
         const taskSnap = await getDoc(taskRef);
 
         if (!taskSnap.exists()) {
-          setError('Task not found');
+          setError(t('app.tasks.errors.notFound'));
           setLoading(false);
           return;
         }
@@ -69,7 +69,7 @@ export default function TaskPage() {
         });
       } catch (error) {
         console.error('Error fetching task:', error);
-        setError('Failed to load task');
+        setError(t('app.tasks.errors.loadFailed'));
       } finally {
         setLoading(false);
       }
@@ -184,10 +184,12 @@ export default function TaskPage() {
               {task.recurrence && task.recurrence.frequency !== 'none' && (
                 <div className="mt-2 text-sm text-gray-600 dark:text-gray-300">
                   <p>
-                    Repeats {task.recurrence.frequency}{' '}
-                    {task.recurrence.interval > 1 && `(every ${task.recurrence.interval})`}
+                    {t('app.tasks.detail.repeats')}{' '}
+                    {t(`app.tasks.form.recurrence.${task.recurrence.frequency}`)}{' '}
+                    {task.recurrence.interval > 1 &&
+                      `(${t('app.tasks.form.recurrence.repeatEvery')} ${task.recurrence.interval})`}
                     {task.recurrence.endDate &&
-                      ` until ${formatDueDateTime(task.recurrence.endDate, null)}`}
+                      ` ${t('app.tasks.detail.until')} ${formatDueDateTime(task.recurrence.endDate, null)}`}
                   </p>
                 </div>
               )}
@@ -196,8 +198,14 @@ export default function TaskPage() {
 
           <div className="pt-4 border-t border-gray-200 dark:border-gray-800">
             <div className="flex justify-between text-sm text-gray-500 dark:text-gray-300">
-              <span>Created: {task.createdAt.toLocaleDateString()}</span>
-              {task.updatedAt && <span>Updated: {task.updatedAt.toLocaleDateString()}</span>}
+              <span>
+                {t('app.tasks.detail.created')}: {task.createdAt.toLocaleDateString()}
+              </span>
+              {task.updatedAt && (
+                <span>
+                  {t('app.tasks.detail.updated')}: {task.updatedAt.toLocaleDateString()}
+                </span>
+              )}
             </div>
           </div>
         </CardContent>

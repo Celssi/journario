@@ -10,6 +10,7 @@ import {
 } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
+import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
@@ -123,7 +124,7 @@ class JournalStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching journal entries:', error);
-        this.setError('Failed to load journal entries');
+        this.setError(i18n.t('app.journal.errors.loadFailed'));
         this.setLoading(false);
       });
     }
@@ -142,7 +143,7 @@ class JournalStore {
 
       if (!entrySnap.exists()) {
         runInAction(() => {
-          this.setError('Journal entry not found');
+          this.setError(i18n.t('app.journal.errors.notFound'));
           this.setLoading(false);
         });
         return;
@@ -176,7 +177,7 @@ class JournalStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching journal entry:', error);
-        this.setError('Failed to load journal entry');
+        this.setError(i18n.t('app.journal.errors.loadFailed'));
         this.setLoading(false);
       });
     }
@@ -185,12 +186,12 @@ class JournalStore {
   async addEntry(title: string, content: string, mood: string, tags: string, entryDate?: Date) {
     const user = auth.currentUser;
     if (!user) {
-      this.setError('You must be logged in to create a journal entry');
+      this.setError(i18n.t('app.journal.errors.mustBeLoggedIn'));
       return null;
     }
 
     if (!content.trim()) {
-      this.setError('Journal content is required');
+      this.setError(i18n.t('app.journal.new.errors.contentRequired'));
       return null;
     }
 
@@ -204,7 +205,7 @@ class JournalStore {
       this.setError('');
 
       const entryData = {
-        title: title.trim() || `Journal Entry - ${(entryDate || new Date()).toLocaleDateString()}`,
+        title: title.trim() || (entryDate || new Date()).toLocaleDateString(),
         content: content.trim(),
         mood: mood || null,
         createdAt: entryDate || new Date(),
@@ -220,7 +221,7 @@ class JournalStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error adding journal entry:', error);
-        this.setError('Failed to save journal entry');
+        this.setError(i18n.t('app.journal.new.errors.saveError'));
       });
       return null;
     } finally {
@@ -233,7 +234,7 @@ class JournalStore {
   async deleteEntry(entryId: string) {
     const user = auth.currentUser;
     if (!user) {
-      this.setError('You must be logged in to delete a journal entry');
+      this.setError(i18n.t('app.journal.errors.mustBeLoggedIn'));
       return false;
     }
 
@@ -244,13 +245,13 @@ class JournalStore {
       // Get the entry data to retrieve the title before deleting
       const entrySnap = await getDoc(entryRef);
       const entryData = entrySnap.data();
-      const entryTitle = entryData?.title || 'Journal entry';
+      const entryTitle = entryData?.title || i18n.t('app.journal.entry.untitled');
 
       // Delete the entry
       await deleteDoc(entryRef);
 
       // Show success notification
-      showSuccess(`Journal entry "${entryTitle}" deleted successfully!`);
+      showSuccess(i18n.t('app.journal.toasts.deleted', { title: entryTitle }));
 
       runInAction(() => {
         this.entries = this.entries.filter(entry => entry.id !== entryId);
@@ -262,8 +263,8 @@ class JournalStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error deleting journal entry:', error);
-        this.setError('Failed to delete journal entry');
-        showError('Failed to delete journal entry');
+        this.setError(i18n.t('app.journal.entry.deleteError'));
+        showError(i18n.t('app.journal.entry.deleteError'));
         this.setLoading(false);
       });
       return false;

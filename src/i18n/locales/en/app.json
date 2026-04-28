@@ -3,6 +3,9 @@
     "title": "Welcome",
     "newEntry": "New Entry",
     "newTask": "New Task",
+    "errors": {
+      "loadFailed": "Failed to load dashboard"
+    },
     "stats": {
       "title": "Your Overview",
       "journalEntries": "Journal Entries",
@@ -102,6 +105,17 @@
       "saving": "Saving...",
       "cancel": "Cancel"
     },
+    "toasts": {
+      "updated": "Journal entry \"{{title}}\" updated successfully!",
+      "deleted": "Journal entry \"{{title}}\" deleted successfully!"
+    },
+    "errors": {
+      "notFound": "Journal entry not found",
+      "loadFailed": "Failed to load journal entry",
+      "updateFailed": "Failed to update entry. Please try again.",
+      "titleRequired": "Title is required",
+      "mustBeLoggedIn": "You must be logged in to perform this action"
+    },
     "viewAll": "View All",
     "moods": {
       "happy": "Happy",
@@ -140,6 +154,15 @@
     },
     "showCompleted": "Show Completed",
     "hideCompleted": "Hide Completed",
+    "actions": {
+      "skip": "Skip"
+    },
+    "detail": {
+      "repeats": "Repeats",
+      "until": "until",
+      "created": "Created",
+      "updated": "Updated"
+    },
     "sortByCreated": "Sort by Created",
     "sortByDue": "Sort by Due Date",
     "sortByPriority": "Sort by Priority",
@@ -157,6 +180,10 @@
       "tomorrow": "Tomorrow",
       "future": "Future",
       "noDueDate": "No Due Date"
+    },
+    "list": {
+      "noDueDate": "No due date",
+      "duePrefix": "Due"
     },
     "form": {
       "title": "Title",
@@ -196,7 +223,25 @@
     "delete": "Delete",
     "deleteTitle": "Delete Task",
     "deleteConfirm": "Are you sure you want to delete this task?",
-    "deleteError": "Failed to delete task. Please try again."
+    "deleteError": "Failed to delete task. Please try again.",
+    "toasts": {
+      "updated": "Task \"{{title}}\" updated successfully!",
+      "deleted": "Task \"{{title}}\" deleted successfully!",
+      "completed": "Task \"{{title}}\" marked as completed!",
+      "uncompleted": "Task \"{{title}}\" marked as not completed.",
+      "skipped": "Task \"{{title}}\" skipped successfully!",
+      "untitled": "Task"
+    },
+    "errors": {
+      "notFound": "Task not found",
+      "loadFailed": "Failed to load task",
+      "updateFailed": "Failed to update task. Please try again.",
+      "saveFailed": "Failed to save task",
+      "titleRequired": "Title is required",
+      "mustBeLoggedIn": "You must be logged in to perform this action",
+      "statusUpdateFailed": "Failed to update task status",
+      "skipFailed": "Failed to skip task"
+    }
   },
   "tags": {
     "title": "Tags",
@@ -225,6 +270,18 @@
     "error": {
       "tagExists": "This tag already exists",
       "createFailed": "Failed to create tag. Please try again."
+    },
+    "toasts": {
+      "created": "Tag \"{{name}}\" created successfully!",
+      "renamed": "Tag \"{{from}}\" renamed to \"{{to}}\" successfully!",
+      "deleted": "Tag \"{{name}}\" deleted successfully!"
+    },
+    "errors": {
+      "loadFailed": "Failed to load tags",
+      "createFailed": "Failed to create tag",
+      "renameFailed": "Failed to rename tag",
+      "deleteFailed": "Failed to delete tag",
+      "limitReached": "You have reached the tag limit for the free tier."
     }
   },
   "analytics": {

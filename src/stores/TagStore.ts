@@ -1,6 +1,7 @@
 import { addDoc, collection, deleteDoc, getDocs, query, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
+import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
@@ -164,7 +165,7 @@ class TagStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error fetching tags:', error);
-        this.setError('Failed to load tags');
+        this.setError(i18n.t('app.tags.errors.loadFailed'));
         this.setLoading(false);
       });
     }
@@ -180,7 +181,7 @@ class TagStore {
     // Check if tag already exists
     if (this.tags.some(tag => tag.name.toLowerCase() === trimmedTagName.toLowerCase())) {
       runInAction(() => {
-        this.setError('This tag already exists');
+        this.setError(i18n.t('app.tags.error.tagExists'));
       });
       return false;
     }
@@ -188,7 +189,7 @@ class TagStore {
     // Check for free tier limits
     if (hasReachedTagLimit(this.tags.length, UserStore.currentUser?.isPremium)) {
       runInAction(() => {
-        this.setError('You have reached the tag limit for the free tier.');
+        this.setError(i18n.t('app.tags.errors.limitReached'));
       });
       return 'limit-reached';
     }
@@ -230,7 +231,7 @@ class TagStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error creating tag:', error);
-        this.setError('Failed to create tag');
+        this.setError(i18n.t('app.tags.errors.createFailed'));
         this.setIsCreating(false);
       });
       return false;
@@ -315,7 +316,7 @@ class TagStore {
       // Show success notification
       const originalTagName = this.editingTag.original;
       const newTagName = this.editingTag.new;
-      showSuccess(`Tag "${originalTagName}" renamed to "${newTagName}" successfully!`);
+      showSuccess(i18n.t('app.tags.toasts.renamed', { from: originalTagName, to: newTagName }));
 
       // Update local state
       runInAction(() => {
@@ -344,7 +345,7 @@ class TagStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error renaming tag:', error);
-        this.setError('Failed to rename tag');
+        this.setError(i18n.t('app.tags.errors.renameFailed'));
         this.setIsCreating(false);
       });
       return false;
@@ -405,7 +406,7 @@ class TagStore {
       await Promise.all([...journalPromises, ...tasksPromises]);
 
       // Show success notification
-      showSuccess(`Tag "${tagName}" deleted successfully!`);
+      showSuccess(i18n.t('app.tags.toasts.deleted', { name: tagName }));
 
       // Update local state
       runInAction(() => {
@@ -417,7 +418,7 @@ class TagStore {
     } catch (error) {
       runInAction(() => {
         console.error('Error deleting tag:', error);
-        this.setError('Failed to delete tag');
+        this.setError(i18n.t('app.tags.errors.deleteFailed'));
         this.setIsCreating(false);
       });
       return false;

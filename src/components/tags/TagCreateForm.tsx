@@ -30,7 +30,7 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
 
     if (result) {
       // Show success notification
-      showSuccess(`Tag "${newTagName}" created successfully!`);
+      showSuccess(t('app.tags.toasts.created', { name: newTagName }));
 
       setNewTagName('');
       TagStore.setIsCreating(false);

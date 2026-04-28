@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { tagChipClassName } from '@/components/ui/tagChipStyles';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { showError } from '@/lib/toast';
 
@@ -73,6 +74,7 @@ export function RecentList({
   onTaskUpdate,
 }: RecentListProps) {
   const [user] = useAuthState(auth);
+  const { t } = useTranslation();
 
   const toggleTaskComplete = async (taskId: string, currentStatus: boolean) => {
     if (!user) return;
@@ -88,7 +90,7 @@ export function RecentList({
       }
     } catch (error) {
       console.error('Error updating task:', error);
-      showError('Failed to update task status');
+      showError(t('app.tasks.errors.statusUpdateFailed'));
     }
   };
 

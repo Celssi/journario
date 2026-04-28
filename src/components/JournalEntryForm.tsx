@@ -108,7 +108,7 @@ export const JournalEntryForm = observer(
         }
       } catch (err) {
         // Use ErrorStore to handle errors
-        const error = err instanceof Error ? err.message : 'Failed to submit journal entry';
+        const error = err instanceof Error ? err.message : t('app.journal.new.errors.saveError');
         ErrorStore.addError(error, 'JournalEntryForm', 'error');
 
         if (formId) {

@@ -14,12 +14,14 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
 
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
+  const { t } = useTranslation();
   const router = useRouter();
   const params = useParams();
   const [loading, setLoading] = useState(true);
@@ -51,8 +53,8 @@ export default function EditJournalEntryPage() {
         const entrySnap = await getDoc(entryRef);
 
         if (!entrySnap.exists()) {
-          setError('Journal entry not found');
-          showError('Journal entry not found');
+          setError(t('app.journal.errors.notFound'));
+          showError(t('app.journal.errors.notFound'));
           setLoading(false);
           return;
         }
@@ -64,8 +66,8 @@ export default function EditJournalEntryPage() {
         setTags(data.tags?.join(', ') || '');
       } catch (error) {
         console.error('Error fetching journal entry:', error);
-        setError('Failed to load journal entry');
-        showError('Failed to load journal entry');
+        setError(t('app.journal.errors.loadFailed'));
+        showError(t('app.journal.errors.loadFailed'));
       } finally {
         setLoading(false);
       }
@@ -78,17 +80,17 @@ export default function EditJournalEntryPage() {
     e.preventDefault();
 
     if (!user || !params?.id) {
-      setError('You must be logged in to edit an entry');
+      setError(t('app.journal.errors.mustBeLoggedIn'));
       return;
     }
 
     if (!title.trim()) {
-      setError('Title is required');
+      setError(t('app.journal.errors.titleRequired'));
       return;
     }
 
     if (!content.trim()) {
-      setError('Content is required');
+      setError(t('app.journal.new.errors.contentRequired'));
       return;
     }
 
@@ -113,13 +115,13 @@ export default function EditJournalEntryPage() {
       });
 
       // Show success notification
-      showSuccess(`Journal entry "${title.trim()}" updated successfully!`);
+      showSuccess(t('app.journal.toasts.updated', { title: title.trim() }));
 
       router.push(`/app/journal/${params.id}`);
     } catch (error) {
       console.error('Error updating journal entry:', error);
-      setError('Failed to update entry. Please try again.');
-      showError('Failed to update entry. Please try again.');
+      setError(t('app.journal.errors.updateFailed'));
+      showError(t('app.journal.errors.updateFailed'));
       setSaving(false);
     }
   };
@@ -141,7 +143,7 @@ export default function EditJournalEntryPage() {
               <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
               <Link href={params?.id ? `/app/journal/${params.id}` : '/app/journal'}>
                 <Button variant="text" className="mt-4">
-                  Return to Entry
+                  {t('app.journal.backToJournal')}
                 </Button>
               </Link>
             </EmptyState>
@@ -153,7 +155,10 @@ export default function EditJournalEntryPage() {
 
   return (
     <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
-      <JournalDetailHeader title="Edit Journal Entry" backUrl={`/app/journal/${params?.id}`} />
+      <JournalDetailHeader
+        title={t('app.journal.edit.title')}
+        backUrl={`/app/journal/${params?.id}`}
+      />
 
       <JournalEntryForm
         title={title}
@@ -167,8 +172,8 @@ export default function EditJournalEntryPage() {
         onContentChangeAction={setContent}
         onMoodChangeAction={setMood}
         onTagsChangeAction={handleTagChange}
-        submitButtonText="Save Changes"
-        cancelButtonText="Cancel"
+        submitButtonText={t('common.save')}
+        cancelButtonText={t('common.cancel')}
         cancelButtonHref={`/app/journal/${params?.id}`}
         isEdit
       />

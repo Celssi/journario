@@ -3,6 +3,9 @@
     "title": "Tervetuloa",
     "newEntry": "Uusi merkintä",
     "newTask": "Uusi tehtävä",
+    "errors": {
+      "loadFailed": "Hallintapaneelin lataaminen epäonnistui"
+    },
     "stats": {
       "title": "Yhteenveto",
       "journalEntries": "Päiväkirjamerkinnät",
@@ -102,6 +105,17 @@
       "saving": "Tallennetaan...",
       "cancel": "Peruuta"
     },
+    "toasts": {
+      "updated": "Päiväkirjamerkintä \"{{title}}\" päivitettiin onnistuneesti!",
+      "deleted": "Päiväkirjamerkintä \"{{title}}\" poistettiin onnistuneesti!"
+    },
+    "errors": {
+      "notFound": "Päiväkirjamerkintää ei löytynyt",
+      "loadFailed": "Päiväkirjamerkinnän lataaminen epäonnistui",
+      "updateFailed": "Merkinnän päivitys epäonnistui. Yritä uudelleen.",
+      "titleRequired": "Otsikko on pakollinen",
+      "mustBeLoggedIn": "Sinun täytyy olla kirjautunut tehdäksesi tämän"
+    },
     "viewAll": "Näytä kaikki",
     "moods": {
       "happy": "Iloinen",
@@ -140,6 +154,15 @@
     },
     "showCompleted": "Näytä valmiit",
     "hideCompleted": "Piilota valmiit",
+    "actions": {
+      "skip": "Ohita"
+    },
+    "detail": {
+      "repeats": "Toistuu",
+      "until": "asti",
+      "created": "Luotu",
+      "updated": "Päivitetty"
+    },
     "sortByCreated": "Lajittele luontipäivän mukaan",
     "sortByDue": "Lajittele määräpäivän mukaan",
     "sortByPriority": "Lajittele prioriteetin mukaan",
@@ -157,6 +180,10 @@
       "tomorrow": "Huomenna",
       "future": "Tulevat",
       "noDueDate": "Ei määräpäivää"
+    },
+    "list": {
+      "noDueDate": "Ei määräpäivää",
+      "duePrefix": "Määräpäivä"
     },
     "form": {
       "title": "Otsikko",
@@ -196,7 +223,25 @@
     "delete": "Poista",
     "deleteTitle": "Poista tehtävä",
     "deleteConfirm": "Haluatko varmasti poistaa tämän tehtävän?",
-    "deleteError": "Tehtävän poistaminen epäonnistui. Yritä uudelleen."
+    "deleteError": "Tehtävän poistaminen epäonnistui. Yritä uudelleen.",
+    "toasts": {
+      "updated": "Tehtävä \"{{title}}\" päivitettiin onnistuneesti!",
+      "deleted": "Tehtävä \"{{title}}\" poistettiin onnistuneesti!",
+      "completed": "Tehtävä \"{{title}}\" merkitty valmiiksi!",
+      "uncompleted": "Tehtävä \"{{title}}\" merkitty keskeneräiseksi.",
+      "skipped": "Tehtävä \"{{title}}\" ohitettiin onnistuneesti!",
+      "untitled": "Tehtävä"
+    },
+    "errors": {
+      "notFound": "Tehtävää ei löytynyt",
+      "loadFailed": "Tehtävän lataaminen epäonnistui",
+      "updateFailed": "Tehtävän päivitys epäonnistui. Yritä uudelleen.",
+      "saveFailed": "Tehtävän tallentaminen epäonnistui",
+      "titleRequired": "Otsikko on pakollinen",
+      "mustBeLoggedIn": "Sinun täytyy olla kirjautunut tehdäksesi tämän",
+      "statusUpdateFailed": "Tehtävän tilan päivittäminen epäonnistui",
+      "skipFailed": "Tehtävän ohittaminen epäonnistui"
+    }
   },
   "tags": {
     "title": "Tunnisteet",
@@ -225,6 +270,18 @@
     "error": {
       "tagExists": "Tämä tunniste on jo olemassa",
       "createFailed": "Tunnisteen luominen epäonnistui. Yritä uudelleen."
+    },
+    "toasts": {
+      "created": "Tunniste \"{{name}}\" luotiin onnistuneesti!",
+      "renamed": "Tunniste \"{{from}}\" nimettiin muotoon \"{{to}}\" onnistuneesti!",
+      "deleted": "Tunniste \"{{name}}\" poistettiin onnistuneesti!"
+    },
+    "errors": {
+      "loadFailed": "Tunnisteiden lataaminen epäonnistui",
+      "createFailed": "Tunnisteen luominen epäonnistui",
+      "renameFailed": "Tunnisteen nimeäminen epäonnistui",
+      "deleteFailed": "Tunnisteen poistaminen epäonnistui",
+      "limitReached": "Olet saavuttanut ilmaisen tason tunnisterajan."
     }
   },
   "analytics": {

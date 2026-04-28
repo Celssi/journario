@@ -7,5 +7,18 @@
   "saving": "Tallennetaan...",
   "cancel": "Peruuta",
   "confirm": "Vahvista",
-  "add": "Lisää"
+  "add": "Lisää",
+  "errorPage": {
+    "title": "Jokin meni pieleen",
+    "description": "Tapahtui odottamaton virhe. Yritä uudelleen.",
+    "tryAgain": "Yritä uudelleen",
+    "goHome": "Siirry etusivulle",
+    "backToDashboard": "Takaisin hallintapaneeliin"
+  },
+  "date": {
+    "today": "Tänään",
+    "tomorrow": "Huomenna",
+    "yesterday": "Eilen",
+    "at": "klo"
+  }
 }

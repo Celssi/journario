@@ -1,5 +1,7 @@
 import { format } from 'date-fns';
 
+import i18n from '@/i18n/config';
+
 /**
  * Formats a date to a user-friendly format
  * @param date The date to format
@@ -15,8 +17,8 @@ export const formatDueDate = (date: Date): string => {
   const isToday = date.toDateString() === today.toDateString();
   const isTomorrow = date.toDateString() === tomorrow.toDateString();
 
-  if (isToday) return 'Today';
-  if (isTomorrow) return 'Tomorrow';
+  if (isToday) return i18n.t('common.date.today');
+  if (isTomorrow) return i18n.t('common.date.tomorrow');
 
   return format(date, 'MMM d, yyyy');
 };
@@ -31,7 +33,7 @@ export const formatDueDateTime = (date: Date, dueTime?: string | null): string =
   const dateStr = formatDueDate(date);
   if (!dueTime) return dateStr;
   const timeStr = formatTime(dueTime);
-  return timeStr ? `${dateStr} at ${timeStr}` : dateStr;
+  return timeStr ? `${dateStr} ${i18n.t('common.date.at')} ${timeStr}` : dateStr;
 };
 
 /**

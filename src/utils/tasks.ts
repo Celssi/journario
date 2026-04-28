@@ -21,7 +21,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
       groups[4].items.push({
         id: task.id,
         title: task.title,
-        subtitle: 'No due date',
+        subtitle: t('app.tasks.list.noDueDate'),
         tags: task.tags,
         href: `/app/tasks/${task.id}`,
       });
@@ -35,7 +35,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[0].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${dueStr}`,
+          subtitle: `${t('app.tasks.list.duePrefix')}: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });
@@ -43,7 +43,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[1].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${dueStr}`,
+          subtitle: `${t('app.tasks.list.duePrefix')}: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });
@@ -51,7 +51,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[2].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${dueStr}`,
+          subtitle: `${t('app.tasks.list.duePrefix')}: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });
@@ -59,7 +59,7 @@ export function groupTasks(tasks: Task[], t: (key: string) => string): Group[] {
         groups[3].items.push({
           id: task.id,
           title: task.title,
-          subtitle: `Due: ${dueStr}`,
+          subtitle: `${t('app.tasks.list.duePrefix')}: ${dueStr}`,
           tags: task.tags,
           href: `/app/tasks/${task.id}`,
         });

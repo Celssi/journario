@@ -14,6 +14,7 @@ import {
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
+import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { hasFullAccessEmail } from '@/lib/fullAccessAllowlist';
 import { showError, showSuccess } from '@/lib/toast';
@@ -67,7 +68,7 @@ class UserStore {
         } catch (err) {
           console.error('Error in auth state listener:', err);
           runInAction(() => {
-            this.setError('Failed to load user data');
+            this.setError(i18n.t('auth.profile.errors.loadUserDataFailed'));
             this.loading = false;
           });
         }
@@ -178,21 +179,21 @@ class UserStore {
       });
 
       // Show success toast
-      showSuccess('Profile updated successfully!');
+      showSuccess(i18n.t('auth.profile.errors.saveSuccess'));
 
       runInAction(() => {
         if (this.currentUser) {
           this.currentUser.displayName = displayName;
           this.currentUser.timezone = timezone;
         }
-        this.saveSuccess = 'Profile updated successfully';
+        this.saveSuccess = i18n.t('auth.profile.errors.saveSuccess');
         this.isSaving = false;
       });
       return true;
     } catch (error) {
       console.error('Error updating profile:', error);
 
-      const errorMessage = 'Failed to update profile';
+      const errorMessage = i18n.t('auth.profile.errors.saveError');
 
       runInAction(() => {
         this.setError(errorMessage);
@@ -214,8 +215,9 @@ class UserStore {
     if (!auth.currentUser || !auth.currentUser.email) return false;
 
     if (newPassword !== confirmPassword) {
-      this.setPasswordError('New passwords do not match');
-      showError('New passwords do not match');
+      const msg = i18n.t('auth.profile.changePassword.errors.passwordMismatch');
+      this.setPasswordError(msg);
+      showError(msg);
       return false;
     }
 
@@ -229,10 +231,10 @@ class UserStore {
       await updatePassword(auth.currentUser, newPassword);
 
       // Show success toast
-      showSuccess('Password changed successfully!');
+      showSuccess(i18n.t('auth.profile.changePassword.success'));
 
       runInAction(() => {
-        this.passwordSuccess = 'Password changed successfully';
+        this.passwordSuccess = i18n.t('auth.profile.changePassword.success');
         this.isChangingPassword = false;
       });
       return true;
@@ -240,9 +242,9 @@ class UserStore {
       console.error('Error changing password:', error);
       const firebaseError = error as FirebaseError;
 
-      let errorMessage = 'Failed to change password';
+      let errorMessage = i18n.t('auth.profile.changePassword.errors.generic');
       if (firebaseError.code === 'auth/wrong-password') {
-        errorMessage = 'Current password is incorrect';
+        errorMessage = i18n.t('auth.profile.changePassword.errors.wrongPassword');
       }
 
       runInAction(() => {
@@ -276,17 +278,23 @@ class UserStore {
 
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to delete account');
+        const code = (data as { code?: string; error?: string })?.code;
+        const msg =
+          code === 'internal'
+            ? i18n.t('auth.profile.deleteAccount.errors.generic')
+            : (data as { error?: string })?.error ||
+              i18n.t('auth.profile.deleteAccount.errors.generic');
+        throw new Error(msg);
       }
 
       await signOut(auth);
-      showSuccess('Account deleted successfully');
+      showSuccess(i18n.t('auth.profile.deleteAccount.success'));
       return true;
     } catch (error) {
       const firebaseError = error as FirebaseError;
-      let errorMessage = 'Failed to delete account. Please try again.';
+      let errorMessage = i18n.t('auth.profile.deleteAccount.errors.generic');
       if (firebaseError.code === 'auth/wrong-password') {
-        errorMessage = 'Current password is incorrect';
+        errorMessage = i18n.t('auth.profile.deleteAccount.errors.wrongPassword');
       } else if (error instanceof Error) {
         errorMessage = error.message;
       }
@@ -305,7 +313,7 @@ class UserStore {
       await signInWithEmailAndPassword(auth, email, password);
 
       // Show success toast
-      showSuccess('Login successful!');
+      showSuccess(i18n.t('auth.login.success'));
 
       runInAction(() => {
         this.authLoading = false;
@@ -315,19 +323,21 @@ class UserStore {
       console.error('Login error:', error);
       const firebaseError = error as FirebaseError;
 
-      let errorMessage = 'Failed to login';
+      let errorMessage = i18n.t('auth.login.errors.generic');
       switch (firebaseError.code) {
         case 'auth/invalid-email':
         case 'auth/user-not-found':
         case 'auth/wrong-password':
-          errorMessage = 'Invalid email or password';
+          errorMessage = i18n.t('auth.login.errors.invalidCredentials');
           break;
         case 'auth/too-many-requests':
-          errorMessage = 'Too many failed login attempts, please try again later';
+          errorMessage = i18n.t('auth.login.errors.tooManyAttempts');
           break;
         case 'auth/user-disabled':
-          errorMessage = 'This account has been disabled';
+          errorMessage = i18n.t('auth.login.errors.userDisabled');
           break;
+        default:
+          errorMessage = i18n.t('auth.login.errors.generic');
       }
 
       runInAction(() => {
@@ -351,7 +361,7 @@ class UserStore {
       await signInWithPopup(auth, provider);
 
       // Show success toast
-      showSuccess('Login successful!');
+      showSuccess(i18n.t('auth.login.success'));
 
       runInAction(() => {
         this.authLoading = false;
@@ -360,7 +370,7 @@ class UserStore {
     } catch (error) {
       console.error('Google login error:', error);
 
-      const errorMessage = 'An error occurred during Google login. Please try again.';
+      const errorMessage = i18n.t('auth.login.errors.googleError');
 
       runInAction(() => {
         this.loginError = errorMessage;
@@ -400,7 +410,7 @@ class UserStore {
       });
 
       // Show success toast
-      showSuccess('Account created successfully!');
+      showSuccess(i18n.t('auth.register.success'));
 
       runInAction(() => {
         this.authLoading = false;
@@ -410,17 +420,19 @@ class UserStore {
       console.error('Registration error:', error);
       const firebaseError = error as FirebaseError;
 
-      let errorMessage = 'Failed to create account';
+      let errorMessage = i18n.t('auth.register.errors.generic');
       switch (firebaseError.code) {
         case 'auth/email-already-in-use':
-          errorMessage = 'This email is already in use';
+          errorMessage = i18n.t('auth.register.errors.emailInUse');
           break;
         case 'auth/invalid-email':
-          errorMessage = 'Invalid email address';
+          errorMessage = i18n.t('auth.register.errors.invalidEmail');
           break;
         case 'auth/weak-password':
-          errorMessage = 'Password is too weak';
+          errorMessage = i18n.t('auth.register.errors.weakPassword');
           break;
+        default:
+          errorMessage = i18n.t('auth.register.errors.generic');
       }
 
       runInAction(() => {
@@ -465,10 +477,10 @@ class UserStore {
         });
 
         // Show success toast for new account
-        showSuccess('Account created successfully!');
+        showSuccess(i18n.t('auth.register.success'));
       } else {
         // Show success toast for login
-        showSuccess('Login successful!');
+        showSuccess(i18n.t('auth.login.success'));
       }
 
       runInAction(() => {
@@ -479,7 +491,7 @@ class UserStore {
     } catch (error) {
       console.error('Google registration error:', error);
 
-      const errorMessage = 'An error occurred during registration. Please try again.';
+      const errorMessage = i18n.t('auth.register.errors.generic');
 
       runInAction(() => {
         this.registerError = errorMessage;
@@ -502,7 +514,7 @@ class UserStore {
       await sendPasswordResetEmail(auth, email);
 
       // Show success toast
-      showSuccess('Password reset email sent. Please check your inbox.');
+      showSuccess(i18n.t('auth.resetPassword.success'));
 
       runInAction(() => {
         this.resetPasswordSuccess = true;
@@ -513,14 +525,16 @@ class UserStore {
       console.error('Password reset error:', error);
       const firebaseError = error as FirebaseError;
 
-      let errorMessage = 'Failed to send reset link';
+      let errorMessage = i18n.t('auth.resetPassword.errors.generic');
       switch (firebaseError.code) {
         case 'auth/invalid-email':
-          errorMessage = 'Invalid email address';
+          errorMessage = i18n.t('auth.resetPassword.errors.invalidEmail');
           break;
         case 'auth/user-not-found':
-          errorMessage = 'No account found with this email';
+          errorMessage = i18n.t('auth.resetPassword.errors.userNotFound');
           break;
+        default:
+          errorMessage = i18n.t('auth.resetPassword.errors.generic');
       }
 
       runInAction(() => {

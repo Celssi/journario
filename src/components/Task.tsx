@@ -115,7 +115,7 @@ export function Task({ task, onUpdate }: TaskProps) {
       }
 
       // Show success notification for skipped task
-      showSuccess(`Task "${task.title}" skipped successfully!`);
+      showSuccess(t('app.tasks.toasts.skipped', { title: task.title }));
 
       if (onUpdate) {
         onUpdate();
@@ -127,8 +127,8 @@ export function Task({ task, onUpdate }: TaskProps) {
       setIsSkipped(false); // Revert back on error
 
       // Use ErrorStore and show toast notification for error
-      ErrorStore.addError('Failed to skip task', 'TaskComponent', 'error');
-      showError('Failed to skip task');
+      ErrorStore.addError(t('app.tasks.errors.skipFailed'), 'TaskComponent', 'error');
+      showError(t('app.tasks.errors.skipFailed'));
     } finally {
       UIStore.setLoading(`skipTask_${task.id}`, false);
     }
@@ -183,7 +183,7 @@ export function Task({ task, onUpdate }: TaskProps) {
       setIsCompleted(!newStatus); // Revert back on error
 
       // Use ErrorStore to handle errors
-      ErrorStore.addError('Failed to update task', 'TaskComponent', 'error');
+      ErrorStore.addError(t('app.tasks.errors.updateFailed'), 'TaskComponent', 'error');
     } finally {
       UIStore.setLoading(`completeTask_${task.id}`, false);
     }
@@ -215,7 +215,7 @@ export function Task({ task, onUpdate }: TaskProps) {
       console.error('Error deleting task:', error);
 
       // Use ErrorStore to handle errors
-      ErrorStore.addError('Failed to delete task', 'TaskComponent', 'error');
+      ErrorStore.addError(t('app.tasks.deleteError'), 'TaskComponent', 'error');
     } finally {
       UIStore.setLoading(`deleteTask_${task.id}`, false);
     }
@@ -256,11 +256,25 @@ export function Task({ task, onUpdate }: TaskProps) {
               )}
               {task.recurrence && (
                 <span className="text-xs font-medium bg-amber-500/15 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full">
-                  {task.recurrence.frequency.charAt(0).toUpperCase() +
-                    task.recurrence.frequency.slice(1)}
-                  {task.recurrence.interval > 1 &&
-                    ` every ${task.recurrence.interval} ${task.recurrence.frequency}s`}
-                  {task.recurrence.scheduleType === 'fromCompletion' && ' from completion'}
+                  {t(`app.tasks.form.recurrence.${task.recurrence.frequency}`)}
+                  {task.recurrence.interval > 1 && (
+                    <>
+                      {` · ${task.recurrence.interval} `}
+                      {t(
+                        `app.tasks.form.recurrence.${
+                          task.recurrence.frequency === 'daily'
+                            ? 'dailyUnit'
+                            : task.recurrence.frequency === 'weekly'
+                              ? 'weeklyUnit'
+                              : task.recurrence.frequency === 'monthly'
+                                ? 'monthlyUnit'
+                                : 'yearlyUnit'
+                        }`
+                      )}
+                    </>
+                  )}
+                  {task.recurrence.scheduleType === 'fromCompletion' &&
+                    ` · ${t('app.tasks.form.recurrence.fromCompletion')}`}
                 </span>
               )}
             </div>
@@ -301,7 +315,7 @@ export function Task({ task, onUpdate }: TaskProps) {
             </div>
           </div>
 
-          <div className="flex flex-col items-end gap-3 flex-shrink-0">
+          <div className="flex items-center gap-3 flex-shrink-0">
             {task.dueDate && (
               <div className="text-xs text-gray-500 dark:text-gray-400">
                 {formatDueDateTime(
@@ -310,16 +324,16 @@ export function Task({ task, onUpdate }: TaskProps) {
                 )}
               </div>
             )}
-            <div className="flex items-center gap-1 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100">
+            <div className="flex items-center gap-1 opacity-100 transition-opacity duration-200">
               <Link href={`/app/tasks/${task.id}/edit`}>
                 <Button
                   variant="text"
                   size="sm"
-                  className="h-8 w-8 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="h-11 w-11 p-0 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4"
+                    className="h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -338,14 +352,14 @@ export function Task({ task, onUpdate }: TaskProps) {
                 size="sm"
                 onClick={deleteTask}
                 disabled={isDeleting}
-                className="h-8 w-8 text-gray-400 hover:text-red-500"
+                className="h-11 w-11 p-0 text-gray-400 hover:text-red-500"
               >
                 {isDeleting ? (
-                  <div className="animate-spin rounded-full h-4 w-4 border-t-2 border-b-2 border-current"></div>
+                  <div className="animate-spin rounded-full h-6 w-6 border-2 border-current border-t-transparent"></div>
                 ) : (
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-4 w-4"
+                    className="h-6 w-6"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -394,7 +408,7 @@ export function Task({ task, onUpdate }: TaskProps) {
 
           {!isCompleted && !isSkipped && task.recurrence && (
             <Button variant="outline" size="sm" onClick={skipTask}>
-              Skip
+              {t('app.tasks.actions.skip')}
             </Button>
           )}
         </div>

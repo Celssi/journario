@@ -126,7 +126,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                         <CardTitle className="text-base font-semibold text-slate-900 dark:text-slate-100">
                           {entry.title || t('app.journal.untitled')}
                         </CardTitle>
-                        <div className="flex items-center gap-0.5 opacity-100 transition-opacity duration-200 md:opacity-0 md:group-hover:opacity-100">
+                        <div className="flex items-center gap-0.5 self-center opacity-100 transition-opacity duration-200">
                           <Link
                             href={`/app/journal/${entry.id}/edit`}
                             aria-label={t('app.journal.edit.button')}

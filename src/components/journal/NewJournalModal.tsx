@@ -15,9 +15,10 @@ import { JournalStore } from '@/stores';
 interface NewJournalModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onCreated?: () => void;
 }
 
-export function NewJournalModal({ isOpen, onClose }: NewJournalModalProps) {
+export function NewJournalModal({ isOpen, onClose, onCreated }: NewJournalModalProps) {
   const [user] = useAuthState(auth);
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -79,6 +80,7 @@ export function NewJournalModal({ isOpen, onClose }: NewJournalModalProps) {
       }
 
       resetForm();
+      onCreated?.();
       onClose();
     } catch (error) {
       console.error('Error adding journal entry:', error);

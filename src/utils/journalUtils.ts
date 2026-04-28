@@ -1,5 +1,7 @@
 import { format } from 'date-fns';
 
+import i18n from '@/i18n/config';
+
 /** Calendar day key in the user's local timezone (aligns with date-fns calendar cells). */
 export function formatLocalDateKey(date: Date): string {
   return format(date, 'yyyy-MM-dd');
@@ -19,9 +21,9 @@ export const formatJournalDate = (date: Date | string): string => {
   yesterday.setDate(yesterday.getDate() - 1);
 
   if (dateObj.toDateString() === today.toDateString()) {
-    return 'Today';
+    return i18n.t('common.date.today');
   } else if (dateObj.toDateString() === yesterday.toDateString()) {
-    return 'Yesterday';
+    return i18n.t('common.date.yesterday');
   } else {
     return format(dateObj, 'EEEE, MMMM d, yyyy');
   }

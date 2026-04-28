@@ -128,12 +128,12 @@ export default observer(function DashboardPage() {
       await JournalStore.fetchEntries();
       await TasksStore.fetchTasks();
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to load dashboard';
+      const message = error instanceof Error ? error.message : t('app.dashboard.errors.loadFailed');
       ErrorStore.addError(message, 'Dashboard', 'error');
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, t]);
 
   useEffect(() => {
     fetchData();
@@ -170,8 +170,16 @@ export default observer(function DashboardPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-8 max-w-7xl">
-      <NewJournalModal isOpen={showNewJournalModal} onClose={() => setShowNewJournalModal(false)} />
-      <NewTaskModal isOpen={showNewTaskModal} onClose={() => setShowNewTaskModal(false)} />
+      <NewJournalModal
+        isOpen={showNewJournalModal}
+        onClose={() => setShowNewJournalModal(false)}
+        onCreated={fetchData}
+      />
+      <NewTaskModal
+        isOpen={showNewTaskModal}
+        onClose={() => setShowNewTaskModal(false)}
+        onCreated={fetchData}
+      />
       <SubscriptionLimitDialog
         isOpen={showJournalLimitDialog}
         onClose={() => setShowJournalLimitDialog(false)}
