@@ -1,6 +1,5 @@
 'use client';
 
-import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 import { observer } from 'mobx-react-lite';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -15,18 +14,45 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { RecentList } from '@/components/ui/RecentList';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { JournalEntry } from '@/models/journal';
 import { AnalyticsStore, ErrorStore, JournalStore, TasksStore, UserStore } from '@/stores';
 import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 import { Task, groupTasks } from '@/utils/tasks';
 
+const PRIORITY_ORDER = { high: 3, medium: 2, low: 1, undefined: 0 } as const;
+
+function getDashboardPendingTasks(tasks: Task[]): Task[] {
+  const nonSkippedTasks = tasks.filter(task => !task.completed && !task.skipped);
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const todaysTasks = nonSkippedTasks.filter(task => {
+    if (!task.dueDate) return false;
+    const taskDate = new Date(task.dueDate);
+    taskDate.setHours(0, 0, 0, 0);
+    return taskDate.getTime() === today.getTime();
+  });
+
+  const otherTasks = nonSkippedTasks.filter(task => {
+    if (!task.dueDate) return true;
+    const taskDate = new Date(task.dueDate);
+    taskDate.setHours(0, 0, 0, 0);
+    return taskDate.getTime() !== today.getTime();
+  });
+
+  otherTasks.sort((a, b) => {
+    const priorityA = PRIORITY_ORDER[a.priority || 'undefined'];
+    const priorityB = PRIORITY_ORDER[b.priority || 'undefined'];
+    return priorityB - priorityA;
+  });
+
+  return [...todaysTasks, ...otherTasks.slice(0, 5)];
+}
+
 export default observer(function DashboardPage() {
-  const [user] = useAuthState(auth);
-  const [recentEntries, setRecentEntries] = useState<JournalEntry[]>([]);
-  const [pendingTasks, setPendingTasks] = useState<Task[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [user, userLoading] = useAuthState(auth);
   const [showJournalLimitDialog, setShowJournalLimitDialog] = useState(false);
   const [showNewJournalModal, setShowNewJournalModal] = useState(false);
   const [showNewTaskModal, setShowNewTaskModal] = useState(false);
@@ -37,107 +63,25 @@ export default observer(function DashboardPage() {
     if (!user) return;
 
     try {
-      // Fetch recent journal entries
-      const journalQuery = query(
-        collection(db, 'users', user.uid, 'journal'),
-        orderBy('createdAt', 'desc'),
-        limit(3)
-      );
-      const journalSnapshot = await getDocs(journalQuery);
-      const entries = journalSnapshot.docs.map(doc => {
-        const data = doc.data();
-        return {
-          id: doc.id,
-          ...data,
-          createdAt:
-            data.createdAt instanceof Date
-              ? data.createdAt
-              : data.createdAt?.toDate?.()
-                ? data.createdAt.toDate()
-                : new Date(),
-        };
-      }) as JournalEntry[];
-      setRecentEntries(entries);
-
-      // Fetch pending tasks
-      const tasksQuery = query(
-        collection(db, 'users', user.uid, 'tasks'),
-        where('completed', '==', false),
-        orderBy('createdAt', 'desc')
-      );
-      const tasksSnapshot = await getDocs(tasksQuery);
-      const tasks = tasksSnapshot.docs.map(doc => {
-        const data = doc.data();
-        return {
-          id: doc.id,
-          ...data,
-          createdAt:
-            data.createdAt instanceof Date
-              ? data.createdAt
-              : data.createdAt?.toDate?.()
-                ? data.createdAt.toDate()
-                : new Date(),
-          dueDate:
-            data.dueDate instanceof Date
-              ? data.dueDate
-              : data.dueDate?.toDate?.()
-                ? data.dueDate.toDate()
-                : data.dueDate,
-          dueTime: data.dueTime || null,
-          skipped: data.skipped || false,
-        };
-      }) as Task[];
-
-      // Filter out skipped tasks and sort by priority
-      const nonSkippedTasks = tasks.filter(task => !task.skipped);
-
-      // Get today's date at midnight for comparison
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      // Separate today's tasks and other tasks
-      const todaysTasks = nonSkippedTasks.filter(task => {
-        if (!task.dueDate) return false;
-        const taskDate = new Date(task.dueDate);
-        taskDate.setHours(0, 0, 0, 0);
-        return taskDate.getTime() === today.getTime();
-      });
-
-      const otherTasks = nonSkippedTasks.filter(task => {
-        if (!task.dueDate) return true;
-        const taskDate = new Date(task.dueDate);
-        taskDate.setHours(0, 0, 0, 0);
-        return taskDate.getTime() !== today.getTime();
-      });
-
-      // Sort other tasks by priority (high first)
-      const priorityOrder = { high: 3, medium: 2, low: 1, undefined: 0 };
-      otherTasks.sort((a, b) => {
-        const priorityA = priorityOrder[a.priority || 'undefined'];
-        const priorityB = priorityOrder[b.priority || 'undefined'];
-        return priorityB - priorityA;
-      });
-
-      // Combine today's tasks with up to 5 other tasks
-      setPendingTasks([...todaysTasks, ...otherTasks.slice(0, 5)]);
-
-      // Fetch analytics data
-      await AnalyticsStore.fetchAnalytics();
-
-      // Also fetch all journal entries and tasks for limit checking
-      await JournalStore.fetchEntries();
-      await TasksStore.fetchTasks();
+      await Promise.all([
+        AnalyticsStore.fetchAnalytics(),
+        JournalStore.fetchEntries(),
+        TasksStore.fetchTasks(),
+      ]);
     } catch (error) {
       const message = error instanceof Error ? error.message : t('app.dashboard.errors.loadFailed');
       ErrorStore.addError(message, 'Dashboard', 'error');
-    } finally {
-      setLoading(false);
     }
   }, [user, t]);
 
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  const recentEntries = JournalStore.entries.slice(0, 3);
+  const pendingTasks = getDashboardPendingTasks(TasksStore.tasks);
+  const loading =
+    userLoading || AnalyticsStore.loading || JournalStore.loading || TasksStore.loading;
 
   const handleCreateJournalEntry = () => {
     if (hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
@@ -155,7 +99,7 @@ export default observer(function DashboardPage() {
     }
   };
 
-  if (loading || AnalyticsStore.loading) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">

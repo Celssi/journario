@@ -15,9 +15,9 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
-import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { Task } from '@/models/task';
 import { ErrorStore } from '@/stores';
 import { formatDueDateTime } from '@/utils/taskUtils';
@@ -69,21 +69,16 @@ export default function TaskPage() {
         });
       } catch (error) {
         console.error('Error fetching task:', error);
-        setError(t('app.tasks.errors.loadFailed'));
+        const message = t('app.tasks.errors.loadFailed');
+        setError(message);
+        ErrorStore.addError(message, 'TaskDetail', 'error');
       } finally {
         setLoading(false);
       }
     };
 
     fetchTask();
-  }, [user, params?.id]);
-
-  // Add error to ErrorStore if it exists
-  useEffect(() => {
-    if (error) {
-      ErrorStore.addError(error, 'TaskDetail', 'error');
-    }
-  }, [error]);
+  }, [user, params?.id, t]);
 
   if (loading) {
     return (
@@ -165,10 +160,10 @@ export default function TaskPage() {
             <div className="space-y-4">
               {task.description && task.description.trim() !== '<p></p>' && (
                 <div className="py-2 px-3 bg-white/70 dark:bg-white/5 rounded-lg">
-                  <div
+                  <SanitizedHtml
+                    html={task.description}
                     className="text-gray-700 dark:text-gray-300 prose prose-sm dark:prose-invert prose-detail"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(task.description) }}
-                  ></div>
+                  />
                 </div>
               )}
 

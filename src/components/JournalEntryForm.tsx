@@ -12,12 +12,13 @@ import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
+import { useTodayDateString } from '@/hooks/useTodayDateString';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Tag } from '@/models/tag';
 import { ErrorStore, FormStore, UIStore } from '@/stores';
 
 // Define mood options with emojis
-export const moods = [
+const moods = [
   { value: 'happy', emoji: '😊' },
   { value: 'excited', emoji: '🤩' },
   { value: 'grateful', emoji: '🙏' },
@@ -75,6 +76,7 @@ export const JournalEntryForm = observer(
     inModal = false,
     onCancelClick,
   }: JournalEntryFormProps) => {
+    const today = useTodayDateString();
     const [showLimitDialog, setShowLimitDialog] = useState(false);
     const { t } = useTranslation();
 
@@ -261,7 +263,7 @@ export const JournalEntryForm = observer(
                       type="date"
                       value={entryDate || ''}
                       onChange={e => onEntryDateChange(e.target.value)}
-                      max={new Date().toISOString().split('T')[0]}
+                      max={today || undefined}
                       fullWidth
                       className="[color-scheme:light_dark]"
                     />

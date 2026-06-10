@@ -3,8 +3,6 @@
 import { AlertCircle, Sparkles } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
-import { useEffect, useState } from 'react';
-
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
@@ -28,15 +26,11 @@ const SubscriptionLimitDialog = observer(
   ({ isOpen, onClose, limitType }: SubscriptionLimitDialogProps) => {
     const router = useRouter();
     const { t } = useTranslation();
-    const [open, setOpen] = useState(isOpen);
 
-    useEffect(() => {
-      setOpen(isOpen);
-    }, [isOpen]);
-
-    const handleClose = () => {
-      setOpen(false);
-      onClose();
+    const handleOpenChange = (open: boolean) => {
+      if (!open) {
+        onClose();
+      }
     };
 
     const getTitle = () => {
@@ -78,12 +72,12 @@ const SubscriptionLimitDialog = observer(
     };
 
     const goToPricing = () => {
-      router.push('/pricing');
-      handleClose();
+      router.replace('/pricing');
+      onClose();
     };
 
     return (
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-md bg-gradient-to-br from-slate-200 to-slate-100 dark:from-slate-800 dark:to-slate-700 border-0 shadow-xl">
           <DialogHeader className="pb-2">
             <DialogTitle className="flex items-center gap-3 text-xl">
@@ -126,7 +120,7 @@ const SubscriptionLimitDialog = observer(
           <DialogFooter className="pt-4 sm:justify-between">
             <Button
               variant="outline"
-              onClick={handleClose}
+              onClick={onClose}
               className="text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
             >
               {t('subscription.limits.laterButton', 'Maybe Later')}

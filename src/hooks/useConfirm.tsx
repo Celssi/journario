@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import React, { createContext, use, useCallback, useMemo, useState } from 'react';
 
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 
@@ -86,7 +86,7 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
 };
 
 export const useConfirm = () => {
-  const context = useContext(ConfirmContext);
+  const context = use(ConfirmContext);
   if (context === undefined) {
     throw new Error('useConfirm must be used within a ConfirmProvider');
   }

@@ -16,11 +16,7 @@ const defaultOptions: ToastOptions = {
  * @param type Toast type (success, error, info, warning)
  * @param options Optional toast configuration
  */
-export const showToast = (
-  message: string,
-  type: TypeOptions = 'success',
-  options?: ToastOptions
-) => {
+const showToast = (message: string, type: TypeOptions = 'success', options?: ToastOptions) => {
   toast(message, {
     ...defaultOptions,
     ...options,

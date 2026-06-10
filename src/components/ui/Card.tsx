@@ -9,15 +9,15 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'outlined' | 'filled' | 'embedded';
 }
 
-export function Card({ className, children, variant = 'default', ...props }: CardProps) {
-  const variantStyles = {
-    default: 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm',
-    outlined:
-      'border border-slate-200 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200',
-    filled: 'bg-slate-50 dark:bg-slate-800 shadow-sm',
-    embedded: 'border-0 bg-transparent p-0 shadow-none dark:bg-transparent',
-  };
+const variantStyles = {
+  default: 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm',
+  outlined:
+    'border border-slate-200 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200',
+  filled: 'bg-slate-50 dark:bg-slate-800 shadow-sm',
+  embedded: 'border-0 bg-transparent p-0 shadow-none dark:bg-transparent',
+};
 
+export function Card({ className, children, variant = 'default', ...props }: CardProps) {
   return (
     <div className={cn('rounded-xl p-4', variantStyles[variant], className)} {...props}>
       {children}

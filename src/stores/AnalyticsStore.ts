@@ -60,15 +60,18 @@ class AnalyticsStore {
   calculateJournalStreak(entries: JournalEntry[]): number {
     if (entries.length === 0) return 0;
 
-    const dates = entries
-      .filter(entry => entry.createdAt)
-      .map(entry => {
-        const date = entry.createdAt;
-        return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-      });
+    const dates = entries.reduce<number[]>((acc, entry) => {
+      if (!entry.createdAt) {
+        return acc;
+      }
+
+      const date = entry.createdAt;
+      acc.push(new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime());
+      return acc;
+    }, []);
 
     // Get unique dates
-    const uniqueDates = [...new Set(dates)].sort((a, b) => b - a); // Descending order
+    const uniqueDates = [...new Set(dates)].toSorted((a, b) => b - a);
 
     // Check if there's an entry for today
     const today = new Date();
@@ -229,16 +232,28 @@ class AnalyticsStore {
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-      const moodTrend = journalEntries
-        .filter(entry => entry.mood)
-        .map(entry => ({
-          date: entry.createdAt.toISOString().split('T')[0],
-          mood: entry.mood as string,
-          moodValue: moodValues[entry.mood?.toLowerCase() as keyof typeof moodValues] ?? 4,
-          rawDate: entry.createdAt,
-        }))
-        .sort((a, b) => a.rawDate.getTime() - b.rawDate.getTime())
-        .map(({ date, mood, moodValue }) => ({ date, mood, moodValue }));
+      const moodTrendWithDates = journalEntries.flatMap(entry => {
+        if (!entry.mood) {
+          return [];
+        }
+
+        return [
+          {
+            date: entry.createdAt.toISOString().split('T')[0],
+            mood: entry.mood as string,
+            moodValue: moodValues[entry.mood?.toLowerCase() as keyof typeof moodValues] ?? 4,
+            rawDate: entry.createdAt,
+          },
+        ];
+      });
+
+      moodTrendWithDates.sort((a, b) => a.rawDate.getTime() - b.rawDate.getTime());
+
+      const moodTrend = moodTrendWithDates.map(({ date, mood, moodValue }) => ({
+        date,
+        mood,
+        moodValue,
+      }));
 
       // Calculate mood-task correlation with additional metrics
       const moodTaskCorrelation = Object.entries(entriesByMood).map(([mood]) => {

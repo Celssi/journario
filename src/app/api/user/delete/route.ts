@@ -4,6 +4,7 @@ import { auth, db } from '@/lib/firebase-admin';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
 
 const BATCH_SIZE = 100;
+const USER_SUBCOLLECTIONS = ['journal', 'tasks', 'tags'] as const;
 
 /**
  * Recursively delete a collection in batches (Firestore does not auto-delete subcollections)
@@ -34,15 +35,11 @@ export async function POST(request: NextRequest) {
     const userId = decodedToken.uid;
     const userRef = db.collection('users').doc(userId);
 
-    // Delete subcollections first (journal, tasks, tags)
-    const subcollections = ['journal', 'tasks', 'tags'];
-    for (const subName of subcollections) {
-      const subRef = userRef.collection(subName);
-      await deleteCollection(subRef);
-    }
+    await Promise.all(
+      USER_SUBCOLLECTIONS.map(subName => deleteCollection(userRef.collection(subName)))
+    );
 
-    await userRef.delete();
-    await auth.deleteUser(userId);
+    await Promise.all([userRef.delete(), auth.deleteUser(userId)]);
 
     return NextResponse.json({ success: true });
   } catch (error) {

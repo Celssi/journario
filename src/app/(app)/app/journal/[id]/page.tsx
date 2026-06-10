@@ -15,10 +15,10 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { JournalEntry } from '@/models/journal';
 import { ErrorStore } from '@/stores';
 import { formatJournalDate } from '@/utils/journalUtils';
@@ -60,21 +60,16 @@ export default function JournalEntryPage() {
         });
       } catch (error) {
         console.error('Error fetching journal entry:', error);
-        setError(t('app.journal.errors.loadFailed'));
+        const message = t('app.journal.errors.loadFailed');
+        setError(message);
+        ErrorStore.addError(message, 'JournalDetail', 'error');
       } finally {
         setLoading(false);
       }
     };
 
     fetchEntry();
-  }, [user, params?.id]);
-
-  // Add error to ErrorStore if it exists
-  useEffect(() => {
-    if (error) {
-      ErrorStore.addError(error, 'JournalDetail', 'error');
-    }
-  }, [error]);
+  }, [user, params?.id, t]);
 
   if (loading) {
     return (
@@ -145,7 +140,7 @@ export default function JournalEntryPage() {
 
           <div className="prose dark:prose-invert max-w-none prose-detail">
             {entry.content && entry.content.trim() !== '<p></p>' ? (
-              <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(entry.content) }}></div>
+              <SanitizedHtml html={entry.content} />
             ) : null}
           </div>
 

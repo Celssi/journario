@@ -27,7 +27,11 @@ const ProfilePage = observer(() => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmDeleteText, setConfirmDeleteText] = useState('');
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const [isMobileDevice] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const ua = window.navigator.userAgent || '';
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  });
   const router = useRouter();
   const { t } = useTranslation();
   const { state: pushState, subscribe, unsubscribe } = usePushNotifications();
@@ -60,7 +64,7 @@ const ProfilePage = observer(() => {
   // Redirect if not logged in
   useEffect(() => {
     if (!loading && !storeLoading && !authUser && !currentUser) {
-      router.push('/login');
+      router.replace('/login');
     }
   }, [loading, storeLoading, authUser, currentUser, router]);
 
@@ -70,14 +74,6 @@ const ProfilePage = observer(() => {
     if (searchParams.get('success') === 'true') {
       // Subscription success is now handled in the UserStore
     }
-  }, []);
-
-  // Only show push notifications section on mobile devices / PWA
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const ua = window.navigator.userAgent || '';
-    const mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-    setIsMobileDevice(mobile);
   }, []);
 
   const handleSaveProfile = async () => {

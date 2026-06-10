@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 
 import { FormEvent, useEffect, useState } from 'react';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
@@ -27,7 +28,7 @@ const LoginPage = observer(() => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      router.push('/app');
+      router.replace('/app');
     }
   }, [isAuthenticated, router]);
 
@@ -36,7 +37,7 @@ const LoginPage = observer(() => {
     UserStore.resetMessages();
     const success = await login(email, password);
     if (success) {
-      router.push('/app');
+      router.replace('/app');
     }
   };
 
@@ -44,7 +45,7 @@ const LoginPage = observer(() => {
     UserStore.resetMessages();
     const success = await loginWithGoogle();
     if (success) {
-      router.push('/app');
+      router.replace('/app');
     }
   };
 
@@ -93,12 +94,12 @@ const LoginPage = observer(() => {
             </div>
 
             <div className="flex items-center justify-end">
-              <a
+              <Link
                 href="/forgot-password"
                 className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
               >
                 {t('auth.login.forgotPassword')}
-              </a>
+              </Link>
             </div>
 
             <Button type="submit" className="w-full" disabled={authLoading}>
@@ -146,9 +147,9 @@ const LoginPage = observer(() => {
 
             <p className="text-center text-gray-600 dark:text-gray-400">
               {t('auth.login.noAccount')}{' '}
-              <a href="/register" className="text-blue-600 dark:text-blue-400 hover:underline">
+              <Link href="/register" className="text-blue-600 dark:text-blue-400 hover:underline">
                 {t('auth.login.signUp')}
-              </a>
+              </Link>
             </p>
           </form>
         </Card>

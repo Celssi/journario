@@ -2,7 +2,7 @@
 
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useReducer } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
@@ -19,25 +19,82 @@ import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
 
+type PageState = {
+  loading: boolean;
+  saving: boolean;
+  error: string;
+  title: string;
+  content: string;
+  mood: string;
+  tags: string;
+};
+
+const initialState: PageState = {
+  loading: true,
+  saving: false,
+  error: '',
+  title: '',
+  content: '',
+  mood: '',
+  tags: '',
+};
+
+type PageAction =
+  | { type: 'loadStart' }
+  | {
+      type: 'loadSuccess';
+      payload: { title: string; content: string; mood: string; tags: string };
+    }
+  | { type: 'loadError'; error: string }
+  | { type: 'setField'; field: 'title' | 'content' | 'mood'; value: string }
+  | { type: 'setTags'; value: string }
+  | { type: 'setError'; error: string }
+  | { type: 'saveStart' }
+  | { type: 'saveError'; error: string };
+
+function pageReducer(state: PageState, action: PageAction): PageState {
+  switch (action.type) {
+    case 'loadStart':
+      return { ...state, loading: true, error: '' };
+    case 'loadSuccess':
+      return {
+        ...state,
+        loading: false,
+        error: '',
+        title: action.payload.title,
+        content: action.payload.content,
+        mood: action.payload.mood,
+        tags: action.payload.tags,
+      };
+    case 'loadError':
+      return { ...state, loading: false, error: action.error };
+    case 'setField':
+      return { ...state, [action.field]: action.value };
+    case 'setTags':
+      return { ...state, tags: action.value };
+    case 'setError':
+      return { ...state, error: action.error };
+    case 'saveStart':
+      return { ...state, saving: true, error: '' };
+    case 'saveError':
+      return { ...state, saving: false, error: action.error };
+    default:
+      return state;
+  }
+}
+
 export default function EditJournalEntryPage() {
   const [user] = useAuthState(auth);
   const { t } = useTranslation();
   const router = useRouter();
   const params = useParams();
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [mood, setMood] = useState('');
-  const [tags, setTags] = useState('');
+  const [state, dispatch] = useReducer(pageReducer, initialState);
 
   const handleTagChange = (newTags: string | Tag[]) => {
     if (typeof newTags === 'string') {
-      setTags(newTags);
+      dispatch({ type: 'setTags', value: newTags });
     } else {
-      setTags(newTags.map(tag => tag.name).join(', '));
+      dispatch({ type: 'setTags', value: newTags.map(tag => tag.name).join(', ') });
     }
   };
 
@@ -46,60 +103,62 @@ export default function EditJournalEntryPage() {
       if (!user || !params?.id) return;
 
       try {
-        setLoading(true);
-        setError('');
+        dispatch({ type: 'loadStart' });
 
         const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
         const entrySnap = await getDoc(entryRef);
 
         if (!entrySnap.exists()) {
-          setError(t('app.journal.errors.notFound'));
-          showError(t('app.journal.errors.notFound'));
-          setLoading(false);
+          const message = t('app.journal.errors.notFound');
+          dispatch({ type: 'loadError', error: message });
+          showError(message);
           return;
         }
 
         const data = entrySnap.data();
-        setTitle(data.title);
-        setContent(data.content);
-        setMood(data.mood || '');
-        setTags(data.tags?.join(', ') || '');
+        dispatch({
+          type: 'loadSuccess',
+          payload: {
+            title: data.title,
+            content: data.content,
+            mood: data.mood || '',
+            tags: data.tags?.join(', ') || '',
+          },
+        });
       } catch (error) {
         console.error('Error fetching journal entry:', error);
-        setError(t('app.journal.errors.loadFailed'));
-        showError(t('app.journal.errors.loadFailed'));
-      } finally {
-        setLoading(false);
+        const message = t('app.journal.errors.loadFailed');
+        dispatch({ type: 'loadError', error: message });
+        showError(message);
       }
     };
 
     fetchEntry();
-  }, [user, params?.id]);
+  }, [user, params?.id, t]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
     if (!user || !params?.id) {
-      setError(t('app.journal.errors.mustBeLoggedIn'));
+      dispatch({ type: 'setError', error: t('app.journal.errors.mustBeLoggedIn') });
       return;
     }
 
-    if (!title.trim()) {
-      setError(t('app.journal.errors.titleRequired'));
+    if (!state.title.trim()) {
+      dispatch({ type: 'setError', error: t('app.journal.errors.titleRequired') });
       return;
     }
 
-    if (!content.trim()) {
-      setError(t('app.journal.new.errors.contentRequired'));
+    if (!state.content.trim()) {
+      dispatch({ type: 'setError', error: t('app.journal.new.errors.contentRequired') });
       return;
     }
 
     try {
-      setSaving(true);
-      setError('');
+      dispatch({ type: 'saveStart' });
 
-      const formattedTags = tags
-        ? tags
+      const formattedTags = state.tags
+        ? state.tags
             .split(',')
             .map(tag => tag.trim())
             .filter(tag => tag.length > 0)
@@ -107,26 +166,25 @@ export default function EditJournalEntryPage() {
 
       const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
       await updateDoc(entryRef, {
-        title: title.trim(),
-        content: content.trim(),
-        mood: mood || null,
+        title: state.title.trim(),
+        content: state.content.trim(),
+        mood: state.mood || null,
         tags: formattedTags,
         updatedAt: new Date(),
       });
 
-      // Show success notification
-      showSuccess(t('app.journal.toasts.updated', { title: title.trim() }));
+      showSuccess(t('app.journal.toasts.updated', { title: state.title.trim() }));
 
       router.push(`/app/journal/${params.id}`);
     } catch (error) {
       console.error('Error updating journal entry:', error);
-      setError(t('app.journal.errors.updateFailed'));
-      showError(t('app.journal.errors.updateFailed'));
-      setSaving(false);
+      const message = t('app.journal.errors.updateFailed');
+      dispatch({ type: 'saveError', error: message });
+      showError(message);
     }
   };
 
-  if (loading) {
+  if (state.loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <LoadingSpinner size="lg" color="earth" showText={true} />
@@ -134,13 +192,13 @@ export default function EditJournalEntryPage() {
     );
   }
 
-  if (error) {
+  if (state.error && !state.title) {
     return (
       <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
         <Card>
           <CardContent className="p-6">
             <EmptyState>
-              <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
+              <p className="text-blue-600/70 dark:text-blue-400/70">{state.error}</p>
               <Link href={params?.id ? `/app/journal/${params.id}` : '/app/journal'}>
                 <Button variant="text" className="mt-4">
                   {t('app.journal.backToJournal')}
@@ -161,16 +219,16 @@ export default function EditJournalEntryPage() {
       />
 
       <JournalEntryForm
-        title={title}
-        content={content}
-        mood={mood}
-        tags={tags}
-        error={error}
-        isSubmitting={saving}
+        title={state.title}
+        content={state.content}
+        mood={state.mood}
+        tags={state.tags}
+        error={state.error}
+        isSubmitting={state.saving}
         onSubmitAction={handleSubmit}
-        onTitleChangeAction={setTitle}
-        onContentChangeAction={setContent}
-        onMoodChangeAction={setMood}
+        onTitleChangeAction={value => dispatch({ type: 'setField', field: 'title', value })}
+        onContentChangeAction={value => dispatch({ type: 'setField', field: 'content', value })}
+        onMoodChangeAction={value => dispatch({ type: 'setField', field: 'mood', value })}
         onTagsChangeAction={handleTagChange}
         submitButtonText={t('common.save')}
         cancelButtonText={t('common.cancel')}

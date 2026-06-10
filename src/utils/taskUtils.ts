@@ -7,7 +7,7 @@ import i18n from '@/i18n/config';
  * @param date The date to format
  * @returns Formatted date string (Today, Tomorrow, or date)
  */
-export const formatDueDate = (date: Date): string => {
+const formatDueDate = (date: Date): string => {
   if (!date) return '';
 
   const today = new Date();

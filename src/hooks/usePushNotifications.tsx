@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, use, useCallback, useEffect, useState } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
@@ -90,7 +90,7 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
 }
 
 export function usePushNotifications() {
-  return useContext(PushNotificationContext);
+  return use(PushNotificationContext);
 }
 
 export function PushNotificationProvider({ children }: { children: React.ReactNode }) {

@@ -1,5 +1,7 @@
 'use client';
 
+import parse from 'html-react-parser';
+
 import { useLayoutEffect, useRef, useState } from 'react';
 
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
@@ -75,10 +77,12 @@ export function CollapsibleContent({
         className={`overflow-hidden transition-all duration-300 ${
           isExpanded ? 'max-h-full' : maxHeight
         } ${hasOverflow && !isExpanded ? 'mask-bottom-fade' : ''} ${className}`}
-        dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }}
-      />
+      >
+        {parse(sanitizeHtml(content))}
+      </div>
       {hasOverflow && (
         <button
+          type="button"
           onClick={e => {
             e.preventDefault();
             e.stopPropagation();

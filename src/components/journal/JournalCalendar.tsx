@@ -21,6 +21,7 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
     const { t } = useTranslation();
     const [currentMonth, setCurrentMonth] = useState(new Date());
     const [entriesByDate, setEntriesByDate] = useState<Record<string, JournalEntry[]>>({});
+    const [today] = useState(() => new Date());
 
     // Get all entries from the store
     const allEntries = JournalStore.entries;
@@ -126,7 +127,7 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
             const dateStr = formatLocalDateKey(day);
             const hasEntries = Boolean(entriesByDate[dateStr]?.length);
             const isSelected = selectedDate && isSameDay(day, selectedDate);
-            const isToday = isSameDay(day, new Date());
+            const isToday = today ? isSameDay(day, today) : false;
 
             return (
               <Button

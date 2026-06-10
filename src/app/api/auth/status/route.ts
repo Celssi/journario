@@ -3,6 +3,14 @@ import { NextResponse } from 'next/server';
 import { getPatreonUser, refreshAccessToken } from '@/lib/patreon';
 import { getSession } from '@/lib/session';
 
+function sessionStatus(session: Awaited<ReturnType<typeof getSession>>) {
+  return {
+    isLoggedIn: session.isLoggedIn,
+    isPatron: session.isPatron,
+    userName: session.patreonUserName,
+  };
+}
+
 export async function GET() {
   const session = await getSession();
 
@@ -13,7 +21,19 @@ export async function GET() {
     });
   }
 
-  // Check if token needs refresh
+  return NextResponse.json(sessionStatus(session));
+}
+
+export async function POST() {
+  const session = await getSession();
+
+  if (!session.isLoggedIn) {
+    return NextResponse.json({
+      isLoggedIn: false,
+      isPatron: false,
+    });
+  }
+
   if (session.tokenExpiresAt && Date.now() > session.tokenExpiresAt - 60000) {
     try {
       if (session.refreshToken) {
@@ -24,7 +44,6 @@ export async function GET() {
         await session.save();
       }
     } catch {
-      // Token refresh failed, user needs to re-authenticate
       session.destroy();
       return NextResponse.json({
         isLoggedIn: false,
@@ -33,7 +52,6 @@ export async function GET() {
     }
   }
 
-  // Re-verify patron status on each request
   if (session.accessToken) {
     try {
       const user = await getPatreonUser(session.accessToken);
@@ -46,9 +64,5 @@ export async function GET() {
     }
   }
 
-  return NextResponse.json({
-    isLoggedIn: session.isLoggedIn,
-    isPatron: session.isPatron,
-    userName: session.patreonUserName,
-  });
+  return NextResponse.json(sessionStatus(session));
 }

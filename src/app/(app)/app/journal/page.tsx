@@ -15,6 +15,10 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { JournalStore, UserStore } from '@/stores';
 import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 
+const handleDateSelect = (date: Date) => {
+  JournalStore.setSelectedDate(date);
+};
+
 const JournalPage = observer(() => {
   const { t } = useTranslation();
   const { entries, loading } = JournalStore;
@@ -42,10 +46,6 @@ const JournalPage = observer(() => {
     if (showCalendar) {
       JournalStore.setSelectedDate(null);
     }
-  };
-
-  const handleDateSelect = (date: Date) => {
-    JournalStore.setSelectedDate(date);
   };
 
   if (loading && !entries.length) {

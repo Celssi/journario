@@ -10,6 +10,16 @@ interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 }
 
+const sizeClasses = {
+  xs: 'text-xs',
+  sm: 'text-sm',
+  md: 'text-base',
+  lg: 'text-lg',
+  xl: 'text-xl',
+  '2xl': 'text-2xl',
+  '3xl': 'text-3xl',
+};
+
 export function Heading({
   as: Component = 'h2',
   size = 'lg',
@@ -17,16 +27,6 @@ export function Heading({
   children,
   ...props
 }: HeadingProps) {
-  const sizeClasses = {
-    xs: 'text-xs',
-    sm: 'text-sm',
-    md: 'text-base',
-    lg: 'text-lg',
-    xl: 'text-xl',
-    '2xl': 'text-2xl',
-    '3xl': 'text-3xl',
-  };
-
   return (
     <Component
       className={cn(

@@ -65,9 +65,7 @@ export const TagInput = observer(
 
     const handleTagSelect = (selectedTag: string) => {
       // Get current tags
-      const currentTagsArray = getTagsArray()
-        .map(tag => tag.name)
-        .filter(Boolean);
+      const currentTagsArray = getTagsArray().flatMap(tag => (tag.name ? [tag.name] : []));
 
       // Get the partial tag the user is currently typing (if any)
       let partialTag: string;
@@ -94,10 +92,10 @@ export const TagInput = observer(
         setCurrentInputValue(newInputValue);
 
         // Split by comma to get all tags
-        newTagsArray = newInputValue
-          .split(',')
-          .map(tag => tag.trim())
-          .filter(Boolean);
+        newTagsArray = newInputValue.split(',').flatMap(tag => {
+          const trimmed = tag.trim();
+          return trimmed ? [trimmed] : [];
+        });
       } else {
         // If no partial tag, just add the selected tag
         newTagsArray = [...currentTagsArray, selectedTag];

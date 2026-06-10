@@ -9,8 +9,13 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 const COOKIE_BANNER_HEIGHT_VAR = '--cookie-banner-height';
 
+function getInitialVisibility(): boolean {
+  if (typeof window === 'undefined') return false;
+  return !localStorage.getItem('cookieConsent');
+}
+
 export function CookieConsent() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(getInitialVisibility);
   const bannerRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
@@ -38,12 +43,6 @@ export function CookieConsent() {
   }, [isVisible]);
 
   useEffect(() => {
-    // Check if user has already made a cookie choice
-    const cookieConsent = localStorage.getItem('cookieConsent');
-    if (!cookieConsent) {
-      setIsVisible(true);
-    }
-
     // Add event listener for cookie settings button
     const cookieSettingsBtn = document.getElementById('cookie-settings');
     if (cookieSettingsBtn) {

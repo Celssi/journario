@@ -1,4 +1,12 @@
-import { addDoc, collection, deleteDoc, getDocs, query, updateDoc } from 'firebase/firestore';
+import {
+  type QueryDocumentSnapshot,
+  addDoc,
+  collection,
+  deleteDoc,
+  getDocs,
+  query,
+  updateDoc,
+} from 'firebase/firestore';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import i18n from '@/i18n/config';
@@ -17,6 +25,27 @@ export interface Tag {
     journal: number;
     tasks: number;
   };
+}
+
+function buildRenameTagUpdates(docs: QueryDocumentSnapshot[], original: string, newName: string) {
+  return docs.flatMap(doc => {
+    const data = doc.data();
+    if (!Array.isArray(data.tags) || !data.tags.includes(original)) {
+      return [];
+    }
+    const updatedTags = data.tags.map((tag: string) => (tag === original ? newName : tag));
+    return [updateDoc(doc.ref, { tags: updatedTags })];
+  });
+}
+
+function buildRemoveTagUpdates(docs: QueryDocumentSnapshot[], tagName: string) {
+  return docs.flatMap(doc => {
+    const data = doc.data();
+    if (!Array.isArray(data.tags) || !data.tags.includes(tagName)) {
+      return [];
+    }
+    return [updateDoc(doc.ref, { tags: data.tags.filter((tag: string) => tag !== tagName) })];
+  });
 }
 
 class TagStore {
@@ -263,42 +292,20 @@ class TagStore {
       const journalSnapshot = await getDocs(journalQuery);
 
       // Update journal entries
-      const journalPromises = journalSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return (
-            data.tags && Array.isArray(data.tags) && data.tags.includes(this.editingTag!.original)
-          );
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.map((tag: string) =>
-            tag === this.editingTag!.original ? this.editingTag!.new : tag
-          );
+      const journalPromises = buildRenameTagUpdates(
+        journalSnapshot.docs,
+        this.editingTag!.original,
+        this.editingTag!.new
+      );
 
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
-
-      // Tasks
       const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
       const tasksSnapshot = await getDocs(tasksQuery);
 
-      // Update tasks
-      const tasksPromises = tasksSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return (
-            data.tags && Array.isArray(data.tags) && data.tags.includes(this.editingTag!.original)
-          );
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.map((tag: string) =>
-            tag === this.editingTag!.original ? this.editingTag!.new : tag
-          );
-
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
+      const tasksPromises = buildRenameTagUpdates(
+        tasksSnapshot.docs,
+        this.editingTag!.original,
+        this.editingTag!.new
+      );
 
       // Update tagPresets if this was a standalone tag
       const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
@@ -375,32 +382,12 @@ class TagStore {
       const journalSnapshot = await getDocs(journalQuery);
 
       // Update journal entries
-      const journalPromises = journalSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return data.tags && Array.isArray(data.tags) && data.tags.includes(tagName);
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.filter((tag: string) => tag !== tagName);
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
+      const journalPromises = buildRemoveTagUpdates(journalSnapshot.docs, tagName);
 
-      // Tasks
       const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
       const tasksSnapshot = await getDocs(tasksQuery);
 
-      // Update tasks
-      const tasksPromises = tasksSnapshot.docs
-        .filter(doc => {
-          const data = doc.data();
-          return data.tags && Array.isArray(data.tags) && data.tags.includes(tagName);
-        })
-        .map(doc => {
-          const data = doc.data();
-          const updatedTags = data.tags.filter((tag: string) => tag !== tagName);
-          return updateDoc(doc.ref, { tags: updatedTags });
-        });
+      const tasksPromises = buildRemoveTagUpdates(tasksSnapshot.docs, tagName);
 
       // Wait for all updates to complete
       await Promise.all([...journalPromises, ...tasksPromises]);

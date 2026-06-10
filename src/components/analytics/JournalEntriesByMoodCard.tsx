@@ -40,7 +40,7 @@ export function JournalEntriesByMoodCard({ entriesByMood, getMoodLabel, t }: Pro
           {Object.entries(entriesByMood).map(([mood, count]) => (
             <div key={mood} className="flex items-center justify-between py-1">
               <div className="flex items-center gap-2">
-                <span className="text-xl" role="img" aria-label={mood}>
+                <span className="text-xl" aria-label={mood}>
                   {moodEmojis[mood.toLowerCase()] || '😐'}
                 </span>
                 <span className="text-sm text-gray-900 dark:text-gray-100 capitalize">

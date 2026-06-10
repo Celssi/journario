@@ -2,7 +2,8 @@ import { ReactNode } from 'react';
 import 'react-toastify/dist/ReactToastify.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Winky_Sans } from 'next/font/google';
+import Script from 'next/script';
 
 import { ErrorHandler } from '@/components/ErrorHandler';
 import { I18nProvider } from '@/components/I18nProvider';
@@ -26,6 +27,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
+});
+
+const winkySans = Winky_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-winky-sans',
 });
 
 export const metadata: Metadata = {
@@ -82,6 +89,35 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
 };
 
+const themeInitScript = `(function () {
+  try {
+    var settingsRaw = localStorage.getItem('journario_settings');
+    var theme = null;
+    if (settingsRaw) {
+      try {
+        var parsed = JSON.parse(settingsRaw);
+        theme = parsed && parsed.theme;
+      } catch (e) {}
+    }
+
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } else if (theme === 'system') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    var root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+  } catch (e) {}
+})();`;
+
+const serviceWorkerScript = `if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js').catch(function() {});
+  });
+}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,50 +125,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  var settingsRaw = localStorage.getItem('journario_settings');
-                  var theme = null;
-                  if (settingsRaw) {
-                    try {
-                      var parsed = JSON.parse(settingsRaw);
-                      theme = parsed && parsed.theme;
-                    } catch (e) {}
-                  }
-
-                  if (theme !== 'light' && theme !== 'dark') {
-                    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                  } else if (theme === 'system') {
-                    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                  }
-
-                  var root = document.documentElement;
-                  root.classList.remove('light', 'dark');
-                  root.classList.add(theme);
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Journario" />
-        <meta name="format-detection" content="telephone=no" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Winky+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-svh`}
+        className={`${geistSans.variable} ${geistMono.variable} ${winkySans.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-svh`}
       >
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <StoreProvider>
           <PushNotificationProvider>
             <I18nProvider>
@@ -152,17 +150,9 @@ export default function RootLayout({
             </I18nProvider>
           </PushNotificationProvider>
         </StoreProvider>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').catch(function() {});
-                });
-              }
-            `,
-          }}
-        />
+        <Script id="service-worker" strategy="afterInteractive">
+          {serviceWorkerScript}
+        </Script>
       </body>
     </html>
   );

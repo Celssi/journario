@@ -1,4 +1,4 @@
-export const FULL_ACCESS_EMAILS = new Set(
+const FULL_ACCESS_EMAILS = new Set(
   ['henna.ahqlvist@gmail.com', 'leevi.mukkala@gmail.com'].map(e => e.toLowerCase().trim())
 );
 

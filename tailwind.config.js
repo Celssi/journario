@@ -8,7 +8,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        winky: ['"Winky Sans"', 'sans-serif'],
+        winky: ['var(--font-winky-sans)', 'sans-serif'],
       },
       keyframes: {
         'float-horizontal': {

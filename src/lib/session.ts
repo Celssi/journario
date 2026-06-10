@@ -12,7 +12,7 @@ export interface SessionData {
   tokenExpiresAt?: number;
 }
 
-export const sessionOptions: SessionOptions = {
+const sessionOptions: SessionOptions = {
   password: process.env.SESSION_SECRET!,
   cookieName: 'patreon_session',
   cookieOptions: {
@@ -23,7 +23,7 @@ export const sessionOptions: SessionOptions = {
   },
 };
 
-export const defaultSession: SessionData = {
+const defaultSession: SessionData = {
   isLoggedIn: false,
   isPatron: false,
 };

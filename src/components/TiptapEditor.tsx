@@ -1,7 +1,7 @@
 import { EditorProvider, useCurrentEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 
-import { useEffect } from 'react';
+import { createElement, useEffect, useRef } from 'react';
 
 interface TiptapEditorProps {
   value: string;
@@ -25,7 +25,7 @@ const TiptapToolbar = () => {
         className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('bold') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        title="Bold"
+        aria-label="Bold"
         type="button"
       >
         <svg
@@ -49,7 +49,7 @@ const TiptapToolbar = () => {
         className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('italic') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        title="Italic"
+        aria-label="Italic"
         type="button"
       >
         <svg
@@ -74,7 +74,7 @@ const TiptapToolbar = () => {
         className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('heading', { level: 2 }) ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        title="Heading"
+        aria-label="Heading"
         type="button"
       >
         <svg
@@ -97,7 +97,7 @@ const TiptapToolbar = () => {
         className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('bulletList') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        title="Bullet List"
+        aria-label="Bullet List"
         type="button"
       >
         <svg
@@ -125,7 +125,7 @@ const TiptapToolbar = () => {
         className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('orderedList') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        title="Numbered List"
+        aria-label="Numbered List"
         type="button"
       >
         <svg
@@ -153,7 +153,7 @@ const TiptapToolbar = () => {
         className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('blockquote') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        title="Quote"
+        aria-label="Quote"
         type="button"
       >
         <svg
@@ -178,91 +178,46 @@ const TiptapToolbar = () => {
 // This component accesses the editor through context
 const TiptapContent = ({ onChange }: { onChange: (value: string) => void }) => {
   const { editor } = useCurrentEditor();
+  const onChangeRef = useRef(onChange);
+
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
 
   useEffect(() => {
     if (!editor) return;
 
-    // Subscribe to changes
     const handleUpdate = () => {
-      onChange(editor.getHTML());
+      onChangeRef.current(editor.getHTML());
     };
 
     editor.on('update', handleUpdate);
     return () => {
       editor.off('update', handleUpdate);
     };
-  }, [editor, onChange]);
+  }, [editor]);
 
   return null; // This component just handles the events
 };
 
-export function TiptapEditor({ value, onChange, className }: TiptapEditorProps) {
-  // Define extensions
-  const extensions = [StarterKit];
+const tiptapExtensions = [StarterKit];
 
+const tiptapEditorProps = {
+  attributes: {
+    class:
+      'tiptap-content prose prose-sm sm:prose dark:prose-invert focus:outline-none w-full max-w-none p-4 h-full min-h-[150px]',
+  },
+};
+
+export function TiptapEditor({ value, onChange, className }: TiptapEditorProps) {
   return (
     <div className={`tiptap-editor-wrapper ${className || ''}`}>
-      <style jsx global>{`
-        /* List styling for the editor */
-        .tiptap-content ul {
-          list-style-type: disc !important;
-          padding-left: 1.5rem !important;
-          margin: 0.5rem 0 !important;
-        }
-        .tiptap-content ol {
-          list-style-type: decimal !important;
-          padding-left: 1.5rem !important;
-          margin: 0.5rem 0 !important;
-        }
-        .tiptap-content li {
-          margin-bottom: 0.25rem !important;
-          display: list-item !important;
-        }
-        .tiptap-content li p {
-          margin: 0 !important;
-          display: inline !important;
-        }
-        .tiptap-content blockquote {
-          border-left: 3px solid #e2e8f0 !important;
-          padding-left: 1rem !important;
-          margin-left: 0 !important;
-          margin-right: 0 !important;
-          font-style: italic !important;
-        }
-        .tiptap-content h2 {
-          font-size: 1.5em !important;
-          font-weight: bold !important;
-          margin-top: 1rem !important;
-          margin-bottom: 0.5rem !important;
-        }
-        .tiptap-content p {
-          margin-bottom: 0.5rem !important;
-        }
-
-        /* Global list styling to ensure lists display properly everywhere */
-        .prose ul {
-          list-style-type: disc !important;
-          padding-left: 1.5rem !important;
-        }
-        .prose ol {
-          list-style-type: decimal !important;
-          padding-left: 1.5rem !important;
-        }
-        .prose li {
-          display: list-item !important;
-        }
-      `}</style>
       <EditorProvider
-        extensions={extensions}
+        extensions={tiptapExtensions}
         content={value}
         immediatelyRender={false}
-        editorProps={{
-          attributes: {
-            class:
-              'tiptap-content prose prose-sm sm:prose dark:prose-invert focus:outline-none w-full max-w-none p-4 h-full min-h-[150px]',
-          },
-        }}
-        slotBefore={<TiptapToolbar />}
+        editorProps={tiptapEditorProps}
+        slotBefore={createElement(TiptapToolbar)}
       >
         <TiptapContent onChange={onChange} />
       </EditorProvider>

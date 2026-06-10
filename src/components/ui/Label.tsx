@@ -2,7 +2,7 @@ import type { HTMLAttributes, LabelHTMLAttributes } from 'react';
 
 import { cn } from '@/lib/utils';
 
-export const labelClassName = 'block text-sm font-medium text-slate-700 dark:text-slate-300';
+const labelClassName = 'block text-sm font-medium text-slate-700 dark:text-slate-300';
 
 type LabelAsLabel = LabelHTMLAttributes<HTMLLabelElement> & {
   htmlFor: string;

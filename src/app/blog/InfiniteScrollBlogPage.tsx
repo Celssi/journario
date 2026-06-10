@@ -2,7 +2,7 @@
 
 import { Newspaper } from 'lucide-react';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Link from 'next/link';
 
@@ -14,14 +14,30 @@ interface InfiniteScrollBlogPageProps {
   initialPosts: BlogPost[];
 }
 
+const POSTS_PER_PAGE = 9;
+
 export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageProps) {
   const { t } = useTranslation();
-  const [posts, setPosts] = useState<BlogPost[]>(initialPosts.slice(0, 9));
-  const [page, setPage] = useState(1);
+  const [posts, setPosts] = useState(() => initialPosts.slice(0, POSTS_PER_PAGE));
   const [loading, setLoading] = useState(false);
-  const [hasMore, setHasMore] = useState(initialPosts.length > 9);
+  const [hasMore, setHasMore] = useState(initialPosts.length > POSTS_PER_PAGE);
+  const pageRef = useRef(1);
   const loaderRef = useRef<HTMLDivElement>(null);
-  const postsPerPage = 9;
+
+  const loadMorePosts = useCallback(() => {
+    setLoading(true);
+
+    setTimeout(() => {
+      const startIndex = pageRef.current * POSTS_PER_PAGE;
+      const endIndex = startIndex + POSTS_PER_PAGE;
+      const newPosts = initialPosts.slice(startIndex, endIndex);
+
+      setPosts(prevPosts => [...prevPosts, ...newPosts]);
+      pageRef.current += 1;
+      setHasMore(endIndex < initialPosts.length);
+      setLoading(false);
+    }, 500);
+  }, [initialPosts]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -44,23 +60,7 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
         observer.unobserve(currentLoaderRef);
       }
     };
-  }, [hasMore, loading]);
-
-  const loadMorePosts = () => {
-    setLoading(true);
-
-    // Simulate API call delay
-    setTimeout(() => {
-      const startIndex = page * postsPerPage;
-      const endIndex = startIndex + postsPerPage;
-      const newPosts = initialPosts.slice(startIndex, endIndex);
-
-      setPosts(prevPosts => [...prevPosts, ...newPosts]);
-      setPage(prevPage => prevPage + 1);
-      setHasMore(endIndex < initialPosts.length);
-      setLoading(false);
-    }, 500);
-  };
+  }, [hasMore, loading, loadMorePosts]);
 
   return (
     <>
@@ -88,7 +88,6 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
           </h2>
         </div>
 
-        {/* Blog list CTA */}
         <div className="mx-auto max-w-2xl mt-8 p-6 rounded-xl bg-blue-600/10 dark:bg-blue-400/10 border border-blue-600/20 dark:border-blue-400/20 text-center">
           <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
             {t('app.landing.blog.listCtaTitle')}

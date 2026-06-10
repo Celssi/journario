@@ -51,11 +51,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  try {
-    const { slug } = await params;
-    const post = await getPostBySlug(slug);
-    return <BlogPostClient post={post} />;
-  } catch {
+  const { slug } = await params;
+  const post = await getPostBySlug(slug).catch(() => null);
+
+  if (!post) {
     notFound();
   }
+
+  return <BlogPostClient post={post} />;
 }

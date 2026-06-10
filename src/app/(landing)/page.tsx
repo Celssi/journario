@@ -1,8 +1,12 @@
-'use client';
+import type { Metadata } from 'next';
 
-// Main page component
-import { LandingContent } from '@/components/landing/LandingContent';
+import { LandingPageClient } from './LandingPageClient';
 
-export default function Home() {
-  return <LandingContent />;
+export const metadata: Metadata = {
+  title: 'Journario - Journal and Task App',
+  description: 'Organize your thoughts, track tasks, and build better habits with Journario.',
+};
+
+export default function LandingPage() {
+  return <LandingPageClient />;
 }

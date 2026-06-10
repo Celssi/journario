@@ -71,7 +71,7 @@ if (typeof setInterval !== 'undefined') {
  * @param config Rate limit configuration
  * @returns Object with allowed status and remaining requests
  */
-export function checkRateLimit(
+function checkRateLimit(
   req: NextRequest,
   config: RateLimitConfig = DEFAULT_CONFIG
 ): { allowed: boolean; remaining: number; resetTime: number } {

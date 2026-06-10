@@ -128,7 +128,7 @@ class UserStore {
       }
 
       const response = await fetch('/api/auth/status', {
-        method: 'GET',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         cache: 'no-store',
       });

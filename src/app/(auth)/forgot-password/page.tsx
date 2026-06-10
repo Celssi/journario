@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 
 import { FormEvent, useEffect, useState } from 'react';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
@@ -27,7 +28,7 @@ const ForgotPasswordPage = observer(() => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      router.push('/app');
+      router.replace('/app');
     }
   }, [isAuthenticated, router]);
 
@@ -83,9 +84,9 @@ const ForgotPasswordPage = observer(() => {
 
             <p className="text-center text-gray-600 dark:text-gray-400">
               {t('auth.resetPassword.rememberPassword')}{' '}
-              <a href="/login" className="text-blue-600 dark:text-blue-400 hover:underline">
+              <Link href="/login" className="text-blue-600 dark:text-blue-400 hover:underline">
                 {t('auth.resetPassword.signIn')}
-              </a>
+              </Link>
             </p>
           </form>
         </Card>

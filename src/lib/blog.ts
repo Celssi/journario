@@ -21,17 +21,20 @@ export async function getAllPosts(): Promise<BlogPost[]> {
   const postsDirectory = path.join(process.cwd(), 'src/content/blog');
   const filenames = fs.readdirSync(postsDirectory);
 
-  return filenames
-    .filter(filename => filename.endsWith('.md'))
-    .map(filename => {
-      const filePath = path.join(postsDirectory, filename);
-      const fileContents = fs.readFileSync(filePath, 'utf8');
-      const { data, content } = matter(fileContents);
+  const posts = filenames.flatMap(filename => {
+    if (!filename.endsWith('.md')) {
+      return [];
+    }
 
-      const wordCount = calculateWordCount(content);
-      const readingTime = calculateReadingTime(wordCount);
+    const filePath = path.join(postsDirectory, filename);
+    const fileContents = fs.readFileSync(filePath, 'utf8');
+    const { data, content } = matter(fileContents);
 
-      return {
+    const wordCount = calculateWordCount(content);
+    const readingTime = calculateReadingTime(wordCount);
+
+    return [
+      {
         slug: filename.replace(/\.md$/, ''),
         title: data.title,
         excerpt: data.description,
@@ -42,9 +45,11 @@ export async function getAllPosts(): Promise<BlogPost[]> {
         tags: data.tags || [],
         wordCount,
         readingTime,
-      };
-    })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      },
+    ];
+  });
+
+  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost> {

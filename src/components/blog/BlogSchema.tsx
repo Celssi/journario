@@ -1,3 +1,5 @@
+import Script from 'next/script';
+
 import { BlogPost } from '@/lib/blog';
 
 interface BlogSchemaProps {
@@ -34,9 +36,8 @@ export function BlogSchema({ post }: BlogSchemaProps) {
   };
 
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <Script id={`blog-schema-${post.slug}`} type="application/ld+json">
+      {JSON.stringify(schema)}
+    </Script>
   );
 }

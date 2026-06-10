@@ -107,6 +107,7 @@ export function RecentList({
     <div key={item.id} className="flex items-center gap-3">
       {item.isTask && (
         <button
+          type="button"
           onClick={() => toggleTaskComplete(item.id, item.completed || false)}
           className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
             item.completed

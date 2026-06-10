@@ -26,6 +26,7 @@ export default function GlobalError({
             {i18n.t('common.errorPage.description')}
           </p>
           <button
+            type="button"
             onClick={reset}
             className="rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700 transition-colors"
           >

@@ -15,10 +15,7 @@ export function Footer() {
     <footer className="w-full min-w-0 max-w-full bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 backdrop-blur-sm">
       <div className="container mx-auto min-w-0 max-w-full px-4 py-4 sm:py-5">
         <div className="flex w-full min-w-0 max-w-full flex-col items-center justify-center gap-2 sm:flex-row sm:flex-wrap sm:gap-x-4 sm:gap-y-1">
-          <ul
-            className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-sm"
-            role="list"
-          >
+          <ul className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-sm">
             <li>
               <Link href="/blog" className={linkClass}>
                 {t('navigation.topNav.blog')}

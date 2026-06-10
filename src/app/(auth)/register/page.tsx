@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 
 import { FormEvent, useEffect, useState } from 'react';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/Button';
@@ -14,6 +15,12 @@ import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { useTranslation } from '@/hooks/useTranslation';
 import { UserStore } from '@/stores';
+
+const hasMinLength = (pwd: string) => pwd.length >= 8;
+const hasUpperCase = (pwd: string) => /[A-Z]/.test(pwd);
+const hasLowerCase = (pwd: string) => /[a-z]/.test(pwd);
+const hasSpecialChar = (pwd: string) => /[!@#$%^&*(),.?":{}|<>]/.test(pwd);
+const hasNumber = (pwd: string) => /[0-9]/.test(pwd);
 
 const RegisterPage = observer(() => {
   const [name, setName] = useState('');
@@ -29,16 +36,9 @@ const RegisterPage = observer(() => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      router.push('/app');
+      router.replace('/app');
     }
   }, [isAuthenticated, router]);
-
-  // Password validation functions
-  const hasMinLength = (pwd: string) => pwd.length >= 8;
-  const hasUpperCase = (pwd: string) => /[A-Z]/.test(pwd);
-  const hasLowerCase = (pwd: string) => /[a-z]/.test(pwd);
-  const hasSpecialChar = (pwd: string) => /[!@#$%^&*(),.?":{}|<>]/.test(pwd);
-  const hasNumber = (pwd: string) => /[0-9]/.test(pwd);
 
   const passwordRequirements = [
     { check: hasMinLength, label: t('auth.register.requirements.minLength') },
@@ -59,7 +59,7 @@ const RegisterPage = observer(() => {
 
     const success = await register(name, email, password);
     if (success) {
-      router.push('/app');
+      router.replace('/app');
     }
   };
 
@@ -67,7 +67,7 @@ const RegisterPage = observer(() => {
     UserStore.resetMessages();
     const success = await registerWithGoogle();
     if (success) {
-      router.push('/app');
+      router.replace('/app');
     }
   };
 
@@ -130,9 +130,9 @@ const RegisterPage = observer(() => {
                   {t('auth.register.passwordRequirements')}
                 </p>
                 <ul className="text-sm space-y-1">
-                  {passwordRequirements.map((req, index) => (
+                  {passwordRequirements.map((req, _index) => (
                     <li
-                      key={index}
+                      key={req.label}
                       className={`flex items-center gap-2 ${
                         req.check(password)
                           ? 'text-green-600 dark:text-green-400'
@@ -224,9 +224,9 @@ const RegisterPage = observer(() => {
 
             <p className="text-center text-gray-600 dark:text-gray-400">
               {t('auth.register.haveAccount')}{' '}
-              <a href="/login" className="text-blue-600 dark:text-blue-400 hover:underline">
+              <Link href="/login" className="text-blue-600 dark:text-blue-400 hover:underline">
                 {t('auth.register.signIn')}
-              </a>
+              </Link>
             </p>
           </form>
         </Card>

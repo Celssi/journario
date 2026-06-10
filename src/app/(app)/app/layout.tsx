@@ -16,7 +16,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   // Redirect if not authenticated
   useEffect(() => {
     if (!loading && !user) {
-      router.push('/login');
+      router.replace('/login');
     }
   }, [user, loading, router]);
 

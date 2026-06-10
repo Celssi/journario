@@ -12,6 +12,21 @@ interface LoadingIndicatorProps {
   className?: string;
 }
 
+const sizeClasses = {
+  sm: 'h-4 w-4 border-2',
+  md: 'h-8 w-8 border-2',
+  lg: 'h-12 w-12 border-4',
+};
+
+const colorClasses = {
+  blue: 'border-t-blue-500 border-r-blue-300 border-b-blue-200 border-l-blue-400',
+  rose: 'border-t-rose-500 border-r-rose-300 border-b-rose-200 border-l-rose-400',
+  green: 'border-t-green-500 border-r-green-300 border-b-green-200 border-l-green-400',
+  amber: 'border-t-amber-500 border-r-amber-300 border-b-amber-200 border-l-amber-400',
+  purple: 'border-t-purple-500 border-r-purple-300 border-b-purple-200 border-l-purple-400',
+  gray: 'border-t-gray-500 border-r-gray-300 border-b-gray-200 border-l-gray-400',
+};
+
 export const LoadingIndicator = observer(
   ({
     loadingKeys,
@@ -25,21 +40,6 @@ export const LoadingIndicator = observer(
       : Object.values(UIStore.loading).some(value => value);
 
     if (!isLoading) return null;
-
-    const sizeClasses = {
-      sm: 'h-4 w-4 border-2',
-      md: 'h-8 w-8 border-2',
-      lg: 'h-12 w-12 border-4',
-    };
-
-    const colorClasses = {
-      blue: 'border-t-blue-500 border-r-blue-300 border-b-blue-200 border-l-blue-400',
-      rose: 'border-t-rose-500 border-r-rose-300 border-b-rose-200 border-l-rose-400',
-      green: 'border-t-green-500 border-r-green-300 border-b-green-200 border-l-green-400',
-      amber: 'border-t-amber-500 border-r-amber-300 border-b-amber-200 border-l-amber-400',
-      purple: 'border-t-purple-500 border-r-purple-300 border-b-purple-200 border-l-purple-400',
-      gray: 'border-t-gray-500 border-r-gray-300 border-b-gray-200 border-l-gray-400',
-    };
 
     const spinnerClasses = `animate-spin rounded-full ${sizeClasses[size]} ${colorClasses[color as keyof typeof colorClasses] || colorClasses.blue} ${className}`;
 

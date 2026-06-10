@@ -1,12 +1,12 @@
-'use client';
+import type { Metadata } from 'next';
 
-import { useAuthState } from 'react-firebase-hooks/auth';
+import { HomePageClient } from './HomePageClient';
 
-import { LandingContent } from '@/components/landing/LandingContent';
-import { auth } from '@/lib/firebase';
+export const metadata: Metadata = {
+  title: 'Home | Journario',
+  description: 'Your personal journal and task manager for mindful productivity.',
+};
 
 export default function HomePage() {
-  const [user] = useAuthState(auth);
-
-  return <LandingContent user={user} />;
+  return <HomePageClient />;
 }

@@ -30,19 +30,19 @@ interface StoreContextValue {
 // Create the context with a default value
 const StoreContext = createContext<StoreContextValue | null>(null);
 
+const storeValue: StoreContextValue = {
+  analyticsStore: AnalyticsStore,
+  errorStore: ErrorStore,
+  formStore: FormStore,
+  journalStore: JournalStore,
+  settingsStore: SettingsStore,
+  tagStore: TagStore,
+  tasksStore: TasksStore,
+  uiStore: UIStore,
+  userStore: UserStore,
+};
+
 // Create a provider component
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const storeValue: StoreContextValue = {
-    analyticsStore: AnalyticsStore,
-    errorStore: ErrorStore,
-    formStore: FormStore,
-    journalStore: JournalStore,
-    settingsStore: SettingsStore,
-    tagStore: TagStore,
-    tasksStore: TasksStore,
-    uiStore: UIStore,
-    userStore: UserStore,
-  };
-
   return <StoreContext.Provider value={storeValue}>{children}</StoreContext.Provider>;
 }

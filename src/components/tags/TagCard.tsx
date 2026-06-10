@@ -26,21 +26,21 @@ interface TagCardProps {
   className?: string;
 }
 
+const startRenameTag = (tagName: string) => {
+  TagStore.startEditingTag(tagName);
+};
+
+const cancelRenameTag = () => {
+  TagStore.cancelEditingTag();
+};
+
+const saveRenameTag = async () => {
+  await TagStore.renameTag();
+};
+
 export const TagCard: React.FC<TagCardProps> = observer(({ tag, className }) => {
   const { t } = useTranslation();
   const { confirm } = useConfirm();
-
-  const startRenameTag = (tagName: string) => {
-    TagStore.startEditingTag(tagName);
-  };
-
-  const cancelRenameTag = () => {
-    TagStore.cancelEditingTag();
-  };
-
-  const saveRenameTag = async () => {
-    await TagStore.renameTag();
-  };
 
   const deleteTag = async (tagName: string) => {
     const confirmed = await confirm({

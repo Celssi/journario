@@ -1,0 +1,29 @@
+{
+  "$schema": "https://react.doctor/schema/config.json",
+  "lint": true,
+  "ignore": {
+    "files": ["public/sw.js"],
+    "rules": ["deslop/unused-dev-dependency"],
+    "overrides": [
+      {
+        "files": [
+          "src/components/analytics/MoodDistributionPieChart.tsx",
+          "src/components/analytics/MoodTrendLineChart.tsx"
+        ],
+        "rules": ["react-doctor/prefer-dynamic-import"]
+      },
+      {
+        "files": [
+          "src/app/**/login/page.tsx",
+          "src/app/**/register/page.tsx",
+          "src/app/**/forgot-password/page.tsx",
+          "src/app/**/profile/page.tsx",
+          "src/app/**/app/layout.tsx",
+          "src/app/page.tsx",
+          "src/app/RootPageClient.tsx"
+        ],
+        "rules": ["react-doctor/nextjs-no-client-side-redirect"]
+      }
+    ]
+  }
+}
