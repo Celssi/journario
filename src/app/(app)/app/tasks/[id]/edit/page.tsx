@@ -5,15 +5,12 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { FormEvent, useEffect, useReducer } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
@@ -136,6 +133,8 @@ export default function EditTaskPage() {
   };
 
   useEffect(() => {
+    let ignore = false;
+
     const fetchTask = async () => {
       if (!user || !params?.id) return;
 
@@ -144,6 +143,7 @@ export default function EditTaskPage() {
 
         const taskRef = doc(db, 'users', user.uid, 'tasks', params.id as string);
         const taskSnap = await getDoc(taskRef);
+        if (ignore) return;
 
         if (!taskSnap.exists()) {
           dispatch({ type: 'loadError', error: t('app.tasks.errors.notFound') });
@@ -171,6 +171,7 @@ export default function EditTaskPage() {
           },
         });
       } catch (error) {
+        if (ignore) return;
         console.error('Error fetching task:', error);
         const message = t('app.tasks.errors.loadFailed');
         dispatch({ type: 'loadError', error: message });
@@ -179,6 +180,9 @@ export default function EditTaskPage() {
     };
 
     fetchTask();
+    return () => {
+      ignore = true;
+    };
   }, [user, params?.id, t]);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -233,20 +237,11 @@ export default function EditTaskPage() {
 
   if (state.error && !state.title) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card>
-          <CardContent className="p-6">
-            <EmptyState>
-              <p className="text-blue-600/70 dark:text-blue-400/70">{state.error}</p>
-              <Link href={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}>
-                <Button variant="text" className="mt-4">
-                  {t('app.tasks.backToTasks')}
-                </Button>
-              </Link>
-            </EmptyState>
-          </CardContent>
-        </Card>
-      </div>
+      <RecordLoadError
+        message={state.error}
+        href={params?.id ? `/app/tasks/${params.id}` : '/app/tasks'}
+        actionLabel={t('app.tasks.backToTasks')}
+      />
     );
   }
 

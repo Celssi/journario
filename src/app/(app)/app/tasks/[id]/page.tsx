@@ -6,15 +6,14 @@ import { Calendar } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
-import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { EmptyState } from '@/components/ui/EmptyState';
+import { ClientDateText } from '@/components/ui/ClientDateText';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
@@ -31,6 +30,8 @@ export default function TaskPage() {
   const { t } = useTranslation();
 
   useEffect(() => {
+    let ignore = false;
+
     const fetchTask = async () => {
       if (!user || !params?.id) return;
 
@@ -40,10 +41,10 @@ export default function TaskPage() {
 
         const taskRef = doc(db, 'users', user.uid, 'tasks', params.id as string);
         const taskSnap = await getDoc(taskRef);
+        if (ignore) return;
 
         if (!taskSnap.exists()) {
           setError(t('app.tasks.errors.notFound'));
-          setLoading(false);
           return;
         }
 
@@ -68,6 +69,7 @@ export default function TaskPage() {
             : undefined,
         });
       } catch (error) {
+        if (ignore) return;
         console.error('Error fetching task:', error);
         const message = t('app.tasks.errors.loadFailed');
         setError(message);
@@ -78,6 +80,9 @@ export default function TaskPage() {
     };
 
     fetchTask();
+    return () => {
+      ignore = true;
+    };
   }, [user, params?.id, t]);
 
   if (loading) {
@@ -90,20 +95,7 @@ export default function TaskPage() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card>
-          <CardContent className="p-6">
-            <EmptyState>
-              <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
-              <Link href="/app/tasks">
-                <Button variant="text" className="mt-4">
-                  {t('app.tasks.backToTasks')}
-                </Button>
-              </Link>
-            </EmptyState>
-          </CardContent>
-        </Card>
-      </div>
+      <RecordLoadError message={error} href="/app/tasks" actionLabel={t('app.tasks.backToTasks')} />
     );
   }
 
@@ -194,11 +186,11 @@ export default function TaskPage() {
           <div className="pt-4 border-t border-gray-200 dark:border-gray-800">
             <div className="flex justify-between text-sm text-gray-500 dark:text-gray-300">
               <span>
-                {t('app.tasks.detail.created')}: {task.createdAt.toLocaleDateString()}
+                {t('app.tasks.detail.created')}: <ClientDateText date={task.createdAt} />
               </span>
               {task.updatedAt && (
                 <span>
-                  {t('app.tasks.detail.updated')}: {task.updatedAt.toLocaleDateString()}
+                  {t('app.tasks.detail.updated')}: <ClientDateText date={task.updatedAt} />
                 </span>
               )}
             </div>

@@ -423,15 +423,17 @@ class TagStore {
 
   getAvailableTagSuggestions(currentTagsStr: string) {
     // Parse the current tags string into an array, handling multiple commas
-    const currentTags = currentTagsStr
-      .split(',')
-      .map(tag => tag.trim())
-      .filter(tag => tag.length > 0);
+    const currentTagNames = new Set(
+      currentTagsStr
+        .split(',')
+        .map(tag => tag.trim())
+        .filter(tag => tag.length > 0)
+    );
 
     // Filter out tags that are already selected
     return (
       this.tags
-        .filter(tag => !currentTags.includes(tag.name))
+        .filter(tag => !currentTagNames.has(tag.name))
         // Sort by usage count (most used first)
         .sort((a, b) => b.count - a.count)
         // Limit to a reasonable number of suggestions

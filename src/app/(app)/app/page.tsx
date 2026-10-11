@@ -8,6 +8,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
 import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { Button } from '@/components/ui/Button';
+import { ClientDateText } from '@/components/ui/ClientDateText';
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -267,7 +268,7 @@ export default observer(function DashboardPage() {
           items={recentEntries.map(entry => ({
             id: entry.id,
             title: entry.title || t('app.dashboard.recentEntries.untitled'),
-            subtitle: new Date(entry.createdAt).toLocaleDateString(),
+            subtitle: <ClientDateText date={entry.createdAt} />,
             icon: entry.mood ? (
               <span className="text-xl" title={entry.mood}>
                 {moodEmojis[entry.mood.toLowerCase()]}

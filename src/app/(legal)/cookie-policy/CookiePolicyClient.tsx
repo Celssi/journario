@@ -72,7 +72,7 @@ export function CookiePolicyClient() {
 
         <div className="space-y-8 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-xl p-8 shadow-lg">
           {/* Sections */}
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.cookiePolicy.sections.whatAreCookies.title')}
             </h2>
@@ -83,7 +83,7 @@ export function CookiePolicyClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.cookiePolicy.sections.howWeUseCookies.title')}
             </h2>
@@ -99,7 +99,7 @@ export function CookiePolicyClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.cookiePolicy.sections.typesOfCookies.title')}
             </h2>
@@ -117,7 +117,7 @@ export function CookiePolicyClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.cookiePolicy.sections.managingCookies.title')}
             </h2>
@@ -129,7 +129,7 @@ export function CookiePolicyClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.cookiePolicy.sections.contact.title')}
             </h2>

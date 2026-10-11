@@ -3,6 +3,7 @@ import { observer } from 'mobx-react-lite';
 import React from 'react';
 
 import { Button } from '@/components/ui/Button';
+import { ClientDateText } from '@/components/ui/ClientDateText';
 import { Disclosure } from '@/components/ui/Disclosure';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
@@ -45,7 +46,9 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
           <div className="hidden md:flex flex-shrink-0 flex-wrap items-center justify-end gap-3">
             {selectedDate && (
               <div className="text-sm text-blue-600 dark:text-blue-400 flex items-center gap-1">
-                <span>{selectedDate.toLocaleDateString()}</span>
+                <span>
+                  <ClientDateText date={selectedDate} />
+                </span>
                 <Button
                   variant="text"
                   size="sm"
@@ -144,7 +147,9 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
               <div className="mt-4 w-full">
                 {selectedDate && (
                   <div className="mb-2 text-sm text-blue-600 dark:text-blue-400 flex items-center justify-between">
-                    <span>Selected date: {selectedDate.toLocaleDateString()}</span>
+                    <span>
+                      Selected date: <ClientDateText date={selectedDate} />
+                    </span>
                     <Button
                       variant="text"
                       size="sm"

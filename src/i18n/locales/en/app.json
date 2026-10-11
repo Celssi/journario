@@ -224,6 +224,8 @@
     "deleteTitle": "Delete Task",
     "deleteConfirm": "Are you sure you want to delete this task?",
     "deleteError": "Failed to delete task. Please try again.",
+    "markComplete": "Mark complete",
+    "markIncomplete": "Mark incomplete",
     "toasts": {
       "updated": "Task \"{{title}}\" updated successfully!",
       "deleted": "Task \"{{title}}\" deleted successfully!",

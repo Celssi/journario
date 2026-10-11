@@ -29,7 +29,7 @@ export function TermsOfServiceClient() {
 
         <div className="space-y-8 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm rounded-xl p-8 shadow-lg">
           {/* Sections */}
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.termsOfService.sections.agreement.title')}
             </h2>
@@ -40,7 +40,7 @@ export function TermsOfServiceClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.termsOfService.sections.useLicense.title')}
             </h2>
@@ -51,7 +51,7 @@ export function TermsOfServiceClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.termsOfService.sections.userResponsibilities.title')}
             </h2>
@@ -62,7 +62,7 @@ export function TermsOfServiceClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.termsOfService.sections.contentGuidelines.title')}
             </h2>
@@ -73,7 +73,7 @@ export function TermsOfServiceClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.termsOfService.sections.termination.title')}
             </h2>
@@ -84,7 +84,7 @@ export function TermsOfServiceClient() {
 
           <div className="border-t border-gray-200 dark:border-gray-800" />
 
-          <section className="transition-all duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
+          <section className="transition-colors duration-200 hover:bg-white/50 dark:hover:bg-gray-900/50 p-6 rounded-lg">
             <h2 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">
               {t('legal.termsOfService.sections.contact.title')}
             </h2>

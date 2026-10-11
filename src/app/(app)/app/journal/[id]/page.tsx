@@ -6,15 +6,13 @@ import { Calendar, Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useParams } from 'next/navigation';
 
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
-import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
@@ -32,6 +30,8 @@ export default function JournalEntryPage() {
   const { t } = useTranslation();
 
   useEffect(() => {
+    let ignore = false;
+
     const fetchEntry = async () => {
       if (!user || !params?.id) return;
 
@@ -41,10 +41,10 @@ export default function JournalEntryPage() {
 
         const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
         const entrySnap = await getDoc(entryRef);
+        if (ignore) return;
 
         if (!entrySnap.exists()) {
           setError(t('app.journal.errors.notFound'));
-          setLoading(false);
           return;
         }
 
@@ -59,6 +59,7 @@ export default function JournalEntryPage() {
           updatedAt: data.updatedAt?.toDate(),
         });
       } catch (error) {
+        if (ignore) return;
         console.error('Error fetching journal entry:', error);
         const message = t('app.journal.errors.loadFailed');
         setError(message);
@@ -69,6 +70,9 @@ export default function JournalEntryPage() {
     };
 
     fetchEntry();
+    return () => {
+      ignore = true;
+    };
   }, [user, params?.id, t]);
 
   if (loading) {
@@ -81,20 +85,11 @@ export default function JournalEntryPage() {
 
   if (error) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card>
-          <CardContent className="p-6">
-            <EmptyState>
-              <p className="text-blue-600/70 dark:text-blue-400/70">{error}</p>
-              <Link href="/app/journal">
-                <Button variant="text" className="mt-4">
-                  {t('app.journal.backToJournal')}
-                </Button>
-              </Link>
-            </EmptyState>
-          </CardContent>
-        </Card>
-      </div>
+      <RecordLoadError
+        message={error}
+        href="/app/journal"
+        actionLabel={t('app.journal.backToJournal')}
+      />
     );
   }
 

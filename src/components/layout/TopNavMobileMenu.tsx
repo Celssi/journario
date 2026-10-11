@@ -101,7 +101,7 @@ export function TopNavMobileMenu({
         <button
           type="button"
           onClick={() => toggleTheme()}
-          className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-all duration-200"
+          className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-200"
           aria-label={
             theme === 'dark'
               ? t('navigation.actions.switchToLightMode')

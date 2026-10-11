@@ -1,13 +1,5 @@
 export type Mood =
-  | 'Happy'
-  | 'Sad'
-  | 'Angry'
-  | 'Confused'
-  | 'Excited'
-  | 'Relaxed'
-  | 'Anxious'
-  | 'Grateful'
-  | string;
+  'Happy' | 'Sad' | 'Angry' | 'Confused' | 'Excited' | 'Relaxed' | 'Anxious' | 'Grateful' | string;
 
 export interface JournalEntry {
   id: string;

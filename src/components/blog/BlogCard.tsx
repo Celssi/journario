@@ -11,7 +11,7 @@ interface BlogCardProps {
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-sm transition-all hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-sm transition-shadow hover:shadow-md">
       <div className="relative h-48 w-full overflow-hidden">
         <Image
           src={post.imageUrl || '/background.jpg'}

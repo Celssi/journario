@@ -5,15 +5,12 @@ import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { FormEvent, useEffect, useReducer } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
-import { Button } from '@/components/ui/Button';
-import { Card, CardContent } from '@/components/ui/Card';
-import { EmptyState } from '@/components/ui/EmptyState';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
@@ -99,6 +96,8 @@ export default function EditJournalEntryPage() {
   };
 
   useEffect(() => {
+    let ignore = false;
+
     const fetchEntry = async () => {
       if (!user || !params?.id) return;
 
@@ -107,6 +106,7 @@ export default function EditJournalEntryPage() {
 
         const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
         const entrySnap = await getDoc(entryRef);
+        if (ignore) return;
 
         if (!entrySnap.exists()) {
           const message = t('app.journal.errors.notFound');
@@ -126,6 +126,7 @@ export default function EditJournalEntryPage() {
           },
         });
       } catch (error) {
+        if (ignore) return;
         console.error('Error fetching journal entry:', error);
         const message = t('app.journal.errors.loadFailed');
         dispatch({ type: 'loadError', error: message });
@@ -134,6 +135,9 @@ export default function EditJournalEntryPage() {
     };
 
     fetchEntry();
+    return () => {
+      ignore = true;
+    };
   }, [user, params?.id, t]);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -194,20 +198,11 @@ export default function EditJournalEntryPage() {
 
   if (state.error && !state.title) {
     return (
-      <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
-        <Card>
-          <CardContent className="p-6">
-            <EmptyState>
-              <p className="text-blue-600/70 dark:text-blue-400/70">{state.error}</p>
-              <Link href={params?.id ? `/app/journal/${params.id}` : '/app/journal'}>
-                <Button variant="text" className="mt-4">
-                  {t('app.journal.backToJournal')}
-                </Button>
-              </Link>
-            </EmptyState>
-          </CardContent>
-        </Card>
-      </div>
+      <RecordLoadError
+        message={state.error}
+        href={params?.id ? `/app/journal/${params.id}` : '/app/journal'}
+        actionLabel={t('app.journal.backToJournal')}
+      />
     );
   }
 

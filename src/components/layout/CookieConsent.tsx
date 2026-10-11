@@ -9,13 +9,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 
 const COOKIE_BANNER_HEIGHT_VAR = '--cookie-banner-height';
 
-function getInitialVisibility(): boolean {
-  if (typeof window === 'undefined') return false;
-  return !localStorage.getItem('cookieConsent');
-}
-
 export function CookieConsent() {
-  const [isVisible, setIsVisible] = useState(getInitialVisibility);
+  const [isVisible, setIsVisible] = useState(false);
   const bannerRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
@@ -43,20 +38,22 @@ export function CookieConsent() {
   }, [isVisible]);
 
   useEffect(() => {
-    // Add event listener for cookie settings button
-    const cookieSettingsBtn = document.getElementById('cookie-settings');
-    if (cookieSettingsBtn) {
-      cookieSettingsBtn.addEventListener('click', () => {
-        setIsVisible(true);
-      });
+    if (!localStorage.getItem('cookieConsent')) {
+      setIsVisible(true);
     }
+  }, []);
 
+  useEffect(() => {
+    const cookieSettingsBtn = document.getElementById('cookie-settings');
+    if (!cookieSettingsBtn) return;
+
+    const showBanner = () => {
+      setIsVisible(true);
+    };
+
+    cookieSettingsBtn.addEventListener('click', showBanner);
     return () => {
-      if (cookieSettingsBtn) {
-        cookieSettingsBtn.removeEventListener('click', () => {
-          setIsVisible(true);
-        });
-      }
+      cookieSettingsBtn.removeEventListener('click', showBanner);
     };
   }, []);
 

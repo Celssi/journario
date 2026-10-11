@@ -14,7 +14,7 @@
     "next-env.d.ts",
     "node_modules",
     "scripts",
-    "tailwind.config.js"
+    "tailwind.config.mjs"
   ],
   "rules": {
     "no-array-constructor": "error",

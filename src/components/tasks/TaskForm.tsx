@@ -219,9 +219,9 @@ export function TaskForm({
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
+              <p className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
                 {t('app.tasks.form.priorityLabel')}
-              </label>
+              </p>
               <div className="flex gap-2">
                 <button
                   type="button"

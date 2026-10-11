@@ -224,6 +224,8 @@
     "deleteTitle": "Poista tehtävä",
     "deleteConfirm": "Haluatko varmasti poistaa tämän tehtävän?",
     "deleteError": "Tehtävän poistaminen epäonnistui. Yritä uudelleen.",
+    "markComplete": "Merkitse valmiiksi",
+    "markIncomplete": "Merkitse keskeneräiseksi",
     "toasts": {
       "updated": "Tehtävä \"{{title}}\" päivitettiin onnistuneesti!",
       "deleted": "Tehtävä \"{{title}}\" poistettiin onnistuneesti!",

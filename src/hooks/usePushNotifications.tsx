@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, use, useCallback, useEffect, useState } from 'react';
+import { createContext, use, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
@@ -87,6 +87,13 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
     outputArray[i] = rawData.charCodeAt(i);
   }
   return outputArray;
+}
+
+function createPushSubscription(registration: ServiceWorkerRegistration, publicKey: string) {
+  return registration.pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey: urlBase64ToUint8Array(publicKey),
+  });
 }
 
 export function usePushNotifications() {
@@ -192,10 +199,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
         return false;
       }
 
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(publicKey),
-      });
+      const subscription = await createPushSubscription(registration, publicKey);
 
       const user = auth.currentUser;
       if (!user) {
@@ -322,11 +326,14 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
     return () => unsubscribe();
   }, [state.isSupported, updateState]);
 
-  const value = {
-    state,
-    subscribe,
-    unsubscribe,
-  };
+  const value = useMemo(
+    () => ({
+      state,
+      subscribe,
+      unsubscribe,
+    }),
+    [state, subscribe, unsubscribe]
+  );
 
   return (
     <PushNotificationContext.Provider value={value}>{children}</PushNotificationContext.Provider>

@@ -73,9 +73,9 @@ export function TaskFormRecurrenceSection({
       </div>
       {recurrence.frequency !== 'none' && (
         <div className="mt-4">
-          <label className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
+          <p className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
             {t('app.tasks.form.recurrence.scheduleTypeLabel')}
-          </label>
+          </p>
           <div className="flex gap-4">
             <label className="flex items-center gap-2">
               <input

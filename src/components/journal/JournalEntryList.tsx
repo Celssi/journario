@@ -8,6 +8,7 @@ import { JournalCalendar } from '@/components/journal/JournalCalendar';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { ClientDateText } from '@/components/ui/ClientDateText';
 import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { useConfirm } from '@/hooks/useConfirm';
@@ -16,6 +17,13 @@ import { moodEmojis } from '@/lib/moods';
 import { showError } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { JournalStore } from '@/stores';
+
+const GROUP_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+};
 
 interface JournalEntryListProps {
   className?: string;
@@ -54,12 +62,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
       } else if (date.toDateString() === yesterday.toDateString()) {
         return t('app.journal.date.yesterday');
       } else {
-        return new Date(dateString).toLocaleDateString(undefined, {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        });
+        return <ClientDateText date={dateString} options={GROUP_DATE_OPTIONS} />;
       }
     };
 

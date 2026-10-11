@@ -124,6 +124,7 @@ export const TagInput = observer(
     };
 
     const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+      if (e.nativeEvent.isComposing) return;
       if (e.key === 'Enter') {
         // Only prevent default to stop form submission
         e.preventDefault();
@@ -145,10 +146,10 @@ export const TagInput = observer(
           );
 
           // Get tags that are already in the input
-          const existingTags = getTagsArray().map(tag => tag.name);
+          const existingTagNames = new Set(getTagsArray().map(tag => tag.name));
 
           // Filter out tags that are already selected
-          const availableTags = matchingTags.filter(tag => !existingTags.includes(tag.name));
+          const availableTags = matchingTags.filter(tag => !existingTagNames.has(tag.name));
 
           if (availableTags.length === 1) {
             // If there's exactly one matching tag, use it

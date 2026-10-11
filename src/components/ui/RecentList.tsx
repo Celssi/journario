@@ -21,7 +21,7 @@ interface RecentListProps {
     | Array<{
         id: string;
         title: string;
-        subtitle?: string;
+        subtitle?: ReactNode;
         icon?: ReactNode;
         tags?: string[];
         href: string;
@@ -33,7 +33,7 @@ interface RecentListProps {
         items: Array<{
           id: string;
           title: string;
-          subtitle?: string;
+          subtitle?: ReactNode;
           icon?: ReactNode;
           tags?: string[];
           href: string;
@@ -97,7 +97,7 @@ export function RecentList({
   const renderTaskItem = (item: {
     id: string;
     title: string;
-    subtitle?: string;
+    subtitle?: ReactNode;
     icon?: ReactNode;
     tags?: string[];
     href: string;
@@ -109,18 +109,23 @@ export function RecentList({
         <button
           type="button"
           onClick={() => toggleTaskComplete(item.id, item.completed || false)}
+          aria-label={item.completed ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
           className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
             item.completed
               ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-500'
               : 'border-slate-300 dark:border-slate-600 hover:border-blue-400 dark:hover:border-blue-400'
           }`}
         >
+          <span className="sr-only">
+            {item.completed ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
+          </span>
           {item.completed && (
             <svg
               className="w-3 h-3 text-white"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              aria-hidden
             >
               <path
                 strokeLinecap="round"
@@ -185,7 +190,7 @@ export function RecentList({
                     items: Array<{
                       id: string;
                       title: string;
-                      subtitle?: string;
+                      subtitle?: ReactNode;
                       icon?: ReactNode;
                       tags?: string[];
                       href: string;
@@ -208,7 +213,7 @@ export function RecentList({
                   items as Array<{
                     id: string;
                     title: string;
-                    subtitle?: string;
+                    subtitle?: ReactNode;
                     icon?: ReactNode;
                     tags?: string[];
                     href: string;

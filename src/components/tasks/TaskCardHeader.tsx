@@ -31,6 +31,40 @@ interface TaskCardHeaderProps {
   t: (key: string, options?: Record<string, unknown>) => string;
 }
 
+function TaskRecurrenceBadge({
+  frequency,
+  interval,
+  scheduleType,
+  t,
+}: {
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
+  interval: number;
+  scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
+  t: (key: string, options?: Record<string, unknown>) => string;
+}) {
+  const unitKey =
+    frequency === 'daily'
+      ? 'dailyUnit'
+      : frequency === 'weekly'
+        ? 'weeklyUnit'
+        : frequency === 'monthly'
+          ? 'monthlyUnit'
+          : 'yearlyUnit';
+
+  return (
+    <span className="text-xs font-medium bg-amber-500/15 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full">
+      {t(`app.tasks.form.recurrence.${frequency}`)}
+      {interval > 1 && (
+        <>
+          {` · ${interval} `}
+          {t(`app.tasks.form.recurrence.${unitKey}`)}
+        </>
+      )}
+      {scheduleType === 'fromCompletion' && ` · ${t('app.tasks.form.recurrence.fromCompletion')}`}
+    </span>
+  );
+}
+
 export function TaskCardHeader({
   task,
   isCompleted,
@@ -53,45 +87,35 @@ export function TaskCardHeader({
               </span>
             )}
             {task.recurrence && (
-              <span className="text-xs font-medium bg-amber-500/15 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full">
-                {t(`app.tasks.form.recurrence.${task.recurrence.frequency}`)}
-                {task.recurrence.interval > 1 && (
-                  <>
-                    {` · ${task.recurrence.interval} `}
-                    {t(
-                      `app.tasks.form.recurrence.${
-                        task.recurrence.frequency === 'daily'
-                          ? 'dailyUnit'
-                          : task.recurrence.frequency === 'weekly'
-                            ? 'weeklyUnit'
-                            : task.recurrence.frequency === 'monthly'
-                              ? 'monthlyUnit'
-                              : 'yearlyUnit'
-                      }`
-                    )}
-                  </>
-                )}
-                {task.recurrence.scheduleType === 'fromCompletion' &&
-                  ` · ${t('app.tasks.form.recurrence.fromCompletion')}`}
-              </span>
+              <TaskRecurrenceBadge
+                frequency={task.recurrence.frequency}
+                interval={task.recurrence.interval}
+                scheduleType={task.recurrence.scheduleType}
+                t={t}
+              />
             )}
           </div>
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onToggleComplete}
+              aria-label={isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
               className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
                 isCompleted
                   ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-400'
                   : 'border-gray-300 dark:border-gray-600 hover:border-blue-500/50 dark:hover:border-blue-400/50'
               }`}
             >
+              <span className="sr-only">
+                {isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
+              </span>
               {isCompleted && (
                 <svg
                   className="w-3 h-3 text-white"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  aria-hidden
                 >
                   <path
                     strokeLinecap="round"

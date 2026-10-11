@@ -3,14 +3,19 @@
 import { User } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
+import {
+  ProfileDeleteCard,
+  ProfileNotificationsCard,
+  ProfilePasswordCard,
+  ProfileSubscriptionCard,
+} from '@/app/(auth)/profile/ProfileSections';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
 import { Select } from '@/components/ui/Select';
@@ -18,6 +23,19 @@ import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { UserStore } from '@/stores';
+
+function subscribeToMobileDevice() {
+  return () => {};
+}
+
+function getIsMobileDevice() {
+  const ua = window.navigator.userAgent || '';
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+}
+
+function getServerIsMobileDevice() {
+  return false;
+}
 
 const ProfilePage = observer(() => {
   const [authUser, loading] = useAuthState(auth);
@@ -27,11 +45,11 @@ const ProfilePage = observer(() => {
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmDeleteText, setConfirmDeleteText] = useState('');
-  const [isMobileDevice] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const ua = window.navigator.userAgent || '';
-    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-  });
+  const isMobileDevice = useSyncExternalStore(
+    subscribeToMobileDevice,
+    getIsMobileDevice,
+    getServerIsMobileDevice
+  );
   const router = useRouter();
   const { t } = useTranslation();
   const { state: pushState, subscribe, unsubscribe } = usePushNotifications();
@@ -189,207 +207,42 @@ const ProfilePage = observer(() => {
             </CardContent>
           </Card>
 
-          {/* Notifications (mobile / PWA only) */}
           {pushState.isSupported && isMobileDevice && (
-            <Card className="border-gray-200 dark:border-gray-800">
-              <CardHeader>
-                <CardTitle>{t('auth.profile.notifications.title')}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  {t('auth.profile.notifications.description')}
-                </p>
-                {pushState.permission === 'denied' && (
-                  <p className="text-amber-600 dark:text-amber-400 text-sm mb-4">
-                    {t('auth.profile.notifications.permissionDenied')}
-                  </p>
-                )}
-                {pushState.error && <p className="text-red-500 text-sm mb-4">{pushState.error}</p>}
-                <div className="space-y-2">
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-200">
-                    {pushState.isRegistered
-                      ? t('auth.profile.notifications.notificationsEnabled')
-                      : t('auth.profile.notifications.currentDevice')}
-                  </p>
-                  {pushState.isRegistered ? (
-                    <Button variant="outline" onClick={unsubscribe} disabled={pushState.isLoading}>
-                      {pushState.isLoading
-                        ? t('auth.profile.notifications.requesting')
-                        : t('auth.profile.notifications.disableOnThisDevice')}
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="primary"
-                      onClick={subscribe}
-                      disabled={pushState.isLoading || pushState.permission === 'denied'}
-                    >
-                      {pushState.isLoading
-                        ? t('auth.profile.notifications.requesting')
-                        : t('auth.profile.notifications.enableNotifications')}
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+            <ProfileNotificationsCard
+              pushState={pushState}
+              subscribe={subscribe}
+              unsubscribe={unsubscribe}
+              t={t}
+            />
           )}
 
-          {/* Change Password */}
           {!isGoogleUser && (
-            <Card className="border-gray-200 dark:border-gray-800">
-              <CardHeader>
-                <CardTitle>{t('auth.profile.changePassword.title')}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="currentPassword">
-                    {t('auth.profile.changePassword.currentPassword')}
-                  </Label>
-                  <Input
-                    id="currentPassword"
-                    type="password"
-                    value={currentPassword}
-                    onChange={e => setCurrentPassword(e.target.value)}
-                    className="w-full"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="newPassword">
-                    {t('auth.profile.changePassword.newPassword')}
-                  </Label>
-                  <Input
-                    id="newPassword"
-                    type="password"
-                    value={newPassword}
-                    onChange={e => setNewPassword(e.target.value)}
-                    className="w-full"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="confirmPassword">
-                    {t('auth.profile.changePassword.confirmPassword')}
-                  </Label>
-                  <Input
-                    id="confirmPassword"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
-                    className="w-full"
-                  />
-                </div>
-
-                <Button
-                  onClick={handleChangePassword}
-                  disabled={
-                    isChangingPassword ||
-                    !currentPassword ||
-                    !newPassword ||
-                    !confirmPassword ||
-                    newPassword !== confirmPassword
-                  }
-                  className="w-full"
-                  variant="primary"
-                >
-                  {isChangingPassword
-                    ? t('auth.profile.changePassword.changingPassword')
-                    : t('auth.profile.changePassword.changePassword')}
-                </Button>
-
-                {passwordError && <p className="text-red-500 text-sm">{passwordError}</p>}
-                {passwordSuccess && <p className="text-green-500 text-sm">{passwordSuccess}</p>}
-              </CardContent>
-            </Card>
+            <ProfilePasswordCard
+              currentPassword={currentPassword}
+              newPassword={newPassword}
+              confirmPassword={confirmPassword}
+              isChangingPassword={isChangingPassword}
+              passwordError={passwordError}
+              passwordSuccess={passwordSuccess}
+              onCurrentPasswordChange={setCurrentPassword}
+              onNewPasswordChange={setNewPassword}
+              onConfirmPasswordChange={setConfirmPassword}
+              onSubmit={handleChangePassword}
+              t={t}
+            />
           )}
 
-          {/* Subscription / Patreon Support */}
-          <Card className="border-gray-200 dark:border-gray-800">
-            <CardHeader>
-              <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
-                  <p className="text-lg font-semibold capitalize text-gray-700 dark:text-gray-100">
-                    {currentUser.isPremium ? 'premium' : 'free'}
-                  </p>
-                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    {t('auth.profile.subscription.patreonInfo')}
-                  </p>
-                </div>
-                <div className="space-y-2 w-full">
-                  {currentUser.isPremium ? (
-                    <a
-                      href="https://www.patreon.com/StoriesbyLauri"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full block"
-                    >
-                      <Button className="w-full" variant="primary">
-                        {t('auth.profile.subscription.manageSubscription')}
-                      </Button>
-                    </a>
-                  ) : (
-                    <Link href="/pricing" className="w-full block">
-                      <Button className="w-full" variant="primary">
-                        {t('auth.profile.subscription.upgradeToPremium')}
-                      </Button>
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <ProfileSubscriptionCard isPremium={currentUser.isPremium} t={t} />
 
-          {/* Delete Account */}
-          <Card className="border-gray-200 dark:border-gray-800">
-            <CardHeader>
-              <CardTitle className="text-red-600 dark:text-red-400">
-                {t('auth.profile.deleteAccount.title')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-red-600 dark:text-red-400">
-                {t('auth.profile.deleteAccount.warning')}
-              </p>
-
-              {!isGoogleUser && (
-                <div className="space-y-2">
-                  <Label htmlFor="deletePassword">
-                    {t('auth.profile.changePassword.currentPassword')}
-                  </Label>
-                  <Input
-                    id="deletePassword"
-                    type="password"
-                    value={currentPassword}
-                    onChange={e => setCurrentPassword(e.target.value)}
-                    className="w-full"
-                  />
-                </div>
-              )}
-
-              <div className="space-y-2">
-                <Label htmlFor="confirmDelete">{t('auth.profile.deleteAccount.confirmText')}</Label>
-                <Input
-                  id="confirmDelete"
-                  type="text"
-                  value={confirmDeleteText}
-                  onChange={e => setConfirmDeleteText(e.target.value)}
-                  className="w-full"
-                />
-              </div>
-
-              <Button
-                onClick={handleDeleteAccount}
-                disabled={(!isGoogleUser && !currentPassword) || confirmDeleteText !== 'DELETE'}
-                className="w-full bg-red-600 hover:bg-red-700 text-white dark:bg-red-600 dark:hover:bg-red-700 font-semibold tracking-wide"
-                variant="primary"
-              >
-                {t('auth.profile.deleteAccount.deleteAccount')}
-              </Button>
-            </CardContent>
-          </Card>
+          <ProfileDeleteCard
+            isGoogleUser={isGoogleUser}
+            currentPassword={currentPassword}
+            confirmDeleteText={confirmDeleteText}
+            onCurrentPasswordChange={setCurrentPassword}
+            onConfirmDeleteTextChange={setConfirmDeleteText}
+            onDelete={handleDeleteAccount}
+            t={t}
+          />
         </div>
       </div>
     </>

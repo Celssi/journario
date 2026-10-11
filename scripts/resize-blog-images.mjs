@@ -5,15 +5,15 @@
  * Resizes images to max 1500px width at 80% quality.
  * Skips images already under 150KB.
  */
-
-const fs = require('fs');
-const path = require('path');
-const sharp = require('sharp');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const MAX_WIDTH = 1500;
 const QUALITY = 80;
 const SKIP_UNDER_KB = 150;
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BLOG_DIR = path.join(ROOT, 'public', 'blog');
 const BACKGROUND_PATH = path.join(ROOT, 'public', 'background.jpg');
 
@@ -43,8 +43,7 @@ async function resizeImage(filePath) {
 async function main() {
   console.log('Resizing blog images (max 1500px, 80% quality)...\n');
 
-  // Resize blog images
-  const blogFiles = fs.readdirSync(BLOG_DIR).filter(f => f.endsWith('.jpg'));
+  const blogFiles = fs.readdirSync(BLOG_DIR).filter(file => file.endsWith('.jpg'));
 
   for (const file of blogFiles) {
     const filePath = path.join(BLOG_DIR, file);
@@ -55,7 +54,6 @@ async function main() {
     }
   }
 
-  // Resize background.jpg if it exists and is large
   if (fs.existsSync(BACKGROUND_PATH)) {
     console.log('\nBackground image:');
     try {

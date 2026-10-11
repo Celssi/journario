@@ -141,6 +141,8 @@ export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
   const resolvedTitle = title ?? t('app.analytics.cards.moodScore30d');
 
   useEffect(() => {
+    let ignore = false;
+
     async function calculateMoodScore() {
       if (!user) return;
 
@@ -158,15 +160,18 @@ export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
             ? Math.round((moods.reduce((a, b) => a + b, 0) / moods.length) * 10) / 10
             : 0;
 
-        setScore(calculatedScore);
+        if (!ignore) setScore(calculatedScore);
       } catch (error) {
         console.error('Error calculating mood score:', error);
       } finally {
-        setLoading(false);
+        if (!ignore) setLoading(false);
       }
     }
 
     calculateMoodScore();
+    return () => {
+      ignore = true;
+    };
   }, [user]);
 
   if (loading) {
