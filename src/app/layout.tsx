@@ -7,6 +7,7 @@ import Script from 'next/script';
 
 import { ErrorHandler } from '@/components/ErrorHandler';
 import { I18nProvider } from '@/components/I18nProvider';
+import { PwaUpdater } from '@/components/PwaUpdater';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
 import { TopNav } from '@/components/layout/TopNav';
@@ -112,12 +113,6 @@ const themeInitScript = `(function () {
   } catch (e) {}
 })();`;
 
-const serviceWorkerScript = `if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/sw.js').catch(function() {});
-  });
-}`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -131,6 +126,7 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>
+        <PwaUpdater />
         <StoreProvider>
           <PushNotificationProvider>
             <I18nProvider>
@@ -150,9 +146,6 @@ export default function RootLayout({
             </I18nProvider>
           </PushNotificationProvider>
         </StoreProvider>
-        <Script id="service-worker" strategy="afterInteractive">
-          {serviceWorkerScript}
-        </Script>
       </body>
     </html>
   );

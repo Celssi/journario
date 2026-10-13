@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "node scripts/update-cache-version.mjs journario && next build",
     "start": "next start",
     "resize-blog-images": "node scripts/resize-blog-images.mjs",
     "lint": "oxlint .",
