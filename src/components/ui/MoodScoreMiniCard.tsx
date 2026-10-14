@@ -5,24 +5,13 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
+import { averageMoodScore, collectRecentMoodScores } from '@/utils/moodScore';
 
 import { MiniCard } from './MiniCard';
 
 interface MoodScoreMiniCardProps {
   title?: string;
 }
-
-const MOOD_VALUES = {
-  excited: 8,
-  happy: 7,
-  grateful: 6,
-  calm: 5,
-  neutral: 4,
-  tired: 3,
-  anxious: 2,
-  sad: 1,
-  angry: 0,
-} as const;
 
 function getMoodEmoji(score: number): string {
   if (score >= 7) return '🤩';
@@ -73,53 +62,33 @@ function MoodEmojiExtra({ score, label }: { score: number; label: string }) {
   );
 }
 
-function collectRecentMoodScores(
-  docs: { data: () => { mood?: string; createdAt?: { toDate: () => Date } } }[],
-  since: Date
-): number[] {
-  const scores: number[] = [];
-
-  for (const doc of docs) {
-    const data = doc.data();
-    const mood = data.mood;
-    const createdAt = data.createdAt?.toDate();
-
-    if (!mood || !createdAt || createdAt < since) {
-      continue;
-    }
-
-    scores.push(MOOD_VALUES[mood.toLowerCase() as keyof typeof MOOD_VALUES] ?? 4);
-  }
-
-  return scores;
-}
-
 const MoodScoreMiniCardContent = memo(function MoodScoreMiniCardContent({
   score,
   title,
   moodLabel,
   description,
 }: {
-  score: number;
+  score: number | null;
   title: string;
   moodLabel: string;
   description: string;
 }) {
+  const isEmpty = score === null;
   const valueExtra = useMemo(
-    () => <MoodEmojiExtra score={score} label={moodLabel} />,
-    [score, moodLabel]
+    () => (isEmpty || score === null ? null : <MoodEmojiExtra score={score} label={moodLabel} />),
+    [isEmpty, score, moodLabel]
   );
   const icon = useMemo(() => <MoodScoreIcon />, []);
 
   return (
     <div className="group relative">
-      <MiniCard title={title} value={score} valueExtra={valueExtra} icon={icon} />
+      <MiniCard title={title} value={isEmpty ? '–' : score} valueExtra={valueExtra} icon={icon} />
       <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute z-50 left-1/2 -translate-x-1/2 top-full mt-2 w-64 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
         <div className="relative">
           <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-white dark:bg-gray-800 border-l border-t border-gray-200 dark:border-gray-700"></div>
           <div className="px-4 py-3">
             <p className="text-base font-semibold mb-1 flex items-center gap-2">
-              {getMoodEmoji(score)}
+              {isEmpty || score === null ? null : getMoodEmoji(score)}
               <span className="text-gray-900 dark:text-gray-100">{moodLabel}</span>
             </p>
             <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
@@ -134,7 +103,7 @@ const MoodScoreMiniCardContent = memo(function MoodScoreMiniCardContent({
 
 export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
   const [user] = useAuthState(auth);
-  const [score, setScore] = useState<number>(0);
+  const [score, setScore] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const { t } = useTranslation();
 
@@ -155,12 +124,7 @@ export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
 
         const moods = collectRecentMoodScores(journalSnapshot.docs, thirtyDaysAgo);
 
-        const calculatedScore =
-          moods.length > 0
-            ? Math.round((moods.reduce((a, b) => a + b, 0) / moods.length) * 10) / 10
-            : 0;
-
-        if (!ignore) setScore(calculatedScore);
+        if (!ignore) setScore(averageMoodScore(moods));
       } catch (error) {
         console.error('Error calculating mood score:', error);
       } finally {
@@ -178,12 +142,16 @@ export function MoodScoreMiniCard({ title }: MoodScoreMiniCardProps) {
     return <MiniCard title={resolvedTitle} value="..." icon={<MoodScoreIcon />} />;
   }
 
+  const isEmpty = score === null;
+
   return (
     <MoodScoreMiniCardContent
       score={score}
       title={resolvedTitle}
-      moodLabel={getMoodLabel(score, t)}
-      description={t('app.analytics.moodScore.description')}
+      moodLabel={isEmpty ? t('app.analytics.moodScore.empty') : getMoodLabel(score, t)}
+      description={
+        isEmpty ? t('app.analytics.moodScore.empty') : t('app.analytics.moodScore.description')
+      }
     />
   );
 }

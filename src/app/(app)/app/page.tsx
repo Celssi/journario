@@ -81,6 +81,7 @@ export default observer(function DashboardPage() {
 
   const recentEntries = JournalStore.entries.slice(0, 3);
   const pendingTasks = getDashboardPendingTasks(TasksStore.tasks);
+  const allTasksDone = pendingTasks.length === 0 && AnalyticsStore.analytics.totalTasks > 0;
   const loading =
     userLoading || AnalyticsStore.loading || JournalStore.loading || TasksStore.loading;
 
@@ -340,9 +341,14 @@ export default observer(function DashboardPage() {
               };
             }),
           }))}
-          emptyText={t('app.dashboard.pendingTasks.noTasks')}
+          emptyText={
+            allTasksDone
+              ? t('app.dashboard.pendingTasks.allDone')
+              : t('app.dashboard.pendingTasks.noTasks')
+          }
           createFirstText={t('app.dashboard.pendingTasks.createFirst')}
           createFirstHref="/app/tasks"
+          showCreateFirst={!allTasksDone}
           onCreateFirst={handleCreateTask}
           icon={
             <svg

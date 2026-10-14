@@ -24,7 +24,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
           <div className="text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600/10 dark:bg-blue-400/10 text-blue-600 dark:text-blue-400 text-sm font-medium mb-8">
               <BookOpen className="w-4 h-4" />
-              {t('landing.hero.title').split(' ').slice(0, 2).join(' ')}
+              {t('landing.hero.badge')}
             </div>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white leading-tight mb-6 tracking-tight">
@@ -202,7 +202,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
 
             {/* Pro Plan */}
             <div className="rounded-2xl border-2 border-blue-600 dark:border-blue-400 bg-white dark:bg-gray-900 p-8 relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-blue-600 dark:bg-blue-500 text-white text-xs font-semibold rounded-full uppercase tracking-wider">
+              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-blue-600 dark:bg-blue-500 text-white text-xs font-semibold rounded-full tracking-wider">
                 {t('landing.pricing.premium.badge')}
               </div>
               <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">

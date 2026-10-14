@@ -75,7 +75,7 @@ export function PricingPageClient() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  5 Journal entries
+                  {t('pricing.plans.free.features.journalEntries')}
                 </li>
                 <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
@@ -91,7 +91,7 @@ export function PricingPageClient() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  10 Task items
+                  {t('pricing.plans.free.features.taskItems')}
                 </li>
                 <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
@@ -107,7 +107,7 @@ export function PricingPageClient() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  5 tags
+                  {t('pricing.plans.free.features.tags')}
                 </li>
               </ul>
             </CardContent>
@@ -164,9 +164,7 @@ export function PricingPageClient() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>
-                    <strong>Unlimited</strong> Journal entries
-                  </span>
+                  <span>{t('pricing.plans.premium.features.journalEntries')}</span>
                 </li>
                 <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
@@ -182,9 +180,7 @@ export function PricingPageClient() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>
-                    <strong>Unlimited</strong> Todo items
-                  </span>
+                  <span>{t('pricing.plans.premium.features.taskItems')}</span>
                 </li>
                 <li className="flex items-center text-gray-800 dark:text-gray-300">
                   <svg
@@ -200,9 +196,7 @@ export function PricingPageClient() {
                       d="M5 13l4 4L19 7"
                     />
                   </svg>
-                  <span>
-                    <strong>Unlimited</strong> tags
-                  </span>
+                  <span>{t('pricing.plans.premium.features.tags')}</span>
                 </li>
               </ul>
             </CardContent>

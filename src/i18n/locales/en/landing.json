@@ -1,5 +1,6 @@
 {
   "hero": {
+    "badge": "Your Amazing Journal",
     "title": "Your Amazing Digital Journal & Task Manager",
     "subtitle": "Capture your thoughts, track your mood, and organize your tasks in one peaceful space designed for mindfulness and productivity.",
     "cta": {
@@ -118,7 +119,7 @@
       },
       "features": {
         "journalEntries": "Journal entries",
-        "taskItems": "Todo items",
+        "taskItems": "Task items",
         "tags": "tags"
       }
     },

@@ -44,6 +44,7 @@ interface RecentListProps {
   emptyText: string;
   createFirstText: string;
   createFirstHref: string;
+  showCreateFirst?: boolean;
   onCreateFirst?: () => void;
   icon: ReactNode;
   onTaskUpdate?: () => void;
@@ -69,6 +70,7 @@ export function RecentList({
   emptyText,
   createFirstText,
   createFirstHref,
+  showCreateFirst = true,
   onCreateFirst,
   icon,
   onTaskUpdate,
@@ -225,17 +227,19 @@ export function RecentList({
         ) : (
           <EmptyState className={theme.itemSubtitle}>
             <p>{emptyText}</p>
-            {onCreateFirst ? (
-              <Button variant="text" className="mt-2" onClick={onCreateFirst}>
-                {createFirstText}
-              </Button>
-            ) : (
-              <Link href={createFirstHref}>
-                <Button variant="text" className="mt-2">
+            {showCreateFirst ? (
+              onCreateFirst ? (
+                <Button variant="text" className="mt-2" onClick={onCreateFirst}>
                   {createFirstText}
                 </Button>
-              </Link>
-            )}
+              ) : (
+                <Link href={createFirstHref}>
+                  <Button variant="text" className="mt-2">
+                    {createFirstText}
+                  </Button>
+                </Link>
+              )
+            ) : null}
           </EmptyState>
         )}
       </CardContent>

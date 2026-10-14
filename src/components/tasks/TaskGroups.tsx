@@ -55,9 +55,13 @@ export const TaskGroups: React.FC<TaskGroupsProps> = observer(({ className }) =>
       {taskGroups.length === 0 && (
         <div className="text-center py-12">
           <h3 className="text-xl font-medium text-gray-500 dark:text-gray-300 mb-2">
-            {t('app.tasks.noTasks')}
+            {TasksStore.hasHiddenTasks ? t('app.tasks.allDone') : t('app.tasks.noTasks')}
           </h3>
-          <p className="text-gray-400 dark:text-gray-300">{t('app.tasks.createTaskHint')}</p>
+          <p className="text-gray-400 dark:text-gray-300">
+            {TasksStore.hasHiddenTasks
+              ? t('app.tasks.completedHiddenHint')
+              : t('app.tasks.createTaskHint')}
+          </p>
         </div>
       )}
     </div>
