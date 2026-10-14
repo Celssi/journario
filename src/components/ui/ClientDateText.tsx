@@ -3,12 +3,10 @@
 import { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { toDateLocale } from '@/utils/dateLocale';
+
 function subscribeNoop() {
   return () => {};
-}
-
-function toDateLocale(language: string): string {
-  return language.startsWith('fi') ? 'fi-FI' : 'en-US';
 }
 
 type ClientDateTextProps = {

@@ -12,7 +12,9 @@ import { Input } from '@/components/ui/Input';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTodayDateString } from '@/hooks/useTodayDateString';
 import { useTranslation } from '@/hooks/useTranslation';
+import i18n from '@/i18n/config';
 import { Tag } from '@/models/tag';
+import { toDateLocale } from '@/utils/dateLocale';
 
 type Priority = 'low' | 'medium' | 'high';
 
@@ -169,6 +171,7 @@ export function TaskForm({
                 <Input
                   id="dueDate"
                   type="date"
+                  lang={toDateLocale(i18n.language)}
                   value={dueDate}
                   onChange={e => onDueDateChange(e.target.value)}
                   min={today || undefined}
@@ -186,6 +189,7 @@ export function TaskForm({
                 <Input
                   id="dueTime"
                   type="time"
+                  lang={toDateLocale(i18n.language)}
                   value={dueTime}
                   onChange={e => onDueTimeChange(e.target.value)}
                   fullWidth
@@ -205,6 +209,7 @@ export function TaskForm({
                 <Input
                   id="endDate"
                   type="date"
+                  lang={toDateLocale(i18n.language)}
                   value={recurrence.endDate || ''}
                   onChange={e =>
                     onRecurrenceChange?.({

@@ -5,6 +5,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
   orderBy,
   query,
   updateDoc,
@@ -28,6 +29,7 @@ class TasksStore {
   loading = false;
   error = '';
   showCompleted = false;
+  hasHiddenTasks = false;
   sortBy: 'createdAt' | 'dueDate' | 'priority' = 'createdAt';
   sortOrder: 'asc' | 'desc' = 'asc';
   uniqueTags: string[] = [];
@@ -127,6 +129,14 @@ class TasksStore {
       }
 
       const snapshot = await getDocs(taskQuery);
+      let hasHiddenTasks = false;
+      if (!this.showCompleted && snapshot.empty) {
+        const anyTaskSnapshot = await getDocs(
+          query(collection(db, 'users', user.uid, 'tasks'), limit(1))
+        );
+        hasHiddenTasks = !anyTaskSnapshot.empty;
+      }
+
       const fetchedTasks = snapshot.docs.map(doc => {
         const data = doc.data();
         return {
@@ -149,6 +159,7 @@ class TasksStore {
       }) as Task[];
 
       runInAction(() => {
+        this.hasHiddenTasks = hasHiddenTasks;
         this.setTasks(fetchedTasks);
         this.setLoading(false);
       });

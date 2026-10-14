@@ -23,6 +23,7 @@
     "pendingTasks": {
       "title": "Avoimet tehtävät",
       "noTasks": "Ei avoimia tehtäviä",
+      "allDone": "Ei avoimia tehtäviä – kaikki valmista 🎉",
       "createFirst": "Luo ensimmäinen tehtäväsi",
       "viewAll": "Näytä kaikki",
       "noDueDate": "Ei määräpäivää"
@@ -143,6 +144,8 @@
     "adding": "Lisätään...",
     "addPlaceholder": "Mitä pitää tehdä?",
     "noTasks": "Ei tehtäviä",
+    "allDone": "Kaikki valmista 🎉",
+    "completedHiddenHint": "Valmiit tehtävät on piilotettu. Näytä ne kytkemällä “Näytä valmiit”.",
     "createTaskHint": "Luo uusi tehtävä aloittaaksesi",
     "search": {
       "noResults": "Ei tehtäviä"
@@ -340,6 +343,7 @@
         "sad": "Surullinen",
         "veryLow": "Erittäin matala"
       },
+      "empty": "Ei merkintöjä viimeiseen 30 päivään",
       "description": "Tämä piste kuvaa keskimääräistä mielialaasi viimeisen 30 päivän ajalta. Asteikossa innostunut (🤩) on korkein ja vihainen (😠) matalin. Mitä korkeampi arvo, sitä positiivisempi keskimääräinen tunnetila."
     },
     "sections": {

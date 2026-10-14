@@ -14,21 +14,11 @@ import { Label } from '@/components/ui/Label';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTodayDateString } from '@/hooks/useTodayDateString';
 import { useTranslation } from '@/hooks/useTranslation';
+import i18n from '@/i18n/config';
+import { moodOptions } from '@/lib/moods';
 import { Tag } from '@/models/tag';
 import { ErrorStore, FormStore, UIStore } from '@/stores';
-
-// Define mood options with emojis
-const moods = [
-  { value: 'happy', emoji: '😊' },
-  { value: 'excited', emoji: '🤩' },
-  { value: 'grateful', emoji: '🙏' },
-  { value: 'calm', emoji: '😌' },
-  { value: 'neutral', emoji: '😐' },
-  { value: 'tired', emoji: '😴' },
-  { value: 'anxious', emoji: '😰' },
-  { value: 'sad', emoji: '😢' },
-  { value: 'angry', emoji: '😠' },
-];
+import { toDateLocale } from '@/utils/dateLocale';
 
 interface JournalEntryFormProps {
   title: string;
@@ -105,7 +95,7 @@ function JournalMoodPicker({
     <div>
       <Label className="mb-2">{t('app.journal.new.mood')}</Label>
       <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-2">
-        {moods.map(moodOption => (
+        {moodOptions.map(moodOption => (
           <button
             key={moodOption.value}
             type="button"
@@ -222,6 +212,7 @@ function JournalEntryDateField({
       <Input
         id="entryDate"
         type="date"
+        lang={toDateLocale(i18n.language)}
         value={entryDate || ''}
         onChange={e => onEntryDateChange(e.target.value)}
         max={today || undefined}

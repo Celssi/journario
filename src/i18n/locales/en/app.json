@@ -23,6 +23,7 @@
     "pendingTasks": {
       "title": "Pending Tasks",
       "noTasks": "No pending tasks",
+      "allDone": "No pending tasks – all done 🎉",
       "createFirst": "Create your first task",
       "viewAll": "View All",
       "noDueDate": "No due date"
@@ -143,6 +144,8 @@
     "adding": "Adding...",
     "addPlaceholder": "What needs to be done?",
     "noTasks": "No tasks found",
+    "allDone": "All done 🎉",
+    "completedHiddenHint": "Completed tasks are hidden. Turn on “Show Completed” to see them.",
     "createTaskHint": "Create a new task to get started",
     "search": {
       "noResults": "No tasks found"
@@ -340,6 +343,7 @@
         "sad": "Sad",
         "veryLow": "Very Low"
       },
+      "empty": "No entries in the last 30 days",
       "description": "This score represents your average emotional state over the last 30 days, where excited (🤩) is the highest and angry (😠) is the lowest. A higher score indicates more positive emotional states."
     },
     "sections": {

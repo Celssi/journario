@@ -43,9 +43,6 @@ export function Footer() {
             </li>
           </ul>
 
-          <span className="hidden text-gray-400 dark:text-slate-500 sm:inline" aria-hidden>
-            ·
-          </span>
           <p className="min-w-0 max-w-full shrink text-center text-balance text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
             {t('navigation.footer.copyright', { year: currentYear })}
           </p>

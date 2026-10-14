@@ -19,6 +19,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
 import { auth } from '@/lib/firebase';
 import { AnalyticsStore } from '@/stores';
+import { toDateLocale } from '@/utils/dateLocale';
 
 export default observer(function AnalyticsPage() {
   const [user] = useAuthState(auth);
@@ -104,7 +105,7 @@ export default observer(function AnalyticsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <JournalEntriesByMonthCard
             entriesByMonth={analytics.journalEntriesByMonth}
-            language={i18n.language}
+            language={toDateLocale(i18n.language)}
             t={t}
           />
           <JournalEntriesByMoodCard
@@ -123,7 +124,7 @@ export default observer(function AnalyticsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <MoodTrendChartCard
             moodTrend={analytics.moodTrend}
-            language={i18n.language}
+            language={toDateLocale(i18n.language)}
             tickFillColor={tickFillColor}
             tickLineColor={tickLineColor}
             gridColor={gridColor}
