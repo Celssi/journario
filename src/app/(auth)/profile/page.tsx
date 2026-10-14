@@ -14,6 +14,8 @@ import {
   ProfilePasswordCard,
   ProfileSubscriptionCard,
 } from '@/app/(auth)/profile/ProfileSections';
+import { ExportDataCard } from '@/components/profile/ExportDataCard';
+import { PrivacyDataCard } from '@/components/profile/PrivacyDataCard';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -233,6 +235,10 @@ const ProfilePage = observer(() => {
           )}
 
           <ProfileSubscriptionCard isPremium={currentUser.isPremium} t={t} />
+
+          <ExportDataCard />
+
+          <PrivacyDataCard />
 
           <ProfileDeleteCard
             isGoogleUser={isGoogleUser}

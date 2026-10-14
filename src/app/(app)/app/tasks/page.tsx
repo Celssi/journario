@@ -4,6 +4,7 @@ import { observer } from 'mobx-react-lite';
 
 import { MouseEvent, useEffect, useState } from 'react';
 
+import { CompletedTasksHistory } from '@/components/tasks/CompletedTasksHistory';
 import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { QuickAddTask } from '@/components/tasks/QuickAddTask';
 import { TaskFilters } from '@/components/tasks/TaskFilters';
@@ -13,7 +14,7 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { PageHeader } from '@/components/ui/PageHeader';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
-import { TasksStore, UserStore } from '@/stores';
+import { TagStore, TasksStore, UserStore } from '@/stores';
 import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 
 const TasksPage = observer(() => {
@@ -21,12 +22,18 @@ const TasksPage = observer(() => {
   const { tasks, loading } = TasksStore;
   const [showLimitDialog, setShowLimitDialog] = useState(false);
   const [showNewModal, setShowNewModal] = useState(false);
+  const [taskView, setTaskView] = useState<'active' | 'history'>('active');
 
-  // Fetch tasks when component mounts
   useEffect(() => {
-    // Call the method directly on the store
     TasksStore.fetchTasks();
-  }, []); // Empty dependency array since we're using the store methods directly
+    TagStore.fetchTags();
+  }, []);
+
+  useEffect(() => {
+    if (taskView === 'history') {
+      TasksStore.fetchHistoryTasks();
+    }
+  }, [taskView]);
 
   const handleCreateNewClick = (e: MouseEvent) => {
     e.preventDefault();
@@ -81,9 +88,35 @@ const TasksPage = observer(() => {
       />
 
       <div className="space-y-6">
-        <TaskFilters />
-        <QuickAddTask />
-        <TaskGroups />
+        <div className="flex gap-2" role="tablist" aria-label={t('app.tasks.title')}>
+          <Button
+            variant={taskView === 'active' ? 'primary' : 'outline'}
+            size="sm"
+            role="tab"
+            aria-selected={taskView === 'active'}
+            onClick={() => setTaskView('active')}
+          >
+            {t('app.tasks.tabs.active')}
+          </Button>
+          <Button
+            variant={taskView === 'history' ? 'primary' : 'outline'}
+            size="sm"
+            role="tab"
+            aria-selected={taskView === 'history'}
+            onClick={() => setTaskView('history')}
+          >
+            {t('app.tasks.tabs.done')}
+          </Button>
+        </div>
+        {taskView === 'active' ? (
+          <>
+            <TaskFilters />
+            <QuickAddTask />
+            <TaskGroups />
+          </>
+        ) : (
+          <CompletedTasksHistory />
+        )}
       </div>
     </div>
   );

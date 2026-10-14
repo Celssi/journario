@@ -20,5 +20,25 @@
     "tomorrow": "Tomorrow",
     "yesterday": "Yesterday",
     "at": "at"
+  },
+  "subscription": {
+    "limits": {
+      "journalTitle": "Free journal limit reached",
+      "taskTitle": "Free task limit reached",
+      "tagTitle": "Free tag limit reached",
+      "defaultTitle": "Free tier limit reached",
+      "journalMessage": "You have 5 journal entries on the free plan. You can still read, edit and export them. Creating another entry needs Premium — or delete one to go back under the limit.",
+      "taskMessage": "You have 10 tasks on the free plan. You can still read, edit and complete them. Creating another task needs Premium — or delete one to go back under the limit.",
+      "tagMessage": "You have 5 tags on the free plan. Existing tags stay. Creating another tag needs Premium — or delete one to go back under the limit.",
+      "defaultMessage": "You have reached a free plan limit. Existing data stays. Upgrade to Premium for unlimited entries, tasks and tags.",
+      "laterButton": "Maybe later",
+      "upgradeButton": "Upgrade to Premium",
+      "benefitsTitle": "Premium",
+      "unlimitedJournal": "Unlimited journal entries",
+      "unlimitedTasks": "Unlimited tasks",
+      "unlimitedTags": "Unlimited tags",
+      "analytics": "Full analytics",
+      "bundle": "Same Patreon membership also unlocks Wryterio and laurimukkala.com"
+    }
   }
 }

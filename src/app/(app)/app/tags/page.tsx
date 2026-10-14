@@ -8,6 +8,8 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { TagCard } from '@/components/tags/TagCard';
 import { TagCreateForm } from '@/components/tags/TagCreateForm';
 import { TagHeader } from '@/components/tags/TagHeader';
+import { TagMergeDialog } from '@/components/tags/TagMergeDialog';
+import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
@@ -21,6 +23,8 @@ export default observer(function TagsPage() {
   const [user] = useAuthState(auth);
   const [searchQuery, setSearchQuery] = useState('');
   const [showLimitDialog, setShowLimitDialog] = useState(false);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [showMergeDialog, setShowMergeDialog] = useState(false);
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -37,6 +41,7 @@ export default observer(function TagsPage() {
   }, []);
 
   const filteredTags = TagStore.getFilteredTags(searchQuery);
+  const selectedTagSet = new Set(selectedTags);
 
   const handleCreateTagClick = () => {
     if (hasReachedTagLimit(TagStore.tags.length, UserStore.currentUser?.isPremium)) {
@@ -61,10 +66,16 @@ export default observer(function TagsPage() {
         onClose={() => setShowLimitDialog(false)}
         limitType="tag"
       />
+      <TagMergeDialog
+        isOpen={showMergeDialog}
+        selectedNames={selectedTags}
+        onClose={() => setShowMergeDialog(false)}
+        onMerged={() => setSelectedTags([])}
+      />
       <TagHeader onCreateTag={handleCreateTagClick} />
 
       <div className="space-y-6 mt-4">
-        <div className="flex flex-col md:flex-row gap-4">
+        <div className="flex flex-col md:flex-row gap-4 md:items-center">
           <div className="flex-1 max-w-md">
             <Input
               type="text"
@@ -74,6 +85,16 @@ export default observer(function TagsPage() {
               className="w-full bg-white/80 dark:bg-gray-800/90"
             />
           </div>
+          <Button
+            variant="outline"
+            disabled={selectedTags.length < 2}
+            onClick={() => setShowMergeDialog(true)}
+          >
+            {t('app.tags.merge.action')}
+            {selectedTags.length > 0
+              ? ` · ${t('app.tags.merge.selected', { count: selectedTags.length })}`
+              : ''}
+          </Button>
         </div>
 
         <TagCreateForm />
@@ -83,7 +104,22 @@ export default observer(function TagsPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredTags.map(tag => (
-              <TagCard key={tag.name} tag={tag} />
+              <TagCard
+                key={tag.name}
+                tag={tag}
+                selected={selectedTagSet.has(tag.name)}
+                onToggleSelected={() =>
+                  setSelectedTags(current => {
+                    const next = new Set(current);
+                    if (next.has(tag.name)) {
+                      next.delete(tag.name);
+                    } else {
+                      next.add(tag.name);
+                    }
+                    return [...next];
+                  })
+                }
+              />
             ))}
           </div>
         )}

@@ -27,6 +27,20 @@
       "createFirst": "Luo ensimmäinen tehtäväsi",
       "viewAll": "Näytä kaikki",
       "noDueDate": "Ei määräpäivää"
+    },
+    "quickAdd": {
+      "entryPlaceholder": "Mitä mielessä?",
+      "taskPlaceholder": "Mitä pitää tehdä?",
+      "addEntry": "Lisää merkintä",
+      "addTask": "Lisää tehtävä"
+    },
+    "onThisDay": {
+      "title": "Tänä päivänä",
+      "empty": "Tältä päivältä ei ole vielä vanhempia merkintöjä. Ne näkyvät tässä ensi vuonna.",
+      "yearsAgo_one": "{{count}} vuosi sitten kirjoitit",
+      "yearsAgo_other": "{{count}} vuotta sitten kirjoitit",
+      "untitled": "Nimetön merkintä",
+      "open": "Avaa merkintä"
     }
   },
   "landing": {
@@ -145,7 +159,7 @@
     "addPlaceholder": "Mitä pitää tehdä?",
     "noTasks": "Ei tehtäviä",
     "allDone": "Kaikki valmista 🎉",
-    "completedHiddenHint": "Valmiit tehtävät on piilotettu. Näytä ne kytkemällä “Näytä valmiit”.",
+    "completedHiddenHint": "Valmiit tehtävät on piilotettu. Avaa Valmiit-välilehti tai kytke “Näytä valmiit”.",
     "createTaskHint": "Luo uusi tehtävä aloittaaksesi",
     "search": {
       "noResults": "Ei tehtäviä"
@@ -157,6 +171,15 @@
     },
     "showCompleted": "Näytä valmiit",
     "hideCompleted": "Piilota valmiit",
+    "tabs": {
+      "active": "Aktiiviset",
+      "done": "Valmiit"
+    },
+    "history": {
+      "title": "Valmiit tehtävät",
+      "empty": "Ei vielä valmiita tehtäviä.",
+      "completedOn": "Valmistui"
+    },
     "actions": {
       "skip": "Ohita"
     },
@@ -257,6 +280,16 @@
     "cancel": "Peruuta",
     "newName": "Uusi nimi",
     "newTagPlaceholder": "Syötä uuden tunnisteen nimi",
+    "color": "Väri",
+    "merge": {
+      "action": "Yhdistä",
+      "title": "Yhdistä tunnisteet",
+      "description": "Valitse mikä tunniste säilytetään. Muut siirretään sen alle kaikissa päiväkirjamerkinnöissä ja tehtävissä. Muuta ei poisteta.",
+      "keep": "Säilytä tämä tunniste",
+      "selected": "{{count}} valittu",
+      "confirm": "Yhdistä tunnisteet",
+      "needTwo": "Valitse vähintään kaksi tunnistetta yhdistettäväksi."
+    },
     "search": {
       "placeholder": "Hae tunnisteita...",
       "noResults": "Ei tunnisteita"
@@ -279,12 +312,16 @@
     "toasts": {
       "created": "Tunniste \"{{name}}\" luotiin onnistuneesti!",
       "renamed": "Tunniste \"{{from}}\" nimettiin muotoon \"{{to}}\" onnistuneesti!",
+      "merged": "Tunnisteet yhdistettiin tunnisteeseen \"{{name}}\".",
+      "colorUpdated": "Tunnisteen \"{{name}}\" väri päivitettiin.",
       "deleted": "Tunniste \"{{name}}\" poistettiin onnistuneesti!"
     },
     "errors": {
       "loadFailed": "Tunnisteiden lataaminen epäonnistui",
       "createFailed": "Tunnisteen luominen epäonnistui",
       "renameFailed": "Tunnisteen nimeäminen epäonnistui",
+      "mergeFailed": "Tunnisteiden yhdistäminen epäonnistui",
+      "colorFailed": "Tunnisteen värin päivitys epäonnistui",
       "deleteFailed": "Tunnisteen poistaminen epäonnistui",
       "limitReached": "Olet saavuttanut ilmaisen tason tunnisterajan."
     }
@@ -325,6 +362,9 @@
     },
     "cards": {
       "moodScore30d": "30 päivän mielialapisteet",
+      "moodScore7d": "7 päivän mielialapisteet",
+      "moodScore90d": "90 päivän mielialapisteet",
+      "moodScoreAll": "Kaikkien aikojen mielialapisteet",
       "activeTasks": "Aktiiviset tehtävät",
       "completedTasks": "Valmiit tehtävät",
       "skippedTasks": "Ohitetut tehtävät",
@@ -341,10 +381,19 @@
         "tired": "Väsynyt",
         "anxious": "Ahdistunut",
         "sad": "Surullinen",
-        "veryLow": "Erittäin matala"
+        "veryLow": "Erittäin matala",
+        "none": "Ei mielialatietoja"
       },
-      "empty": "Ei merkintöjä viimeiseen 30 päivään",
-      "description": "Tämä piste kuvaa keskimääräistä mielialaasi viimeisen 30 päivän ajalta. Asteikossa innostunut (🤩) on korkein ja vihainen (😠) matalin. Mitä korkeampi arvo, sitä positiivisempi keskimääräinen tunnetila."
+      "range": {
+        "7": "7 pv",
+        "30": "30 pv",
+        "90": "90 pv",
+        "all": "Kaikki"
+      },
+      "empty": "Tällä jaksolla ei ole mielialamerkintöjä.",
+      "writeEntry": "Kirjoita merkintä",
+      "description": "Keskimääräinen mieliala valitulla jaksolla. Innostunut (🤩) on korkein ja vihainen (😠) matalin.",
+      "descriptionRange": "Tämä piste on keskimääräinen mieliala valitulla jaksolla. Asteikossa innostunut (🤩) on korkein ja vihainen (😠) matalin."
     },
     "sections": {
       "journalEntriesByMonth": "Päiväkirjamerkinnät kuukausittain",

@@ -12,7 +12,7 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { PageHeader } from '@/components/ui/PageHeader';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
-import { JournalStore, UserStore } from '@/stores';
+import { JournalStore, TagStore, UserStore } from '@/stores';
 import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 
 const handleDateSelect = (date: Date) => {
@@ -30,7 +30,8 @@ const JournalPage = observer(() => {
   useEffect(() => {
     // Call the method directly on the store
     JournalStore.fetchEntries();
-  }, []); // Empty dependency array since we're using the store methods directly
+    TagStore.fetchTags();
+  }, []);
 
   const handleCreateNewClick = (e: MouseEvent) => {
     e.preventDefault();

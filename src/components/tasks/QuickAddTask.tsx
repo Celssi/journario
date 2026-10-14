@@ -10,9 +10,10 @@ import { TasksStore } from '@/stores';
 
 interface QuickAddTaskProps {
   className?: string;
+  onCreated?: () => void;
 }
 
-export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(({ className }) => {
+export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(({ className, onCreated }) => {
   const { t } = useTranslation();
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [addingTask, setAddingTask] = useState(false);
@@ -37,6 +38,7 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(({ className }
       }
 
       setNewTaskTitle('');
+      onCreated?.();
     } catch (error) {
       console.error('Error adding task:', error);
     } finally {

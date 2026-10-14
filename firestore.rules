@@ -101,7 +101,9 @@ service cloud.firestore {
         allow delete: if isOwner(userId);
       }
       
-      // Tag presets subcollection (standalone tags created by user)
+      // Tag presets subcollection (standalone tags created by user).
+      // Additive fields such as optional `color` are allowed; existing
+      // documents without them remain valid and are never deleted by schema.
       match /tagPresets/{presetId} {
         allow read, write: if isOwner(userId);
       }

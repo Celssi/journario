@@ -21,6 +21,7 @@ export interface Task {
   tags?: string[];
   createdAt: Date;
   updatedAt: Date;
+  completedAt?: Date | null;
   notificationTime?: string;
   recurrence?: TaskRecurrence | null;
 }

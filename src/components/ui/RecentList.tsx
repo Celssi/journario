@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { tagChipClassName } from '@/components/ui/tagChipStyles';
+import { TagChip } from '@/components/ui/TagChip';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { showError } from '@/lib/toast';
@@ -156,9 +156,7 @@ export function RecentList({
           {item.tags && item.tags.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {item.tags.map((tag: string, index: number) => (
-                <span key={tag} className={tagChipClassName(index)}>
-                  {tag}
-                </span>
+                <TagChip key={tag} tag={tag} index={index} />
               ))}
             </div>
           )}

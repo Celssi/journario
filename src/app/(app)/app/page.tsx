@@ -5,6 +5,8 @@ import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
+import { DashboardQuickAdd } from '@/components/dashboard/DashboardQuickAdd';
+import { OnThisDayCard } from '@/components/dashboard/OnThisDayCard';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
 import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { Button } from '@/components/ui/Button';
@@ -17,7 +19,14 @@ import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
-import { AnalyticsStore, ErrorStore, JournalStore, TasksStore, UserStore } from '@/stores';
+import {
+  AnalyticsStore,
+  ErrorStore,
+  JournalStore,
+  TagStore,
+  TasksStore,
+  UserStore,
+} from '@/stores';
 import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 import { Task, groupTasks } from '@/utils/tasks';
 
@@ -68,6 +77,7 @@ export default observer(function DashboardPage() {
         AnalyticsStore.fetchAnalytics(),
         JournalStore.fetchEntries(),
         TasksStore.fetchTasks(),
+        TagStore.fetchTags(),
       ]);
     } catch (error) {
       const message = error instanceof Error ? error.message : t('app.dashboard.errors.loadFailed');
@@ -82,8 +92,13 @@ export default observer(function DashboardPage() {
   const recentEntries = JournalStore.entries.slice(0, 3);
   const pendingTasks = getDashboardPendingTasks(TasksStore.tasks);
   const allTasksDone = pendingTasks.length === 0 && AnalyticsStore.analytics.totalTasks > 0;
+  const hasDashboardData =
+    JournalStore.entries.length > 0 ||
+    TasksStore.tasks.length > 0 ||
+    AnalyticsStore.analytics.totalJournalEntries > 0;
   const loading =
-    userLoading || AnalyticsStore.loading || JournalStore.loading || TasksStore.loading;
+    userLoading ||
+    ((AnalyticsStore.loading || JournalStore.loading || TasksStore.loading) && !hasDashboardData);
 
   const handleCreateJournalEntry = () => {
     if (hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
@@ -191,6 +206,10 @@ export default observer(function DashboardPage() {
         }
       />
 
+      <DashboardQuickAdd onCreated={fetchData} />
+
+      <OnThisDayCard />
+
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <MiniCard
@@ -214,7 +233,7 @@ export default observer(function DashboardPage() {
           }
         />
 
-        <MoodScoreMiniCard />
+        <MoodScoreMiniCard onWriteEntry={handleCreateJournalEntry} />
 
         <MiniCard
           title={t('app.dashboard.stats.pendingTasks')}

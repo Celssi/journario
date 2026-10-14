@@ -7,6 +7,8 @@ import { ReactNode } from 'react';
 
 import Link from 'next/link';
 
+import { LandingPrivacy } from '@/components/landing/LandingPrivacy';
+import { ProductScreenshots } from '@/components/landing/ProductScreenshots';
 import { Button } from '@/components/ui/Button';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -59,6 +61,8 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
           </div>
         </div>
       </section>
+
+      <ProductScreenshots />
 
       {/* Features Section */}
       <section className="py-20 md:py-28 bg-slate-50/50 dark:bg-slate-800/50">
@@ -132,6 +136,8 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
           </div>
         </div>
       </section>
+
+      <LandingPrivacy />
 
       {/* Testimonials */}
       <section className="py-20 md:py-28 bg-slate-50/50 dark:bg-slate-800/50">
@@ -248,7 +254,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
             <h3 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-10">
               {t('landing.pricing.faq.title')}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FaqCard
                 question={t('landing.pricing.faq.upgrade.question')}
                 answer={t('landing.pricing.faq.upgrade.answer')}
@@ -260,6 +266,14 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
               <FaqCard
                 question={t('landing.pricing.faq.downgrade.question')}
                 answer={t('landing.pricing.faq.downgrade.answer')}
+              />
+              <FaqCard
+                question={t('landing.pricing.faq.limitReached.question')}
+                answer={t('landing.pricing.faq.limitReached.answer')}
+              />
+              <FaqCard
+                question={t('landing.pricing.faq.bundle.question')}
+                answer={t('landing.pricing.faq.bundle.answer')}
               />
             </div>
           </div>

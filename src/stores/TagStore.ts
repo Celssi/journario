@@ -15,12 +15,14 @@ import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { Task } from '@/models/task';
 import { hasReachedTagLimit } from '@/utils/subscriptionLimits';
+import { type TagColorId, replaceTagNames } from '@/utils/tagColors';
 
 import UserStore from './UserStore';
 
 export interface Tag {
   name: string;
   count: number;
+  color?: string | null;
   usedIn: {
     journal: number;
     tasks: number;
@@ -33,7 +35,7 @@ function buildRenameTagUpdates(docs: QueryDocumentSnapshot[], original: string, 
     if (!Array.isArray(data.tags) || !data.tags.includes(original)) {
       return [];
     }
-    const updatedTags = data.tags.map((tag: string) => (tag === original ? newName : tag));
+    const updatedTags = replaceTagNames(data.tags, original, newName);
     return [updateDoc(doc.ref, { tags: updatedTags })];
   });
 }
@@ -66,6 +68,8 @@ class TagStore {
     this.startEditingTag = this.startEditingTag.bind(this);
     this.cancelEditingTag = this.cancelEditingTag.bind(this);
     this.updateEditingTagName = this.updateEditingTagName.bind(this);
+    this.mergeTags = this.mergeTags.bind(this);
+    this.setTagColor = this.setTagColor.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -171,17 +175,23 @@ class TagStore {
         }
       });
 
-      // Merge with persisted tag presets (standalone tags created by user)
+      // Merge with persisted tag presets (standalone tags created by user).
+      // `color` is optional and additive — existing presets without it stay valid.
       const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
       const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
       tagPresetsSnapshot.docs.forEach(presetDoc => {
         const presetName = presetDoc.data().name;
-        if (presetName && !tagsMap[presetName]) {
+        const presetColor = presetDoc.data().color;
+        if (!presetName) return;
+        if (!tagsMap[presetName]) {
           tagsMap[presetName] = {
             name: presetName,
             count: 0,
+            color: presetColor || null,
             usedIn: { journal: 0, tasks: 0 },
           };
+        } else if (presetColor) {
+          tagsMap[presetName].color = presetColor;
         }
       });
 
@@ -239,6 +249,7 @@ class TagStore {
       await addDoc(collection(db, 'users', user.uid, 'tagPresets'), {
         name: trimmedTagName,
         createdAt: new Date(),
+        color: null,
       });
 
       // Add the new tag to the state
@@ -419,6 +430,98 @@ class TagStore {
 
     const lowerQuery = searchQuery.toLowerCase();
     return this.tags.filter(tag => tag.name.toLowerCase().includes(lowerQuery));
+  }
+
+  getTagColor(tagName: string): string | null {
+    return this.tags.find(tag => tag.name === tagName)?.color || null;
+  }
+
+  async setTagColor(tagName: string, color: TagColorId) {
+    const user = auth.currentUser;
+    if (!user) return false;
+
+    try {
+      const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
+      const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
+      const preset = tagPresetsSnapshot.docs.find(docSnap => docSnap.data().name === tagName);
+
+      if (preset) {
+        await updateDoc(preset.ref, { color });
+      } else {
+        await addDoc(collection(db, 'users', user.uid, 'tagPresets'), {
+          name: tagName,
+          createdAt: new Date(),
+          color,
+        });
+      }
+
+      runInAction(() => {
+        const tag = this.tags.find(item => item.name === tagName);
+        if (tag) tag.color = color;
+      });
+      showSuccess(i18n.t('app.tags.toasts.colorUpdated', { name: tagName }));
+      return true;
+    } catch (error) {
+      console.error('Error updating tag colour:', error);
+      this.setError(i18n.t('app.tags.errors.colorFailed'));
+      return false;
+    }
+  }
+
+  async mergeTags(sourceNames: string[], targetName: string) {
+    const user = auth.currentUser;
+    const sources = sourceNames.filter(name => name && name !== targetName);
+    if (!user || !targetName || sources.length === 0) return false;
+
+    try {
+      runInAction(() => {
+        this.setIsCreating(true);
+      });
+
+      const journalQuery = query(collection(db, 'users', user.uid, 'journal'));
+      const journalSnapshot = await getDocs(journalQuery);
+      const tasksQuery = query(collection(db, 'users', user.uid, 'tasks'));
+      const tasksSnapshot = await getDocs(tasksQuery);
+      const tagPresetsQuery = query(collection(db, 'users', user.uid, 'tagPresets'));
+      const tagPresetsSnapshot = await getDocs(tagPresetsQuery);
+
+      const documentUpdates = sources.flatMap(source => [
+        ...buildRenameTagUpdates(journalSnapshot.docs, source, targetName),
+        ...buildRenameTagUpdates(tasksSnapshot.docs, source, targetName),
+      ]);
+
+      const sourceNameSet = new Set(sources);
+      const presetDeletes = tagPresetsSnapshot.docs
+        .filter(docSnap => sourceNameSet.has(docSnap.data().name))
+        .map(docSnap => deleteDoc(docSnap.ref));
+
+      const hasTargetPreset = tagPresetsSnapshot.docs.some(
+        docSnap => docSnap.data().name === targetName
+      );
+      const createTargetPreset = hasTargetPreset
+        ? Promise.resolve()
+        : addDoc(collection(db, 'users', user.uid, 'tagPresets'), {
+            name: targetName,
+            createdAt: new Date(),
+            color: this.getTagColor(targetName),
+          });
+
+      await Promise.all([...documentUpdates, ...presetDeletes, createTargetPreset]);
+
+      showSuccess(i18n.t('app.tags.toasts.merged', { name: targetName }));
+      await this.fetchTags();
+      runInAction(() => {
+        this.setIsCreating(false);
+      });
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error merging tags:', error);
+        this.setError(i18n.t('app.tags.errors.mergeFailed'));
+        this.setIsCreating(false);
+      });
+      return false;
+    }
   }
 
   getAvailableTagSuggestions(currentTagsStr: string) {

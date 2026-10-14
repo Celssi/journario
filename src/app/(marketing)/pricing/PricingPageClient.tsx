@@ -10,19 +10,34 @@ import { Heading } from '@/components/ui/Heading';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 
+function CheckItem({ children }: { children: string }) {
+  return (
+    <li className="flex items-center text-gray-800 dark:text-gray-300">
+      <svg
+        className="mr-2 h-5 w-5 text-green-600 dark:text-green-500"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+      </svg>
+      {children}
+    </li>
+  );
+}
+
 export function PricingPageClient() {
   const [user] = useAuthState(auth);
   const { t } = useTranslation();
 
   return (
     <div className="relative min-h-screen">
-      {/* Content */}
-      <div className="relative z-0 container mx-auto px-4 py-12 max-w-5xl">
-        <div className="flex flex-col items-center justify-center gap-4 mb-12">
+      <div className="relative z-0 container mx-auto max-w-5xl px-4 py-12">
+        <div className="mb-12 flex flex-col items-center justify-center gap-4">
           <div className="flex items-center gap-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="w-10 h-10 text-blue-600 dark:text-blue-400"
+              className="h-10 w-10 text-blue-600 dark:text-blue-400"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -38,77 +53,32 @@ export function PricingPageClient() {
               {t('pricing.title')}
             </h1>
           </div>
-          <p className="text-2xl text-gray-800 dark:text-gray-300">{t('pricing.subtitle')}</p>
+          <p className="max-w-3xl text-center text-2xl text-gray-800 dark:text-gray-300">
+            {t('pricing.subtitle')}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Free Plan */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800 flex flex-col">
+        <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <Card className="flex flex-col border-gray-200 bg-white/80 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-900/80">
             <CardHeader className="pb-0">
               <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
                 {t('pricing.free.title')}
               </CardTitle>
-              <p className="text-gray-700 dark:text-gray-300 mt-2">{t('pricing.free.subtitle')}</p>
+              <p className="mt-2 text-gray-700 dark:text-gray-300">{t('pricing.free.subtitle')}</p>
             </CardHeader>
-            <CardContent className="pt-6 flex-grow">
+            <CardContent className="flex-grow pt-6">
               <div className="mb-6">
                 <p className="text-4xl font-bold text-gray-900 dark:text-white">
                   {t('pricing.free.price')}
                 </p>
-                <p className="text-gray-700 dark:text-gray-300 text-sm">
+                <p className="text-sm text-gray-700 dark:text-gray-300">
                   {t('pricing.free.period')}
                 </p>
               </div>
-
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center text-gray-800 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  {t('pricing.plans.free.features.journalEntries')}
-                </li>
-                <li className="flex items-center text-gray-800 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  {t('pricing.plans.free.features.taskItems')}
-                </li>
-                <li className="flex items-center text-gray-800 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  {t('pricing.plans.free.features.tags')}
-                </li>
+              <ul className="mb-8 space-y-3">
+                <CheckItem>{t('pricing.plans.free.features.journalEntries')}</CheckItem>
+                <CheckItem>{t('pricing.plans.free.features.taskItems')}</CheckItem>
+                <CheckItem>{t('pricing.plans.free.features.tags')}</CheckItem>
               </ul>
             </CardContent>
             <CardFooter className="mt-auto">
@@ -126,20 +96,19 @@ export function PricingPageClient() {
             </CardFooter>
           </Card>
 
-          {/* Premium Plan */}
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-pineGreen-dark relative overflow-hidden flex flex-col">
-            <div className="absolute top-0 right-0 bg-pineGreen-dark text-white px-3 py-1 text-sm font-medium">
+          <Card className="relative flex flex-col overflow-hidden border-2 border-pineGreen-dark bg-white/80 backdrop-blur-sm dark:bg-gray-900/80">
+            <div className="absolute right-0 top-0 bg-pineGreen-dark px-3 py-1 text-sm font-medium text-white">
               {t('pricing.premium.badge')}
             </div>
             <CardHeader className="pb-0">
               <CardTitle className="text-2xl font-bold text-gray-900 dark:text-white">
                 {t('pricing.premium.title')}
               </CardTitle>
-              <p className="text-gray-700 dark:text-gray-300 mt-2">
+              <p className="mt-2 text-gray-700 dark:text-gray-300">
                 {t('pricing.premium.subtitle')}
               </p>
             </CardHeader>
-            <CardContent className="pt-6 flex-grow">
+            <CardContent className="flex-grow pt-6">
               <div className="mb-6">
                 <p className="text-4xl font-bold text-gray-900 dark:text-white">
                   {t('pricing.premium.price')}
@@ -148,56 +117,10 @@ export function PricingPageClient() {
                   </span>
                 </p>
               </div>
-
-              <ul className="space-y-3 mb-8">
-                <li className="flex items-center text-gray-800 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.plans.premium.features.journalEntries')}</span>
-                </li>
-                <li className="flex items-center text-gray-800 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.plans.premium.features.taskItems')}</span>
-                </li>
-                <li className="flex items-center text-gray-800 dark:text-gray-300">
-                  <svg
-                    className="w-5 h-5 text-green-600 dark:text-green-500 mr-2"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span>{t('pricing.plans.premium.features.tags')}</span>
-                </li>
+              <ul className="mb-8 space-y-3">
+                <CheckItem>{t('pricing.plans.premium.features.journalEntries')}</CheckItem>
+                <CheckItem>{t('pricing.plans.premium.features.taskItems')}</CheckItem>
+                <CheckItem>{t('pricing.plans.premium.features.tags')}</CheckItem>
               </ul>
             </CardContent>
             <CardFooter className="mt-auto">
@@ -214,61 +137,82 @@ export function PricingPageClient() {
           </Card>
         </div>
 
-        <div className="mt-16">
-          <Card className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-gray-200 dark:border-gray-800">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-4">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-8 h-8 text-blue-600 dark:text-blue-400"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <Heading as="h2" size="xl" className="text-gray-900 dark:text-white">
-                  {t('pricing.faq.title')}
-                </Heading>
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">
-                    {t('pricing.faq.upgrade.question')}
-                  </h3>
-                  <p className="text-gray-700 dark:text-gray-400">
-                    {t('pricing.faq.upgrade.answer')}
+        <Card className="mb-8 border-gray-200 bg-white/80 dark:border-gray-800 dark:bg-gray-900/80">
+          <CardHeader>
+            <Heading as="h2" size="xl" className="text-gray-900 dark:text-white">
+              {t('pricing.howItWorks.title')}
+            </Heading>
+            <p className="text-gray-700 dark:text-gray-400">{t('pricing.howItWorks.intro')}</p>
+          </CardHeader>
+          <CardContent>
+            <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {(['step1', 'step2', 'step3'] as const).map((step, index) => (
+                <li key={step}>
+                  <p className="mb-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                    {index + 1}. {t(`pricing.howItWorks.steps.${step}.title`)}
                   </p>
-                </div>
+                  <p className="text-sm text-gray-700 dark:text-gray-400">
+                    {t(`pricing.howItWorks.steps.${step}.description`)}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </CardContent>
+        </Card>
 
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">
-                    {t('pricing.faq.cancel.question')}
-                  </h3>
-                  <p className="text-gray-700 dark:text-gray-400">
-                    {t('pricing.faq.cancel.answer')}
-                  </p>
-                </div>
+        <Card className="mb-8 border-gray-200 bg-white/80 dark:border-gray-800 dark:bg-gray-900/80">
+          <CardHeader>
+            <Heading as="h2" size="xl" className="text-gray-900 dark:text-white">
+              {t('pricing.bundle.title')}
+            </Heading>
+          </CardHeader>
+          <CardContent className="space-y-3 text-gray-700 dark:text-gray-400">
+            <p>{t('pricing.bundle.journario')}</p>
+            <p>{t('pricing.bundle.wryterio')}</p>
+            <p>{t('pricing.bundle.stories')}</p>
+            <p className="font-medium text-gray-900 dark:text-gray-100">
+              {t('pricing.bundle.note')}
+            </p>
+          </CardContent>
+        </Card>
 
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 text-gray-900 dark:text-white">
-                    {t('pricing.faq.downgrade.question')}
+        <Card className="mb-8 border-amber-200 bg-amber-50/80 dark:border-amber-900/50 dark:bg-amber-950/30">
+          <CardHeader>
+            <Heading as="h2" size="xl" className="text-gray-900 dark:text-white">
+              {t('pricing.limits.title')}
+            </Heading>
+            <p className="text-gray-700 dark:text-gray-300">{t('pricing.limits.intro')}</p>
+          </CardHeader>
+          <CardContent>
+            <ul className="list-disc space-y-2 pl-5 text-gray-800 dark:text-gray-300">
+              <li>{t('pricing.limits.keep')}</li>
+              <li>{t('pricing.limits.block')}</li>
+              <li>{t('pricing.limits.upgrade')}</li>
+            </ul>
+          </CardContent>
+        </Card>
+
+        <Card className="border-gray-200 bg-white/80 backdrop-blur-sm dark:border-gray-800 dark:bg-gray-900/80">
+          <CardHeader>
+            <Heading as="h2" size="xl" className="text-gray-900 dark:text-white">
+              {t('pricing.faq.title')}
+            </Heading>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 gap-8 text-left md:grid-cols-2">
+              {(['upgrade', 'cancel', 'downgrade', 'limitReached', 'bundle'] as const).map(key => (
+                <div key={key}>
+                  <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-white">
+                    {t(`pricing.faq.${key}.question`)}
                   </h3>
                   <p className="text-gray-700 dark:text-gray-400">
-                    {t('pricing.faq.downgrade.answer')}
+                    {t(`pricing.faq.${key}.answer`)}
                   </p>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

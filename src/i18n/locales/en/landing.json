@@ -1,8 +1,8 @@
 {
   "hero": {
-    "badge": "Your Amazing Journal",
-    "title": "Your Amazing Digital Journal & Task Manager",
-    "subtitle": "Capture your thoughts, track your mood, and organize your tasks in one peaceful space designed for mindfulness and productivity.",
+    "badge": "Journal · Mood · Tasks",
+    "title": "Journal, mood and tasks in one calm place.",
+    "subtitle": "Write what happened, see how you felt, and keep the next small action nearby — without switching apps.",
     "cta": {
       "getStarted": "Get Started Free",
       "signIn": "Sign In",
@@ -18,6 +18,41 @@
       "nature": "nature",
       "selfCare": "self-care"
     }
+  },
+  "screenshots": {
+    "title": "See Journario as it actually looks",
+    "subtitle": "These are the real screens you use after you sign in — journal, mood and tasks together.",
+    "journal": {
+      "title": "Journal",
+      "caption": "Write a dated entry, add a mood, and tag what mattered."
+    },
+    "mood": {
+      "title": "Mood",
+      "caption": "A simple score and trend so patterns are easy to notice."
+    },
+    "tasks": {
+      "title": "Tasks",
+      "caption": "Turn a thought into a next step without leaving the same place."
+    }
+  },
+  "privacy": {
+    "title": "Your journal stays yours",
+    "subtitle": "Private writing needs a clear data promise — not just a footer link.",
+    "items": {
+      "owned": {
+        "title": "Stored in your account",
+        "description": "Entries, tasks and tags live under your user account. We do not sell your journal."
+      },
+      "export": {
+        "title": "Export whenever you want",
+        "description": "Download your journal as Markdown, JSON or PDF from Profile. No lock-in."
+      },
+      "delete": {
+        "title": "Delete it all",
+        "description": "You can delete your account and its data from Profile. Export first if you want a copy."
+      }
+    },
+    "policyLink": "Read the privacy policy"
   },
   "features": {
     "title": "What makes Journario special?",
@@ -87,7 +122,7 @@
   },
   "pricing": {
     "title": "Simple, Transparent Pricing",
-    "subtitle": "One Patreon membership, three amazing experiences — Journario, Wryterio, and my fantasy stories at laurimukkala.com.",
+    "subtitle": "One Patreon membership unlocks Premium here — and the same membership also opens Wryterio and the stories at laurimukkala.com.",
     "unlimited": "Unlimited",
     "free": {
       "title": "Free",
@@ -135,11 +170,15 @@
       },
       "downgrade": {
         "question": "What happens to my data if I downgrade?",
-        "answer": "When downgrading to Free, all your existing data remains accessible. You'll only be limited in creating new entries once you reach the Free plan limits (5 journal entries and 10 task items)."
+        "answer": "When downgrading to Free, all your existing data remains accessible. You'll only be limited in creating new entries once you reach the Free plan limits (5 journal entries, 10 tasks and 5 tags). Nothing is deleted."
+      },
+      "limitReached": {
+        "question": "What happens when I reach the free limit?",
+        "answer": "You can still read, edit and export everything you already wrote. Creating a new journal entry, task or tag is blocked until you upgrade to Premium via Patreon — or delete something to go back under 5 entries / 10 tasks / 5 tags."
       },
       "bundle": {
         "question": "Do I get access to any other apps?",
-        "answer": "Yes! Your Premium subscription also unlocks Wryterio, our companion writing app for authors, and my fantasy stories at laurimukkala.com. Enjoy Journario, Wryterio, and laurimukkala.com together for the same €5/month deal."
+        "answer": "Yes. The same Patreon membership unlocks Journario Premium, Wryterio (the companion writing app), and the stories at laurimukkala.com. One membership, not three checkouts."
       }
     },
     "plans": {
