@@ -1,3 +1,5 @@
+import type { QueryDocumentSnapshot } from 'firebase-admin/firestore';
+
 import { NextRequest, NextResponse } from 'next/server';
 
 import { auth, db } from '@/lib/firebase-admin';
@@ -14,7 +16,10 @@ async function deleteCollection(collectionRef: ReturnType<typeof db.collection>)
   if (snapshot.empty) return;
 
   const batch = db.batch();
-  snapshot.docs.forEach(doc => batch.delete(doc.ref));
+  const docs: QueryDocumentSnapshot[] = snapshot.docs;
+  for (const doc of docs) {
+    batch.delete(doc.ref);
+  }
   await batch.commit();
 
   if (snapshot.docs.length >= BATCH_SIZE) {
