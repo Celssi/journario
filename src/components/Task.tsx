@@ -14,7 +14,7 @@ interface TaskProps {
     id: string;
     title: string;
     completed: boolean;
-    completedAt?: Date;
+    completedAt?: Date | null;
     skipped: boolean;
     dueDate?: string | Date | null;
     dueTime?: string | null;

@@ -27,6 +27,20 @@
       "createFirst": "Create your first task",
       "viewAll": "View All",
       "noDueDate": "No due date"
+    },
+    "quickAdd": {
+      "entryPlaceholder": "What's on your mind?",
+      "taskPlaceholder": "What needs to be done?",
+      "addEntry": "Add entry",
+      "addTask": "Add task"
+    },
+    "onThisDay": {
+      "title": "On this day",
+      "empty": "No earlier entries from this date yet. They will show up here next year.",
+      "yearsAgo_one": "{{count}} year ago you wrote",
+      "yearsAgo_other": "{{count}} years ago you wrote",
+      "untitled": "Untitled entry",
+      "open": "Open entry"
     }
   },
   "landing": {
@@ -145,7 +159,7 @@
     "addPlaceholder": "What needs to be done?",
     "noTasks": "No tasks found",
     "allDone": "All done 🎉",
-    "completedHiddenHint": "Completed tasks are hidden. Turn on “Show Completed” to see them.",
+    "completedHiddenHint": "Completed tasks are hidden. Open the Done tab or turn on “Show Completed” to see them.",
     "createTaskHint": "Create a new task to get started",
     "search": {
       "noResults": "No tasks found"
@@ -157,6 +171,15 @@
     },
     "showCompleted": "Show Completed",
     "hideCompleted": "Hide Completed",
+    "tabs": {
+      "active": "Active",
+      "done": "Done"
+    },
+    "history": {
+      "title": "Completed tasks",
+      "empty": "No completed tasks yet.",
+      "completedOn": "Completed"
+    },
     "actions": {
       "skip": "Skip"
     },
@@ -257,6 +280,16 @@
     "cancel": "Cancel",
     "newName": "New name",
     "newTagPlaceholder": "Enter new tag name",
+    "color": "Colour",
+    "merge": {
+      "action": "Merge",
+      "title": "Merge tags",
+      "description": "Choose which tag to keep. The others are remapped onto it in every journal entry and task. Nothing else is deleted.",
+      "keep": "Keep this tag",
+      "selected": "{{count}} selected",
+      "confirm": "Merge tags",
+      "needTwo": "Select at least two tags to merge."
+    },
     "search": {
       "placeholder": "Search tags...",
       "noResults": "No tags found"
@@ -279,12 +312,16 @@
     "toasts": {
       "created": "Tag \"{{name}}\" created successfully!",
       "renamed": "Tag \"{{from}}\" renamed to \"{{to}}\" successfully!",
+      "merged": "Merged tags into \"{{name}}\".",
+      "colorUpdated": "Colour updated for \"{{name}}\".",
       "deleted": "Tag \"{{name}}\" deleted successfully!"
     },
     "errors": {
       "loadFailed": "Failed to load tags",
       "createFailed": "Failed to create tag",
       "renameFailed": "Failed to rename tag",
+      "mergeFailed": "Failed to merge tags",
+      "colorFailed": "Failed to update tag colour",
       "deleteFailed": "Failed to delete tag",
       "limitReached": "You have reached the tag limit for the free tier."
     }
@@ -325,6 +362,9 @@
     },
     "cards": {
       "moodScore30d": "30-Day Mood Score",
+      "moodScore7d": "7-Day Mood Score",
+      "moodScore90d": "90-Day Mood Score",
+      "moodScoreAll": "All-time Mood Score",
       "activeTasks": "Active Tasks",
       "completedTasks": "Completed Tasks",
       "skippedTasks": "Skipped Tasks",
@@ -341,10 +381,19 @@
         "tired": "Tired",
         "anxious": "Anxious",
         "sad": "Sad",
-        "veryLow": "Very Low"
+        "veryLow": "Very Low",
+        "none": "No mood data"
       },
-      "empty": "No entries in the last 30 days",
-      "description": "This score represents your average emotional state over the last 30 days, where excited (🤩) is the highest and angry (😠) is the lowest. A higher score indicates more positive emotional states."
+      "range": {
+        "7": "7d",
+        "30": "30d",
+        "90": "90d",
+        "all": "All"
+      },
+      "empty": "No mood entries in this range.",
+      "writeEntry": "Write an entry",
+      "description": "Average mood in the selected range. Excited (🤩) is highest and angry (😠) is lowest.",
+      "descriptionRange": "This score is the average mood in the selected range, where excited (🤩) is the highest and angry (😠) is the lowest."
     },
     "sections": {
       "journalEntriesByMonth": "Journal Entries by Month",

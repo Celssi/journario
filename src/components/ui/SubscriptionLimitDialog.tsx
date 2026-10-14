@@ -36,38 +36,30 @@ const SubscriptionLimitDialog = observer(
     const getTitle = () => {
       switch (limitType) {
         case 'journal':
-          return t('subscription.limits.journalTitle', 'Free Journal Limit Reached');
+          return t('common.subscription.limits.journalTitle');
         case 'task':
-          return t('subscription.limits.taskTitle', 'Free Task Limit Reached');
+          return t('common.subscription.limits.taskTitle');
         case 'tag':
-          return t('subscription.limits.tagTitle', 'Free Tag Limit Reached');
+          return t('common.subscription.limits.tagTitle');
         default:
-          return t('subscription.limits.defaultTitle', 'Free Tier Limit Reached');
+          return t('common.subscription.limits.defaultTitle');
       }
     };
 
     const getMessage = () => {
       switch (limitType) {
         case 'journal':
-          return t(
-            'subscription.limits.journalMessage',
-            `You've reached the limit of ${FREE_TIER_LIMITS.JOURNAL_ENTRIES} journal entries for the free tier. Upgrade to premium to create unlimited journal entries.`
-          );
+          return t('common.subscription.limits.journalMessage', {
+            count: FREE_TIER_LIMITS.JOURNAL_ENTRIES,
+          });
         case 'task':
-          return t(
-            'subscription.limits.taskMessage',
-            `You've reached the limit of ${FREE_TIER_LIMITS.TASK_ITEMS} tasks for the free tier. Upgrade to premium to create unlimited tasks.`
-          );
+          return t('common.subscription.limits.taskMessage', {
+            count: FREE_TIER_LIMITS.TASK_ITEMS,
+          });
         case 'tag':
-          return t(
-            'subscription.limits.tagMessage',
-            `You've reached the limit of ${FREE_TIER_LIMITS.TAGS} tags for the free tier. Upgrade to premium to create unlimited tags.`
-          );
+          return t('common.subscription.limits.tagMessage', { count: FREE_TIER_LIMITS.TAGS });
         default:
-          return t(
-            'subscription.limits.defaultMessage',
-            "You've reached the free tier limit. Upgrade to premium for unlimited access."
-          );
+          return t('common.subscription.limits.defaultMessage');
       }
     };
 
@@ -94,25 +86,24 @@ const SubscriptionLimitDialog = observer(
             <div className="mt-4 bg-blue-200/60 dark:bg-blue-900/50 p-4 rounded-lg">
               <div className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-medium">
                 <Sparkles className="h-5 w-5" />
-                <span>Premium Benefits</span>
+                <span>{t('common.subscription.limits.benefitsTitle')}</span>
               </div>
               <ul className="mt-2 space-y-1 text-sm text-blue-600 dark:text-blue-300">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                  Unlimited{' '}
                   {limitType === 'task'
-                    ? 'tasks'
+                    ? t('common.subscription.limits.unlimitedTasks')
                     : limitType === 'journal'
-                      ? 'journal entries'
-                      : 'tags'}
+                      ? t('common.subscription.limits.unlimitedJournal')
+                      : t('common.subscription.limits.unlimitedTags')}
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                  Advanced analytics
+                  {t('common.subscription.limits.analytics')}
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
-                  Priority support
+                  {t('common.subscription.limits.bundle')}
                 </li>
               </ul>
             </div>
@@ -123,14 +114,14 @@ const SubscriptionLimitDialog = observer(
               onClick={onClose}
               className="text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
             >
-              {t('subscription.limits.laterButton', 'Maybe Later')}
+              {t('common.subscription.limits.laterButton')}
             </Button>
             <Button
               onClick={goToPricing}
               className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 dark:from-amber-500 dark:to-orange-500 dark:hover:from-amber-600 dark:hover:to-orange-600 text-white py-2 px-6 shadow-lg"
             >
               <Sparkles className="h-4 w-4 mr-2" />
-              {t('subscription.limits.upgradeButton', 'Upgrade to Premium')}
+              {t('common.subscription.limits.upgradeButton')}
             </Button>
           </DialogFooter>
         </DialogContent>

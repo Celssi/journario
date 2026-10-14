@@ -20,5 +20,25 @@
     "tomorrow": "Huomenna",
     "yesterday": "Eilen",
     "at": "klo"
+  },
+  "subscription": {
+    "limits": {
+      "journalTitle": "Ilmaisen päiväkirjan raja täyttyi",
+      "taskTitle": "Ilmaisten tehtävien raja täyttyi",
+      "tagTitle": "Ilmaisten tunnisteiden raja täyttyi",
+      "defaultTitle": "Ilmaisen tason raja täyttyi",
+      "journalMessage": "Ilmaisessa on 5 päiväkirjamerkintää. Voit yhä lukea, muokata ja viedä ne. Uuden merkinnän luonti vaatii Premiumin — tai poista yksi palataksesi rajan alle.",
+      "taskMessage": "Ilmaisessa on 10 tehtävää. Voit yhä lukea, muokata ja tehdä ne valmiiksi. Uuden tehtävän luonti vaatii Premiumin — tai poista yksi palataksesi rajan alle.",
+      "tagMessage": "Ilmaisessa on 5 tunnistetta. Nykyiset tunnisteet säilyvät. Uuden tunnisteen luonti vaatii Premiumin — tai poista yksi palataksesi rajan alle.",
+      "defaultMessage": "Olet saavuttanut ilmaisen tason rajan. Nykyinen data säilyy. Päivitä Premiumiin saadaksesi rajattomat merkinnät, tehtävät ja tunnisteet.",
+      "laterButton": "Ehkä myöhemmin",
+      "upgradeButton": "Päivitä Premiumiin",
+      "benefitsTitle": "Premium",
+      "unlimitedJournal": "Rajattomasti päiväkirjamerkintöjä",
+      "unlimitedTasks": "Rajattomasti tehtäviä",
+      "unlimitedTags": "Rajattomasti tunnisteita",
+      "analytics": "Koko analytiikka",
+      "bundle": "Sama Patreon-jäsenyys avaa myös Wryterion ja laurimukkala.comin"
+    }
   }
 }

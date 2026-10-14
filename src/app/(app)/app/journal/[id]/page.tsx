@@ -18,7 +18,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
 import { JournalEntry } from '@/models/journal';
-import { ErrorStore } from '@/stores';
+import { ErrorStore, TagStore } from '@/stores';
 import { formatJournalDate } from '@/utils/journalUtils';
 
 export default function JournalEntryPage() {
@@ -34,6 +34,7 @@ export default function JournalEntryPage() {
 
     const fetchEntry = async () => {
       if (!user || !params?.id) return;
+      void TagStore.fetchTags();
 
       try {
         setLoading(true);

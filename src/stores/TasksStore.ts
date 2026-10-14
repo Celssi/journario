@@ -25,8 +25,10 @@ import UserStore from './UserStore';
 
 class TasksStore {
   tasks: Task[] = [];
+  historyTasks: Task[] = [];
   currentTask: Task | null = null;
   loading = false;
+  historyLoading = false;
   error = '';
   showCompleted = false;
   hasHiddenTasks = false;
@@ -40,6 +42,7 @@ class TasksStore {
 
     // Bind methods to ensure correct 'this' context
     this.fetchTasks = this.fetchTasks.bind(this);
+    this.fetchHistoryTasks = this.fetchHistoryTasks.bind(this);
     this.fetchTask = this.fetchTask.bind(this);
     this.addTask = this.addTask.bind(this);
     this.updateTaskStatus = this.updateTaskStatus.bind(this);
@@ -155,6 +158,12 @@ class TasksStore {
                 ? data.dueDate.toDate()
                 : data.dueDate,
           skipped: data.skipped || false,
+          completedAt:
+            data.completedAt instanceof Date
+              ? data.completedAt
+              : data.completedAt?.toDate?.()
+                ? data.completedAt.toDate()
+                : data.completedAt || null,
         };
       }) as Task[];
 
@@ -168,6 +177,64 @@ class TasksStore {
         console.error('Error fetching tasks:', error);
         this.setError(i18n.t('app.tasks.errors.loadFailed'));
         this.setLoading(false);
+      });
+    }
+  }
+
+  async fetchHistoryTasks() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    try {
+      runInAction(() => {
+        this.historyLoading = true;
+      });
+
+      const snapshot = await getDocs(
+        query(collection(db, 'users', user.uid, 'tasks'), where('completed', '==', true))
+      );
+      const fetchedTasks = snapshot.docs.map(docSnap => {
+        const data = docSnap.data();
+        return {
+          id: docSnap.id,
+          ...data,
+          createdAt:
+            data.createdAt instanceof Date
+              ? data.createdAt
+              : data.createdAt?.toDate?.()
+                ? data.createdAt.toDate()
+                : data.createdAt,
+          dueDate:
+            data.dueDate instanceof Date
+              ? data.dueDate
+              : data.dueDate?.toDate?.()
+                ? data.dueDate.toDate()
+                : data.dueDate,
+          updatedAt:
+            data.updatedAt instanceof Date
+              ? data.updatedAt
+              : data.updatedAt?.toDate?.()
+                ? data.updatedAt.toDate()
+                : data.updatedAt,
+          completedAt:
+            data.completedAt instanceof Date
+              ? data.completedAt
+              : data.completedAt?.toDate?.()
+                ? data.completedAt.toDate()
+                : data.completedAt || data.updatedAt?.toDate?.() || data.updatedAt || null,
+          skipped: data.skipped || false,
+        };
+      }) as Task[];
+
+      runInAction(() => {
+        this.historyTasks = fetchedTasks;
+        this.historyLoading = false;
+      });
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error fetching completed tasks:', error);
+        this.setError(i18n.t('app.tasks.errors.loadFailed'));
+        this.historyLoading = false;
       });
     }
   }
