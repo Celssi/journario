@@ -17,6 +17,7 @@
     "doctor": "npx react-doctor@latest"
   },
   "dependencies": {
+    "@google-cloud/firestore": "^9.3.1",
     "@radix-ui/react-dialog": "^1.2.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tiptap/pm": "^3.31.4",
