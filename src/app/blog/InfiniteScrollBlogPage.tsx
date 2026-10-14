@@ -56,9 +56,7 @@ export function InfiniteScrollBlogPage({ initialPosts }: InfiniteScrollBlogPageP
     }
 
     return () => {
-      if (currentLoaderRef) {
-        observer.unobserve(currentLoaderRef);
-      }
+      observer.disconnect();
     };
   }, [hasMore, loading, loadMorePosts]);
 
