@@ -1,4 +1,4 @@
-const CACHE_NAME = 'journario-20261014T082';
+const CACHE_NAME = 'journario-20261028T082';
 const urlsToCache = [
   '/',
   '/blog',
