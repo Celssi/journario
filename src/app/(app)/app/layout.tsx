@@ -1,17 +1,15 @@
 'use client';
 
 import { ReactNode, useEffect } from 'react';
-import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { useRouter } from 'next/navigation';
 
-import { useTranslation } from '@/hooks/useTranslation';
-import { auth } from '@/lib/firebase';
+import { AppShellSkeleton } from '@/components/ui/AppShellSkeleton';
+import { useAuthUser } from '@/hooks/useAuthUser';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
-  const [user, loading] = useAuthState(auth);
+  const { user, loading } = useAuthUser();
   const router = useRouter();
-  const { t } = useTranslation();
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -20,19 +18,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     }
   }, [user, loading, router]);
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pineGreen-dark mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-300">{t('common.loading')}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
+  if (loading || !user) {
+    return <AppShellSkeleton />;
   }
 
   return <div className="relative container mx-auto px-2">{children}</div>;

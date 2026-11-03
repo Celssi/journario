@@ -3,6 +3,7 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 import { initReactI18next } from 'react-i18next';
 
+import { LANGUAGE_COOKIE } from './language';
 import { combineTranslations } from './utils';
 
 const enTranslations = combineTranslations('en');
@@ -26,8 +27,11 @@ const options: InitOptions = {
   },
   // Provided by i18next-browser-languagedetector
   detection: {
-    order: ['localStorage', 'navigator'],
-    caches: ['localStorage'],
+    order: ['cookie', 'localStorage', 'navigator'],
+    caches: ['localStorage', 'cookie'],
+    lookupCookie: LANGUAGE_COOKIE,
+    cookieMinutes: 60 * 24 * 365,
+    cookieOptions: { path: '/', sameSite: 'lax' },
   } as unknown as InitOptions['detection'],
 };
 

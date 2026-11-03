@@ -3,7 +3,6 @@
 import { BookOpen } from 'lucide-react';
 
 import { useState } from 'react';
-import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -11,14 +10,14 @@ import { usePathname } from 'next/navigation';
 import { TopNavDesktop } from '@/components/layout/TopNavDesktop';
 import { TopNavMobileMenu } from '@/components/layout/TopNavMobileMenu';
 import { useTheme } from '@/context/ThemeContext';
+import { useAuthUser } from '@/hooks/useAuthUser';
 import { useTranslation } from '@/hooks/useTranslation';
-import { auth } from '@/lib/firebase';
 
 export function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
-  const [user] = useAuthState(auth);
+  const { user, loading: authLoading } = useAuthUser();
   const { t } = useTranslation();
 
   const isActive = (path: string) => {
@@ -40,19 +39,32 @@ export function TopNav() {
             </Link>
           </div>
 
-          <TopNavDesktop
-            user={user}
-            isActive={isActive}
-            theme={theme}
-            toggleTheme={toggleTheme}
-            t={t}
-          />
+          {authLoading ? (
+            <div className="hidden md:flex items-center gap-6" aria-hidden="true">
+              {[0, 1, 2, 3].map(item => (
+                <span
+                  key={item}
+                  className="h-4 w-20 rounded-full bg-slate-200/80 dark:bg-slate-700/60 animate-pulse"
+                />
+              ))}
+            </div>
+          ) : (
+            <TopNavDesktop
+              user={user}
+              isActive={isActive}
+              theme={theme}
+              toggleTheme={toggleTheme}
+              t={t}
+            />
+          )}
 
           <div className="md:hidden">
             <button
               type="button"
               onClick={() => setIsMenuOpen(open => !open)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200"
+              disabled={authLoading}
+              aria-expanded={isMenuOpen}
+              className="flex h-11 w-11 items-center justify-center rounded-lg disabled:opacity-50 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200"
               aria-label={t('navigation.actions.toggleMenu')}
             >
               {isMenuOpen ? (
@@ -86,7 +98,7 @@ export function TopNav() {
           </div>
         </div>
 
-        {isMenuOpen && (
+        {isMenuOpen && !authLoading && (
           <TopNavMobileMenu
             user={user}
             isActive={isActive}
