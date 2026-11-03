@@ -72,7 +72,7 @@ export function CookieConsent() {
   return (
     <div
       ref={bannerRef}
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900 pb-[env(safe-area-inset-bottom,0px)]"
+      className="fixed bottom-0 left-0 right-0 z-30 border-t border-gray-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900 pb-[env(safe-area-inset-bottom,0px)]"
     >
       <div className="container mx-auto flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <p className="text-sm text-gray-700 dark:text-gray-300">

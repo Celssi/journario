@@ -276,3 +276,10 @@ div[contenteditable] li {
     padding-right: 2.5rem;
   }
 }
+
+/* Keep toasts clear of the cookie banner while it is shown (height set by CookieConsent). */
+.Toastify__toast-container--bottom-right,
+.Toastify__toast-container--bottom-left,
+.Toastify__toast-container--bottom-center {
+  bottom: calc(var(--cookie-banner-height, 0px) + 1em) !important;
+}
