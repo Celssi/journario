@@ -40,5 +40,34 @@
       "analytics": "Full analytics",
       "bundle": "Same Patreon membership also unlocks Wryterio and laurimukkala.com"
     }
+  },
+  "pageTitles": {
+    "home": "Journal, mood and tasks",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "login": "Log in",
+    "register": "Sign up",
+    "forgotPassword": "Reset password",
+    "profile": "Profile",
+    "privacyPolicy": "Privacy policy",
+    "termsOfService": "Terms of service",
+    "cookiePolicy": "Cookie policy",
+    "dashboard": "Dashboard",
+    "journal": "Journal",
+    "journalEntry": "Journal entry",
+    "journalEdit": "Edit entry",
+    "tasks": "Tasks",
+    "task": "Task",
+    "taskEdit": "Edit task",
+    "tags": "Tags",
+    "analytics": "Analytics",
+    "notFound": "Page not found"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "goHome": "Go to home page",
+    "goToApp": "Go to app",
+    "signIn": "Sign in"
   }
 }

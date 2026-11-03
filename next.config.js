@@ -15,6 +15,17 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    // Friendly shortcuts for app sections (people type these from memory).
+    return [
+      { source: '/dashboard', destination: '/app', permanent: false },
+      { source: '/journal/:path*', destination: '/app/journal/:path*', permanent: false },
+      { source: '/tasks/:path*', destination: '/app/tasks/:path*', permanent: false },
+      { source: '/tags', destination: '/app/tags', permanent: false },
+      { source: '/analytics', destination: '/app/analytics', permanent: false },
+      { source: '/settings', destination: '/profile', permanent: false },
+    ];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

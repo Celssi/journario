@@ -40,5 +40,34 @@
       "analytics": "Koko analytiikka",
       "bundle": "Sama Patreon-jäsenyys avaa myös Wryterion ja laurimukkala.comin"
     }
+  },
+  "pageTitles": {
+    "home": "Päiväkirja, mieliala ja tehtävät",
+    "pricing": "Hinnoittelu",
+    "blog": "Blogi",
+    "login": "Kirjaudu sisään",
+    "register": "Luo tili",
+    "forgotPassword": "Salasanan palautus",
+    "profile": "Profiili",
+    "privacyPolicy": "Tietosuojaseloste",
+    "termsOfService": "Käyttöehdot",
+    "cookiePolicy": "Evästekäytäntö",
+    "dashboard": "Yhteenveto",
+    "journal": "Päiväkirja",
+    "journalEntry": "Päiväkirjamerkintä",
+    "journalEdit": "Muokkaa merkintää",
+    "tasks": "Tehtävät",
+    "task": "Tehtävä",
+    "taskEdit": "Muokkaa tehtävää",
+    "tags": "Tunnisteet",
+    "analytics": "Analytiikka",
+    "notFound": "Sivua ei löytynyt"
+  },
+  "notFound": {
+    "title": "Sivua ei löytynyt",
+    "description": "Etsimääsi sivua ei ole olemassa, tai se on siirretty.",
+    "goHome": "Etusivulle",
+    "goToApp": "Avaa sovellus",
+    "signIn": "Kirjaudu sisään"
   }
 }

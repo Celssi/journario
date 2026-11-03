@@ -3,6 +3,7 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Winky_Sans } from 'next/font/google';
+import { cookies, headers } from 'next/headers';
 import Script from 'next/script';
 
 import { ErrorHandler } from '@/components/ErrorHandler';
@@ -10,12 +11,14 @@ import { I18nProvider } from '@/components/I18nProvider';
 import { PwaUpdater } from '@/components/PwaUpdater';
 import { CookieConsent } from '@/components/layout/CookieConsent';
 import { Footer } from '@/components/layout/Footer';
+import { RouteTitle } from '@/components/layout/RouteTitle';
 import { TopNav } from '@/components/layout/TopNav';
 import { LoadingIndicator } from '@/components/ui/LoadingIndicator';
 import { ToastContainerWrapper } from '@/components/ui/ToastContainerWrapper';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ConfirmProvider } from '@/hooks/useConfirm';
 import { PushNotificationProvider } from '@/hooks/usePushNotifications';
+import { LANGUAGE_COOKIE, resolveRequestLanguage } from '@/i18n/language';
 import { StoreProvider } from '@/providers/StoreProvider';
 
 import './globals.css';
@@ -113,13 +116,19 @@ const themeInitScript = `(function () {
   } catch (e) {}
 })();`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
+  const language = resolveRequestLanguage(
+    cookieStore.get(LANGUAGE_COOKIE)?.value,
+    headerList.get('accept-language')
+  );
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={language} suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${winkySans.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-svh`}
       >
@@ -129,11 +138,12 @@ export default function RootLayout({
         <PwaUpdater />
         <StoreProvider>
           <PushNotificationProvider>
-            <I18nProvider>
+            <I18nProvider initialLanguage={language}>
               <ThemeProvider>
                 <ConfirmProvider>
                   <div className="flex min-h-svh flex-col pb-[max(env(safe-area-inset-bottom,0px),var(--cookie-banner-height,0px))]">
                     <ErrorHandler />
+                    <RouteTitle />
                     <TopNav />
                     <main className="min-h-0 w-full flex-1">{children}</main>
                     <Footer />
