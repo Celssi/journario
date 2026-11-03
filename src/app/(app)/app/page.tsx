@@ -167,10 +167,13 @@ export default observer(function DashboardPage() {
       <OnThisDayCard />
 
       {/* Stats Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
         <MiniCard
           title={t('app.dashboard.stats.journalEntries')}
           value={analytics.totalJournalEntries}
+          hint={t('app.dashboard.stats.hints.entriesPerWeek', {
+            value: analytics.averageJournalEntriesPerWeek.toFixed(1),
+          })}
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -194,6 +197,7 @@ export default observer(function DashboardPage() {
         <MiniCard
           title={t('app.dashboard.stats.pendingTasks')}
           value={analytics.totalTasks - analytics.completedTasks - analytics.skippedTasks}
+          hint={t('app.dashboard.stats.hints.completedCount', { count: analytics.completedTasks })}
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -215,6 +219,11 @@ export default observer(function DashboardPage() {
         <MiniCard
           title={t('app.dashboard.stats.streak')}
           value={analytics.journalStreak}
+          hint={
+            analytics.journalStreak > 0
+              ? t('app.dashboard.stats.hints.streakDays')
+              : t('app.dashboard.stats.hints.streakStart')
+          }
           icon={
             <svg
               xmlns="http://www.w3.org/2000/svg"

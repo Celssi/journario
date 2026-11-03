@@ -11,7 +11,13 @@
       "journalEntries": "Journal Entries",
       "completedTasks": "Completed Tasks",
       "pendingTasks": "Pending Tasks",
-      "streak": "Day Streak"
+      "streak": "Day Streak",
+      "hints": {
+        "entriesPerWeek": "{{value}} per week on average",
+        "completedCount": "{{count}} completed",
+        "streakDays": "days in a row",
+        "streakStart": "Start a streak today"
+      }
     },
     "recentEntries": {
       "title": "Recent Journal Entries",
@@ -414,7 +420,6 @@
         "veryLow": "Very Low",
         "none": "No mood data"
       },
-      "rangeLabel": "Period",
       "range": {
         "7": "7d",
         "30": "30d",
@@ -438,6 +443,8 @@
     "units": {
       "perDay": "{{value}}/day",
       "chars": "{{count}} chars",
+      "entriesTotal": "entries",
+      "noMoodData": "No mood entries yet.",
       "entriesWithPercent": "{{count}} entries ({{percent}}%)"
     },
     "time": {

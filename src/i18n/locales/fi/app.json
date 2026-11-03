@@ -11,7 +11,13 @@
       "journalEntries": "Päiväkirjamerkinnät",
       "completedTasks": "Valmiit tehtävät",
       "pendingTasks": "Avoimet tehtävät",
-      "streak": "Päiväputki"
+      "streak": "Päiväputki",
+      "hints": {
+        "entriesPerWeek": "{{value}} viikossa keskimäärin",
+        "completedCount": "{{count}} valmiina",
+        "streakDays": "päivää peräkkäin",
+        "streakStart": "Aloita putki tänään"
+      }
     },
     "recentEntries": {
       "title": "Viimeisimmät merkinnät",
@@ -414,7 +420,6 @@
         "veryLow": "Erittäin matala",
         "none": "Ei mielialatietoja"
       },
-      "rangeLabel": "Jakso",
       "range": {
         "7": "7 pv",
         "30": "30 pv",
@@ -438,6 +443,8 @@
     "units": {
       "perDay": "{{value}}/päivä",
       "chars": "{{count}} merkkiä",
+      "entriesTotal": "merkintää",
+      "noMoodData": "Ei vielä mielialamerkintöjä.",
       "entriesWithPercent": "{{count}} merkintää ({{percent}}%)"
     },
     "time": {
