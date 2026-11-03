@@ -16,11 +16,11 @@ import {
 } from '@/app/(auth)/profile/ProfileSections';
 import { ExportDataCard } from '@/components/profile/ExportDataCard';
 import { PrivacyDataCard } from '@/components/profile/PrivacyDataCard';
+import { TimezoneSelect } from '@/components/profile/TimezoneSelect';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
-import { Select } from '@/components/ui/Select';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
@@ -150,9 +150,9 @@ const ProfilePage = observer(() => {
               {t('auth.profile.title')}
             </h1>
           </div>
-          <h2 className="text-xl sm:text-2xl text-center text-gray-600 dark:text-gray-300">
+          <p className="text-base sm:text-lg text-center text-gray-600 dark:text-gray-300">
             {t('auth.profile.subtitle')}
-          </h2>
+          </p>
         </div>
 
         <div className="space-y-6">
@@ -172,16 +172,7 @@ const ProfilePage = observer(() => {
 
               <div className="space-y-2">
                 <Label htmlFor="timezone">{t('auth.profile.timezone')}</Label>
-                <Select
-                  id="timezone"
-                  value={timezone}
-                  onChange={e => setTimezone(e.target.value)}
-                  options={Intl.supportedValuesOf('timeZone').map(tz => ({
-                    value: tz,
-                    label: tz.replace(/_/g, ' '),
-                  }))}
-                  fullWidth
-                />
+                <TimezoneSelect id="timezone" value={timezone} onChange={setTimezone} />
               </div>
 
               <div className="space-y-2">
@@ -197,7 +188,13 @@ const ProfilePage = observer(() => {
 
               <Button
                 onClick={handleSaveProfile}
-                disabled={isSaving || !displayName || displayName === currentUser.displayName}
+                disabled={
+                  isSaving ||
+                  !displayName ||
+                  (displayName === currentUser.displayName &&
+                    timezone ===
+                      (currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone))
+                }
                 className="w-full"
                 variant="primary"
               >
