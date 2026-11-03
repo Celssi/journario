@@ -9,6 +9,7 @@ import { useParams, useRouter } from 'next/navigation';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
+import { AppPage } from '@/components/layout/AppPage';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -16,7 +17,7 @@ import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
-import { formatDate } from '@/utils/formatDate';
+import { resolveEntryTitle } from '@/utils/entryTitle';
 
 type PageState = {
   loading: boolean;
@@ -88,7 +89,7 @@ export default function EditJournalEntryPage() {
   const router = useRouter();
   const params = useParams();
   const [state, dispatch] = useReducer(pageReducer, initialState);
-  const fallbackTitleRef = useRef('');
+  const entryDateRef = useRef<Date | null>(null);
 
   const handleTagChange = (newTags: string | Tag[]) => {
     if (typeof newTags === 'string') {
@@ -123,7 +124,7 @@ export default function EditJournalEntryPage() {
           data.createdAt instanceof Date
             ? data.createdAt
             : (data.createdAt?.toDate?.() ?? new Date());
-        fallbackTitleRef.current = data.title || formatDate(createdAt, i18n.language);
+        entryDateRef.current = createdAt;
         dispatch({
           type: 'loadSuccess',
           payload: {
@@ -172,7 +173,7 @@ export default function EditJournalEntryPage() {
         : [];
 
       const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
-      const title = state.title.trim() || fallbackTitleRef.current;
+      const title = resolveEntryTitle(state.title, entryDateRef.current ?? new Date(), i18n.language);
       await updateDoc(entryRef, {
         title,
         content: state.content.trim(),
@@ -211,7 +212,7 @@ export default function EditJournalEntryPage() {
   }
 
   return (
-    <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
+    <AppPage narrow>
       <JournalDetailHeader
         title={t('app.journal.edit.title')}
         backUrl={`/app/journal/${params?.id}`}
@@ -234,6 +235,6 @@ export default function EditJournalEntryPage() {
         cancelButtonHref={`/app/journal/${params?.id}`}
         isEdit
       />
-    </div>
+    </AppPage>
   );
 }

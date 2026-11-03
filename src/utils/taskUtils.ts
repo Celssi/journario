@@ -53,3 +53,8 @@ export const formatTime = (timeString?: string): string => {
     return timeString;
   }
 };
+
+/** Medium is the default priority, so only non-default priorities get a badge. */
+export function shouldShowPriorityBadge(priority?: string | null): boolean {
+  return Boolean(priority) && priority !== 'medium';
+}

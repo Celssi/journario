@@ -8,6 +8,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { DashboardQuickAdd } from '@/components/dashboard/DashboardQuickAdd';
 import { OnThisDayCard } from '@/components/dashboard/OnThisDayCard';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
+import { AppPage } from '@/components/layout/AppPage';
 import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { ClientDateText } from '@/components/ui/ClientDateText';
 import { MiniCard } from '@/components/ui/MiniCard';
@@ -26,7 +27,9 @@ import {
   TasksStore,
   UserStore,
 } from '@/stores';
+import { isAutoDateTitle } from '@/utils/entryTitle';
 import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
+import { shouldShowPriorityBadge } from '@/utils/taskUtils';
 import { Task, groupTasks } from '@/utils/tasks';
 
 const PRIORITY_ORDER = { high: 3, medium: 2, low: 1, undefined: 0 } as const;
@@ -129,7 +132,7 @@ export default observer(function DashboardPage() {
   const { analytics } = AnalyticsStore;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-7xl">
+    <AppPage>
       <NewJournalModal
         isOpen={showNewJournalModal}
         onClose={() => setShowNewJournalModal(false)}
@@ -241,7 +244,9 @@ export default observer(function DashboardPage() {
           items={recentEntries.map(entry => ({
             id: entry.id,
             title: entry.title || t('app.dashboard.recentEntries.untitled'),
-            subtitle: <ClientDateText date={entry.createdAt} />,
+            subtitle: isAutoDateTitle(entry.title, entry.createdAt) ? undefined : (
+              <ClientDateText date={entry.createdAt} />
+            ),
             icon: entry.mood ? (
               <span className="text-xl" title={entry.mood}>
                 {moodEmojis[entry.mood.toLowerCase()]}
@@ -305,7 +310,7 @@ export default observer(function DashboardPage() {
                 ...item,
                 completed: task.completed,
                 isTask: true,
-                icon: task.priority ? (
+                icon: shouldShowPriorityBadge(task.priority) ? (
                   <span className={`px-2 py-0.5 text-xs rounded-full ${getPriorityColor()}`}>
                     {getPriorityLabel()}
                   </span>
@@ -341,6 +346,6 @@ export default observer(function DashboardPage() {
           onTaskUpdate={fetchData}
         />
       </div>
-    </div>
+    </AppPage>
   );
 });

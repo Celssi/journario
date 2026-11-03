@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { CardHeader } from '@/components/ui/Card';
 import i18n from '@/i18n/config';
 import { formatDateWithWeekday } from '@/utils/formatDate';
+import { shouldShowPriorityBadge } from '@/utils/taskUtils';
 import { formatDueDateTime } from '@/utils/taskUtils';
 
 interface TaskCardHeaderProps {
@@ -152,7 +153,7 @@ export function TaskCardHeader({
       <div className="flex w-full items-center justify-between gap-4">
         <div className="flex flex-col gap-3 min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            {task.priority && task.priority !== 'medium' && (
+            {shouldShowPriorityBadge(task.priority) && (
               <span className={`px-2 py-0.5 text-xs rounded-full w-fit ${priorityColor}`}>
                 {priorityLabel}
               </span>
