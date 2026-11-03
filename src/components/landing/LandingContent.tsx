@@ -12,7 +12,61 @@ import { ProductScreenshots } from '@/components/landing/ProductScreenshots';
 import { Button } from '@/components/ui/Button';
 import { useTranslation } from '@/hooks/useTranslation';
 
-export function LandingContent({ user }: { user?: User | null | undefined }) {
+function HeroActions({
+  user,
+  authLoading,
+}: {
+  user?: User | null | undefined;
+  authLoading: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {authLoading && (
+        <div className="flex flex-col sm:flex-row gap-4 justify-center" aria-hidden="true">
+          <span className="h-[52px] w-full rounded-lg bg-slate-200/70 animate-pulse sm:w-48 dark:bg-slate-800" />
+          <span className="h-[52px] w-full rounded-lg bg-slate-200/50 animate-pulse sm:w-40 dark:bg-slate-800/70" />
+        </div>
+      )}
+      {!authLoading && !user && (
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link href="/register">
+            <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
+              {t('landing.hero.cta.getStarted')}
+            </Button>
+          </Link>
+          <Link href="/login">
+            <Button variant="outline" className="text-lg px-8 py-3 w-full sm:w-auto">
+              {t('landing.hero.cta.signIn')}
+            </Button>
+          </Link>
+        </div>
+      )}
+      {!authLoading && user && (
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link href="/app">
+            <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
+              {t('landing.hero.cta.openApp')}
+            </Button>
+          </Link>
+          <Link href="/profile">
+            <Button variant="outline" className="text-lg px-8 py-3 w-full sm:w-auto">
+              {t('landing.hero.cta.manageSubscription')}
+            </Button>
+          </Link>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function LandingContent({
+  user,
+  authLoading = false,
+}: {
+  user?: User | null | undefined;
+  authLoading?: boolean;
+}) {
   const { t } = useTranslation();
 
   return (
@@ -20,7 +74,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
       {/* Hero Section */}
       <section className="relative py-24 md:py-36 lg:py-44">
         {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-amber-500/5 dark:from-blue-400/5 dark:to-amber-400/5" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-sky-500/5 dark:from-blue-400/5 dark:to-sky-400/5" />
 
         <div className="container mx-auto px-4 relative z-10 max-w-4xl">
           <div className="text-center">
@@ -37,34 +91,7 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
               {t('landing.hero.subtitle')}
             </p>
 
-            {!user && (
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/register">
-                  <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
-                    {t('landing.hero.cta.getStarted')}
-                  </Button>
-                </Link>
-                <Link href="/login">
-                  <Button variant="outline" className="text-lg px-8 py-3 w-full sm:w-auto">
-                    {t('landing.hero.cta.signIn')}
-                  </Button>
-                </Link>
-              </div>
-            )}
-            {user && (
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/app">
-                  <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
-                    {t('landing.hero.cta.openApp')}
-                  </Button>
-                </Link>
-                <Link href="/profile">
-                  <Button variant="outline" className="text-lg px-8 py-3 w-full sm:w-auto">
-                    {t('landing.hero.cta.manageSubscription')}
-                  </Button>
-                </Link>
-              </div>
-            )}
+            <HeroActions user={user} authLoading={authLoading} />
           </div>
         </div>
       </section>

@@ -19,6 +19,7 @@ import { ThemeProvider } from '@/context/ThemeContext';
 import { ConfirmProvider } from '@/hooks/useConfirm';
 import { PushNotificationProvider } from '@/hooks/usePushNotifications';
 import { LANGUAGE_COOKIE, resolveRequestLanguage } from '@/i18n/language';
+import { DEFAULT_TITLES, requestLanguage } from '@/i18n/serverTitle';
 import { StoreProvider } from '@/providers/StoreProvider';
 
 import './globals.css';
@@ -39,7 +40,7 @@ const winkySans = Winky_Sans({
   variable: '--font-winky-sans',
 });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: 'Journario - Journal and Task App',
   description: 'An amazing journal and task app to help you organize your thoughts and tasks',
   metadataBase: new URL('https://journario.com'),
@@ -85,6 +86,11 @@ export const metadata: Metadata = {
     telephone: false,
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const language = await requestLanguage();
+  return { ...baseMetadata, title: DEFAULT_TITLES[language] };
+}
 
 export const viewport: Viewport = {
   width: 'device-width',

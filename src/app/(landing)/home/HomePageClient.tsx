@@ -4,7 +4,7 @@ import { LandingContent } from '@/components/landing/LandingContent';
 import { useAuthUser } from '@/hooks/useAuthUser';
 
 export function HomePageClient() {
-  const { user } = useAuthUser();
+  const { user, loading } = useAuthUser();
 
-  return <LandingContent user={user} />;
+  return <LandingContent user={user} authLoading={loading} />;
 }
