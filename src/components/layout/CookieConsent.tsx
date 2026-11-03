@@ -60,13 +60,11 @@ export function CookieConsent() {
   const acceptAll = () => {
     localStorage.setItem('cookieConsent', 'all');
     setIsVisible(false);
-    // Here you would enable all cookies and tracking
   };
 
   const acceptEssential = () => {
     localStorage.setItem('cookieConsent', 'essential');
     setIsVisible(false);
-    // Here you would disable non-essential cookies and tracking
   };
 
   if (!isVisible) return null;
@@ -76,28 +74,26 @@ export function CookieConsent() {
       ref={bannerRef}
       className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white shadow-lg dark:border-neutral-800 dark:bg-neutral-900 pb-[env(safe-area-inset-bottom,0px)]"
     >
-      <div className="container mx-auto px-4 py-4 md:py-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-2">
-              {t('cookieConsent.title')}
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 text-sm">
-              {t('cookieConsent.description')}{' '}
-              <Link href="/cookie-policy" className="text-blueGray-dark hover:underline">
-                {t('cookieConsent.policyLink')}
-              </Link>
-              .
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={acceptEssential}>
-              {t('cookieConsent.buttons.essential')}
-            </Button>
-            <Button variant="primary" onClick={acceptAll}>
-              {t('cookieConsent.buttons.acceptAll')}
-            </Button>
-          </div>
+      <div className="container mx-auto flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <p className="text-sm text-gray-700 dark:text-gray-300">
+          <span className="font-semibold text-gray-900 dark:text-gray-100">
+            {t('cookieConsent.title')}
+          </span>{' '}
+          {t('cookieConsent.description')}{' '}
+          <Link
+            href="/cookie-policy"
+            className="font-medium text-blue-700 underline-offset-2 hover:underline dark:text-blue-300"
+          >
+            {t('cookieConsent.policyLink')}
+          </Link>
+        </p>
+        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+          <Button variant="outline" size="sm" className="min-h-11" onClick={acceptEssential}>
+            {t('cookieConsent.buttons.essential')}
+          </Button>
+          <Button variant="primary" size="sm" className="min-h-11" onClick={acceptAll}>
+            {t('cookieConsent.buttons.acceptAll')}
+          </Button>
         </div>
       </div>
     </div>
