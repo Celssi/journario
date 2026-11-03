@@ -62,7 +62,11 @@ function JournalEntryFormFooter({
 }) {
   return (
     <CardFooter
-      className={inModal ? 'flex justify-end gap-3 pt-4' : 'flex justify-end gap-3 p-6 pt-0'}
+      className={
+        inModal
+          ? 'sticky bottom-0 z-10 -mx-4 -mb-4 flex justify-end gap-3 border-t border-gray-200 bg-white px-4 py-3 sm:-mx-6 sm:-mb-6 sm:px-6 dark:border-gray-800 dark:bg-slate-800'
+          : 'flex justify-end gap-3 p-6 pt-0'
+      }
     >
       {onCancelClick ? (
         <Button type="button" variant="outline" onClick={onCancelClick}>
@@ -322,7 +326,9 @@ export const JournalEntryForm = observer(
                 <div>
                   <Label htmlFor="title" className="mb-1.5">
                     {t('app.journal.new.titleLabel')}{' '}
-                    {isEdit && <span className="text-red-500">*</span>}
+                    <span className="font-normal text-slate-500 dark:text-slate-400">
+                      ({t('app.journal.new.optional')})
+                    </span>
                   </Label>
                   <Input
                     id="title"
@@ -330,7 +336,6 @@ export const JournalEntryForm = observer(
                     value={formTitle}
                     onChange={e => handleTitleChange(e.target.value)}
                     placeholder={t('app.journal.new.titlePlaceholder')}
-                    required={isEdit}
                     fullWidth
                   />
                 </div>
@@ -354,6 +359,7 @@ export const JournalEntryForm = observer(
                     value={formTags}
                     onChange={handleTagsChange}
                     placeholder={t('app.journal.new.tagsPlaceholder')}
+                    hint={t('app.journal.new.tagsHint')}
                     formId={formId}
                     fieldName="tags"
                   />

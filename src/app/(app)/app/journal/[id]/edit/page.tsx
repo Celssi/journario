@@ -2,7 +2,7 @@
 
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 
-import { FormEvent, useEffect, useReducer } from 'react';
+import { FormEvent, useEffect, useReducer, useRef } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { useParams, useRouter } from 'next/navigation';
@@ -12,9 +12,11 @@ import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { useTranslation } from '@/hooks/useTranslation';
+import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
+import { formatDate } from '@/utils/formatDate';
 
 type PageState = {
   loading: boolean;
@@ -86,6 +88,7 @@ export default function EditJournalEntryPage() {
   const router = useRouter();
   const params = useParams();
   const [state, dispatch] = useReducer(pageReducer, initialState);
+  const fallbackTitleRef = useRef('');
 
   const handleTagChange = (newTags: string | Tag[]) => {
     if (typeof newTags === 'string') {
@@ -116,6 +119,11 @@ export default function EditJournalEntryPage() {
         }
 
         const data = entrySnap.data();
+        const createdAt: Date =
+          data.createdAt instanceof Date
+            ? data.createdAt
+            : (data.createdAt?.toDate?.() ?? new Date());
+        fallbackTitleRef.current = data.title || formatDate(createdAt, i18n.language);
         dispatch({
           type: 'loadSuccess',
           payload: {
@@ -148,11 +156,6 @@ export default function EditJournalEntryPage() {
       return;
     }
 
-    if (!state.title.trim()) {
-      dispatch({ type: 'setError', error: t('app.journal.errors.titleRequired') });
-      return;
-    }
-
     if (!state.content.trim()) {
       dispatch({ type: 'setError', error: t('app.journal.new.errors.contentRequired') });
       return;
@@ -169,15 +172,16 @@ export default function EditJournalEntryPage() {
         : [];
 
       const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
+      const title = state.title.trim() || fallbackTitleRef.current;
       await updateDoc(entryRef, {
-        title: state.title.trim(),
+        title,
         content: state.content.trim(),
         mood: state.mood || null,
         tags: formattedTags,
         updatedAt: new Date(),
       });
 
-      showSuccess(t('app.journal.toasts.updated', { title: state.title.trim() }));
+      showSuccess(t('app.journal.toasts.updated', { title }));
 
       router.push(`/app/journal/${params.id}`);
     } catch (error) {

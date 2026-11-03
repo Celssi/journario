@@ -12,6 +12,7 @@ interface TagInputProps {
   value?: string | Tag[];
   onChange: (tags: Tag[] | string) => void;
   placeholder?: string;
+  hint?: string;
   className?: string;
   formId?: string;
   fieldName?: string;
@@ -23,6 +24,7 @@ export const TagInput = observer(
     value,
     onChange,
     placeholder = 'Separate tags with commas',
+    hint,
     className = '',
     formId,
     fieldName,
@@ -213,7 +215,9 @@ export const TagInput = observer(
           placeholder={placeholder}
           className="bg-white/50 dark:bg-white/5"
         />
-        <p className="mt-1 text-xs text-gray-600 dark:text-gray-400 py-2">{placeholder}</p>
+        <p className="mt-1 py-1 text-xs text-slate-600 dark:text-slate-400">
+          {hint ?? placeholder}
+        </p>
         <TagSuggestions
           currentTags={currentInputValue}
           onTagSelect={handleTagSelect}
