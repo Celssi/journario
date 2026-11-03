@@ -13,6 +13,7 @@ import { MoodImpactAnalysisCard } from '@/components/analytics/MoodImpactAnalysi
 import { MoodTrendChartCard } from '@/components/analytics/MoodTrendChartCard';
 import { TagsUsageCard } from '@/components/analytics/TagsUsageCard';
 import { TasksByPriorityCard } from '@/components/analytics/TasksByPriorityCard';
+import { AppPage } from '@/components/layout/AppPage';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { useTheme } from '@/context/ThemeContext';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -92,7 +93,7 @@ export default observer(function AnalyticsPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
+    <AppPage>
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
           {t('app.analytics.title')}
@@ -148,6 +149,6 @@ export default observer(function AnalyticsPage() {
           t={t}
         />
       </div>
-    </div>
+    </AppPage>
   );
 });

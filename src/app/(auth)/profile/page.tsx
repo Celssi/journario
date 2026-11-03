@@ -14,6 +14,7 @@ import {
   ProfilePasswordCard,
   ProfileSubscriptionCard,
 } from '@/app/(auth)/profile/ProfileSections';
+import { AppPage } from '@/components/layout/AppPage';
 import { ExportDataCard } from '@/components/profile/ExportDataCard';
 import { PrivacyDataCard } from '@/components/profile/PrivacyDataCard';
 import { TimezoneSelect } from '@/components/profile/TimezoneSelect';
@@ -142,7 +143,7 @@ const ProfilePage = observer(() => {
   return (
     <>
       {/* Content */}
-      <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
+      <AppPage narrow>
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
             <User className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600 dark:text-blue-400" />
@@ -247,7 +248,7 @@ const ProfilePage = observer(() => {
             t={t}
           />
         </div>
-      </div>
+      </AppPage>
     </>
   );
 });

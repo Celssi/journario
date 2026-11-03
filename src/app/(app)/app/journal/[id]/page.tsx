@@ -10,6 +10,7 @@ import { useParams } from 'next/navigation';
 
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
+import { AppPage } from '@/components/layout/AppPage';
 import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MoodChip } from '@/components/ui/MoodChip';
@@ -98,7 +99,7 @@ export default function JournalEntryPage() {
   if (!entry) return null;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+    <AppPage narrow>
       <JournalDetailHeader entryId={entry.id} showEditButton />
 
       <Card className="hover:shadow-md transition-shadow duration-200">
@@ -138,6 +139,6 @@ export default function JournalEntryPage() {
           )}
         </CardContent>
       </Card>
-    </div>
+    </AppPage>
   );
 }

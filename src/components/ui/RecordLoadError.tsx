@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { AppPage } from '@/components/layout/AppPage';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -12,7 +13,7 @@ type RecordLoadErrorProps = {
 
 export function RecordLoadError({ message, href, actionLabel }: RecordLoadErrorProps) {
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+    <AppPage narrow>
       <Card>
         <CardContent className="p-6">
           <EmptyState>
@@ -25,6 +26,6 @@ export function RecordLoadError({ message, href, actionLabel }: RecordLoadErrorP
           </EmptyState>
         </CardContent>
       </Card>
-    </div>
+    </AppPage>
   );
 }

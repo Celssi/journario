@@ -8,6 +8,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { useParams } from 'next/navigation';
 
+import { AppPage } from '@/components/layout/AppPage';
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
 import { Card, CardContent } from '@/components/ui/Card';
@@ -102,7 +103,7 @@ export default function TaskPage() {
   if (!task) return null;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-3xl">
+    <AppPage narrow>
       <TaskDetailHeader taskId={task.id} showEditButton />
 
       <Card className="hover:shadow-md transition-shadow duration-200">
@@ -197,6 +198,6 @@ export default function TaskPage() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </AppPage>
   );
 }

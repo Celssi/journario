@@ -56,7 +56,7 @@ export function TimezoneSelect({ id, value, onChange }: TimezoneSelectProps) {
           value={value}
           aria-label={t('auth.profile.timezone')}
           onChange={e => onChange(e.target.value)}
-          className="h-11 w-full appearance-auto rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-3 pr-10 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
         >
           {common.length > 0 && (
             <optgroup label={t('auth.profile.timezoneCommon')}>

@@ -7,6 +7,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { useParams, useRouter } from 'next/navigation';
 
+import { AppPage } from '@/components/layout/AppPage';
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
@@ -246,7 +247,7 @@ export default function EditTaskPage() {
   }
 
   return (
-    <div className="container mx-auto px-1 sm:px-4 py-2 sm:py-8 space-y-3 sm:space-y-8 max-w-3xl">
+    <AppPage narrow>
       <TaskDetailHeader title={t('app.tasks.editTask')} />
 
       <TaskForm
@@ -288,6 +289,6 @@ export default function EditTaskPage() {
         }}
         submitButtonText={t('common.save')}
       />
-    </div>
+    </AppPage>
   );
 }

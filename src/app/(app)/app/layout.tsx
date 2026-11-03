@@ -22,5 +22,5 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     return <AppShellSkeleton />;
   }
 
-  return <div className="relative container mx-auto px-2">{children}</div>;
+  return <div className="relative">{children}</div>;
 }
