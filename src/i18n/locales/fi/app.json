@@ -32,7 +32,12 @@
       "entryPlaceholder": "Mitä mielessä?",
       "taskPlaceholder": "Mitä pitää tehdä?",
       "addEntry": "Lisää merkintä",
-      "addTask": "Lisää tehtävä"
+      "addTask": "Lisää tehtävä",
+      "title": "Pikalisäys",
+      "modeEntry": "Merkintä",
+      "modeTask": "Tehtävä",
+      "enterHint": "Enter tallentaa",
+      "openEditor": "Avaa koko editori"
     },
     "onThisDay": {
       "title": "Tänä päivänä",
@@ -65,7 +70,7 @@
     "deleteError": "Päiväkirjamerkinnän poistaminen epäonnistui. Yritä uudelleen.",
     "filters": {
       "title": "Suodatus ja lajittelu",
-      "allTags": "Kaikki tunnisteet",
+      "allTags": "Suodata tunnisteella…",
       "allMoods": "Kaikki mielialat",
       "tag": "Tunniste",
       "mood": "Mieliala",
@@ -204,7 +209,7 @@
     "sortOrder": "Järjestys",
     "filters": {
       "title": "Suodatus ja lajittelu",
-      "allTags": "Kaikki tehtävät",
+      "allTags": "Suodata tunnisteella…",
       "tag": "Suodata tunnisteen mukaan"
     },
     "groups": {
@@ -278,7 +283,9 @@
       "skipFailed": "Tehtävän ohittaminen epäonnistui"
     },
     "completedAt": "Valmis {{date}}",
-    "editAria": "Muokkaa tehtävää"
+    "editAria": "Muokkaa tehtävää",
+    "addWithDetails": "Lisää tiedoilla",
+    "toggleSortOrder": "Vaihda lajittelusuunta"
   },
   "tags": {
     "title": "Tunnisteet",
@@ -297,7 +304,8 @@
       "keep": "Säilytä tämä tunniste",
       "selected": "{{count}} valittu",
       "confirm": "Yhdistä tunnisteet",
-      "needTwo": "Valitse vähintään kaksi tunnistetta yhdistettäväksi."
+      "needTwo": "Valitse vähintään kaksi tunnistetta yhdistettäväksi.",
+      "clear": "Tyhjennä"
     },
     "search": {
       "placeholder": "Hae tunnisteita...",
@@ -344,7 +352,9 @@
       "sky": "Taivaansininen",
       "orange": "Oranssi",
       "slate": "Harmaa"
-    }
+    },
+    "count_one": "{{count}} tunniste",
+    "count_other": "{{count}} tunnistetta"
   },
   "analytics": {
     "title": "Analytiikka",

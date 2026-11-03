@@ -33,7 +33,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
 
     return (
       <div className={`space-y-4 ${className || ''}`}>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div>
           <div className="min-w-0">
             <Input
               type="text"
@@ -42,66 +42,6 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
               onChange={e => JournalStore.setSearchQuery(e.target.value)}
               fullWidth
             />
-          </div>
-
-          <div className="hidden md:flex flex-shrink-0 flex-wrap items-center justify-end gap-3">
-            {selectedDate && (
-              <div className="text-sm text-blue-600 dark:text-blue-400 flex items-center gap-1">
-                <span>
-                  <ClientDateText date={selectedDate} />
-                </span>
-                <Button
-                  variant="text"
-                  size="sm"
-                  className="h-6 w-6 flex items-center justify-center p-0"
-                  onClick={() => JournalStore.setSelectedDate(null)}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </svg>
-                </Button>
-              </div>
-            )}
-            <Button
-              variant="outline"
-              size="md"
-              onClick={onToggleCalendar}
-              className={
-                showCalendar
-                  ? 'bg-blue-600/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400'
-                  : ''
-              }
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="mr-1"
-              >
-                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                <line x1="16" x2="16" y1="2" y2="6" />
-                <line x1="8" x2="8" y1="2" y2="6" />
-                <line x1="3" x2="21" y1="10" y2="10" />
-              </svg>
-              {t('app.journal.filters.calendar')}
-            </Button>
           </div>
         </div>
 
@@ -200,8 +140,8 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
         </div>
 
         {/* Desktop filters */}
-        <div className="hidden md:flex md:w-full md:gap-3">
-          <div className="min-w-0 flex-1 basis-[10rem]">
+        <div className="hidden md:flex md:w-full md:items-center md:gap-2">
+          <div className="w-52 min-w-0">
             <TagFilter
               value={selectedTag}
               tags={uniqueTags}
@@ -211,7 +151,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
             />
           </div>
 
-          <div className="min-w-0 flex-1 basis-[10rem]">
+          <div className="w-48 min-w-0">
             <Select
               value={selectedMood || ''}
               onChange={e => JournalStore.setSelectedMood(e.target.value || null)}
@@ -226,7 +166,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
             />
           </div>
 
-          <div className="min-w-0 flex-1 basis-[10rem]">
+          <div className="w-44 min-w-0">
             <Select
               value={sortOrder}
               onChange={e => JournalStore.setSortOrder(e.target.value as 'desc' | 'asc')}
@@ -236,6 +176,65 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
               ]}
               fullWidth
             />
+          </div>
+          <div className="ml-auto flex flex-shrink-0 items-center gap-3">
+            {selectedDate && (
+              <div className="text-sm text-blue-600 dark:text-blue-400 flex items-center gap-1">
+                <span>
+                  <ClientDateText date={selectedDate} />
+                </span>
+                <Button
+                  variant="text"
+                  size="sm"
+                  className="h-6 w-6 flex items-center justify-center p-0"
+                  onClick={() => JournalStore.setSelectedDate(null)}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </Button>
+              </div>
+            )}
+            <Button
+              variant="outline"
+              size="md"
+              onClick={onToggleCalendar}
+              className={
+                showCalendar
+                  ? 'bg-blue-600/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400'
+                  : ''
+              }
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="mr-1"
+              >
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+              {t('app.journal.filters.calendar')}
+            </Button>
           </div>
         </div>
       </div>

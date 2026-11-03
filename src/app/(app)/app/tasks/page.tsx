@@ -2,14 +2,14 @@
 
 import { observer } from 'mobx-react-lite';
 
-import { MouseEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
+import { AppPage } from '@/components/layout/AppPage';
 import { CompletedTasksHistory } from '@/components/tasks/CompletedTasksHistory';
 import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { QuickAddTask } from '@/components/tasks/QuickAddTask';
 import { TaskFilters } from '@/components/tasks/TaskFilters';
 import { TaskGroups } from '@/components/tasks/TaskGroups';
-import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
@@ -43,8 +43,7 @@ const TasksPage = observer(() => {
     TagStore.fetchTags();
   }, []);
 
-  const handleCreateNewClick = (e: MouseEvent) => {
-    e.preventDefault();
+  const handleCreateNew = () => {
     if (hasReachedTaskLimit(tasks.length, UserStore.currentUser?.isPremium)) {
       setShowLimitDialog(true);
     } else {
@@ -61,62 +60,33 @@ const TasksPage = observer(() => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
+    <AppPage>
       <NewTaskModal isOpen={showNewModal} onClose={() => setShowNewModal(false)} />
       <SubscriptionLimitDialog
         isOpen={showLimitDialog}
         onClose={() => setShowLimitDialog(false)}
         limitType="task"
       />
-      <PageHeader
-        title={t('app.tasks.title')}
-        actions={
-          <Button
-            variant="primary"
-            className="flex w-full items-center gap-2 sm:w-auto"
-            onClick={handleCreateNewClick}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
-            {t('app.tasks.newTask')}
-          </Button>
-        }
-      />
+      <PageHeader title={t('app.tasks.title')} />
 
-      <div className="space-y-6">
-        <SegmentedControl
-          value={taskView}
-          onChange={handleViewChange}
-          ariaLabel={t('app.tasks.tabs.label')}
-          options={[
-            { value: 'active', label: t('app.tasks.tabs.active') },
-            { value: 'history', label: t('app.tasks.tabs.done') },
-            { value: 'all', label: t('app.tasks.tabs.all') },
-          ]}
-        />
-        {taskView !== 'history' ? (
-          <>
-            <TaskFilters />
-            <QuickAddTask />
-            <TaskGroups />
-          </>
-        ) : (
-          <CompletedTasksHistory />
-        )}
+      <div className="space-y-5">
+        {taskView !== 'history' && <QuickAddTask onOpenFullForm={handleCreateNew} />}
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <SegmentedControl
+            value={taskView}
+            onChange={handleViewChange}
+            ariaLabel={t('app.tasks.tabs.label')}
+            options={[
+              { value: 'active', label: t('app.tasks.tabs.active') },
+              { value: 'history', label: t('app.tasks.tabs.done') },
+              { value: 'all', label: t('app.tasks.tabs.all') },
+            ]}
+          />
+          {taskView !== 'history' && <TaskFilters />}
+        </div>
+        {taskView !== 'history' ? <TaskGroups /> : <CompletedTasksHistory />}
       </div>
-    </div>
+    </AppPage>
   );
 });
 

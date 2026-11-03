@@ -4,7 +4,12 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
 import { cn } from '@/lib/utils';
-import { TAG_COLOR_IDS, TAG_COLOR_SWATCHES, type TagColorId } from '@/utils/tagColors';
+import {
+  TAG_COLOR_IDS,
+  TAG_COLOR_SWATCHES,
+  type TagColorId,
+  resolveTagColorId,
+} from '@/utils/tagColors';
 
 interface TagColorPickerProps {
   value?: string | null;
@@ -20,6 +25,8 @@ export function TagColorPicker({ value, onChange, disabled }: TagColorPickerProp
   const current = (TAG_COLOR_IDS as readonly string[]).includes(value ?? '')
     ? (value as TagColorId)
     : null;
+  // Unset tags render with the same default colour TagChip uses.
+  const shown = current ?? resolveTagColorId(value, 0);
 
   useEffect(() => {
     if (!open) return;
@@ -45,16 +52,16 @@ export function TagColorPicker({ value, onChange, disabled }: TagColorPickerProp
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={t('app.tags.colorFor', {
-          color: current ? t(`app.tags.colors.${current}`) : '—',
+          color: t(`app.tags.colors.${shown}`),
         })}
         onClick={() => setOpen(prev => !prev)}
-        className="flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-50"
+        className="group flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50 dark:hover:bg-slate-800"
       >
         <span
           aria-hidden
           className={cn(
-            'h-6 w-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 dark:border-slate-800 dark:ring-slate-600',
-            current ? TAG_COLOR_SWATCHES[current] : 'bg-slate-200 dark:bg-slate-700'
+            'h-4 w-4 rounded-full ring-2 ring-white/70 ring-offset-0 transition-transform group-hover:scale-110 dark:ring-slate-900/60',
+            TAG_COLOR_SWATCHES[shown]
           )}
         />
       </button>

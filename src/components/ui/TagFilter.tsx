@@ -1,5 +1,7 @@
 'use client';
 
+import { Tag } from 'lucide-react';
+
 import { useId, useState } from 'react';
 
 import { Input } from '@/components/ui/Input';
@@ -44,7 +46,11 @@ export function TagFilter({
   };
 
   return (
-    <div className={cn('w-full', className)}>
+    <div className={cn('relative w-full', className)}>
+      <Tag
+        className="pointer-events-none absolute left-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400"
+        aria-hidden="true"
+      />
       <Input
         type="search"
         list={listId}
@@ -53,7 +59,7 @@ export function TagFilter({
         placeholder={placeholder}
         aria-label={ariaLabel}
         autoComplete="off"
-        className="w-full"
+        className="w-full pl-9"
       />
       <datalist id={listId}>
         {tags.map(tag => (

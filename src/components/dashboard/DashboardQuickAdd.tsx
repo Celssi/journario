@@ -1,29 +1,135 @@
 'use client';
 
-import { QuickAddEntry } from '@/components/journal/QuickAddEntry';
-import { QuickAddTask } from '@/components/tasks/QuickAddTask';
-import { Card, CardContent } from '@/components/ui/Card';
-import { useTranslation } from '@/hooks/useTranslation';
+import { CheckSquare, NotebookPen } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 
-export function DashboardQuickAdd({ onCreated }: { onCreated?: () => void }) {
+import { FormEvent, useState } from 'react';
+
+import Link from 'next/link';
+
+import { Card, CardContent } from '@/components/ui/Card';
+import { Composer } from '@/components/ui/Composer';
+import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
+import { useTranslation } from '@/hooks/useTranslation';
+import { JournalStore, TasksStore } from '@/stores';
+
+type Mode = 'entry' | 'task';
+
+export const DashboardQuickAdd = observer(function DashboardQuickAdd({
+  onCreated,
+}: {
+  onCreated?: () => void;
+}) {
   const { t } = useTranslation();
+  const [mode, setMode] = useState<Mode>('entry');
+  const [value, setValue] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [limitType, setLimitType] = useState<'journal' | 'task' | null>(null);
+
+  const placeholder =
+    mode === 'entry'
+      ? t('app.dashboard.quickAdd.entryPlaceholder')
+      : t('app.dashboard.quickAdd.taskPlaceholder');
+  const submitLabel =
+    mode === 'entry' ? t('app.dashboard.quickAdd.addEntry') : t('app.dashboard.quickAdd.addTask');
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    const text = value.trim();
+    if (!text) return;
+    try {
+      setAdding(true);
+      if (mode === 'entry') {
+        const result = await JournalStore.addEntry('', text, '', '');
+        if (result === 'limit-reached') {
+          setLimitType('journal');
+          return;
+        }
+        if (result) {
+          setValue('');
+          onCreated?.();
+        }
+      } else {
+        const result = await TasksStore.addTask({ title: text, priority: 'medium' });
+        if (result === 'limit-reached') {
+          setLimitType('task');
+          return;
+        }
+        setValue('');
+        onCreated?.();
+      }
+    } catch (error) {
+      console.error('Quick add failed:', error);
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const tabs: { id: Mode; label: string; Icon: typeof NotebookPen }[] = [
+    { id: 'entry', label: t('app.dashboard.quickAdd.modeEntry'), Icon: NotebookPen },
+    { id: 'task', label: t('app.dashboard.quickAdd.modeTask'), Icon: CheckSquare },
+  ];
 
   return (
     <Card>
-      <CardContent className="space-y-4">
-        <div>
-          <p className="mb-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-            {t('app.dashboard.quickAdd.addEntry')}
-          </p>
-          <QuickAddEntry onCreated={onCreated} />
+      <SubscriptionLimitDialog
+        isOpen={limitType !== null}
+        onClose={() => setLimitType(null)}
+        limitType={limitType ?? 'journal'}
+      />
+      <CardContent className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label={t('app.dashboard.quickAdd.title')}
+            className="inline-flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800"
+          >
+            {tabs.map(({ id, label, Icon }) => {
+              const active = mode === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setMode(id)}
+                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    active
+                      ? 'bg-white text-blue-800 shadow-sm dark:bg-slate-700 dark:text-blue-200'
+                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="hidden text-xs text-slate-400 sm:inline dark:text-slate-500">
+            {t('app.dashboard.quickAdd.enterHint')}
+          </span>
         </div>
-        <div>
-          <p className="mb-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-            {t('app.dashboard.quickAdd.addTask')}
-          </p>
-          <QuickAddTask onCreated={onCreated} />
-        </div>
+
+        <Composer
+          value={value}
+          onChange={setValue}
+          onSubmit={handleSubmit}
+          placeholder={placeholder}
+          submitLabel={submitLabel}
+          busy={adding}
+        />
+
+        {mode === 'entry' && (
+          <div className="flex justify-end">
+            <Link
+              href="/app/journal?new=1"
+              className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-300"
+            >
+              {t('app.dashboard.quickAdd.openEditor')}
+            </Link>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
-}
+});

@@ -32,7 +32,12 @@
       "entryPlaceholder": "What's on your mind?",
       "taskPlaceholder": "What needs to be done?",
       "addEntry": "Add entry",
-      "addTask": "Add task"
+      "addTask": "Add task",
+      "title": "Quick add",
+      "modeEntry": "Entry",
+      "modeTask": "Task",
+      "enterHint": "Enter saves",
+      "openEditor": "Open full editor"
     },
     "onThisDay": {
       "title": "On this day",
@@ -65,7 +70,7 @@
     "deleteError": "Failed to delete journal entry. Please try again.",
     "filters": {
       "title": "Filters & Sort",
-      "allTags": "All Tags",
+      "allTags": "Filter by tag…",
       "allMoods": "All Moods",
       "tag": "Tag",
       "mood": "Mood",
@@ -204,7 +209,7 @@
     "sortOrder": "Sort order",
     "filters": {
       "title": "Filters & Sort",
-      "allTags": "All Tasks",
+      "allTags": "Filter by tag…",
       "tag": "Filter by tag"
     },
     "groups": {
@@ -278,7 +283,9 @@
       "skipFailed": "Failed to skip task"
     },
     "completedAt": "Done {{date}}",
-    "editAria": "Edit task"
+    "editAria": "Edit task",
+    "addWithDetails": "Add with details",
+    "toggleSortOrder": "Toggle sort direction"
   },
   "tags": {
     "title": "Tags",
@@ -297,7 +304,8 @@
       "keep": "Keep this tag",
       "selected": "{{count}} selected",
       "confirm": "Merge tags",
-      "needTwo": "Select at least two tags to merge."
+      "needTwo": "Select at least two tags to merge.",
+      "clear": "Clear"
     },
     "search": {
       "placeholder": "Search tags...",
@@ -344,7 +352,9 @@
       "sky": "Sky",
       "orange": "Orange",
       "slate": "Gray"
-    }
+    },
+    "count_one": "{{count}} tag",
+    "count_other": "{{count}} tags"
   },
   "analytics": {
     "title": "Analytics",

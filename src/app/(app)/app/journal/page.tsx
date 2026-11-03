@@ -7,6 +7,7 @@ import { MouseEvent, useEffect, useState } from 'react';
 import { JournalEntryList } from '@/components/journal/JournalEntryList';
 import { JournalFilters } from '@/components/journal/JournalFilters';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
+import { AppPage } from '@/components/layout/AppPage';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -31,6 +32,16 @@ const JournalPage = observer(() => {
     // Call the method directly on the store
     JournalStore.fetchEntries();
     TagStore.fetchTags();
+    // Deep link from the dashboard quick-add ("Open full editor")
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('new') === '1') {
+      window.history.replaceState(null, '', window.location.pathname);
+      if (!hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
+        setShowNewModal(true);
+      } else {
+        setShowLimitDialog(true);
+      }
+    }
   }, []);
 
   const handleCreateNewClick = (e: MouseEvent) => {
@@ -58,7 +69,7 @@ const JournalPage = observer(() => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-8 max-w-5xl">
+    <AppPage>
       <NewJournalModal isOpen={showNewModal} onClose={() => setShowNewModal(false)} />
       <SubscriptionLimitDialog
         isOpen={showLimitDialog}
@@ -96,7 +107,7 @@ const JournalPage = observer(() => {
         <JournalFilters onToggleCalendar={handleToggleCalendar} showCalendar={showCalendar} />
         <JournalEntryList showCalendar={showCalendar} onDateSelect={handleDateSelect} />
       </div>
-    </div>
+    </AppPage>
   );
 });
 
