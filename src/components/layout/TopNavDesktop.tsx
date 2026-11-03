@@ -18,8 +18,8 @@ interface TopNavDesktopProps {
 
 export function TopNavDesktop({ user, isActive, theme, toggleTheme, t }: TopNavDesktopProps) {
   return (
-    <div className="hidden md:flex items-center space-x-8">
-      <nav className="flex items-center space-x-8">
+    <div className="hidden md:flex items-center gap-4">
+      <nav className="flex items-center gap-1">
         {user ? (
           <>
             <Link href="/app" className={isActive('/app')}>

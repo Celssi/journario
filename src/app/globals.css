@@ -1,8 +1,47 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Clean modern palette */
-  --color-brand-primary: #2563eb;
+  /* Petrol accent: the whole `blue` scale is remapped so every existing
+     blue-* utility picks up the brand accent consistently. */
+  --color-blue-50: #eefafb;
+  --color-blue-100: #d3f0f3;
+  --color-blue-200: #a9e0e7;
+  --color-blue-300: #6fc8d4;
+  --color-blue-400: #3aaebe;
+  --color-blue-500: #1a92a5;
+  --color-blue-600: #0f7487;
+  --color-blue-700: #0f5e6f;
+  --color-blue-800: #124c5a;
+  --color-blue-900: #13404c;
+  --color-blue-950: #072832;
+
+  /* Cooler, layered neutrals (dark surfaces lean slightly petrol, not flat navy) */
+  --color-slate-50: #f6f8f9;
+  --color-slate-100: #eef2f4;
+  --color-slate-200: #e1e7ea;
+  --color-slate-300: #c9d2d7;
+  --color-slate-400: #95a3ab;
+  --color-slate-500: #66757e;
+  --color-slate-600: #4b5961;
+  --color-slate-700: #334047;
+  --color-slate-800: #1d272d;
+  --color-slate-900: #141c21;
+  --color-slate-950: #0c1216;
+
+  /* gray-* follows the same neutrals */
+  --color-gray-50: var(--color-slate-50);
+  --color-gray-100: var(--color-slate-100);
+  --color-gray-200: var(--color-slate-200);
+  --color-gray-300: var(--color-slate-300);
+  --color-gray-400: var(--color-slate-400);
+  --color-gray-500: var(--color-slate-500);
+  --color-gray-600: var(--color-slate-600);
+  --color-gray-700: var(--color-slate-700);
+  --color-gray-800: var(--color-slate-800);
+  --color-gray-900: var(--color-slate-900);
+  --color-gray-950: var(--color-slate-950);
+
+  --color-brand-primary: #0f7487;
   --color-brand-secondary: #8b5cf6;
   --color-brand-surface: #f8fafc;
   --color-brand-surface-dark: #1e293b;
@@ -30,11 +69,11 @@
 
 :root {
   /* Dark-mode brand palette (used via @theme inline) */
-  --brand-primary-dark: #60a5fa;
+  --brand-primary-dark: #3aaebe;
   --brand-secondary-dark: #a78bfa;
   --brand-accent-dark: #fbbf24;
   /* Base colors */
-  --background: #ffffff;
+  --background: #f6f8f9;
   --foreground: #0f172a;
 
   /* Surface colors */
@@ -48,7 +87,7 @@
   --text-tertiary: #64748b;
 
   /* Accent colors */
-  --accent-1: #2563eb;
+  --accent-1: #0f7487;
   --accent-2: #8b5cf6;
   --accent-3: #f59e0b;
 }
@@ -62,18 +101,18 @@
    Do not use prefers-color-scheme on :root — it overrides explicit light mode when OS is dark. */
 
 .dark {
-  --brand-primary-dark: #60a5fa;
+  --brand-primary-dark: #3aaebe;
   --brand-secondary-dark: #a78bfa;
   --brand-accent-dark: #fbbf24;
-  --background: #0f172a;
-  --foreground: #f1f5f9;
-  --surface-1: #1e293b;
-  --surface-2: #334155;
-  --surface-3: #475569;
+  --background: #0c1216;
+  --foreground: #eef2f4;
+  --surface-1: #141c21;
+  --surface-2: #1d272d;
+  --surface-3: #334047;
   --text-primary: #f1f5f9;
   --text-secondary: #cbd5e1;
   --text-tertiary: #94a3b8;
-  --accent-1: #60a5fa;
+  --accent-1: #3aaebe;
   --accent-2: #a78bfa;
   --accent-3: #fbbf24;
 }
@@ -223,4 +262,17 @@ div[contenteditable] li {
 .prose-detail ol li::marker {
   display: inline-block !important;
   color: currentColor !important;
+}
+
+/* Shared native <select> styling: custom chevron with a comfortable right inset */
+@layer base {
+  select:not([multiple]):not([size]) {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1rem 1rem;
+    padding-right: 2.5rem;
+  }
 }

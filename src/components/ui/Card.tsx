@@ -10,7 +10,8 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const variantStyles = {
-  default: 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm',
+  default:
+    'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/[0.06] shadow-[0_1px_2px_rgb(12_18_22_/_0.04),0_4px_16px_-6px_rgb(12_18_22_/_0.08)] dark:shadow-[0_1px_0_rgb(255_255_255_/_0.03)_inset,0_8px_24px_-12px_rgb(0_0_0_/_0.6)] transition-shadow duration-200',
   outlined:
     'border border-slate-200 dark:border-slate-700 bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200',
   filled: 'bg-slate-50 dark:bg-slate-800 shadow-sm',
@@ -19,7 +20,7 @@ const variantStyles = {
 
 export function Card({ className, children, variant = 'default', ...props }: CardProps) {
   return (
-    <div className={cn('rounded-xl p-4', variantStyles[variant], className)} {...props}>
+    <div className={cn('rounded-2xl p-4 sm:p-5', variantStyles[variant], className)} {...props}>
       {children}
     </div>
   );

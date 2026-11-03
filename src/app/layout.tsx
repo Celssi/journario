@@ -130,7 +130,7 @@ export default async function RootLayout({
   return (
     <html lang={language} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${winkySans.variable} font-winky antialiased bg-white dark:bg-neutral-900 text-gray-900 dark:text-gray-100 min-h-svh`}
+        className={`${geistSans.variable} ${geistMono.variable} ${winkySans.variable} font-winky antialiased bg-slate-50 dark:bg-slate-950 text-gray-900 dark:text-gray-100 min-h-svh`}
       >
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}

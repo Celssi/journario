@@ -7,6 +7,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { APP_FRAME } from '@/components/layout/AppPage';
 import { TopNavDesktop } from '@/components/layout/TopNavDesktop';
 import { TopNavMobileMenu } from '@/components/layout/TopNavMobileMenu';
 import { useTheme } from '@/context/ThemeContext';
@@ -22,13 +23,13 @@ export function TopNav() {
 
   const isActive = (path: string) => {
     return pathname === path
-      ? 'text-blue-600 dark:text-blue-400 font-semibold'
-      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors duration-200';
+      ? 'rounded-lg px-3 py-1.5 text-sm font-semibold text-blue-700 bg-blue-50 dark:bg-blue-400/10 dark:text-blue-300 transition-colors duration-200'
+      : 'rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-100 transition-colors duration-200';
   };
 
   return (
-    <header className="bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-700/50 backdrop-blur-md sticky top-0 z-50 transition-colors duration-200">
-      <div className="container mx-auto px-4">
+    <header className="bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-white/[0.06] backdrop-blur-xl sticky top-0 z-50 transition-colors duration-200">
+      <div className={APP_FRAME}>
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
             <Link href="/home" className="flex items-center gap-2 group">

@@ -19,7 +19,9 @@ export function PageHeader({ title, actions, className }: PageHeaderProps) {
       )}
     >
       <div className="min-w-0">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">{title}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          {title}
+        </h1>
       </div>
       {actions ? (
         <div className="flex w-full flex-shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
