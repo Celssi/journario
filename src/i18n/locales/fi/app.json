@@ -450,6 +450,13 @@
       "journal": "Päiväkirjatunnisteet",
       "tasks": "Tehtävätunnisteet"
     },
-    "noData": "Valitulle ajanjaksolle ei ole dataa"
+    "noData": "Valitulle ajanjaksolle ei ole dataa",
+    "periods": {
+      "label": "Aikaväli",
+      "d30": "30 pv",
+      "d90": "90 pv",
+      "y1": "1 v",
+      "all": "Kaikki"
+    }
   }
 }

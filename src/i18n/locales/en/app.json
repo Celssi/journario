@@ -450,6 +450,13 @@
       "journal": "Journal Tags",
       "tasks": "Task Tags"
     },
-    "noData": "No data available for the selected period"
+    "noData": "No data available for the selected period",
+    "periods": {
+      "label": "Period",
+      "d30": "30 d",
+      "d90": "90 d",
+      "y1": "1 y",
+      "all": "All"
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { EditorProvider, useCurrentEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
+import { List, ListOrdered } from 'lucide-react';
 
 import { createElement, useEffect, useRef } from 'react';
 
@@ -111,25 +112,7 @@ const TiptapToolbar = () => {
         title={t('common.editor.bulletList')}
         type="button"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-4 h-4"
-        >
-          <line x1="8" y1="6" x2="21" y2="6"></line>
-          <line x1="8" y1="12" x2="21" y2="12"></line>
-          <line x1="8" y1="18" x2="21" y2="18"></line>
-          <line x1="3" y1="6" x2="3.01" y2="6"></line>
-          <line x1="3" y1="12" x2="3.01" y2="12"></line>
-          <line x1="3" y1="18" x2="3.01" y2="18"></line>
-        </svg>
+        <List className="h-4 w-4" aria-hidden="true" />
       </button>
       <button
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
@@ -140,25 +123,7 @@ const TiptapToolbar = () => {
         title={t('common.editor.orderedList')}
         type="button"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-4 h-4"
-        >
-          <line x1="10" y1="6" x2="21" y2="6"></line>
-          <line x1="10" y1="12" x2="21" y2="12"></line>
-          <line x1="10" y1="18" x2="21" y2="18"></line>
-          <line x1="4" y1="6" x2="4" y2="6"></line>
-          <line x1="4" y1="12" x2="4" y2="12"></line>
-          <line x1="4" y1="18" x2="4" y2="18"></line>
-        </svg>
+        <ListOrdered className="h-4 w-4" aria-hidden="true" />
       </button>
       <button
         onClick={() => editor.chain().focus().toggleBlockquote().run()}

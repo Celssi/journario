@@ -11,10 +11,15 @@ import {
   YAxis,
 } from 'recharts';
 
+import { useMemo, useState } from 'react';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { moodEmojis } from '@/lib/moods';
 import type { Analytics } from '@/models/analytics';
 import { formatDateWithWeekday, formatShortDayMonth } from '@/utils/formatDate';
+
+import { MOOD_PERIODS, type MoodPeriod, buildMoodTrendSeries } from './moodTrendSeries';
 
 type Translate = (key: string) => string;
 
@@ -37,23 +42,44 @@ export function MoodTrendChartCard({
   getMoodLabel,
   t,
 }: Props) {
+  const [period, setPeriod] = useState<MoodPeriod>('d90');
+  const { data, domain, ticks } = useMemo(
+    () => buildMoodTrendSeries(toJS(moodTrend), period),
+    [moodTrend, period]
+  );
+
   return (
     <Card className="hover:shadow-md transition-shadow duration-200">
       <CardHeader>
-        <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-          {t('app.analytics.sections.moodTrendOverTime')}
-        </CardTitle>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <CardTitle className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+            {t('app.analytics.sections.moodTrendOverTime')}
+          </CardTitle>
+          <SegmentedControl
+            value={period}
+            onChange={setPeriod}
+            ariaLabel={t('app.analytics.periods.label')}
+            options={MOOD_PERIODS.map(value => ({
+              value,
+              label: t(`app.analytics.periods.${value}`),
+            }))}
+          />
+        </div>
       </CardHeader>
       <CardContent>
         <div className="h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={toJS(moodTrend)} margin={{ left: 5, right: 5, top: 5, bottom: 25 }}>
+            <LineChart data={data} margin={{ left: 5, right: 5, top: 5, bottom: 25 }}>
               <CartesianGrid strokeDasharray="3 3" className="opacity-50" stroke={gridColor} />
               <XAxis
-                dataKey="date"
+                dataKey="time"
+                type="number"
+                scale="time"
+                domain={domain}
+                ticks={ticks}
                 tick={{ fill: tickFillColor, fontSize: 12 }}
                 tickLine={{ stroke: tickLineColor }}
-                tickFormatter={value => formatShortDayMonth(parseISO(String(value)), language)}
+                tickFormatter={value => formatShortDayMonth(new Date(Number(value)), language)}
                 height={30}
                 tickMargin={8}
               />
@@ -113,10 +139,10 @@ export function MoodTrendChartCard({
               <Line
                 type="monotone"
                 dataKey="moodValue"
-                stroke="#5a6b4a"
+                stroke="#1a92a5"
                 strokeWidth={2}
-                dot={{ fill: '#5a6b4a', strokeWidth: 2 }}
-                activeDot={{ r: 6, fill: '#5a6b4a' }}
+                dot={{ fill: '#1a92a5', strokeWidth: 2 }}
+                activeDot={{ r: 6, fill: '#1a92a5' }}
                 name={t('app.analytics.legend.mood')}
               />
             </LineChart>
