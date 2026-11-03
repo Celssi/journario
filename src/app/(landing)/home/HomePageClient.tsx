@@ -1,12 +1,10 @@
 'use client';
 
-import { useAuthState } from 'react-firebase-hooks/auth';
-
 import { LandingContent } from '@/components/landing/LandingContent';
-import { auth } from '@/lib/firebase';
+import { useAuthUser } from '@/hooks/useAuthUser';
 
 export function HomePageClient() {
-  const [user] = useAuthState(auth);
+  const { user } = useAuthUser();
 
   return <LandingContent user={user} />;
 }

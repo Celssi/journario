@@ -52,11 +52,18 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
               </div>
             )}
             {user && (
-              <Link href="/profile">
-                <Button variant="primary" className="text-lg px-8 py-3">
-                  {t('landing.hero.cta.manageSubscription')}
-                </Button>
-              </Link>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link href="/app">
+                  <Button variant="primary" className="text-lg px-8 py-3 w-full sm:w-auto">
+                    {t('landing.hero.cta.openApp')}
+                  </Button>
+                </Link>
+                <Link href="/profile">
+                  <Button variant="outline" className="text-lg px-8 py-3 w-full sm:w-auto">
+                    {t('landing.hero.cta.manageSubscription')}
+                  </Button>
+                </Link>
+              </div>
             )}
           </div>
         </div>
@@ -289,9 +296,9 @@ export function LandingContent({ user }: { user?: User | null | undefined }) {
           <p className="text-lg mb-10 text-white/80 dark:text-gray-300 max-w-2xl mx-auto">
             {t('landing.cta.subtitle')}
           </p>
-          <Link href={user ? '/profile' : '/register'}>
+          <Link href={user ? '/app' : '/register'}>
             <Button className="text-lg px-10 py-3 bg-white text-blue-600 hover:bg-gray-100 dark:bg-white dark:text-blue-600 dark:hover:bg-gray-100 font-semibold">
-              {user ? t('landing.cta.manageSubscription') : t('landing.cta.button')}
+              {user ? t('landing.cta.openApp') : t('landing.cta.button')}
             </Button>
           </Link>
           <p className="mt-6 text-sm text-white/60 dark:text-gray-400">{t('landing.cta.note')}</p>

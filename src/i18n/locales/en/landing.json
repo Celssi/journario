@@ -6,7 +6,8 @@
     "cta": {
       "getStarted": "Get Started Free",
       "signIn": "Sign In",
-      "manageSubscription": "Manage your subscription"
+      "manageSubscription": "Manage your subscription",
+      "openApp": "Open the app"
     }
   },
   "journalPreview": {
@@ -205,6 +206,7 @@
     "subtitle": "Join thousands of users who have found their perfect digital companion for journaling and task management.",
     "button": "Get Started Free",
     "manageSubscription": "Manage your subscription",
-    "note": "No credit card required. Cancel anytime."
+    "note": "No credit card required. Cancel anytime.",
+    "openApp": "Open the app"
   }
 }

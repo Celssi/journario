@@ -6,7 +6,8 @@
     "cta": {
       "getStarted": "Aloita ilmaiseksi",
       "signIn": "Kirjaudu sisään",
-      "manageSubscription": "Hallinnoi tilaustasi"
+      "manageSubscription": "Hallinnoi tilaustasi",
+      "openApp": "Avaa sovellus"
     }
   },
   "journalPreview": {
@@ -205,6 +206,7 @@
     "subtitle": "Liity tuhansien käyttäjien joukkoon, jotka ovat löytäneet täydellisen digitaalisen kumppanin päiväkirjailuun ja tehtävien hallintaan.",
     "button": "Aloita ilmaiseksi",
     "manageSubscription": "Hallinnoi tilaustasi",
-    "note": "Ei luottokorttia. Peru milloin tahansa."
+    "note": "Ei luottokorttia. Peru milloin tahansa.",
+    "openApp": "Avaa sovellus"
   }
 }
