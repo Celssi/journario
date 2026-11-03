@@ -1,3 +1,4 @@
+import { parseISO } from 'date-fns';
 import { observer } from 'mobx-react-lite';
 
 import React, { useState } from 'react';
@@ -11,19 +12,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { ClientDateText } from '@/components/ui/ClientDateText';
 import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { MoodChip } from '@/components/ui/MoodChip';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
-import { moodEmojis } from '@/lib/moods';
 import { showError } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { JournalStore } from '@/stores';
-
-const GROUP_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-};
+import { formatClockTime } from '@/utils/formatDate';
+import { formatLocalDateKey, isAutoDateTitle } from '@/utils/journalUtils';
 
 interface JournalEntryListProps {
   className?: string;
@@ -33,7 +29,7 @@ interface JournalEntryListProps {
 
 export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
   ({ className, showCalendar = false, onDateSelect }) => {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
     const { confirm } = useConfirm();
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -44,27 +40,16 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
     const groupedEntries: Record<string, JournalEntry[]> = {};
 
     filteredEntries.forEach(entry => {
-      const date = entry.createdAt.toISOString().split('T')[0];
+      const date = formatLocalDateKey(entry.createdAt);
       if (!groupedEntries[date]) {
         groupedEntries[date] = [];
       }
       groupedEntries[date].push(entry);
     });
 
-    const formatDate = (dateString: string) => {
-      const date = new Date(dateString);
-      const today = new Date();
-      const yesterday = new Date(today);
-      yesterday.setDate(yesterday.getDate() - 1);
-
-      if (date.toDateString() === today.toDateString()) {
-        return t('app.journal.date.today');
-      } else if (date.toDateString() === yesterday.toDateString()) {
-        return t('app.journal.date.yesterday');
-      } else {
-        return <ClientDateText date={dateString} options={GROUP_DATE_OPTIONS} />;
-      }
-    };
+    const formatGroupDate = (dateKey: string) => (
+      <ClientDateText date={parseISO(dateKey)} variant="relative" />
+    );
 
     const handleDeleteEntry = async (entryId: string) => {
       const confirmed = await confirm({
@@ -115,7 +100,7 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
             <div key={date}>
               <div className="mb-3 border-b border-slate-200 pb-2 dark:border-slate-700">
                 <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {formatDate(date)}
+                  {formatGroupDate(date)}
                 </h2>
               </div>
               <div className="space-y-3">
@@ -126,9 +111,16 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                   >
                     <CardHeader>
                       <div className="flex items-center justify-between gap-4">
-                        <CardTitle className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                          {entry.title || t('app.journal.untitled')}
-                        </CardTitle>
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                          <CardTitle className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                            {isAutoDateTitle(entry.title)
+                              ? t('app.journal.entryAt', {
+                                  time: formatClockTime(entry.createdAt, language),
+                                })
+                              : entry.title}
+                          </CardTitle>
+                          <MoodChip mood={entry.mood} />
+                        </div>
                         <div className="flex items-center gap-0.5 self-center opacity-100 transition-opacity duration-200">
                           <Link
                             href={`/app/journal/${entry.id}/edit`}
@@ -204,14 +196,11 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                             ))}
                           </div>
                         )}
-                        <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                          <span>{formatDate(entry.createdAt.toISOString())}</span>
-                          {entry.mood && (
-                            <span className="text-lg" title={entry.mood}>
-                              {moodEmojis[entry.mood.toLowerCase()]}
-                            </span>
-                          )}
-                        </div>
+                        {isAutoDateTitle(entry.title) ? null : (
+                          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                            {formatClockTime(entry.createdAt, language)}
+                          </p>
+                        )}
                       </CardContent>
                     </Link>
                   </Card>

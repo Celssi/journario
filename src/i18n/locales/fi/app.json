@@ -141,12 +141,14 @@
       "tired": "Väsynyt",
       "anxious": "Ahdistunut",
       "sad": "Surullinen",
-      "angry": "Vihainen"
+      "angry": "Vihainen",
+      "peaceful": "Seesteinen"
     },
     "search": {
       "placeholder": "Hae päiväkirjamerkintöjä...",
       "noResults": "Ei merkintöjä"
-    }
+    },
+    "entryAt": "Merkintä {{time}}"
   },
   "tasks": {
     "title": "Tehtävät",
@@ -368,8 +370,8 @@
       "activeTasks": "Aktiiviset tehtävät",
       "completedTasks": "Valmiit tehtävät",
       "skippedTasks": "Ohitetut tehtävät",
-      "taskSkipRate": "Ohitusaste",
-      "avgEntriesPerWeek": "Keskim. merkintöjä / viikko",
+      "taskSkipRate": "Ohitettujen osuus",
+      "avgEntriesPerWeek": "Merkintöjä viikossa (30 pv)",
       "avgJournalLength": "Keskim. merkinnän pituus"
     },
     "moodScore": {

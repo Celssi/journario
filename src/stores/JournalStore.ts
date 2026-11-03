@@ -14,6 +14,7 @@ import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
+import { formatDate } from '@/utils/formatDate';
 import { formatLocalDateKey } from '@/utils/journalUtils';
 import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 
@@ -205,7 +206,7 @@ class JournalStore {
       this.setError('');
 
       const entryData = {
-        title: title.trim() || (entryDate || new Date()).toLocaleDateString(),
+        title: title.trim() || formatDate(entryDate || new Date(), i18n.language),
         content: content.trim(),
         mood: mood || null,
         createdAt: entryDate || new Date(),

@@ -7,6 +7,7 @@ import { JournalStore } from '@/stores';
 import {
   MOOD_SCORE_RANGES,
   type MoodScoreRange,
+  type MoodScoredEntry,
   calculateMoodScore,
   moodEmojiForScore,
   moodLabelKeyForScore,
@@ -17,6 +18,9 @@ import { MiniCard } from './MiniCard';
 interface MoodScoreMiniCardProps {
   title?: string;
   onWriteEntry?: () => void;
+  /** Entries to score; defaults to the journal store so every card uses the same data. */
+  entries?: MoodScoredEntry[];
+  loading?: boolean;
 }
 
 function MoodScoreIcon() {
@@ -48,17 +52,20 @@ function rangeTitleKey(range: MoodScoreRange): string {
 export const MoodScoreMiniCard = observer(function MoodScoreMiniCard({
   title,
   onWriteEntry,
+  entries: entriesProp,
+  loading: loadingProp,
 }: MoodScoreMiniCardProps) {
   const { t } = useTranslation();
   const [range, setRange] = useState<MoodScoreRange>(30);
-  const entries = JournalStore.entries;
+  const entries = entriesProp ?? JournalStore.entries;
   const score = useMemo(() => calculateMoodScore(entries, range), [entries, range]);
   const resolvedTitle = title ?? t(rangeTitleKey(range));
   const isEmpty = score == null;
   const moodLabel = isEmpty ? t('app.analytics.moodScore.empty') : t(moodLabelKeyForScore(score));
   const emoji = moodEmojiForScore(score);
 
-  if (JournalStore.loading && JournalStore.entries.length === 0) {
+  const loading = loadingProp ?? JournalStore.loading;
+  if (loading && entries.length === 0) {
     return <MiniCard title={resolvedTitle} value="..." icon={<MoodScoreIcon />} />;
   }
 
@@ -76,14 +83,14 @@ export const MoodScoreMiniCard = observer(function MoodScoreMiniCard({
         }
         icon={<MoodScoreIcon />}
       />
-      <div className="mt-2 flex flex-wrap items-center gap-1">
+      <div className="mt-2 flex flex-wrap items-center gap-2">
         {MOOD_SCORE_RANGES.map(option => (
           <button
             key={String(option)}
             type="button"
             onClick={() => setRange(option)}
             aria-pressed={range === option}
-            className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+            className={`relative rounded-full px-2.5 py-1 text-xs font-medium after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] ${
               range === option
                 ? 'bg-blue-600 text-white dark:bg-blue-500'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'

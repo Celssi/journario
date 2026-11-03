@@ -1,18 +1,22 @@
 import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import type { Analytics } from '@/models/analytics';
+import type { MoodScoredEntry } from '@/utils/moodScore';
 
 type Translate = (key: string) => string;
 
 interface Props {
   analytics: Analytics;
+  moodEntries: MoodScoredEntry[];
   t: Translate;
 }
 
-export function AnalyticsOverviewMiniCards({ analytics, t }: Props) {
+export function AnalyticsOverviewMiniCards({ analytics, moodEntries, t }: Props) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <MoodScoreMiniCard />
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+      <div className="col-span-2 md:col-span-1">
+        <MoodScoreMiniCard entries={moodEntries} loading={false} />
+      </div>
 
       <MiniCard
         title={t('app.analytics.overview.totalEntries')}
@@ -98,26 +102,28 @@ export function AnalyticsOverviewMiniCards({ analytics, t }: Props) {
         }
       />
 
-      <MiniCard
-        title={t('app.analytics.cards.skippedTasks')}
-        value={analytics.skippedTasks}
-        icon={
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        }
-      />
+      {analytics.skippedTasks > 0 ? (
+        <MiniCard
+          title={t('app.analytics.cards.skippedTasks')}
+          value={analytics.skippedTasks}
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          }
+        />
+      ) : null}
 
       <MiniCard
         title={t('app.analytics.overview.completionRate')}
@@ -140,26 +146,28 @@ export function AnalyticsOverviewMiniCards({ analytics, t }: Props) {
         }
       />
 
-      <MiniCard
-        title={t('app.analytics.cards.taskSkipRate')}
-        value={`${analytics.taskSkipRate.toFixed(1)}%`}
-        icon={
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M13 10V3L4 14h7v7l9-11h-7z"
-            />
-          </svg>
-        }
-      />
+      {analytics.skippedTasks > 0 ? (
+        <MiniCard
+          title={t('app.analytics.cards.taskSkipRate')}
+          value={`${analytics.taskSkipRate.toFixed(1)}%`}
+          icon={
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 10V3L4 14h7v7l9-11h-7z"
+              />
+            </svg>
+          }
+        />
+      ) : null}
 
       <MiniCard
         title={t('app.analytics.cards.avgEntriesPerWeek')}

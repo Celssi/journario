@@ -1,5 +1,7 @@
 'use client';
 
+import { format } from 'date-fns';
+
 import { useSyncExternalStore } from 'react';
 
 function subscribeNoop() {
@@ -7,7 +9,8 @@ function subscribeNoop() {
 }
 
 function getTodayDateString(): string {
-  return new Date().toISOString().split('T')[0];
+  // Local calendar day (not UTC), so late-night/early-morning users get the right date.
+  return format(new Date(), 'yyyy-MM-dd');
 }
 
 function getServerTodayDateString(): string {

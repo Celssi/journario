@@ -100,7 +100,11 @@ export default observer(function AnalyticsPage() {
       </div>
 
       <div className="space-y-8 mt-6">
-        <AnalyticsOverviewMiniCards analytics={analytics} t={t} />
+        <AnalyticsOverviewMiniCards
+          analytics={analytics}
+          moodEntries={AnalyticsStore.moodEntries}
+          t={t}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <JournalEntriesByMonthCard

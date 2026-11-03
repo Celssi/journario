@@ -141,12 +141,14 @@
       "tired": "Tired",
       "anxious": "Anxious",
       "sad": "Sad",
-      "angry": "Angry"
+      "angry": "Angry",
+      "peaceful": "Peaceful"
     },
     "search": {
       "placeholder": "Search journal entries...",
       "noResults": "No entries found"
-    }
+    },
+    "entryAt": "Entry at {{time}}"
   },
   "tasks": {
     "title": "Tasks",
@@ -367,9 +369,9 @@
       "moodScoreAll": "All-time Mood Score",
       "activeTasks": "Active Tasks",
       "completedTasks": "Completed Tasks",
-      "skippedTasks": "Skipped Tasks",
-      "taskSkipRate": "Task Skip Rate",
-      "avgEntriesPerWeek": "Avg. Entries/Week",
+      "skippedTasks": "Skipped tasks",
+      "taskSkipRate": "Skipped share",
+      "avgEntriesPerWeek": "Entries per week (30 days)",
       "avgJournalLength": "Avg. Journal Length"
     },
     "moodScore": {

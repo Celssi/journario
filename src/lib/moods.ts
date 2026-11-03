@@ -22,3 +22,16 @@ export const moodOptions = [
   { value: 'sad', emoji: moodEmojis.sad },
   { value: 'angry', emoji: moodEmojis.angry },
 ] as const;
+
+/** Emoji for a stored mood key (case-insensitive); neutral face for unknown values. */
+export function moodEmoji(mood?: string | null): string {
+  if (!mood) return '';
+  return moodEmojis[mood.toLowerCase()] ?? '😐';
+}
+
+/** Localized label for a stored mood key; falls back to the raw value for unknown moods. */
+export function moodLabel(mood: string | null | undefined, t: (key: string) => string): string {
+  if (!mood) return '';
+  const key = mood.toLowerCase();
+  return key in moodEmojis ? t(`app.journal.moods.${key}`) : mood;
+}

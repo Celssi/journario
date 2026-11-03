@@ -52,7 +52,11 @@ describe('moodScore ranges', () => {
 
   it('uses a rolling window for numbered ranges and no start for all', () => {
     const start = rangeStartDate(7, now);
-    expect(start?.toISOString().startsWith('2026-10-07')).toBe(true);
+    // Local midnight seven days back, independent of the machine timezone.
+    expect(start?.getFullYear()).toBe(2026);
+    expect(start?.getMonth()).toBe(9);
+    expect(start?.getDate()).toBe(7);
+    expect(start?.getHours()).toBe(0);
     expect(rangeStartDate('all', now)).toBeNull();
   });
 

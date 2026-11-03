@@ -1,3 +1,4 @@
+import { parseISO } from 'date-fns';
 import { toJS } from 'mobx';
 import {
   CartesianGrid,
@@ -13,6 +14,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { moodEmojis } from '@/lib/moods';
 import type { Analytics } from '@/models/analytics';
+import { formatDateWithWeekday, formatShortDayMonth } from '@/utils/formatDate';
 
 type Translate = (key: string) => string;
 
@@ -51,13 +53,7 @@ export function MoodTrendChartCard({
                 dataKey="date"
                 tick={{ fill: tickFillColor, fontSize: 12 }}
                 tickLine={{ stroke: tickLineColor }}
-                tickFormatter={value => {
-                  const date = new Date(value);
-                  return date.toLocaleDateString(language, {
-                    month: 'short',
-                    day: 'numeric',
-                  });
-                }}
+                tickFormatter={value => formatShortDayMonth(parseISO(String(value)), language)}
                 height={30}
                 tickMargin={8}
               />
@@ -93,7 +89,7 @@ export function MoodTrendChartCard({
                 content={({ active, payload }) => {
                   if (active && payload && payload.length) {
                     const data = payload[0].payload as { date: string; mood: string };
-                    const date = new Date(data.date);
+                    const date = parseISO(data.date);
                     return (
                       <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-100 dark:border-gray-700">
                         <p className="text-lg mb-1">
@@ -105,12 +101,7 @@ export function MoodTrendChartCard({
                           </span>
                         </p>
                         <p className="text-gray-600 dark:text-gray-300">
-                          {date.toLocaleDateString(language, {
-                            weekday: 'long',
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric',
-                          })}
+                          {formatDateWithWeekday(date, language)}
                         </p>
                       </div>
                     );

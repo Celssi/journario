@@ -10,13 +10,6 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { TasksStore } from '@/stores';
 import { groupCompletedTasks } from '@/utils/completedTasks';
 
-const GROUP_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
-  weekday: 'long',
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-};
-
 export const CompletedTasksHistory = observer(function CompletedTasksHistory() {
   const { t } = useTranslation();
   const groups = groupCompletedTasks(TasksStore.historyTasks);
@@ -38,7 +31,7 @@ export const CompletedTasksHistory = observer(function CompletedTasksHistory() {
       {groups.map(group => (
         <section key={group.dateKey} className="space-y-4">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-            <ClientDateText date={group.date} options={GROUP_DATE_OPTIONS} />
+            <ClientDateText date={group.date} variant="relative" />
           </h2>
           <div className="space-y-4">
             {group.tasks.map(task => (

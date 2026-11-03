@@ -1,32 +1,39 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { useTranslation } from 'react-i18next';
 
-import { toDateLocale } from '@/utils/dateLocale';
+import { useTranslation } from '@/hooks/useTranslation';
+import {
+  formatDate,
+  formatDateTime,
+  formatDateWithWeekday,
+  formatRelativeDay,
+} from '@/utils/formatDate';
 
 function subscribeNoop() {
   return () => {};
 }
 
+export type DateTextVariant = 'date' | 'weekday' | 'dateTime' | 'relative';
+
 type ClientDateTextProps = {
   date: Date | string | number;
-  options?: Intl.DateTimeFormatOptions;
+  variant?: DateTextVariant;
 };
 
-export function ClientDateText({ date, options }: ClientDateTextProps) {
-  const { i18n } = useTranslation();
-  const locale = toDateLocale(i18n.resolvedLanguage || i18n.language || 'en');
+/** Renders a date with the shared formatter, only on the client (timezone-dependent). */
+export function ClientDateText({ date, variant = 'date' }: ClientDateTextProps) {
+  const { t, language } = useTranslation();
   const time = new Date(date).getTime();
 
   const text = useSyncExternalStore(
     subscribeNoop,
     () => {
-      if (Number.isNaN(time)) {
-        return '';
-      }
-      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      return new Date(time).toLocaleDateString(locale, { timeZone, ...options });
+      if (Number.isNaN(time)) return '';
+      if (variant === 'weekday') return formatDateWithWeekday(time, language);
+      if (variant === 'dateTime') return formatDateTime(time, language);
+      if (variant === 'relative') return formatRelativeDay(time, language, t);
+      return formatDate(time, language);
     },
     () => ''
   );

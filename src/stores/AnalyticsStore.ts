@@ -7,6 +7,9 @@ import { stripHtml } from '@/lib/utils';
 import { Analytics } from '@/models/analytics';
 import { JournalEntry } from '@/models/journal';
 import { TaskItem } from '@/models/task';
+import { averageEntriesPerWeek, calculateJournalStreak } from '@/utils/journalStats';
+import { formatLocalDateKey } from '@/utils/journalUtils';
+import { type MoodScoredEntry, moodValueFor } from '@/utils/moodScore';
 
 import ErrorStore from './ErrorStore';
 
@@ -28,6 +31,8 @@ class AnalyticsStore {
     moodTrend: [],
     moodTaskCorrelation: [],
   };
+  /** Mood + date of every entry, for the shared mood score calculation. */
+  moodEntries: MoodScoredEntry[] = [];
   loading = true;
   error = '';
 
@@ -56,58 +61,12 @@ class AnalyticsStore {
     this.analytics = analytics;
   }
 
-  // Calculate journal streak (consecutive days with entries)
   calculateJournalStreak(entries: JournalEntry[]): number {
-    if (entries.length === 0) return 0;
-
-    const dates = entries.reduce<number[]>((acc, entry) => {
-      if (!entry.createdAt) {
-        return acc;
-      }
-
-      const date = entry.createdAt;
-      acc.push(new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime());
-      return acc;
-    }, []);
-
-    // Get unique dates
-    const uniqueDates = [...new Set(dates)].toSorted((a, b) => b - a);
-
-    // Check if there's an entry for today
-    const today = new Date();
-    const todayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
-
-    let streak = 0;
-    let currentDate = todayDate;
-
-    if (uniqueDates[0] === todayDate) {
-      streak = 1;
-
-      for (let i = 1; i < uniqueDates.length; i++) {
-        const expectedPreviousDate = currentDate - 86400000; // 86400000 ms = 1 day
-        if (uniqueDates[i] === expectedPreviousDate) {
-          streak++;
-          currentDate = expectedPreviousDate;
-        } else {
-          break;
-        }
-      }
-    }
-
-    return streak;
+    return calculateJournalStreak(entries.map(entry => entry.createdAt).filter(Boolean));
   }
 
   calculateAverageEntriesPerWeek(entries: JournalEntry[]): number {
-    if (entries.length === 0) return 0;
-
-    const firstEntry = entries[entries.length - 1];
-    const lastEntry = entries[0];
-
-    const totalWeeks = Math.ceil(
-      (lastEntry.createdAt.getTime() - firstEntry.createdAt.getTime()) / (7 * 24 * 60 * 60 * 1000)
-    );
-
-    return totalWeeks > 0 ? entries.length / totalWeeks : entries.length;
+    return averageEntriesPerWeek(entries.map(entry => entry.createdAt).filter(Boolean));
   }
 
   async fetchAnalytics() {
@@ -215,23 +174,6 @@ class AnalyticsStore {
       const streak = this.calculateJournalStreak(journalEntries);
       const averageEntriesPerWeek = this.calculateAverageEntriesPerWeek(journalEntries);
 
-      // Calculate mood trend over time
-      const moodValues = {
-        excited: 8,
-        happy: 7,
-        grateful: 6,
-        calm: 5,
-        neutral: 4,
-        tired: 3,
-        anxious: 2,
-        sad: 1,
-        angry: 0,
-      };
-
-      // Calculate last 30 days mood score
-      const thirtyDaysAgo = new Date();
-      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
       const moodTrendWithDates = journalEntries.flatMap(entry => {
         if (!entry.mood) {
           return [];
@@ -239,9 +181,9 @@ class AnalyticsStore {
 
         return [
           {
-            date: entry.createdAt.toISOString().split('T')[0],
+            date: formatLocalDateKey(entry.createdAt),
             mood: entry.mood as string,
-            moodValue: moodValues[entry.mood?.toLowerCase() as keyof typeof moodValues] ?? 4,
+            moodValue: moodValueFor(entry.mood) ?? 4,
             rawDate: entry.createdAt,
           },
         ];
@@ -345,6 +287,10 @@ class AnalyticsStore {
 
       runInAction(() => {
         this.error = '';
+        this.moodEntries = journalEntries.map(entry => ({
+          mood: entry.mood,
+          createdAt: entry.createdAt,
+        }));
         this.setAnalytics(updatedAnalytics);
         this.setLoading(false);
       });

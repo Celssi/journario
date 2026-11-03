@@ -12,14 +12,15 @@ import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { Card, CardContent } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { MoodChip } from '@/components/ui/MoodChip';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
-import { moodEmojis } from '@/lib/moods';
 import { JournalEntry } from '@/models/journal';
 import { ErrorStore, TagStore } from '@/stores';
-import { formatJournalDate } from '@/utils/journalUtils';
+import { formatClockTime, formatDateWithWeekday } from '@/utils/formatDate';
+import { formatJournalDate, isAutoDateTitle } from '@/utils/journalUtils';
 
 export default function JournalEntryPage() {
   const [user] = useAuthState(auth);
@@ -27,7 +28,7 @@ export default function JournalEntryPage() {
   const [entry, setEntry] = useState<JournalEntry | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   useEffect(() => {
     let ignore = false;
@@ -104,33 +105,21 @@ export default function JournalEntryPage() {
         <CardContent className="p-6 space-y-6">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-              {entry.title}
+              {isAutoDateTitle(entry.title)
+                ? formatDateWithWeekday(entry.createdAt, language)
+                : entry.title}
             </h1>
 
             <div className="flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
               <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
-                <span>{formatJournalDate(entry.createdAt)}</span>
+                <span>{formatJournalDate(entry.createdAt, language)}</span>
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4" />
-                <span>
-                  {entry.createdAt.toLocaleTimeString(undefined, {
-                    hour12: false,
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                  })}
-                </span>
+                <span>{formatClockTime(entry.createdAt, language)}</span>
               </div>
-              {entry.mood && (
-                <div className="flex items-center gap-1">
-                  <span className="flex items-center gap-1">
-                    <span className="text-xl">{moodEmojis[entry.mood.toLowerCase()]}</span>
-                    <span>{entry.mood}</span>
-                  </span>
-                </div>
-              )}
+              <MoodChip mood={entry.mood} size="md" />
             </div>
           </div>
 
