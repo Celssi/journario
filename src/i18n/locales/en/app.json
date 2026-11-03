@@ -289,7 +289,7 @@
     "cancel": "Cancel",
     "newName": "New name",
     "newTagPlaceholder": "Enter new tag name",
-    "color": "Colour",
+    "color": "Color",
     "merge": {
       "action": "Merge",
       "title": "Merge tags",
@@ -322,7 +322,7 @@
       "created": "Tag \"{{name}}\" created successfully!",
       "renamed": "Tag \"{{from}}\" renamed to \"{{to}}\" successfully!",
       "merged": "Merged tags into \"{{name}}\".",
-      "colorUpdated": "Colour updated for \"{{name}}\".",
+      "colorUpdated": "Color updated for \"{{name}}\".",
       "deleted": "Tag \"{{name}}\" deleted successfully!"
     },
     "errors": {
@@ -330,7 +330,7 @@
       "createFailed": "Failed to create tag",
       "renameFailed": "Failed to rename tag",
       "mergeFailed": "Failed to merge tags",
-      "colorFailed": "Failed to update tag colour",
+      "colorFailed": "Failed to update tag color",
       "deleteFailed": "Failed to delete tag",
       "limitReached": "You have reached the tag limit for the free tier."
     },
