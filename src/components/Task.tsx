@@ -204,8 +204,8 @@ export function Task({ task, onUpdate }: TaskProps) {
 
   return (
     <Card
-      className={`group transition-opacity duration-200 ${
-        isCompleted || isSkipped ? 'opacity-50' : ''
+      className={`group transition-colors duration-200 ${
+        isCompleted || isSkipped ? 'bg-slate-50 dark:bg-slate-900/60' : ''
       }`}
     >
       <TaskCardHeader

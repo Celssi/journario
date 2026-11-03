@@ -12,28 +12,36 @@ import { TaskGroups } from '@/components/tasks/TaskGroups';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TagStore, TasksStore, UserStore } from '@/stores';
 import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
+
+type TaskView = 'active' | 'history' | 'all';
 
 const TasksPage = observer(() => {
   const { t } = useTranslation();
   const { tasks, loading } = TasksStore;
   const [showLimitDialog, setShowLimitDialog] = useState(false);
   const [showNewModal, setShowNewModal] = useState(false);
-  const [taskView, setTaskView] = useState<'active' | 'history'>('active');
+  const [taskView, setTaskView] = useState<TaskView>(() =>
+    TasksStore.showCompleted ? 'all' : 'active'
+  );
+
+  const handleViewChange = (view: TaskView) => {
+    setTaskView(view);
+    if (view === 'history') {
+      TasksStore.fetchHistoryTasks();
+    } else if (TasksStore.showCompleted !== (view === 'all')) {
+      TasksStore.setShowCompleted(view === 'all');
+    }
+  };
 
   useEffect(() => {
     TasksStore.fetchTasks();
     TagStore.fetchTags();
   }, []);
-
-  useEffect(() => {
-    if (taskView === 'history') {
-      TasksStore.fetchHistoryTasks();
-    }
-  }, [taskView]);
 
   const handleCreateNewClick = (e: MouseEvent) => {
     e.preventDefault();
@@ -88,27 +96,17 @@ const TasksPage = observer(() => {
       />
 
       <div className="space-y-6">
-        <div className="flex gap-2" role="tablist" aria-label={t('app.tasks.title')}>
-          <Button
-            variant={taskView === 'active' ? 'primary' : 'outline'}
-            size="sm"
-            role="tab"
-            aria-selected={taskView === 'active'}
-            onClick={() => setTaskView('active')}
-          >
-            {t('app.tasks.tabs.active')}
-          </Button>
-          <Button
-            variant={taskView === 'history' ? 'primary' : 'outline'}
-            size="sm"
-            role="tab"
-            aria-selected={taskView === 'history'}
-            onClick={() => setTaskView('history')}
-          >
-            {t('app.tasks.tabs.done')}
-          </Button>
-        </div>
-        {taskView === 'active' ? (
+        <SegmentedControl
+          value={taskView}
+          onChange={handleViewChange}
+          ariaLabel={t('app.tasks.tabs.label')}
+          options={[
+            { value: 'active', label: t('app.tasks.tabs.active') },
+            { value: 'history', label: t('app.tasks.tabs.done') },
+            { value: 'all', label: t('app.tasks.tabs.all') },
+          ]}
+        />
+        {taskView !== 'history' ? (
           <>
             <TaskFilters />
             <QuickAddTask />

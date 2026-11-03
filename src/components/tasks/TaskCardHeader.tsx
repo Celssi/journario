@@ -4,6 +4,8 @@ import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
 import { CardHeader } from '@/components/ui/Card';
+import i18n from '@/i18n/config';
+import { formatDateWithWeekday } from '@/utils/formatDate';
 import { formatDueDateTime } from '@/utils/taskUtils';
 
 interface TaskCardHeaderProps {
@@ -15,6 +17,7 @@ interface TaskCardHeaderProps {
     dueDate?: string | Date | null;
     dueTime?: string | null;
     priority?: 'low' | 'medium' | 'high';
+    completedAt?: Date | string | null;
     recurrence?: {
       frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
       interval: number;
@@ -65,6 +68,74 @@ function TaskRecurrenceBadge({
   );
 }
 
+function TaskCardDate({
+  task,
+  isCompleted,
+  t,
+}: Pick<TaskCardHeaderProps, 'task' | 'isCompleted' | 't'>) {
+  if (isCompleted && task.completedAt) {
+    return (
+      <div className="text-xs text-slate-600 dark:text-slate-400">
+        {t('app.tasks.completedAt', {
+          date: formatDateWithWeekday(new Date(task.completedAt), i18n.language),
+        })}
+      </div>
+    );
+  }
+  if (!task.dueDate) return null;
+  return (
+    <div className="text-xs text-gray-500 dark:text-gray-400">
+      {formatDueDateTime(
+        typeof task.dueDate === 'string' ? new Date(task.dueDate) : task.dueDate,
+        task.dueTime
+      )}
+    </div>
+  );
+}
+
+function TaskCheckbox({
+  isCompleted,
+  onToggle,
+  t,
+}: {
+  isCompleted: boolean;
+  onToggle: () => void;
+  t: TaskCardHeaderProps['t'];
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
+      className="group/check -m-2.5 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full"
+    >
+      <span
+        aria-hidden
+        className={`flex h-6 w-6 items-center justify-center rounded-full border-2 transition-colors duration-200 ${
+          isCompleted
+            ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-400'
+            : 'border-slate-400 group-hover/check:border-blue-500 dark:border-slate-500 dark:group-hover/check:border-blue-400'
+        }`}
+      >
+        <span className="sr-only">
+          {isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
+        </span>
+        {isCompleted && (
+          <svg
+            className="w-3 h-3 text-white"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
+        )}
+      </span>
+    </button>
+  );
+}
+
 export function TaskCardHeader({
   task,
   isCompleted,
@@ -81,7 +152,7 @@ export function TaskCardHeader({
       <div className="flex w-full items-center justify-between gap-4">
         <div className="flex flex-col gap-3 min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            {task.priority && (
+            {task.priority && task.priority !== 'medium' && (
               <span className={`px-2 py-0.5 text-xs rounded-full w-fit ${priorityColor}`}>
                 {priorityLabel}
               </span>
@@ -96,40 +167,13 @@ export function TaskCardHeader({
             )}
           </div>
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onToggleComplete}
-              aria-label={isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
-              className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
-                isCompleted
-                  ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-400'
-                  : 'border-gray-300 dark:border-gray-600 hover:border-blue-500/50 dark:hover:border-blue-400/50'
-              }`}
-            >
-              <span className="sr-only">
-                {isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
-              </span>
-              {isCompleted && (
-                <svg
-                  className="w-3 h-3 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-              )}
-            </button>
+            <TaskCheckbox isCompleted={isCompleted} onToggle={onToggleComplete} t={t} />
             <Link href={`/app/tasks/${task.id}`} className="hover:underline min-w-0">
               <span
-                className={`font-medium text-gray-900 dark:text-gray-100 ${
-                  isCompleted || isSkipped ? 'line-through text-gray-400 dark:text-gray-500' : ''
+                className={`font-medium ${
+                  isCompleted || isSkipped
+                    ? 'text-slate-600 line-through decoration-slate-400 dark:text-slate-400'
+                    : 'text-gray-900 dark:text-gray-100'
                 }`}
               >
                 {task.title}
@@ -139,16 +183,9 @@ export function TaskCardHeader({
         </div>
 
         <div className="flex items-center gap-3 flex-shrink-0">
-          {task.dueDate && (
-            <div className="text-xs text-gray-500 dark:text-gray-400">
-              {formatDueDateTime(
-                typeof task.dueDate === 'string' ? new Date(task.dueDate) : task.dueDate,
-                task.dueTime
-              )}
-            </div>
-          )}
+          <TaskCardDate task={task} isCompleted={isCompleted} t={t} />
           <div className="flex items-center gap-1 opacity-100 transition-opacity duration-200">
-            <Link href={`/app/tasks/${task.id}/edit`}>
+            <Link href={`/app/tasks/${task.id}/edit`} aria-label={t('app.tasks.editAria')}>
               <Button
                 variant="text"
                 size="sm"
@@ -175,6 +212,7 @@ export function TaskCardHeader({
               size="sm"
               onClick={onDelete}
               disabled={isDeleting}
+              aria-label={t('app.tasks.delete')}
               className="h-11 w-11 p-0 text-gray-400 hover:text-red-500"
             >
               {isDeleting ? (
