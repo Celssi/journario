@@ -148,7 +148,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                 {selectedDate && (
                   <div className="mb-2 text-sm text-blue-600 dark:text-blue-400 flex items-center justify-between">
                     <span>
-                      Selected date: <ClientDateText date={selectedDate} />
+                      {t('common.selectedDate')}: <ClientDateText date={selectedDate} />
                     </span>
                     <Button
                       variant="text"

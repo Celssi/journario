@@ -36,7 +36,7 @@
     },
     "onThisDay": {
       "title": "On this day",
-      "empty": "No earlier entries from this date yet. They will show up here next year.",
+      "empty": "Memories from this date will appear here.",
       "yearsAgo_one": "{{count}} year ago you wrote",
       "yearsAgo_other": "{{count}} years ago you wrote",
       "untitled": "Untitled entry",
@@ -111,7 +111,9 @@
         "notLoggedIn": "You must be logged in to create a journal entry",
         "contentRequired": "Journal content is required",
         "saveError": "Failed to save journal entry. Please try again."
-      }
+      },
+      "optional": "optional",
+      "tagsHint": "Press Enter or type a comma to add a tag."
     },
     "edit": {
       "button": "Edit",
@@ -161,7 +163,7 @@
     "addPlaceholder": "What needs to be done?",
     "noTasks": "No tasks found",
     "allDone": "All done 🎉",
-    "completedHiddenHint": "Completed tasks are hidden. Open the Done tab or turn on “Show Completed” to see them.",
+    "completedHiddenHint": "Completed tasks are hidden. Choose “Done” or “All” to see them.",
     "createTaskHint": "Create a new task to get started",
     "search": {
       "noResults": "No tasks found"
@@ -175,7 +177,9 @@
     "hideCompleted": "Hide Completed",
     "tabs": {
       "active": "Active",
-      "done": "Done"
+      "done": "Done",
+      "all": "All",
+      "label": "Show tasks"
     },
     "history": {
       "title": "Completed tasks",
@@ -191,16 +195,17 @@
       "created": "Created",
       "updated": "Updated"
     },
-    "sortByCreated": "Sort by Created",
-    "sortByDue": "Sort by Due Date",
-    "sortByPriority": "Sort by Priority",
+    "sortByCreated": "Created",
+    "sortByDue": "Due date",
+    "sortByPriority": "Priority",
     "sortOrderAsc": "Ascending",
     "sortOrderDesc": "Descending",
     "sortBy": "Sort by",
     "sortOrder": "Sort order",
     "filters": {
       "title": "Filters & Sort",
-      "allTags": "All Tasks"
+      "allTags": "All Tasks",
+      "tag": "Filter by tag"
     },
     "groups": {
       "overdue": "Overdue",
@@ -271,7 +276,9 @@
       "mustBeLoggedIn": "You must be logged in to perform this action",
       "statusUpdateFailed": "Failed to update task status",
       "skipFailed": "Failed to skip task"
-    }
+    },
+    "completedAt": "Done {{date}}",
+    "editAria": "Edit task"
   },
   "tags": {
     "title": "Tags",
@@ -326,6 +333,17 @@
       "colorFailed": "Failed to update tag colour",
       "deleteFailed": "Failed to delete tag",
       "limitReached": "You have reached the tag limit for the free tier."
+    },
+    "colorFor": "Color: {{color}}",
+    "colors": {
+      "blue": "Blue",
+      "violet": "Violet",
+      "amber": "Amber",
+      "rose": "Rose",
+      "emerald": "Emerald",
+      "sky": "Sky",
+      "orange": "Orange",
+      "slate": "Gray"
     }
   },
   "analytics": {

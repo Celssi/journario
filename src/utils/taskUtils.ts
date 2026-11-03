@@ -1,5 +1,5 @@
 import i18n from '@/i18n/config';
-import { formatLocaleDate, toDateLocale } from '@/utils/dateLocale';
+import { formatTime as formatClockTimeHelper, formatDateWithWeekday } from '@/utils/formatDate';
 
 /**
  * Formats a date to a user-friendly format
@@ -19,11 +19,7 @@ const formatDueDate = (date: Date): string => {
   if (isToday) return i18n.t('common.date.today');
   if (isTomorrow) return i18n.t('common.date.tomorrow');
 
-  return formatLocaleDate(date, i18n.language, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
+  return formatDateWithWeekday(date, i18n.language);
 };
 
 /**
@@ -51,10 +47,7 @@ export const formatTime = (timeString?: string): string => {
     const [hours, minutes] = timeString.split(':').map(Number);
     const date = new Date();
     date.setHours(hours, minutes);
-    return date.toLocaleTimeString(toDateLocale(i18n.language), {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
+    return formatClockTimeHelper(date, i18n.language);
   } catch (error) {
     console.error('Error formatting time:', error);
     return timeString;

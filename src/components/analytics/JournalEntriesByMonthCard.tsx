@@ -1,6 +1,8 @@
+import { parseISO } from 'date-fns';
 import { BarChart3 } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { formatMonthYear } from '@/utils/formatDate';
 
 type Translate = (key: string) => string;
 
@@ -31,10 +33,7 @@ export function JournalEntriesByMonthCard({ entriesByMonth, language, t }: Props
             .map(([month, count]) => (
               <div key={month} className="flex items-center justify-between py-1">
                 <span className="text-sm text-gray-900 dark:text-gray-100">
-                  {new Date(`${month}-01`).toLocaleDateString(language, {
-                    month: 'long',
-                    year: 'numeric',
-                  })}
+                  {formatMonthYear(parseISO(`${month}-01`), language)}
                 </span>
                 <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
                   {count}

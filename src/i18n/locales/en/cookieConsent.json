@@ -1,9 +1,9 @@
 {
-  "title": "Cookie Consent",
-  "description": "We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. By clicking \"Accept All\", you consent to our use of cookies. You can read more in our",
-  "policyLink": "Cookie Policy",
+  "title": "We use cookies.",
+  "description": "They keep the service running and help us understand how it is used.",
+  "policyLink": "Read the cookie policy",
   "buttons": {
-    "essential": "Essential Only",
-    "acceptAll": "Accept All"
+    "essential": "Essential only",
+    "acceptAll": "Accept all"
   }
 }

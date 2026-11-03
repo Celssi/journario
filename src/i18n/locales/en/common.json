@@ -69,5 +69,19 @@
     "goHome": "Go to home page",
     "goToApp": "Go to app",
     "signIn": "Sign in"
+  },
+  "close": "Close",
+  "showMore": "Show more",
+  "showLess": "Show less",
+  "selectedDate": "Selected date",
+  "clearDate": "Clear date",
+  "editor": {
+    "toolbar": "Text formatting",
+    "bold": "Bold",
+    "italic": "Italic",
+    "heading": "Heading",
+    "bulletList": "Bullet list",
+    "orderedList": "Numbered list",
+    "quote": "Quote"
   }
 }

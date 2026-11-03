@@ -69,5 +69,19 @@
     "goHome": "Etusivulle",
     "goToApp": "Avaa sovellus",
     "signIn": "Kirjaudu sisään"
+  },
+  "close": "Sulje",
+  "showMore": "Näytä lisää",
+  "showLess": "Näytä vähemmän",
+  "selectedDate": "Valittu päivä",
+  "clearDate": "Poista päivärajaus",
+  "editor": {
+    "toolbar": "Tekstin muotoilu",
+    "bold": "Lihavointi",
+    "italic": "Kursiivi",
+    "heading": "Otsikko",
+    "bulletList": "Luettelo",
+    "orderedList": "Numeroitu luettelo",
+    "quote": "Lainaus"
   }
 }

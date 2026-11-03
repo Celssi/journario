@@ -4,6 +4,7 @@ import parse from 'html-react-parser';
 
 import { useLayoutEffect, useRef, useState } from 'react';
 
+import { useTranslation } from '@/hooks/useTranslation';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 
 interface CollapsibleContentProps {
@@ -19,10 +20,11 @@ export function CollapsibleContent({
   content,
   maxHeight = 'max-h-24',
   className = '',
-  showMoreText = 'Show more',
-  showLessText = 'Show less',
+  showMoreText,
+  showLessText,
   buttonClassName = 'mt-1 text-xs font-medium hover:underline',
 }: CollapsibleContentProps) {
+  const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(false);
   const [hasOverflow, setHasOverflow] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -90,7 +92,9 @@ export function CollapsibleContent({
           }}
           className={buttonClassName}
         >
-          {isExpanded ? showLessText : showMoreText}
+          {isExpanded
+            ? (showLessText ?? t('common.showLess'))
+            : (showMoreText ?? t('common.showMore'))}
         </button>
       )}
     </div>

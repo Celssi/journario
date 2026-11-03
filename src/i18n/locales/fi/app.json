@@ -36,7 +36,7 @@
     },
     "onThisDay": {
       "title": "Tänä päivänä",
-      "empty": "Tältä päivältä ei ole vielä vanhempia merkintöjä. Ne näkyvät tässä ensi vuonna.",
+      "empty": "Tämän päivän muistot näkyvät täällä.",
       "yearsAgo_one": "{{count}} vuosi sitten kirjoitit",
       "yearsAgo_other": "{{count}} vuotta sitten kirjoitit",
       "untitled": "Nimetön merkintä",
@@ -111,7 +111,9 @@
         "notLoggedIn": "Sinun täytyy olla kirjautunut luodaksesi päiväkirjamerkinnän",
         "contentRequired": "Päiväkirjan sisältö on pakollinen",
         "saveError": "Päiväkirjamerkinnän tallentaminen epäonnistui. Yritä uudelleen."
-      }
+      },
+      "optional": "valinnainen",
+      "tagsHint": "Lisää tunniste painamalla Enter tai kirjoittamalla pilkku."
     },
     "edit": {
       "button": "Muokkaa",
@@ -161,7 +163,7 @@
     "addPlaceholder": "Mitä pitää tehdä?",
     "noTasks": "Ei tehtäviä",
     "allDone": "Kaikki valmista 🎉",
-    "completedHiddenHint": "Valmiit tehtävät on piilotettu. Avaa Valmiit-välilehti tai kytke “Näytä valmiit”.",
+    "completedHiddenHint": "Valmiit tehtävät on piilotettu. Valitse ”Valmiit” tai ”Kaikki” nähdäksesi ne.",
     "createTaskHint": "Luo uusi tehtävä aloittaaksesi",
     "search": {
       "noResults": "Ei tehtäviä"
@@ -175,7 +177,9 @@
     "hideCompleted": "Piilota valmiit",
     "tabs": {
       "active": "Aktiiviset",
-      "done": "Valmiit"
+      "done": "Valmiit",
+      "all": "Kaikki",
+      "label": "Näytä tehtävät"
     },
     "history": {
       "title": "Valmiit tehtävät",
@@ -191,16 +195,17 @@
       "created": "Luotu",
       "updated": "Päivitetty"
     },
-    "sortByCreated": "Lajittele luontipäivän mukaan",
-    "sortByDue": "Lajittele määräpäivän mukaan",
-    "sortByPriority": "Lajittele prioriteetin mukaan",
+    "sortByCreated": "Luontipäivä",
+    "sortByDue": "Määräpäivä",
+    "sortByPriority": "Prioriteetti",
     "sortOrderAsc": "Nouseva",
     "sortOrderDesc": "Laskeva",
     "sortBy": "Lajittelu",
     "sortOrder": "Järjestys",
     "filters": {
       "title": "Suodatus ja lajittelu",
-      "allTags": "Kaikki tehtävät"
+      "allTags": "Kaikki tehtävät",
+      "tag": "Suodata tagin mukaan"
     },
     "groups": {
       "overdue": "Myöhässä",
@@ -271,7 +276,9 @@
       "mustBeLoggedIn": "Sinun täytyy olla kirjautunut tehdäksesi tämän",
       "statusUpdateFailed": "Tehtävän tilan päivittäminen epäonnistui",
       "skipFailed": "Tehtävän ohittaminen epäonnistui"
-    }
+    },
+    "completedAt": "Valmis {{date}}",
+    "editAria": "Muokkaa tehtävää"
   },
   "tags": {
     "title": "Tunnisteet",
@@ -326,6 +333,17 @@
       "colorFailed": "Tunnisteen värin päivitys epäonnistui",
       "deleteFailed": "Tunnisteen poistaminen epäonnistui",
       "limitReached": "Olet saavuttanut ilmaisen tason tunnisterajan."
+    },
+    "colorFor": "Väri: {{color}}",
+    "colors": {
+      "blue": "Sininen",
+      "violet": "Violetti",
+      "amber": "Meripihka",
+      "rose": "Ruusu",
+      "emerald": "Smaragdi",
+      "sky": "Taivaansininen",
+      "orange": "Oranssi",
+      "slate": "Harmaa"
     }
   },
   "analytics": {

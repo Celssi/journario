@@ -3,6 +3,8 @@ import StarterKit from '@tiptap/starter-kit';
 
 import { createElement, useEffect, useRef } from 'react';
 
+import { useTranslation } from '@/hooks/useTranslation';
+
 interface TiptapEditorProps {
   value: string;
   onChange: (value: string) => void;
@@ -13,19 +15,25 @@ interface TiptapEditorProps {
 // The toolbar component that uses the editor from context
 const TiptapToolbar = () => {
   const { editor } = useCurrentEditor();
+  const { t } = useTranslation();
 
   if (!editor) {
     return null;
   }
 
   return (
-    <div className="tiptap-toolbar flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50/80 p-1 dark:border-slate-600 dark:bg-slate-800/50">
+    <div
+      role="toolbar"
+      aria-label={t('common.editor.toolbar')}
+      className="tiptap-toolbar flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50/80 p-1 dark:border-slate-600 dark:bg-slate-800/50"
+    >
       <button
         onClick={() => editor.chain().focus().toggleBold().run()}
-        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+        className={`flex h-10 w-10 items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('bold') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        aria-label="Bold"
+        aria-label={t('common.editor.bold')}
+        title={t('common.editor.bold')}
         type="button"
       >
         <svg
@@ -46,10 +54,11 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleItalic().run()}
-        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+        className={`flex h-10 w-10 items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('italic') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        aria-label="Italic"
+        aria-label={t('common.editor.italic')}
+        title={t('common.editor.italic')}
         type="button"
       >
         <svg
@@ -71,10 +80,11 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+        className={`flex h-10 w-10 items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('heading', { level: 2 }) ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        aria-label="Heading"
+        aria-label={t('common.editor.heading')}
+        title={t('common.editor.heading')}
         type="button"
       >
         <svg
@@ -94,10 +104,11 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleBulletList().run()}
-        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+        className={`flex h-10 w-10 items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('bulletList') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        aria-label="Bullet List"
+        aria-label={t('common.editor.bulletList')}
+        title={t('common.editor.bulletList')}
         type="button"
       >
         <svg
@@ -122,10 +133,11 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+        className={`flex h-10 w-10 items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('orderedList') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        aria-label="Numbered List"
+        aria-label={t('common.editor.orderedList')}
+        title={t('common.editor.orderedList')}
         type="button"
       >
         <svg
@@ -150,10 +162,11 @@ const TiptapToolbar = () => {
       </button>
       <button
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
-        className={`rounded p-1 hover:bg-slate-100 dark:hover:bg-slate-700 ${
+        className={`flex h-10 w-10 items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-slate-700 ${
           editor.isActive('blockquote') ? 'bg-slate-200 dark:bg-slate-600' : ''
         }`}
-        aria-label="Quote"
+        aria-label={t('common.editor.quote')}
+        title={t('common.editor.quote')}
         type="button"
       >
         <svg

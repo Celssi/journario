@@ -9,7 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
 import { JournalEntry } from '@/models/journal';
 import { JournalStore } from '@/stores';
-import { formatLocaleDate } from '@/utils/dateLocale';
+import { formatMonthYear } from '@/utils/formatDate';
 import { formatLocalDateKey } from '@/utils/journalUtils';
 
 interface JournalCalendarProps {
@@ -86,7 +86,7 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
           </Button>
           <div className="flex gap-2 items-center">
             <span className="text-lg font-medium text-gray-800 dark:text-gray-200">
-              {formatLocaleDate(currentMonth, i18n.language, { month: 'long', year: 'numeric' })}
+              {formatMonthYear(currentMonth, i18n.language)}
             </span>
             <Button variant="text" size="sm" onClick={goToCurrentMonth}>
               {t('app.journal.calendar.today')}
