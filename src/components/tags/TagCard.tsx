@@ -73,6 +73,7 @@ export const TagCard: React.FC<TagCardProps> = observer(
 
         <TagColorPicker
           value={tag.color}
+          tagName={tag.name}
           disabled={TagStore.isCreating}
           onChange={(color: TagColorId) => {
             void TagStore.setTagColor(tag.name, color);

@@ -9,6 +9,7 @@ import Link from 'next/link';
 
 import { LandingPrivacy } from '@/components/landing/LandingPrivacy';
 import { ProductScreenshots } from '@/components/landing/ProductScreenshots';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -78,6 +79,11 @@ export function LandingContent({
 
         <div className="container mx-auto px-4 relative z-10 max-w-4xl">
           <div className="text-center">
+            <BrandMark
+              size={112}
+              priority
+              className="mx-auto mb-8 rounded-[26%] shadow-xl shadow-amber-900/10 ring-amber-900/10 dark:shadow-black/40"
+            />
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600/10 dark:bg-blue-400/10 text-blue-600 dark:text-blue-400 text-sm font-medium mb-8">
               <BookOpen className="w-4 h-4" />
               {t('landing.hero.badge')}
@@ -404,7 +410,7 @@ function PricingFeature({ text, highlight }: { text: string; highlight?: boolean
   return (
     <li className="flex items-start gap-2.5">
       <CheckCircle2
-        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${highlight ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-gray-500'}`}
+        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${highlight ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`}
       />
       <span className="text-gray-700 dark:text-gray-300 text-sm">{text}</span>
     </li>

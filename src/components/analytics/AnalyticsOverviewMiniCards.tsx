@@ -12,9 +12,13 @@ interface Props {
 }
 
 export function AnalyticsOverviewMiniCards({ analytics, moodEntries, t }: Props) {
+  // 7 tiles without skipped tasks, 9 with them: pick column/span so every row is full.
+  const hasSkipped = analytics.skippedTasks > 0;
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-      <div className="col-span-2 md:col-span-1">
+    <div
+      className={`grid grid-cols-2 gap-3 sm:gap-6 ${hasSkipped ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
+    >
+      <div className={`col-span-2 ${hasSkipped ? 'lg:col-span-1' : 'lg:col-span-2'}`}>
         <MoodScoreMiniCard entries={moodEntries} loading={false} />
       </div>
 

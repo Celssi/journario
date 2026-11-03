@@ -71,16 +71,16 @@ const baseMetadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-    ],
-    shortcut: [{ url: '/icons/favicon-32x32.png', sizes: '32x32', type: 'image/png' }],
-    apple: [
       { url: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
-      { url: '/icons/icon-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
-    other: [{ rel: 'mask-icon', url: '/icons/icon-192x192.png' }],
+    shortcut: [{ url: '/favicon.ico' }],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
+  other: {
+    'msapplication-TileColor': '#0f7487',
+    'msapplication-config': '/browserconfig.xml',
   },
   formatDetection: {
     telephone: false,
@@ -97,6 +97,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   colorScheme: 'light dark',
+  // Keep in sync with manifest.json theme_color and the --background tokens in globals.css.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#0f7487' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c1216' },
+  ],
 };
 
 const themeInitScript = `(function () {

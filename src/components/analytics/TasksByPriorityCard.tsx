@@ -9,8 +9,9 @@ interface Props {
 }
 
 export function TasksByPriorityCard({ tasksByPriority, getPriorityLabel, t }: Props) {
+  const max = Math.max(0, ...Object.values(tasksByPriority));
   return (
-    <Card className="hover:shadow-md transition-shadow duration-200">
+    <Card className="self-start hover:shadow-md transition-shadow duration-200">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-blue-600/10 dark:bg-blue-400/15 rounded-xl">
@@ -35,15 +36,23 @@ export function TasksByPriorityCard({ tasksByPriority, getPriorityLabel, t }: Pr
         </div>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
+        <div className="space-y-3">
           {Object.entries(tasksByPriority).map(([priority, count]) => (
-            <div key={priority} className="flex items-center justify-between py-1">
-              <span className="text-sm text-gray-900 dark:text-gray-100 capitalize">
-                {getPriorityLabel(priority)}
-              </span>
-              <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
-                {count}
-              </span>
+            <div key={priority} className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-900 dark:text-gray-100 capitalize">
+                  {getPriorityLabel(priority)}
+                </span>
+                <span className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
+                  {count}
+                </span>
+              </div>
+              <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-700 dark:from-blue-400 dark:to-blue-600"
+                  style={{ width: `${max > 0 ? Math.max(4, (count / max) * 100) : 0}%` }}
+                />
+              </div>
             </div>
           ))}
         </div>

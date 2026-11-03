@@ -13,11 +13,13 @@ import {
 
 interface TagColorPickerProps {
   value?: string | null;
+  /** Tag name, used for the same fallback colour TagChip derives. */
+  tagName: string;
   onChange: (color: TagColorId) => void;
   disabled?: boolean;
 }
 
-export function TagColorPicker({ value, onChange, disabled }: TagColorPickerProps) {
+export function TagColorPicker({ value, tagName, onChange, disabled }: TagColorPickerProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -26,7 +28,7 @@ export function TagColorPicker({ value, onChange, disabled }: TagColorPickerProp
     ? (value as TagColorId)
     : null;
   // Unset tags render with the same default colour TagChip uses.
-  const shown = current ?? resolveTagColorId(value, 0);
+  const shown = current ?? resolveTagColorId(value, tagName);
 
   useEffect(() => {
     if (!open) return;

@@ -14,7 +14,7 @@ export function EmptyState({ className, message, messageClassName, children }: E
   return (
     <div className={cn('py-8 text-center', className)}>
       {message != null && message !== '' && (
-        <p className={cn('text-gray-500 dark:text-gray-300', messageClassName)}>{message}</p>
+        <p className={cn('text-slate-600 dark:text-slate-300', messageClassName)}>{message}</p>
       )}
       {children}
     </div>

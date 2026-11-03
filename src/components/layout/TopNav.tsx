@@ -1,7 +1,5 @@
 'use client';
 
-import { BookOpen } from 'lucide-react';
-
 import { useState } from 'react';
 
 import Link from 'next/link';
@@ -10,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { APP_FRAME } from '@/components/layout/AppPage';
 import { TopNavDesktop } from '@/components/layout/TopNavDesktop';
 import { TopNavMobileMenu } from '@/components/layout/TopNavMobileMenu';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuthUser } from '@/hooks/useAuthUser';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -33,7 +32,11 @@ export function TopNav() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-2">
             <Link href="/home" className="flex items-center gap-2 group">
-              <BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400 transition-transform duration-200 group-hover:scale-110" />
+              <BrandMark
+                size={36}
+                priority
+                className="transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
+              />
               <span className="text-2xl font-bold text-blue-600 dark:text-blue-400 pr-4">
                 Journario
               </span>

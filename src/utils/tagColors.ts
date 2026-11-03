@@ -41,10 +41,20 @@ export function isTagColorId(value: string | null | undefined): value is TagColo
 
 export function resolveTagColorId(
   storedColor: string | null | undefined,
-  fallbackIndex = 0
+  fallback: number | string = 0
 ): TagColorId {
   if (isTagColorId(storedColor)) return storedColor;
-  return FALLBACK_COLORS[fallbackIndex % FALLBACK_COLORS.length];
+  const index = typeof fallback === 'string' ? hashTagName(fallback) : fallback;
+  return FALLBACK_COLORS[index % FALLBACK_COLORS.length];
+}
+
+/** Stable, case-insensitive hash so an uncoloured tag gets the same colour everywhere. */
+export function hashTagName(name: string): number {
+  let hash = 0;
+  for (const char of name.trim().toLowerCase()) {
+    hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  }
+  return hash;
 }
 
 export function replaceTagNames(tags: string[], source: string, target: string): string[] {

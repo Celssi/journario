@@ -414,6 +414,7 @@
         "veryLow": "Erittäin matala",
         "none": "Ei mielialatietoja"
       },
+      "rangeLabel": "Jakso",
       "range": {
         "7": "7 pv",
         "30": "30 pv",

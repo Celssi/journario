@@ -414,6 +414,7 @@
         "veryLow": "Very Low",
         "none": "No mood data"
       },
+      "rangeLabel": "Period",
       "range": {
         "7": "7d",
         "30": "30d",

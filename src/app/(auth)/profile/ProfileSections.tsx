@@ -262,8 +262,8 @@ export function ProfileDeleteCard({
         <Button
           onClick={onDelete}
           disabled={(!isGoogleUser && !currentPassword) || confirmDeleteText !== 'DELETE'}
-          className="w-full bg-red-600 hover:bg-red-700 text-white dark:bg-red-600 dark:hover:bg-red-700 font-semibold tracking-wide"
-          variant="primary"
+          className="w-full font-semibold tracking-wide"
+          variant="danger"
         >
           {t('auth.profile.deleteAccount.deleteAccount')}
         </Button>

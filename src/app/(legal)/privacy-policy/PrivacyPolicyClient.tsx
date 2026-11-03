@@ -16,8 +16,8 @@ export function PrivacyPolicyClient() {
         <div className="flex flex-col gap-8 mt-4 md:mt-8 mb-8">
           <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
             <div className="flex items-center gap-3">
-              <Shield className="w-8 h-8 sm:w-10 sm:h-10 text-indigo-600 dark:text-indigo-400" />
-              <h1 className="text-2xl md:text-5xl font-bold text-indigo-600 dark:text-indigo-400">
+              <Shield className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600 dark:text-blue-400" />
+              <h1 className="text-2xl md:text-5xl font-bold text-blue-600 dark:text-blue-400">
                 {t('legal.privacyPolicy.title')}
               </h1>
             </div>

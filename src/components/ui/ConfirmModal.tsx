@@ -112,7 +112,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
               {description}
             </Dialog.Description>
             {children && <div className="mt-3">{children}</div>}
-            <div className="flex justify-end space-x-4 mt-7">
+            <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button
                 variant="outline"
                 size="sm"

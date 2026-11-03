@@ -1,6 +1,5 @@
 'use client';
 
-import { UserPlus } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
 import { FormEvent, useEffect, useState } from 'react';
@@ -9,6 +8,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 import { GoogleAuthButton } from '@/components/auth/GoogleAuthButton';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
@@ -77,8 +77,8 @@ const RegisterPage = observer(() => {
       {/* Content */}
       <div className="relative z-0 container mx-auto px-4 py-12 max-w-md">
         <div className="flex flex-col items-center justify-center gap-4 mb-8">
+          <BrandMark size={72} priority className="rounded-[24%] shadow-lg shadow-amber-900/10" />
           <div className="flex items-center gap-3">
-            <UserPlus className="w-10 h-10 text-blue-600 dark:text-blue-400" />
             <h1 className="text-4xl text-center font-bold text-gray-900 dark:text-gray-100">
               {t('auth.register.title')}
             </h1>

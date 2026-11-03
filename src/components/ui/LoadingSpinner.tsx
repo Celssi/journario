@@ -18,14 +18,14 @@ const sizeClasses = {
 const colorClasses = {
   blue: 'border-blue-500 dark:border-blue-400',
   rose: 'border-rose-400 dark:border-rose-300',
-  indigo: 'border-indigo-400 dark:border-indigo-300',
+  indigo: 'border-blue-400 dark:border-blue-300',
   earth: 'border-blue-600 dark:border-blue-400',
 };
 
 const textColorClasses = {
   blue: 'text-blue-600/70 dark:text-blue-300/70',
   rose: 'text-rose-600/70 dark:text-rose-200/70',
-  indigo: 'text-indigo-600/70 dark:text-indigo-200/70',
+  indigo: 'text-blue-600/70 dark:text-blue-200/70',
   earth: 'text-slate-500 dark:text-slate-400',
 };
 

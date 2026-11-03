@@ -28,7 +28,7 @@ export function Input({ className, label, error, fullWidth = false, ref, ...prop
           'border-slate-300 bg-white text-slate-900',
           'focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20',
           'dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus:border-blue-400 dark:focus:ring-blue-400/20',
-          'placeholder:text-slate-400 dark:placeholder:text-slate-500',
+          'placeholder:text-slate-500 dark:placeholder:text-slate-400',
           'disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-50 dark:disabled:bg-slate-800/50',
           error && 'border-red-500 focus:border-red-500 focus:ring-red-500/20',
           fullWidth ? 'w-full' : '',

@@ -266,6 +266,10 @@ div[contenteditable] li {
 
 /* Shared native <select> styling: custom chevron with a comfortable right inset */
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   select:not([multiple]):not([size]) {
     appearance: none;
     -webkit-appearance: none;

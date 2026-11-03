@@ -145,7 +145,7 @@ export function RecentList({
       >
         <div className="flex items-center justify-between gap-3">
           <h3
-            className={`font-medium text-sm ${theme.itemTitle} ${item.completed ? 'line-through text-slate-400 dark:text-slate-500' : ''}`}
+            className={`font-medium text-sm ${theme.itemTitle} ${item.completed ? 'line-through text-slate-500 dark:text-slate-400' : ''}`}
           >
             {item.title}
           </h3>

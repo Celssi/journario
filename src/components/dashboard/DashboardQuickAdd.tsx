@@ -96,7 +96,7 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
                   className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     active
                       ? 'bg-white text-blue-800 shadow-sm dark:bg-slate-700 dark:text-blue-200'
-                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-200'
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
@@ -105,7 +105,7 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
               );
             })}
           </div>
-          <span className="hidden text-xs text-slate-400 sm:inline dark:text-slate-500">
+          <span className="hidden text-xs font-medium text-slate-600 sm:inline dark:text-slate-300">
             {t('app.dashboard.quickAdd.enterHint')}
           </span>
         </div>

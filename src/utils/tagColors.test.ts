@@ -13,6 +13,7 @@ describe('tagColors', () => {
     expect(resolveTagColorId(undefined, 0)).toBe('blue');
     expect(resolveTagColorId('not-a-color', 1)).toBe('violet');
     expect(resolveTagColorId('emerald')).toBe('emerald');
+    expect(resolveTagColorId(undefined, 'Työ')).toBe(resolveTagColorId(null, 'työ'));
   });
 
   it('replaces and deduplicates tag names when merging', () => {
