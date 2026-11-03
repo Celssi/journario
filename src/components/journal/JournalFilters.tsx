@@ -7,6 +7,7 @@ import { ClientDateText } from '@/components/ui/ClientDateText';
 import { Disclosure } from '@/components/ui/Disclosure';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { TagFilter } from '@/components/ui/TagFilter';
 import { useTranslation } from '@/hooks/useTranslation';
 import { moodEmojis } from '@/lib/moods';
 import { JournalStore } from '@/stores';
@@ -108,17 +109,12 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
         <div className="md:hidden">
           <Disclosure title={t('app.journal.filters.title')} defaultOpen={false}>
             <div className="space-y-4">
-              <Select
-                value={selectedTag || ''}
-                onChange={e => JournalStore.setSelectedTag(e.target.value || null)}
-                options={[
-                  { value: '', label: t('app.journal.filters.allTags') },
-                  ...uniqueTags.map(tag => ({
-                    value: tag,
-                    label: tag,
-                  })),
-                ]}
-                fullWidth
+              <TagFilter
+                value={selectedTag}
+                tags={uniqueTags}
+                onChange={tag => JournalStore.setSelectedTag(tag)}
+                placeholder={t('app.journal.filters.allTags')}
+                ariaLabel={t('app.tasks.filters.tag')}
               />
 
               <Select
@@ -206,17 +202,12 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
         {/* Desktop filters */}
         <div className="hidden md:flex md:w-full md:gap-3">
           <div className="min-w-0 flex-1 basis-[10rem]">
-            <Select
-              value={selectedTag || ''}
-              onChange={e => JournalStore.setSelectedTag(e.target.value || null)}
-              options={[
-                { value: '', label: t('app.journal.filters.allTags') },
-                ...uniqueTags.map(tag => ({
-                  value: tag,
-                  label: tag,
-                })),
-              ]}
-              fullWidth
+            <TagFilter
+              value={selectedTag}
+              tags={uniqueTags}
+              onChange={tag => JournalStore.setSelectedTag(tag)}
+              placeholder={t('app.journal.filters.allTags')}
+              ariaLabel={t('app.tasks.filters.tag')}
             />
           </div>
 

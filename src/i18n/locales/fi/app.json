@@ -205,7 +205,7 @@
     "filters": {
       "title": "Suodatus ja lajittelu",
       "allTags": "Kaikki tehtävät",
-      "tag": "Suodata tagin mukaan"
+      "tag": "Suodata tunnisteen mukaan"
     },
     "groups": {
       "overdue": "Myöhässä",

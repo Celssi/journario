@@ -4,6 +4,7 @@ import React from 'react';
 
 import { Disclosure } from '@/components/ui/Disclosure';
 import { Select } from '@/components/ui/Select';
+import { TagFilter } from '@/components/ui/TagFilter';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TasksStore } from '@/stores';
 
@@ -22,18 +23,12 @@ export const TaskFilters: React.FC<TaskFiltersProps> = observer(({ className }) 
         <Disclosure title={t('app.tasks.filters.title')} defaultOpen={false}>
           <div className="space-y-4">
             <div className="space-y-4">
-              <Select
-                value={selectedTag || ''}
-                aria-label={t('app.tasks.filters.tag')}
-                onChange={e => TasksStore.setSelectedTag(e.target.value || null)}
-                options={[
-                  { value: '', label: t('app.tasks.filters.allTags') },
-                  ...uniqueTags.map(tag => ({
-                    value: tag,
-                    label: tag,
-                  })),
-                ]}
-                fullWidth
+              <TagFilter
+                value={selectedTag}
+                tags={uniqueTags}
+                onChange={tag => TasksStore.setSelectedTag(tag)}
+                placeholder={t('app.tasks.filters.allTags')}
+                ariaLabel={t('app.tasks.filters.tag')}
               />
 
               <Select
@@ -67,18 +62,12 @@ export const TaskFilters: React.FC<TaskFiltersProps> = observer(({ className }) 
 
       {/* Desktop filters */}
       <div className="hidden md:flex flex-wrap items-center gap-3">
-        <Select
-          value={selectedTag || ''}
-          aria-label={t('app.tasks.filters.tag')}
-          onChange={e => TasksStore.setSelectedTag(e.target.value || null)}
-          options={[
-            { value: '', label: t('app.tasks.filters.allTags') },
-            ...uniqueTags.map(tag => ({
-              value: tag,
-              label: tag,
-            })),
-          ]}
-          fullWidth={false}
+        <TagFilter
+          value={selectedTag}
+          tags={uniqueTags}
+          onChange={tag => TasksStore.setSelectedTag(tag)}
+          placeholder={t('app.tasks.filters.allTags')}
+          ariaLabel={t('app.tasks.filters.tag')}
         />
 
         <Select
