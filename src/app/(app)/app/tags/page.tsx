@@ -85,16 +85,23 @@ export default observer(function TagsPage() {
               className="w-full bg-white/80 dark:bg-gray-800/90"
             />
           </div>
-          <Button
-            variant="outline"
-            disabled={selectedTags.length < 2}
-            onClick={() => setShowMergeDialog(true)}
-          >
-            {t('app.tags.merge.action')}
-            {selectedTags.length > 0
-              ? ` · ${t('app.tags.merge.selected', { count: selectedTags.length })}`
-              : ''}
-          </Button>
+          <div className="flex flex-col gap-1">
+            <Button
+              variant="outline"
+              disabled={selectedTags.length < 2}
+              onClick={() => setShowMergeDialog(true)}
+            >
+              {t('app.tags.merge.action')}
+              {selectedTags.length > 0
+                ? ` · ${t('app.tags.merge.selected', { count: selectedTags.length })}`
+                : ''}
+            </Button>
+            {selectedTags.length < 2 && (
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                {t('app.tags.merge.needTwo')}
+              </p>
+            )}
+          </div>
         </div>
 
         <TagCreateForm />

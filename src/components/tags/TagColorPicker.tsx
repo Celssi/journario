@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useId, useRef, useState } from 'react';
+
 import { useTranslation } from '@/hooks/useTranslation';
 import { cn } from '@/lib/utils';
 import { TAG_COLOR_IDS, TAG_COLOR_SWATCHES, type TagColorId } from '@/utils/tagColors';
@@ -12,27 +14,80 @@ interface TagColorPickerProps {
 
 export function TagColorPicker({ value, onChange, disabled }: TagColorPickerProps) {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
+  const current = (TAG_COLOR_IDS as readonly string[]).includes(value ?? '')
+    ? (value as TagColorId)
+    : null;
+
+  useEffect(() => {
+    if (!open) return;
+    const handlePointer = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [open]);
 
   return (
-    <fieldset className="flex flex-wrap items-center gap-1.5" disabled={disabled}>
-      <legend className="sr-only">{t('app.tags.color')}</legend>
-      {TAG_COLOR_IDS.map(color => (
-        <button
-          key={color}
-          type="button"
-          aria-label={color}
-          aria-pressed={value === color}
-          disabled={disabled}
-          onClick={() => onChange(color)}
+    <div ref={containerRef} className="relative">
+      <button
+        type="button"
+        disabled={disabled}
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={t('app.tags.colorFor', {
+          color: current ? t(`app.tags.colors.${current}`) : '—',
+        })}
+        onClick={() => setOpen(prev => !prev)}
+        className="flex h-11 w-11 items-center justify-center rounded-full disabled:opacity-50"
+      >
+        <span
+          aria-hidden
           className={cn(
-            'h-6 w-6 rounded-full border-2 transition-transform',
-            TAG_COLOR_SWATCHES[color],
-            value === color
-              ? 'scale-110 border-slate-900 dark:border-white'
-              : 'border-transparent hover:scale-105'
+            'h-6 w-6 rounded-full border-2 border-white shadow ring-1 ring-slate-300 dark:border-slate-800 dark:ring-slate-600',
+            current ? TAG_COLOR_SWATCHES[current] : 'bg-slate-200 dark:bg-slate-700'
           )}
         />
-      ))}
-    </fieldset>
+      </button>
+      {open && (
+        <fieldset
+          id={panelId}
+          className="absolute left-0 top-full z-20 mt-1 grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-700 dark:bg-slate-800"
+        >
+          <legend className="sr-only">{t('app.tags.color')}</legend>
+          {TAG_COLOR_IDS.map(color => (
+            <button
+              key={color}
+              type="button"
+              aria-label={t(`app.tags.colors.${color}`)}
+              aria-pressed={current === color}
+              onClick={() => {
+                onChange(color);
+                setOpen(false);
+              }}
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-700"
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  'h-6 w-6 rounded-full border-2',
+                  TAG_COLOR_SWATCHES[color],
+                  current === color ? 'border-slate-900 dark:border-white' : 'border-transparent'
+                )}
+              />
+            </button>
+          ))}
+        </fieldset>
+      )}
+    </div>
   );
 }
