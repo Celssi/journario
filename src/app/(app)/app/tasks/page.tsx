@@ -10,7 +10,7 @@ import { NewTaskModal } from '@/components/tasks/NewTaskModal';
 import { QuickAddTask } from '@/components/tasks/QuickAddTask';
 import { TaskFilters } from '@/components/tasks/TaskFilters';
 import { TaskGroups } from '@/components/tasks/TaskGroups';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
@@ -52,11 +52,7 @@ const TasksPage = observer(() => {
   };
 
   if (loading && !tasks.length) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="earth" showText={true} />
-      </div>
-    );
+    return <PageSkeleton variant="list" />;
   }
 
   return (

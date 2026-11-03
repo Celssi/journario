@@ -11,8 +11,8 @@ import { useParams } from 'next/navigation';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
 import { AppPage } from '@/components/layout/AppPage';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { Card, CardContent } from '@/components/ui/Card';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { MoodChip } from '@/components/ui/MoodChip';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
@@ -79,11 +79,7 @@ export default function JournalEntryPage() {
   }, [user, params?.id, t]);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="earth" showText={true} />
-      </div>
-    );
+    return <PageSkeleton variant="detail" />;
   }
 
   if (error) {

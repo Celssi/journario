@@ -11,10 +11,10 @@ import { TagCard } from '@/components/tags/TagCard';
 import { TagCreateForm } from '@/components/tags/TagCreateForm';
 import { TagHeader } from '@/components/tags/TagHeader';
 import { TagMergeDialog } from '@/components/tags/TagMergeDialog';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
@@ -58,11 +58,7 @@ export default observer(function TagsPage() {
   };
 
   if (TagStore.loading) {
-    return (
-      <div className="min-h-[60vh]">
-        <LoadingSpinner size="md" color="earth" />
-      </div>
-    );
+    return <PageSkeleton variant="list" />;
   }
 
   return (

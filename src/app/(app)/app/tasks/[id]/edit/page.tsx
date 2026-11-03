@@ -10,7 +10,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { AppPage } from '@/components/layout/AppPage';
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskForm } from '@/components/tasks/TaskForm';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
@@ -229,11 +229,7 @@ export default function EditTaskPage() {
   };
 
   if (state.loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh] max-w-3xl mx-auto">
-        <LoadingSpinner size="lg" showText={true} />
-      </div>
-    );
+    return <PageSkeleton variant="detail" />;
   }
 
   if (state.error && !state.title) {

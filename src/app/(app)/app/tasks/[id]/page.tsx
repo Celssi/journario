@@ -11,9 +11,9 @@ import { useParams } from 'next/navigation';
 import { AppPage } from '@/components/layout/AppPage';
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { Card, CardContent } from '@/components/ui/Card';
 import { ClientDateText } from '@/components/ui/ClientDateText';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { SanitizedHtml } from '@/components/ui/SanitizedHtml';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -87,11 +87,7 @@ export default function TaskPage() {
   }, [user, params?.id, t]);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="earth" showText={true} />
-      </div>
-    );
+    return <PageSkeleton variant="detail" />;
   }
 
   if (error) {

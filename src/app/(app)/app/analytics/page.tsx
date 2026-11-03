@@ -14,7 +14,7 @@ import { MoodTrendChartCard } from '@/components/analytics/MoodTrendChartCard';
 import { TagsUsageCard } from '@/components/analytics/TagsUsageCard';
 import { TasksByPriorityCard } from '@/components/analytics/TasksByPriorityCard';
 import { AppPage } from '@/components/layout/AppPage';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { useTheme } from '@/context/ThemeContext';
 import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
@@ -38,11 +38,7 @@ export default observer(function AnalyticsPage() {
   }, [user]);
 
   if (AnalyticsStore.loading) {
-    return (
-      <div className="min-h-[60vh]">
-        <LoadingSpinner size="md" color="earth" />
-      </div>
-    );
+    return <PageSkeleton variant="analytics" />;
   }
 
   if (AnalyticsStore.error) {

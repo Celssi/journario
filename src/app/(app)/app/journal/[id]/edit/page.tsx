@@ -10,7 +10,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { JournalDetailHeader } from '@/components/journal/JournalDetailHeader';
 import { AppPage } from '@/components/layout/AppPage';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { RecordLoadError } from '@/components/ui/RecordLoadError';
 import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
@@ -173,7 +173,11 @@ export default function EditJournalEntryPage() {
         : [];
 
       const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
-      const title = resolveEntryTitle(state.title, entryDateRef.current ?? new Date(), i18n.language);
+      const title = resolveEntryTitle(
+        state.title,
+        entryDateRef.current ?? new Date(),
+        i18n.language
+      );
       await updateDoc(entryRef, {
         title,
         content: state.content.trim(),
@@ -194,11 +198,7 @@ export default function EditJournalEntryPage() {
   };
 
   if (state.loading) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="earth" showText={true} />
-      </div>
-    );
+    return <PageSkeleton variant="detail" />;
   }
 
   if (state.error && !state.title) {

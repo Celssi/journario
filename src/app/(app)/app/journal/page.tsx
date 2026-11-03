@@ -8,8 +8,8 @@ import { JournalEntryList } from '@/components/journal/JournalEntryList';
 import { JournalFilters } from '@/components/journal/JournalFilters';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
 import { AppPage } from '@/components/layout/AppPage';
+import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { Button } from '@/components/ui/Button';
-import { LoadingSpinner } from '@/components/ui/LoadingSpinner';
 import { PageHeader } from '@/components/ui/PageHeader';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -61,11 +61,7 @@ const JournalPage = observer(() => {
   };
 
   if (loading && !entries.length) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <LoadingSpinner size="lg" color="earth" showText={true} />
-      </div>
-    );
+    return <PageSkeleton variant="list" />;
   }
 
   return (
