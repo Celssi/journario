@@ -26,7 +26,7 @@ export function TopNavMobileMenu({
   t,
 }: TopNavMobileMenuProps) {
   return (
-    <div className="md:hidden py-4">
+    <div id="mobile-menu" className="md:hidden py-4">
       <nav className="space-y-4">
         {user ? (
           <>

@@ -82,12 +82,16 @@
       "mood": "Mieliala",
       "sortNewest": "Uusin ensin",
       "sortOldest": "Vanhin ensin",
-      "calendar": "Kalenteri"
+      "calendar": "Kalenteri",
+      "sort": "Järjestys"
     },
     "calendar": {
       "title": "Kalenteri",
       "today": "Tänään",
-      "selectDate": "Valitse päivä"
+      "selectDate": "Valitse päivä",
+      "previousMonth": "Edellinen kuukausi",
+      "nextMonth": "Seuraava kuukausi",
+      "hasEntries": "merkintöjä"
     },
     "date": {
       "today": "Tänään",
@@ -159,7 +163,8 @@
     },
     "search": {
       "placeholder": "Hae päiväkirjamerkintöjä...",
-      "noResults": "Ei merkintöjä"
+      "noResults": "Ei merkintöjä",
+      "label": "Hae päiväkirjasta"
     },
     "entryAt": "Merkintä {{time}}"
   },
@@ -360,7 +365,8 @@
       "slate": "Harmaa"
     },
     "count_one": "{{count}} tunniste",
-    "count_other": "{{count}} tunnistetta"
+    "count_other": "{{count}} tunnistetta",
+    "empty": "Ei vielä tunnisteita. Luo ensimmäinen tunniste yllä."
   },
   "analytics": {
     "title": "Analytiikka",

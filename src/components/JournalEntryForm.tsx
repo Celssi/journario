@@ -341,10 +341,13 @@ export const JournalEntryForm = observer(
                 </div>
 
                 <div>
-                  <Label className="mb-1.5">
+                  <Label id="journal-content-label" className="mb-1.5">
                     {t('app.journal.new.content')} <span className="text-red-500">*</span>
                   </Label>
                   <TiptapEditor
+                    ariaLabelledBy="journal-content-label"
+                    ariaLabel={t('app.journal.new.content')}
+                    required
                     value={formContent}
                     onChange={handleContentChange}
                     className="min-h-[250px] overflow-hidden rounded-lg border border-slate-300 bg-white text-slate-900 transition-colors focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:focus-within:border-blue-400 dark:focus-within:ring-blue-400/20"

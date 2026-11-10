@@ -140,12 +140,14 @@ export function TaskForm({
 
             <div>
               <label
-                htmlFor="description"
+                id="task-description-label"
                 className="block text-sm font-medium text-gray-900 dark:text-gray-100 mb-1"
               >
                 {t('app.tasks.form.description')}
               </label>
               <TiptapEditor
+                ariaLabelledBy="task-description-label"
+                ariaLabel={t('app.tasks.form.description')}
                 value={description}
                 onChange={onDescriptionChange}
                 className="bg-white dark:bg-white/5 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-lg min-h-[100px]"

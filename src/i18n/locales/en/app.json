@@ -82,12 +82,16 @@
       "mood": "Mood",
       "sortNewest": "Newest first",
       "sortOldest": "Oldest first",
-      "calendar": "Calendar"
+      "calendar": "Calendar",
+      "sort": "Sort order"
     },
     "calendar": {
       "title": "Calendar",
       "today": "Today",
-      "selectDate": "Select date"
+      "selectDate": "Select date",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "hasEntries": "has entries"
     },
     "date": {
       "today": "Today",
@@ -159,7 +163,8 @@
     },
     "search": {
       "placeholder": "Search journal entries...",
-      "noResults": "No entries found"
+      "noResults": "No entries found",
+      "label": "Search journal"
     },
     "entryAt": "Entry at {{time}}"
   },
@@ -360,7 +365,8 @@
       "slate": "Gray"
     },
     "count_one": "{{count}} tag",
-    "count_other": "{{count}} tags"
+    "count_other": "{{count}} tags",
+    "empty": "No tags yet. Create your first tag above."
   },
   "analytics": {
     "title": "Analytics",

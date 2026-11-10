@@ -83,5 +83,13 @@
     "bulletList": "Luettelo",
     "orderedList": "Numeroitu luettelo",
     "quote": "Lainaus"
+  },
+  "search": {
+    "noResultsFor": "Haulla ”{{query}}” ei löytynyt mitään",
+    "noFilterResults": "Valituilla suodattimilla ei löytynyt mitään",
+    "hint": "Tarkista kirjoitusasu tai kokeile lyhyempää tai eri hakusanaa.",
+    "filterHint": "Kokeile poistaa jokin suodatin tai valita toinen päivä.",
+    "clear": "Tyhjennä haku",
+    "clearFilters": "Poista suodattimet"
   }
 }

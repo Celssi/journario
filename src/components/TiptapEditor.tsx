@@ -2,7 +2,7 @@ import { EditorProvider, useCurrentEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { List, ListOrdered } from 'lucide-react';
 
-import { createElement, useEffect, useRef } from 'react';
+import { createElement, useEffect, useMemo, useRef } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
 
@@ -11,6 +11,11 @@ interface TiptapEditorProps {
   onChange: (value: string) => void;
   placeholder?: string;
   className?: string;
+  /** Accessible name for the editable area (the contenteditable textbox). */
+  ariaLabel?: string;
+  /** id of a visible label element; preferred over ariaLabel when both are given. */
+  ariaLabelledBy?: string;
+  required?: boolean;
 }
 
 // The toolbar component that uses the editor from context
@@ -180,14 +185,29 @@ const TiptapContent = ({ onChange }: { onChange: (value: string) => void }) => {
 
 const tiptapExtensions = [StarterKit];
 
-const tiptapEditorProps = {
-  attributes: {
-    class:
-      'tiptap-content prose prose-sm sm:prose dark:prose-invert focus:outline-none w-full max-w-none p-4 h-full min-h-[150px]',
-  },
-};
+const tiptapContentClass =
+  'tiptap-content prose prose-sm sm:prose dark:prose-invert focus:outline-none w-full max-w-none p-4 h-full min-h-[150px]';
 
-export function TiptapEditor({ value, onChange, className }: TiptapEditorProps) {
+export function TiptapEditor({
+  value,
+  onChange,
+  className,
+  ariaLabel,
+  ariaLabelledBy,
+  required,
+}: TiptapEditorProps) {
+  const tiptapEditorProps = useMemo(() => {
+    const attributes: Record<string, string> = {
+      class: tiptapContentClass,
+      role: 'textbox',
+      'aria-multiline': 'true',
+    };
+    if (ariaLabelledBy) attributes['aria-labelledby'] = ariaLabelledBy;
+    if (ariaLabel) attributes['aria-label'] = ariaLabel;
+    if (required) attributes['aria-required'] = 'true';
+    return { attributes };
+  }, [ariaLabel, ariaLabelledBy, required]);
+
   return (
     <div className={`tiptap-editor-wrapper ${className || ''}`}>
       <EditorProvider

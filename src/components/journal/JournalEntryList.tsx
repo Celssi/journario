@@ -7,12 +7,13 @@ import Link from 'next/link';
 
 import { JournalCalendar } from '@/components/journal/JournalCalendar';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClassName } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { ClientDateText } from '@/components/ui/ClientDateText';
 import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MoodChip } from '@/components/ui/MoodChip';
+import { SearchEmptyState } from '@/components/ui/SearchEmptyState';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError } from '@/lib/toast';
@@ -94,7 +95,16 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
         )}
 
         {filteredEntries.length === 0 ? (
-          <EmptyState message={t('app.journal.search.noResults')} />
+          JournalStore.entries.length === 0 ? (
+            <EmptyState message={t('app.dashboard.recentEntries.noEntries')} />
+          ) : (
+            <SearchEmptyState
+              query={JournalStore.searchQuery}
+              hasFilters={JournalStore.hasActiveFilters}
+              onClearSearch={() => JournalStore.setSearchQuery('')}
+              onClearFilters={() => JournalStore.clearFilters()}
+            />
+          )
         ) : (
           Object.entries(groupedEntries).map(([date, dateEntries]) => (
             <div key={date}>
@@ -125,28 +135,28 @@ export const JournalEntryList: React.FC<JournalEntryListProps> = observer(
                           <Link
                             href={`/app/journal/${entry.id}/edit`}
                             aria-label={t('app.journal.edit.button')}
+                            title={t('app.journal.edit.button')}
+                            className={buttonClassName(
+                              'text',
+                              'sm',
+                              'h-11 w-11 shrink-0 p-0 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400'
+                            )}
                           >
-                            <Button
-                              variant="text"
-                              size="sm"
-                              className="h-11 w-11 shrink-0 p-0 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400"
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              className="h-6 w-6"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                              aria-hidden
                             >
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="h-6 w-6"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                                aria-hidden
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                />
-                              </svg>
-                            </Button>
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                              />
+                            </svg>
                           </Link>
                           <Button
                             variant="text"

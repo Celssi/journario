@@ -83,5 +83,13 @@
     "bulletList": "Bullet list",
     "orderedList": "Numbered list",
     "quote": "Quote"
+  },
+  "search": {
+    "noResultsFor": "No results for “{{query}}”",
+    "noFilterResults": "Nothing matches the selected filters",
+    "hint": "Check the spelling or try a shorter or different search term.",
+    "filterHint": "Try removing a filter or picking another day.",
+    "clear": "Clear search",
+    "clearFilters": "Clear filters"
   }
 }

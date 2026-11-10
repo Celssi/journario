@@ -9,6 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
 import { JournalEntry } from '@/models/journal';
 import { JournalStore } from '@/stores';
+import { toDateLocale } from '@/utils/dateLocale';
 import { formatMonthYear } from '@/utils/formatDate';
 import { formatLocalDateKey } from '@/utils/journalUtils';
 
@@ -20,7 +21,25 @@ interface JournalCalendarProps {
 
 export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
   ({ className, onDateSelect, selectedDate }) => {
-    const { t } = useTranslation();
+    const { t, language } = useTranslation();
+    const locale = toDateLocale(language);
+    // Monday-first short weekday names in the UI language (2024-01-01 was a Monday).
+    const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+    const weekdayLongFormatter = new Intl.DateTimeFormat(locale, { weekday: 'long' });
+    const weekdays = Array.from({ length: 7 }, (_, i) => {
+      const day = new Date(2024, 0, 1 + i);
+      return {
+        key: i,
+        short: weekdayFormatter.format(day).replace(/\.$/, ''),
+        long: weekdayLongFormatter.format(day),
+      };
+    });
+    const dayLabelFormatter = new Intl.DateTimeFormat(locale, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
     const [currentMonth, setCurrentMonth] = useState(new Date());
     const [entriesByDate, setEntriesByDate] = useState<Record<string, JournalEntry[]>>({});
     const [today] = useState(() => new Date());
@@ -69,8 +88,15 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
     return (
       <Card className={`p-4 ${className || ''}`}>
         <div className="flex justify-between items-center mb-4">
-          <Button variant="text" onClick={previousMonth}>
+          <Button
+            variant="text"
+            onClick={previousMonth}
+            aria-label={t('app.journal.calendar.previousMonth')}
+            title={t('app.journal.calendar.previousMonth')}
+            className="h-11 w-11 p-0"
+          >
             <svg
+              aria-hidden
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -85,15 +111,25 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
             </svg>
           </Button>
           <div className="flex gap-2 items-center">
-            <span className="text-lg font-medium text-gray-800 dark:text-gray-200">
+            <span
+              className="text-lg font-medium capitalize text-gray-800 dark:text-gray-200"
+              aria-live="polite"
+            >
               {formatMonthYear(currentMonth, i18n.language)}
             </span>
             <Button variant="text" size="sm" onClick={goToCurrentMonth}>
               {t('app.journal.calendar.today')}
             </Button>
           </div>
-          <Button variant="text" onClick={nextMonth}>
+          <Button
+            variant="text"
+            onClick={nextMonth}
+            aria-label={t('app.journal.calendar.nextMonth')}
+            title={t('app.journal.calendar.nextMonth')}
+            className="h-11 w-11 p-0"
+          >
             <svg
+              aria-hidden
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -109,12 +145,14 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
           </Button>
         </div>
         <div className="grid grid-cols-7 gap-1">
-          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => (
+          {weekdays.map(day => (
             <div
-              key={day}
+              key={day.key}
               className="flex items-center justify-center h-8 w-10 mx-auto font-medium text-sm text-gray-700 dark:text-gray-300"
             >
-              {day}
+              <abbr title={day.long} className="no-underline">
+                {day.short}
+              </abbr>
             </div>
           ))}
           {Array.from({
@@ -144,6 +182,13 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
                   ${hasEntries && !isSelected ? 'bg-blue-600/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 hover:text-gray-900 dark:hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'}
                 `}
                 onClick={() => onDateSelect(day)}
+                aria-label={
+                  hasEntries
+                    ? `${dayLabelFormatter.format(day)}, ${t('app.journal.calendar.hasEntries')}`
+                    : dayLabelFormatter.format(day)
+                }
+                aria-pressed={Boolean(isSelected)}
+                aria-current={isToday ? 'date' : undefined}
               >
                 {format(day, 'd')}
                 {hasEntries && !isSelected && (

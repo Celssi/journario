@@ -17,6 +17,8 @@
   },
   "actions": {
     "toggleMenu": "Avaa valikko",
+    "openMenu": "Avaa valikko",
+    "closeMenu": "Sulje valikko",
     "switchToLightMode": "Vaihda vaaleaan tilaan",
     "switchToDarkMode": "Vaihda tummaan tilaan"
   },

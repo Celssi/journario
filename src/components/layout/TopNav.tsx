@@ -69,7 +69,10 @@ export function TopNav() {
               disabled={authLoading}
               aria-expanded={isMenuOpen}
               className="flex h-11 w-11 items-center justify-center rounded-lg disabled:opacity-50 text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200"
-              aria-label={t('navigation.actions.toggleMenu')}
+              aria-label={t(
+                isMenuOpen ? 'navigation.actions.closeMenu' : 'navigation.actions.openMenu'
+              )}
+              aria-controls="mobile-menu"
             >
               {isMenuOpen ? (
                 <svg

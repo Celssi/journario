@@ -35,6 +35,15 @@ const sizeStyles = {
   lg: 'h-12 px-6 text-lg gap-2',
 };
 
+/** Class string for elements that should look like a Button (e.g. links), so we never nest <button> inside <a>. */
+export function buttonClassName(
+  variant: NonNullable<ButtonProps['variant']> = 'primary',
+  size: NonNullable<ButtonProps['size']> = 'md',
+  className?: string
+) {
+  return cn(baseStyles, variantStyles[variant], sizeStyles[size], className);
+}
+
 export function Button({
   className,
   variant = 'primary',

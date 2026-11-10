@@ -15,6 +15,7 @@ import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
+import { SearchEmptyState } from '@/components/ui/SearchEmptyState';
 import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
@@ -125,7 +126,11 @@ export default observer(function TagsPage() {
         <TagCreateForm />
 
         {filteredTags.length === 0 ? (
-          <EmptyState message={t('app.tags.search.noResults')} />
+          searchQuery.trim() && TagStore.tags.length > 0 ? (
+            <SearchEmptyState query={searchQuery} onClearSearch={() => setSearchQuery('')} />
+          ) : (
+            <EmptyState message={t('app.tags.empty')} />
+          )
         ) : (
           <ul className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
             {sortedTags.map(tag => (

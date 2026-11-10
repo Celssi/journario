@@ -36,8 +36,9 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
         <div>
           <div className="min-w-0">
             <Input
-              type="text"
+              type="search"
               placeholder={t('app.journal.search.placeholder')}
+              aria-label={t('app.journal.search.label')}
               value={searchQuery}
               onChange={e => JournalStore.setSearchQuery(e.target.value)}
               fullWidth
@@ -67,6 +68,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                     label: `${moodEmojis[mood.toLowerCase()]} ${t(`app.journal.moods.${mood.toLowerCase()}`)}`,
                   })),
                 ]}
+                aria-label={t('app.journal.filters.mood')}
                 fullWidth
               />
 
@@ -77,6 +79,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                   { value: 'desc', label: t('app.journal.filters.sortNewest') },
                   { value: 'asc', label: t('app.journal.filters.sortOldest') },
                 ]}
+                aria-label={t('app.journal.filters.sort')}
                 fullWidth
               />
 
@@ -91,6 +94,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                       size="sm"
                       className="h-6 w-6 flex items-center justify-center p-0"
                       onClick={() => JournalStore.setSelectedDate(null)}
+                      aria-label={t('common.clearDate')}
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -113,6 +117,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                   variant="outline"
                   size="sm"
                   onClick={onToggleCalendar}
+                  aria-pressed={showCalendar}
                   className={`w-full justify-center ${showCalendar ? 'bg-blue-600/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400' : ''}`}
                 >
                   <svg
@@ -162,6 +167,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                   label: `${moodEmojis[mood.toLowerCase()]} ${t(`app.journal.moods.${mood.toLowerCase()}`)}`,
                 })),
               ]}
+              aria-label={t('app.journal.filters.mood')}
               fullWidth
             />
           </div>
@@ -174,6 +180,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                 { value: 'desc', label: t('app.journal.filters.sortNewest') },
                 { value: 'asc', label: t('app.journal.filters.sortOldest') },
               ]}
+              aria-label={t('app.journal.filters.sort')}
               fullWidth
             />
           </div>
@@ -188,6 +195,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
                   size="sm"
                   className="h-6 w-6 flex items-center justify-center p-0"
                   onClick={() => JournalStore.setSelectedDate(null)}
+                  aria-label={t('common.clearDate')}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -210,6 +218,7 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
               variant="outline"
               size="md"
               onClick={onToggleCalendar}
+              aria-pressed={showCalendar}
               className={
                 showCalendar
                   ? 'bg-blue-600/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400'

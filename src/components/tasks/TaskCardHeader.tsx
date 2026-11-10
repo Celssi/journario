@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { Button } from '@/components/ui/Button';
+import { Button, buttonClassName } from '@/components/ui/Button';
 import { CardHeader } from '@/components/ui/Card';
 import i18n from '@/i18n/config';
 import { formatDateWithWeekday } from '@/utils/formatDate';
@@ -150,9 +150,11 @@ export function TaskCardHeader({
 }: TaskCardHeaderProps) {
   return (
     <CardHeader>
-      <div className="flex w-full items-center justify-between gap-4">
-        <div className="flex flex-col gap-3 min-w-0 flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
+      {/* Mobile: badges, then checkbox + title on a full-width row, then due date and
+          actions on their own row. sm+: date and actions sit to the right of the title. */}
+      <div className="flex w-full flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2 empty:hidden">
             {shouldShowPriorityBadge(task.priority) && (
               <span className={`px-2 py-0.5 text-xs rounded-full w-fit ${priorityColor}`}>
                 {priorityLabel}
@@ -169,7 +171,10 @@ export function TaskCardHeader({
           </div>
           <div className="flex items-center gap-3">
             <TaskCheckbox isCompleted={isCompleted} onToggle={onToggleComplete} t={t} />
-            <Link href={`/app/tasks/${task.id}`} className="hover:underline min-w-0">
+            <Link
+              href={`/app/tasks/${task.id}`}
+              className="min-w-0 flex-1 break-words hover:underline"
+            >
               <span
                 className={`font-medium ${
                   isCompleted || isSkipped
@@ -183,30 +188,34 @@ export function TaskCardHeader({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex min-h-11 items-center justify-between gap-3 pl-9 sm:flex-shrink-0 sm:justify-end sm:pl-0">
           <TaskCardDate task={task} isCompleted={isCompleted} t={t} />
-          <div className="flex items-center gap-1 opacity-100 transition-opacity duration-200">
-            <Link href={`/app/tasks/${task.id}/edit`} aria-label={t('app.tasks.editAria')}>
-              <Button
-                variant="text"
-                size="sm"
-                className="h-11 w-11 p-0 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+          <div className="-mr-2 ml-auto flex items-center gap-1 opacity-100 transition-opacity duration-200 sm:mr-0 sm:ml-0">
+            <Link
+              href={`/app/tasks/${task.id}/edit`}
+              aria-label={t('app.tasks.editAria')}
+              title={t('app.tasks.editAria')}
+              className={buttonClassName(
+                'text',
+                'sm',
+                'h-11 w-11 p-0 text-gray-400 hover:text-blue-600 dark:hover:text-blue-400'
+              )}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                  />
-                </svg>
-              </Button>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
             </Link>
             <Button
               variant="text"
@@ -214,6 +223,7 @@ export function TaskCardHeader({
               onClick={onDelete}
               disabled={isDeleting}
               aria-label={t('app.tasks.delete')}
+              title={t('app.tasks.delete')}
               className="h-11 w-11 p-0 text-gray-400 hover:text-red-500"
             >
               {isDeleting ? (
