@@ -15,18 +15,21 @@
   --color-blue-900: #13404c;
   --color-blue-950: #072832;
 
-  /* Cooler, layered neutrals (dark surfaces lean slightly petrol, not flat navy) */
-  --color-slate-50: #f6f8f9;
-  --color-slate-100: #eef2f4;
-  --color-slate-200: #e1e7ea;
-  --color-slate-300: #c9d2d7;
-  --color-slate-400: #95a3ab;
-  --color-slate-500: #66757e;
-  --color-slate-600: #4b5961;
-  --color-slate-700: #334047;
-  --color-slate-800: #1d272d;
-  --color-slate-900: #141c21;
-  --color-slate-950: #0c1216;
+  /* Light theme neutrals: warm cream paper (matches the hedgehog logo's cream and
+     Lauri's other apps) with soft warm-grey text. Petrol stays the accent.
+     The original cool/petrol-leaning dark neutrals are restored under .dark below. */
+  --color-white: #fffdf9;
+  --color-slate-50: #fbf7f0;
+  --color-slate-100: #f5efe5;
+  --color-slate-200: #ebe4d7;
+  --color-slate-300: #dad1c2;
+  --color-slate-400: #9a958c;
+  --color-slate-500: #6a665f;
+  --color-slate-600: #4e4b45;
+  --color-slate-700: #383631;
+  --color-slate-800: #262420;
+  --color-slate-900: #1a1916;
+  --color-slate-950: #100f0d;
 
   /* gray-* follows the same neutrals */
   --color-gray-50: var(--color-slate-50);
@@ -43,14 +46,14 @@
 
   --color-brand-primary: #0f7487;
   --color-brand-secondary: #8b5cf6;
-  --color-brand-surface: #f8fafc;
+  --color-brand-surface: #fbf7f0;
   --color-brand-surface-dark: #1e293b;
   --color-brand-accent: #f59e0b;
   /* Legacy aliases */
   --color-blueGray-light: #2563eb;
   --color-skyBlue-light: #8b5cf6;
   --color-mintGreen-light: #f59e0b;
-  --color-creamYellow-light: #f8fafc;
+  --color-creamYellow-light: #fbf7f0;
   --color-creamYellow-dark: #1e293b;
 }
 
@@ -72,19 +75,19 @@
   --brand-primary-dark: #3aaebe;
   --brand-secondary-dark: #a78bfa;
   --brand-accent-dark: #fbbf24;
-  /* Base colors */
-  --background: #f6f8f9;
-  --foreground: #0f172a;
+  /* Base colors: warm cream page, warm-white cards */
+  --background: #faf5ec;
+  --foreground: #1a1916;
 
   /* Surface colors */
-  --surface-1: #f8fafc;
-  --surface-2: #f1f5f9;
-  --surface-3: #e2e8f0;
+  --surface-1: #fffdf9;
+  --surface-2: #f5efe5;
+  --surface-3: #ebe4d7;
 
   /* Text colors */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-tertiary: #64748b;
+  --text-primary: #1a1916;
+  --text-secondary: #4e4b45;
+  --text-tertiary: #6a665f;
 
   /* Accent colors */
   --accent-1: #0f7487;
@@ -101,6 +104,30 @@
    Do not use prefers-color-scheme on :root — it overrides explicit light mode when OS is dark. */
 
 .dark {
+  /* Dark theme keeps the original cool, slightly petrol neutrals. */
+  --color-white: #ffffff;
+  --color-slate-50: #f6f8f9;
+  --color-slate-100: #eef2f4;
+  --color-slate-200: #e1e7ea;
+  --color-slate-300: #c9d2d7;
+  --color-slate-400: #95a3ab;
+  --color-slate-500: #66757e;
+  --color-slate-600: #4b5961;
+  --color-slate-700: #334047;
+  --color-slate-800: #1d272d;
+  --color-slate-900: #141c21;
+  --color-slate-950: #0c1216;
+  --color-gray-50: var(--color-slate-50);
+  --color-gray-100: var(--color-slate-100);
+  --color-gray-200: var(--color-slate-200);
+  --color-gray-300: var(--color-slate-300);
+  --color-gray-400: var(--color-slate-400);
+  --color-gray-500: var(--color-slate-500);
+  --color-gray-600: var(--color-slate-600);
+  --color-gray-700: var(--color-slate-700);
+  --color-gray-800: var(--color-slate-800);
+  --color-gray-900: var(--color-slate-900);
+  --color-gray-950: var(--color-slate-950);
   --brand-primary-dark: #3aaebe;
   --brand-secondary-dark: #a78bfa;
   --brand-accent-dark: #fbbf24;
@@ -273,7 +300,7 @@ div[contenteditable] li {
   select:not([multiple]):not([size]) {
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a665f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.875rem center;
     background-size: 1rem 1rem;
