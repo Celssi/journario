@@ -26,23 +26,38 @@ const JournalPage = observer(() => {
   const [showLimitDialog, setShowLimitDialog] = useState(false);
   const [showNewModal, setShowNewModal] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
+  const [pendingNewEntry, setPendingNewEntry] = useState(false);
+  const authUid = UserStore.currentUser?.uid;
+  const { hasLoaded } = JournalStore;
+  const { premiumResolved } = UserStore;
 
-  // Fetch entries when component mounts
+  // Fetch entries once the signed-in user is known (auth may resolve after mount).
   useEffect(() => {
-    // Call the method directly on the store
+    if (!authUid) return;
     JournalStore.fetchEntries();
     TagStore.fetchTags();
-    // Deep link from the dashboard quick-add ("Open full editor")
+  }, [authUid]);
+
+  // Deep link from the dashboard quick-add ("Open full editor"): remember the intent,
+  // then decide only after entries and the premium flag are known so the free-tier
+  // limit is applied exactly like the "New entry" button.
+  useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('new') === '1') {
       window.history.replaceState(null, '', window.location.pathname);
-      if (!hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
-        setShowNewModal(true);
-      } else {
-        setShowLimitDialog(true);
-      }
+      setPendingNewEntry(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (!pendingNewEntry || !hasLoaded || loading || !premiumResolved) return;
+    setPendingNewEntry(false);
+    if (hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
+      setShowLimitDialog(true);
+    } else {
+      setShowNewModal(true);
+    }
+  }, [pendingNewEntry, hasLoaded, loading, premiumResolved]);
 
   const handleCreateNewClick = (e: MouseEvent) => {
     e.preventDefault();
@@ -60,7 +75,7 @@ const JournalPage = observer(() => {
     }
   };
 
-  if (loading && !entries.length) {
+  if (!entries.length && (loading || (!hasLoaded && !JournalStore.error))) {
     return <PageSkeleton variant="list" />;
   }
 

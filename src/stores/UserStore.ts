@@ -39,6 +39,8 @@ class UserStore {
   resetPasswordError = '';
   resetPasswordSuccess = false;
   authLoading = false;
+  /** True once the premium flag (Firestore + Patreon sync) has been resolved for this session. */
+  premiumResolved = false;
 
   constructor() {
     makeAutoObservable(this);
@@ -65,11 +67,15 @@ class UserStore {
 
           // Sync Patreon-based premium status
           await this.syncPatreonStatus();
+          runInAction(() => {
+            this.premiumResolved = true;
+          });
         } catch (err) {
           console.error('Error in auth state listener:', err);
           runInAction(() => {
             this.setError(i18n.t('auth.profile.errors.loadUserDataFailed'));
             this.loading = false;
+            this.premiumResolved = true;
           });
         }
       } else {
@@ -77,6 +83,7 @@ class UserStore {
           this.currentUser = null;
           this.isAuthenticated = false;
           this.loading = false;
+          this.premiumResolved = false;
         });
       }
     });

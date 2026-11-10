@@ -25,6 +25,8 @@ class JournalStore {
   entries: JournalEntry[] = [];
   currentEntry: JournalEntry | null = null;
   loading = false;
+  /** True after the first successful fetchEntries() for the signed-in user. */
+  hasLoaded = false;
   error = '';
   sortOrder: 'desc' | 'asc' = 'desc';
   uniqueTags: string[] = [];
@@ -120,6 +122,7 @@ class JournalStore {
 
       runInAction(() => {
         this.setEntries(fetchedEntries);
+        this.hasLoaded = true;
         this.setLoading(false);
       });
     } catch (error) {
@@ -288,8 +291,24 @@ class JournalStore {
     this.searchQuery = query;
   }
 
+  get hasActiveFilters() {
+    return Boolean(this.selectedTag || this.selectedMood || this.selectedDate);
+  }
+
+  clearFilters() {
+    this.selectedTag = null;
+    this.selectedMood = null;
+    this.selectedDate = null;
+  }
+
+  /**
+   * Entries matching the search/filters, ordered by createdAt in `sortOrder`.
+   * Sorting here (not only in the Firestore query) makes "Oldest first" reorder
+   * both the day groups and the entries inside each day without a refetch.
+   */
   getFilteredEntries() {
-    return this.entries.filter(entry => {
+    const direction = this.sortOrder === 'asc' ? 1 : -1;
+    const filtered = this.entries.filter(entry => {
       let matchesSearch = true;
       let matchesTag = true;
       let matchesMood = true;
@@ -315,6 +334,9 @@ class JournalStore {
 
       return matchesSearch && matchesTag && matchesMood && matchesDate;
     });
+    return filtered.sort(
+      (a, b) => (new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()) * direction
+    );
   }
 }
 
