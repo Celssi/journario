@@ -23,12 +23,9 @@ service cloud.firestore {
       
       // Users can update their own document
       // Prevent users from modifying sensitive fields like subscriptionId, customerId
+      // Parenthesised so the owner check applies to both branches.
       allow update: if isOwner(userId)
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscriptionId', 'customerId', 'subscriptionStatus', 'isPremium']))
-        || (request.resource.data.subscriptionId == resource.data.subscriptionId
-            && request.resource.data.customerId == resource.data.customerId
-            && request.resource.data.subscriptionStatus == resource.data.subscriptionStatus
-            && request.resource.data.isPremium == resource.data.isPremium);
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscriptionId', 'customerId', 'subscriptionStatus', 'isPremium']));
       
       // Users can delete their own document
       allow delete: if isOwner(userId);
