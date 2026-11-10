@@ -1,8 +1,9 @@
 import { eachDayOfInterval, endOfMonth, format, isSameDay, startOfMonth } from 'date-fns';
 import { observer } from 'mobx-react-lite';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
+import { formatCalendarDayLabel, weekdayHeaders } from '@/components/journal/calendarFormat';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -24,22 +25,29 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
     const { t, language } = useTranslation();
     const locale = toDateLocale(language);
     // Monday-first short weekday names in the UI language (2024-01-01 was a Monday).
-    const weekdayFormatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
-    const weekdayLongFormatter = new Intl.DateTimeFormat(locale, { weekday: 'long' });
-    const weekdays = Array.from({ length: 7 }, (_, i) => {
-      const day = new Date(2024, 0, 1 + i);
-      return {
-        key: i,
-        short: weekdayFormatter.format(day).replace(/\.$/, ''),
-        long: weekdayLongFormatter.format(day),
-      };
-    });
-    const dayLabelFormatter = new Intl.DateTimeFormat(locale, {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
+    const weekdayFormatter = useMemo(
+      () => new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }),
+      [locale]
+    );
+    const weekdayLongFormatter = useMemo(
+      () => new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }),
+      [locale]
+    );
+    const weekdays = useMemo(
+      () => weekdayHeaders(weekdayFormatter, weekdayLongFormatter),
+      [weekdayFormatter, weekdayLongFormatter]
+    );
+    const dayLabelFormatter = useMemo(
+      () =>
+        new Intl.DateTimeFormat(locale, {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'UTC',
+        }),
+      [locale]
+    );
     const [currentMonth, setCurrentMonth] = useState(new Date());
     const [entriesByDate, setEntriesByDate] = useState<Record<string, JournalEntry[]>>({});
     const [today] = useState(() => new Date());
@@ -184,8 +192,8 @@ export const JournalCalendar: React.FC<JournalCalendarProps> = observer(
                 onClick={() => onDateSelect(day)}
                 aria-label={
                   hasEntries
-                    ? `${dayLabelFormatter.format(day)}, ${t('app.journal.calendar.hasEntries')}`
-                    : dayLabelFormatter.format(day)
+                    ? `${formatCalendarDayLabel(dayLabelFormatter, day)}, ${t('app.journal.calendar.hasEntries')}`
+                    : formatCalendarDayLabel(dayLabelFormatter, day)
                 }
                 aria-pressed={Boolean(isSelected)}
                 aria-current={isToday ? 'date' : undefined}

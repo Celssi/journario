@@ -7,13 +7,14 @@ import Link from 'next/link';
 
 import { JournalCalendar } from '@/components/journal/JournalCalendar';
 import { JournalTagBadge } from '@/components/journal/JournalTagBadge';
-import { Button, buttonClassName } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { ClientDateText } from '@/components/ui/ClientDateText';
 import { CollapsibleContent } from '@/components/ui/CollapsibleContent';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { MoodChip } from '@/components/ui/MoodChip';
 import { SearchEmptyState } from '@/components/ui/SearchEmptyState';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError } from '@/lib/toast';

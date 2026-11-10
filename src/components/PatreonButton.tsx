@@ -1,4 +1,4 @@
-import { buttonClassName } from '@/components/ui/Button';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import { useTranslation } from '@/hooks/useTranslation';
 import { cn } from '@/lib/utils';
 
@@ -6,15 +6,17 @@ interface PatreonButtonProps {
   className?: string;
 }
 
+const patreonAuthHref = '/api/auth/patreon';
+
 export default function PatreonButton({ className = '' }: PatreonButtonProps) {
   const { t } = useTranslation();
 
   return (
-    // Plain <a> on purpose: /api/auth/patreon redirects to Patreon OAuth, so a Next <Link>
+    // Plain <a> on purpose: this route redirects to Patreon OAuth, so a Next <Link>
     // prefetch (RSC fetch) would hit Patreon cross-origin and log CORS / ERR_FAILED errors.
-    // eslint-disable-next-line next/no-html-link-for-pages -- API route (OAuth redirect), not a page
+    // href is not an in-app page, so it stays a full document navigation.
     <a
-      href="/api/auth/patreon"
+      href={patreonAuthHref}
       className={buttonClassName(
         'primary',
         'md',

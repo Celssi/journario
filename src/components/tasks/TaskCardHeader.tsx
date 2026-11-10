@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 
-import { Button, buttonClassName } from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { CardHeader } from '@/components/ui/Card';
+import { buttonClassName } from '@/components/ui/buttonStyles';
 import i18n from '@/i18n/config';
 import { formatDateWithWeekday } from '@/utils/formatDate';
 import { shouldShowPriorityBadge } from '@/utils/taskUtils';

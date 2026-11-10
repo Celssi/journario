@@ -15,6 +15,8 @@ interface TiptapEditorProps {
   ariaLabel?: string;
   /** id of a visible label element; preferred over ariaLabel when both are given. */
   ariaLabelledBy?: string;
+  /** id on the contenteditable textbox, so a <label htmlFor> can point at it. */
+  id?: string;
   required?: boolean;
 }
 
@@ -194,6 +196,7 @@ export function TiptapEditor({
   className,
   ariaLabel,
   ariaLabelledBy,
+  id,
   required,
 }: TiptapEditorProps) {
   const tiptapEditorProps = useMemo(() => {
@@ -202,11 +205,12 @@ export function TiptapEditor({
       role: 'textbox',
       'aria-multiline': 'true',
     };
+    if (id) attributes.id = id;
     if (ariaLabelledBy) attributes['aria-labelledby'] = ariaLabelledBy;
     if (ariaLabel) attributes['aria-label'] = ariaLabel;
     if (required) attributes['aria-required'] = 'true';
     return { attributes };
-  }, [ariaLabel, ariaLabelledBy, required]);
+  }, [ariaLabel, ariaLabelledBy, id, required]);
 
   return (
     <div className={`tiptap-editor-wrapper ${className || ''}`}>
