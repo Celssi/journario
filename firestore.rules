@@ -30,7 +30,8 @@ service cloud.firestore {
       // Users can delete their own document
       allow delete: if isOwner(userId);
       
-      // Journal entries subcollection
+      // Journal entries subcollection.
+      // Free-tier item counts are enforced in the app, not here.
       match /journal/{entryId} {
         // Users can read their own journal entries
         allow read: if isOwner(userId);

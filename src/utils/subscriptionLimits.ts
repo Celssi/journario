@@ -1,4 +1,5 @@
-// Free tier limits
+// Free tier limits. Enforced in MobX stores before writes. Firestore rules
+// cannot count subcollection documents, so these are not security boundaries.
 export const FREE_TIER_LIMITS = {
   JOURNAL_ENTRIES: 5,
   TASK_ITEMS: 10,

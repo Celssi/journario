@@ -6,7 +6,7 @@ import { auth, db } from '@/lib/firebase-admin';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
 
 const BATCH_SIZE = 100;
-const USER_SUBCOLLECTIONS = ['journal', 'tasks', 'tags'] as const;
+const USER_SUBCOLLECTIONS = ['journal', 'tasks', 'tagPresets'] as const;
 
 /**
  * Recursively delete a collection in batches (Firestore does not auto-delete subcollections)
