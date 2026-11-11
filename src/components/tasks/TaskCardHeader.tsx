@@ -1,5 +1,7 @@
 'use client';
 
+import type { TFunction } from 'i18next';
+
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/Button';
@@ -33,7 +35,7 @@ interface TaskCardHeaderProps {
   priorityLabel: string;
   onToggleComplete: () => void;
   onDelete: () => void;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: TFunction;
 }
 
 function TaskRecurrenceBadge({
@@ -45,7 +47,7 @@ function TaskRecurrenceBadge({
   frequency: 'daily' | 'weekly' | 'monthly' | 'yearly' | 'none';
   interval: number;
   scheduleType?: 'fromDueDate' | 'fromCompletion' | null;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: TFunction;
 }) {
   const unitKey =
     frequency === 'daily'

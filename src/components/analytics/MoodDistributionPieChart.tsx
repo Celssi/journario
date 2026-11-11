@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
 import { useMemo } from 'react';
@@ -6,8 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { moodEmojis } from '@/lib/moods';
 
 import { moodChartColor } from './constants';
-
-type Translate = (key: string, options?: Record<string, string | number>) => string;
 
 interface MoodPieDatum {
   [key: string]: unknown;
@@ -32,7 +31,7 @@ function buildMoodPieData(entriesByMood: Record<string, number>): MoodPieDatum[]
 interface Props {
   journalEntriesByMood: Record<string, number>;
   getMoodLabel: (mood: string) => string;
-  t: Translate;
+  t: TFunction;
 }
 
 export function MoodDistributionPieCard({ journalEntriesByMood, getMoodLabel, t }: Props) {

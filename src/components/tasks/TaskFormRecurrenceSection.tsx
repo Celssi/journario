@@ -1,5 +1,7 @@
 'use client';
 
+import type { TFunction } from 'i18next';
+
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 
@@ -13,7 +15,7 @@ type RecurrenceValue = {
 interface TaskFormRecurrenceSectionProps {
   recurrence: RecurrenceValue;
   onRecurrenceChange?: (value: RecurrenceValue) => void;
-  t: (key: string, options?: Record<string, unknown>) => string;
+  t: TFunction;
 }
 
 export function TaskFormRecurrenceSection({

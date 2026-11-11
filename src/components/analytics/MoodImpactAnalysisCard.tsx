@@ -1,10 +1,9 @@
+import type { TFunction } from 'i18next';
 import { toJS } from 'mobx';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { moodEmojis } from '@/lib/moods';
 import type { Analytics } from '@/models/analytics';
-
-type Translate = (key: string, options?: Record<string, string | number>) => string;
 
 const MOOD_ORDER: Record<string, number> = {
   excited: 8,
@@ -21,7 +20,7 @@ const MOOD_ORDER: Record<string, number> = {
 interface Props {
   moodTaskCorrelation: Analytics['moodTaskCorrelation'];
   getMoodLabel: (mood: string) => string;
-  t: Translate;
+  t: TFunction;
 }
 
 export function MoodImpactAnalysisCard({ moodTaskCorrelation, getMoodLabel, t }: Props) {
