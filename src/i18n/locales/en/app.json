@@ -11,13 +11,15 @@
       "journalEntries": "Journal Entries",
       "completedTasks": "Completed Tasks",
       "pendingTasks": "Pending Tasks",
-      "streak": "Day Streak",
       "hints": {
         "entriesPerWeek": "{{value}} per week on average",
         "completedCount": "{{count}} completed",
-        "streakDays": "days in a row",
-        "streakStart": "Start a streak today"
-      }
+        "thisWeek": "writing days",
+        "streakNow_one": "{{count}} day in a row",
+        "streakNow_other": "{{count}} days in a row"
+      },
+      "thisWeek": "This week",
+      "thisWeekValue": "{{written}}/{{goal}}"
     },
     "recentEntries": {
       "title": "Recent Journal Entries",
@@ -52,6 +54,37 @@
       "yearsAgo_other": "{{count}} years ago you wrote",
       "untitled": "Untitled entry",
       "open": "Open entry"
+    },
+    "rhythm": {
+      "title": "Writing rhythm",
+      "goal_one": "{{count}} day a week",
+      "goal_other": "{{count}} days a week",
+      "goalLess": "Lower the weekly goal",
+      "goalMore": "Raise the weekly goal",
+      "days": {
+        "0": "Su",
+        "1": "Mo",
+        "2": "Tu",
+        "3": "We",
+        "4": "Th",
+        "5": "Fr",
+        "6": "Sa"
+      },
+      "written": "written",
+      "notWritten": "no entry",
+      "met": "Weekly goal reached: {{written}}/{{goal}} days. 🌱",
+      "progress": "{{written}}/{{goal}} writing days this week. Every day counts, and missed days never reset anything.",
+      "weeksInRow_one": "{{count}} week in a row on goal.",
+      "weeksInRow_other": "{{count}} weeks in a row on goal."
+    },
+    "garden": {
+      "title": "Your year garden",
+      "flowers_one": "{{count}} flower in the past year",
+      "flowers_other": "{{count}} flowers in the past year",
+      "aria_one": "Year garden: {{count}} writing day",
+      "aria_other": "Year garden: {{count}} writing days",
+      "noMood": "No mood",
+      "hint": "Every writing day grows a flower, coloured by that day’s mood. Every flower belongs in the garden."
     }
   },
   "landing": {
@@ -471,6 +504,38 @@
       "d90": "90 d",
       "y1": "1 y",
       "all": "All"
+    },
+    "insights": {
+      "title": "Insights",
+      "weekdays": {
+        "0": "on Sundays",
+        "1": "on Mondays",
+        "2": "on Tuesdays",
+        "3": "on Wednesdays",
+        "4": "on Thursdays",
+        "5": "on Fridays",
+        "6": "on Saturdays"
+      },
+      "moodTrend": {
+        "title": "Mood direction",
+        "locked_one": "{{count}} more entry with a mood to see where your mood is heading.",
+        "locked_other": "{{count}} more entries with a mood to see where your mood is heading.",
+        "result": "Your mood over time is shown in the chart below."
+      },
+      "weekday": {
+        "title": "Brightest day of the week",
+        "locked_one": "{{count}} more entry with a mood to see which weekday is brightest for you.",
+        "locked_other": "{{count}} more entries with a mood to see which weekday is brightest for you.",
+        "result": "Your mood tends to be at its best {{day}}.",
+        "none": "Write on different weekdays to see the difference."
+      },
+      "tags": {
+        "title": "Tags of good days",
+        "locked_one": "{{count}} more entry with a mood and a tag to see what goes with your good days.",
+        "locked_other": "{{count}} more entries with a mood and a tag to see what goes with your good days.",
+        "result": "Your best days often go with: {{tags}}.",
+        "none": "Use the same tags more often and patterns will start to show."
+      }
     }
   }
 }

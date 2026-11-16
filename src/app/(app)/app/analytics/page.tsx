@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { AnalyticsOverviewMiniCards } from '@/components/analytics/AnalyticsOverviewMiniCards';
+import { InsightsCard } from '@/components/analytics/InsightsCard';
 import { JournalEntriesByMonthCard } from '@/components/analytics/JournalEntriesByMonthCard';
 import { JournalEntriesByMoodCard } from '@/components/analytics/JournalEntriesByMoodCard';
 import { MoodDistributionPieCard } from '@/components/analytics/MoodDistributionPieCard';
@@ -102,6 +103,8 @@ export default observer(function AnalyticsPage() {
           moodEntries={AnalyticsStore.moodEntries}
           t={t}
         />
+
+        <InsightsCard />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <JournalEntriesByMonthCard

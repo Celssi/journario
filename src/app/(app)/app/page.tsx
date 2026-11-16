@@ -7,6 +7,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { DashboardQuickAdd } from '@/components/dashboard/DashboardQuickAdd';
 import { OnThisDayCard } from '@/components/dashboard/OnThisDayCard';
+import { RhythmGardenCard } from '@/components/dashboard/RhythmGardenCard';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
 import { AppPage } from '@/components/layout/AppPage';
 import { NewTaskModal } from '@/components/tasks/NewTaskModal';
@@ -23,11 +24,13 @@ import {
   AnalyticsStore,
   ErrorStore,
   JournalStore,
+  SettingsStore,
   TagStore,
   TasksStore,
   UserStore,
 } from '@/stores';
 import { isAutoDateTitle } from '@/utils/entryTitle';
+import { weeklyGoalFromSettings, weeklyRhythm } from '@/utils/journalGame';
 import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 import { shouldShowPriorityBadge } from '@/utils/taskUtils';
 import { Task, groupTasks } from '@/utils/tasks';
@@ -130,6 +133,12 @@ export default observer(function DashboardPage() {
   }
 
   const { analytics } = AnalyticsStore;
+  const rhythm = weeklyRhythm(
+    JournalStore.entries,
+    new Date(),
+    weeklyGoalFromSettings(SettingsStore.settings.weeklyGoal),
+    SettingsStore.settings.weekStartsOn ?? 1
+  );
 
   return (
     <AppPage>
@@ -217,12 +226,15 @@ export default observer(function DashboardPage() {
         />
 
         <MiniCard
-          title={t('app.dashboard.stats.streak')}
-          value={analytics.journalStreak}
+          title={t('app.dashboard.stats.thisWeek')}
+          value={t('app.dashboard.stats.thisWeekValue', {
+            written: rhythm.written,
+            goal: rhythm.goal,
+          })}
           hint={
-            analytics.journalStreak > 0
-              ? t('app.dashboard.stats.hints.streakDays')
-              : t('app.dashboard.stats.hints.streakStart')
+            analytics.journalStreak > 1
+              ? t('app.dashboard.stats.hints.streakNow', { count: analytics.journalStreak })
+              : t('app.dashboard.stats.hints.thisWeek')
           }
           icon={
             <svg
@@ -236,12 +248,14 @@ export default observer(function DashboardPage() {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d="M13 10V3L4 14h7v7l9-11h-7z"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
           }
         />
       </div>
+
+      <RhythmGardenCard />
 
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -82,7 +82,7 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
           <div
             role="tablist"
             aria-label={t('app.dashboard.quickAdd.title')}
-            className="inline-flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800"
+            className="flex w-full rounded-xl bg-slate-100 p-1 sm:inline-flex sm:w-auto dark:bg-slate-800"
           >
             {tabs.map(({ id, label, Icon }) => {
               const active = mode === id;
@@ -93,7 +93,7 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setMode(id)}
-                  className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-sm sm:min-h-[36px] sm:flex-none sm:justify-start font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                     active
                       ? 'bg-white text-blue-800 shadow-sm dark:bg-slate-700 dark:text-blue-200'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-200'

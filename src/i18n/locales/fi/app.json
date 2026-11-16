@@ -11,13 +11,15 @@
       "journalEntries": "Päiväkirjamerkinnät",
       "completedTasks": "Valmiit tehtävät",
       "pendingTasks": "Avoimet tehtävät",
-      "streak": "Päiväputki",
       "hints": {
         "entriesPerWeek": "{{value}} viikossa keskimäärin",
         "completedCount": "{{count}} valmiina",
-        "streakDays": "päivää peräkkäin",
-        "streakStart": "Aloita putki tänään"
-      }
+        "thisWeek": "kirjoituspäivää",
+        "streakNow_one": "{{count}} päivä putkeen",
+        "streakNow_other": "{{count}} päivää putkeen"
+      },
+      "thisWeek": "Tämä viikko",
+      "thisWeekValue": "{{written}}/{{goal}}"
     },
     "recentEntries": {
       "title": "Viimeisimmät merkinnät",
@@ -52,6 +54,37 @@
       "yearsAgo_other": "{{count}} vuotta sitten kirjoitit",
       "untitled": "Nimetön merkintä",
       "open": "Avaa merkintä"
+    },
+    "rhythm": {
+      "title": "Kirjoitusrytmi",
+      "goal_one": "{{count}} päivä viikossa",
+      "goal_other": "{{count}} päivää viikossa",
+      "goalLess": "Pienennä viikkotavoitetta",
+      "goalMore": "Kasvata viikkotavoitetta",
+      "days": {
+        "0": "Su",
+        "1": "Ma",
+        "2": "Ti",
+        "3": "Ke",
+        "4": "To",
+        "5": "Pe",
+        "6": "La"
+      },
+      "written": "kirjoitettu",
+      "notWritten": "ei merkintää",
+      "met": "Viikon tavoite täynnä: {{written}}/{{goal}} päivää. 🌱",
+      "progress": "{{written}}/{{goal}} kirjoituspäivää tällä viikolla. Jokainen päivä lasketaan, väliin jääneet eivät nollaa mitään.",
+      "weeksInRow_one": "{{count}} viikko peräkkäin tavoitteessa.",
+      "weeksInRow_other": "{{count}} viikkoa peräkkäin tavoitteessa."
+    },
+    "garden": {
+      "title": "Vuoden puutarha",
+      "flowers_one": "{{count}} kukka viimeisen vuoden aikana",
+      "flowers_other": "{{count}} kukkaa viimeisen vuoden aikana",
+      "aria_one": "Vuoden puutarha: {{count}} kirjoituspäivä",
+      "aria_other": "Vuoden puutarha: {{count}} kirjoituspäivää",
+      "noMood": "Ei mielialaa",
+      "hint": "Jokainen kirjoituspäivä kasvattaa kukan, ja sen väri kertoo päivän mielialan. Jokainen kukka kuuluu puutarhaan."
     }
   },
   "landing": {
@@ -471,6 +504,38 @@
       "d90": "90 pv",
       "y1": "1 v",
       "all": "Kaikki"
+    },
+    "insights": {
+      "title": "Oivallukset",
+      "weekdays": {
+        "0": "sunnuntaisin",
+        "1": "maanantaisin",
+        "2": "tiistaisin",
+        "3": "keskiviikkoisin",
+        "4": "torstaisin",
+        "5": "perjantaisin",
+        "6": "lauantaisin"
+      },
+      "moodTrend": {
+        "title": "Mielialan suunta",
+        "locked_one": "Vielä {{count}} merkintä mielialalla, niin näet mielialasi suunnan.",
+        "locked_other": "Vielä {{count}} merkintää mielialalla, niin näet mielialasi suunnan.",
+        "result": "Mielialasi kehitys näkyy alla olevassa kaaviossa."
+      },
+      "weekday": {
+        "title": "Viikon valoisin päivä",
+        "locked_one": "Vielä {{count}} merkintä mielialalla, niin näet, mikä viikonpäivä on sinulle valoisin.",
+        "locked_other": "Vielä {{count}} merkintää mielialalla, niin näet, mikä viikonpäivä on sinulle valoisin.",
+        "result": "Mielialasi on keskimäärin parhaimmillaan {{day}}.",
+        "none": "Kirjoita eri viikonpäivinä, niin näet eron."
+      },
+      "tags": {
+        "title": "Hyvien päivien tunnisteet",
+        "locked_one": "Vielä {{count}} merkintä mielialalla ja tunnisteella, niin näet, mitkä asiat liittyvät hyviin päiviisi.",
+        "locked_other": "Vielä {{count}} merkintää mielialalla ja tunnisteella, niin näet, mitkä asiat liittyvät hyviin päiviisi.",
+        "result": "Parhaat päiväsi liittyvät usein näihin: {{tags}}.",
+        "none": "Käytä samoja tunnisteita useammin, niin yhteydet alkavat näkyä."
+      }
     }
   }
 }
