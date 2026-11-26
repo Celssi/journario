@@ -47,8 +47,6 @@
       "enterHint": "Enter tallentaa",
       "openEditor": "Avaa koko editori",
       "dueLabel": "Määräpäivä",
-      "dueToday": "Tänään",
-      "dueTomorrow": "Huomenna",
       "pickDate": "Valitse päivä",
       "dueTime": "Kellonaika",
       "clearDue": "Poista määräpäivä"

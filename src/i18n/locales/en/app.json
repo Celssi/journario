@@ -47,8 +47,6 @@
       "enterHint": "Enter saves",
       "openEditor": "Open full editor",
       "dueLabel": "Due date",
-      "dueToday": "Today",
-      "dueTomorrow": "Tomorrow",
       "pickDate": "Pick a date",
       "dueTime": "Time",
       "clearDue": "Clear due date"
