@@ -45,7 +45,13 @@
       "modeEntry": "Merkintä",
       "modeTask": "Tehtävä",
       "enterHint": "Enter tallentaa",
-      "openEditor": "Avaa koko editori"
+      "openEditor": "Avaa koko editori",
+      "dueLabel": "Määräpäivä",
+      "dueToday": "Tänään",
+      "dueTomorrow": "Huomenna",
+      "pickDate": "Valitse päivä",
+      "dueTime": "Kellonaika",
+      "clearDue": "Poista määräpäivä"
     },
     "onThisDay": {
       "title": "Tänä päivänä",

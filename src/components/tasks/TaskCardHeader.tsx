@@ -97,19 +97,22 @@ function TaskCardDate({
   );
 }
 
-function TaskCheckbox({
+export function TaskCheckbox({
   isCompleted,
   onToggle,
   t,
+  disabled,
 }: {
   isCompleted: boolean;
   onToggle: () => void;
   t: TaskCardHeaderProps['t'];
+  disabled?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onToggle}
+      disabled={disabled}
       aria-label={isCompleted ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
       className="group/check -m-2.5 flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full"
     >

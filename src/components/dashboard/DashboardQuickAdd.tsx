@@ -7,8 +7,10 @@ import { FormEvent, useState } from 'react';
 
 import Link from 'next/link';
 
+import { QuickDuePicker } from '@/components/dashboard/QuickDuePicker';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Composer } from '@/components/ui/Composer';
+import { useTodayDateString } from '@/hooks/useTodayDateString';
 import { useTranslation } from '@/hooks/useTranslation';
 import { JournalStore, TasksStore } from '@/stores';
 
@@ -23,6 +25,9 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
   const [mode, setMode] = useState<Mode>('task');
   const [value, setValue] = useState('');
   const [adding, setAdding] = useState(false);
+  const [dueDate, setDueDate] = useState('');
+  const [dueTime, setDueTime] = useState('');
+  const today = useTodayDateString();
 
   const placeholder =
     mode === 'entry'
@@ -44,8 +49,15 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
           onCreated?.();
         }
       } else {
-        await TasksStore.addTask({ title: text, priority: 'medium' });
+        await TasksStore.addTask({
+          title: text,
+          priority: 'medium',
+          dueDate: dueDate ? new Date(dueDate) : null,
+          dueTime: dueDate && dueTime ? dueTime : null,
+        });
         setValue('');
+        setDueDate('');
+        setDueTime('');
         onCreated?.();
       }
     } catch (error) {
@@ -103,6 +115,16 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
           submitLabel={submitLabel}
           busy={adding}
         />
+
+        {mode === 'task' && (
+          <QuickDuePicker
+            today={today}
+            dueDate={dueDate}
+            dueTime={dueTime}
+            onDueDateChange={setDueDate}
+            onDueTimeChange={setDueTime}
+          />
+        )}
 
         {mode === 'entry' && (
           <div className="flex justify-end">

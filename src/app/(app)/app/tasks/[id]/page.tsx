@@ -9,6 +9,7 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import { useParams } from 'next/navigation';
 
 import { AppPage } from '@/components/layout/AppPage';
+import { TaskCheckbox } from '@/components/tasks/TaskCardHeader';
 import { TaskDetailHeader } from '@/components/tasks/TaskDetailHeader';
 import { TaskPriorityBadge } from '@/components/tasks/TaskPriorityBadge';
 import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
@@ -20,6 +21,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { auth, db } from '@/lib/firebase';
 import { Task } from '@/models/task';
 import { ErrorStore } from '@/stores';
+import { setTaskCompleted } from '@/utils/taskCompletion';
 import { formatDueDateTime } from '@/utils/taskUtils';
 
 export default function TaskPage() {
@@ -28,6 +30,7 @@ export default function TaskPage() {
   const [task, setTask] = useState<Task | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [toggling, setToggling] = useState(false);
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -86,6 +89,19 @@ export default function TaskPage() {
     };
   }, [user, params?.id, t]);
 
+  const toggleComplete = async () => {
+    if (!task) return;
+    const completed = !task.completed;
+    setToggling(true);
+    try {
+      if (await setTaskCompleted(task, completed)) {
+        setTask({ ...task, completed, completedAt: completed ? new Date() : null });
+      }
+    } finally {
+      setToggling(false);
+    }
+  };
+
   if (loading) {
     return <PageSkeleton variant="detail" />;
   }
@@ -105,32 +121,22 @@ export default function TaskPage() {
       <Card className="hover:shadow-md transition-shadow duration-200">
         <CardContent className="p-6 space-y-6">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div
-                className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+            <div className="flex items-center gap-3 mb-4">
+              <TaskCheckbox
+                isCompleted={task.completed}
+                onToggle={toggleComplete}
+                disabled={toggling}
+                t={t}
+              />
+              <h1
+                className={`text-2xl font-bold ${
                   task.completed
-                    ? 'bg-emerald-500 border-emerald-500'
-                    : 'border-gray-300 dark:border-gray-600'
+                    ? 'text-gray-500 line-through dark:text-gray-400'
+                    : 'text-gray-800 dark:text-gray-100'
                 }`}
               >
-                {task.completed && (
-                  <svg
-                    className="w-3 h-3 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M5 13l4 4L19 7"
-                    ></path>
-                  </svg>
-                )}
-              </div>
-              <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{task.title}</h1>
+                {task.title}
+              </h1>
             </div>
 
             <div className="flex flex-wrap gap-2 mb-4">

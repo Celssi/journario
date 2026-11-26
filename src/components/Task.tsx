@@ -8,6 +8,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { showError, showSuccess } from '@/lib/toast';
 import { omitTaskId } from '@/models/task';
 import { ErrorStore, TasksStore, UIStore } from '@/stores';
+import { calculateNextDueDate, setTaskCompleted } from '@/utils/taskCompletion';
 
 interface TaskProps {
   task: {
@@ -30,32 +31,6 @@ interface TaskProps {
     } | null;
   };
   onUpdate?: () => void;
-}
-
-function calculateNextDueDate(
-  currentDueDate: Date,
-  frequency: string,
-  interval: number,
-  scheduleType?: 'fromDueDate' | 'fromCompletion' | null
-): Date {
-  const baseDate = scheduleType === 'fromCompletion' ? new Date() : new Date(currentDueDate);
-  const nextDate = new Date(baseDate);
-
-  switch (frequency) {
-    case 'daily':
-      nextDate.setDate(nextDate.getDate() + interval);
-      break;
-    case 'weekly':
-      nextDate.setDate(nextDate.getDate() + interval * 7);
-      break;
-    case 'monthly':
-      nextDate.setMonth(nextDate.getMonth() + interval);
-      break;
-    case 'yearly':
-      nextDate.setFullYear(nextDate.getFullYear() + interval);
-      break;
-  }
-  return nextDate;
 }
 
 function getPriorityColor(priority?: 'low' | 'medium' | 'high') {
@@ -130,31 +105,7 @@ export function Task({ task, onUpdate }: TaskProps) {
     UIStore.setLoading(`completeTask_${task.id}`, true);
 
     try {
-      if (newStatus && task.recurrence) {
-        const currentDueDate =
-          task.dueDate instanceof Date ? task.dueDate : new Date(task.dueDate as string);
-        const nextDueDate = calculateNextDueDate(
-          currentDueDate,
-          task.recurrence.frequency,
-          task.recurrence.interval,
-          task.recurrence.scheduleType || 'fromDueDate'
-        );
-
-        if (task.recurrence.endDate && nextDueDate > task.recurrence.endDate) {
-          await TasksStore.updateTaskStatus(task.id, true);
-        } else {
-          await TasksStore.addTask({
-            ...omitTaskId(task),
-            completed: false,
-            skipped: false,
-            dueDate: nextDueDate,
-            dueTime: task.dueTime,
-          });
-          await TasksStore.updateTaskStatus(task.id, true);
-        }
-      } else {
-        await TasksStore.updateTaskStatus(task.id, newStatus);
-      }
+      await setTaskCompleted(task, newStatus);
 
       if (onUpdate) {
         onUpdate();

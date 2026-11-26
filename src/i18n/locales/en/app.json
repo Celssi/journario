@@ -45,7 +45,13 @@
       "modeEntry": "Entry",
       "modeTask": "Task",
       "enterHint": "Enter saves",
-      "openEditor": "Open full editor"
+      "openEditor": "Open full editor",
+      "dueLabel": "Due date",
+      "dueToday": "Today",
+      "dueTomorrow": "Tomorrow",
+      "pickDate": "Pick a date",
+      "dueTime": "Time",
+      "clearDue": "Clear due date"
     },
     "onThisDay": {
       "title": "On this day",
