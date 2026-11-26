@@ -44,6 +44,11 @@ export async function POST(request: NextRequest) {
       USER_SUBCOLLECTIONS.map(subName => deleteCollection(userRef.collection(subName)))
     );
 
+    const feedToken = (await userRef.get()).data()?.calendarFeedToken;
+    if (typeof feedToken === 'string' && feedToken) {
+      await db.collection('calendarFeeds').doc(feedToken).delete();
+    }
+
     await Promise.all([userRef.delete(), auth.deleteUser(userId)]);
 
     return NextResponse.json({ success: true });

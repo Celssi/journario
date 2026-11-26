@@ -15,6 +15,7 @@ import {
   ProfileSubscriptionCard,
 } from '@/app/(auth)/profile/ProfileSections';
 import { AppPage } from '@/components/layout/AppPage';
+import { CalendarFeedCard } from '@/components/profile/CalendarFeedCard';
 import { ExportDataCard } from '@/components/profile/ExportDataCard';
 import { PrivacyDataCard } from '@/components/profile/PrivacyDataCard';
 import { TimezoneSelect } from '@/components/profile/TimezoneSelect';
@@ -231,6 +232,8 @@ const ProfilePage = observer(() => {
               t={t}
             />
           )}
+
+          <CalendarFeedCard />
 
           <ProfileSubscriptionCard isPremium={currentUser.isPremium} t={t} />
 

@@ -21,7 +21,7 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
   onCreated?: () => void;
 }) {
   const { t } = useTranslation();
-  const [mode, setMode] = useState<Mode>('entry');
+  const [mode, setMode] = useState<Mode>('task');
   const [value, setValue] = useState('');
   const [adding, setAdding] = useState(false);
   const [limitType, setLimitType] = useState<'journal' | 'task' | null>(null);
@@ -66,8 +66,8 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
   };
 
   const tabs: { id: Mode; label: string; Icon: typeof NotebookPen }[] = [
-    { id: 'entry', label: t('app.dashboard.quickAdd.modeEntry'), Icon: NotebookPen },
     { id: 'task', label: t('app.dashboard.quickAdd.modeTask'), Icon: CheckSquare },
+    { id: 'entry', label: t('app.dashboard.quickAdd.modeEntry'), Icon: NotebookPen },
   ];
 
   return (
