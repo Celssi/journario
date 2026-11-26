@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
 import React, { FormEvent, useState } from 'react';
@@ -54,6 +55,7 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(
             placeholder={t('app.tasks.addPlaceholder')}
             submitLabel={t('app.dashboard.quickAdd.addTask')}
             busy={addingTask}
+            icon={Plus}
           />
           {onOpenFullForm && (
             <div className="mt-2 flex justify-end">

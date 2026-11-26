@@ -5,7 +5,7 @@ import React from 'react';
 import { Button } from '@/components/ui/Button';
 import { ClientDateText } from '@/components/ui/ClientDateText';
 import { Disclosure } from '@/components/ui/Disclosure';
-import { Input } from '@/components/ui/Input';
+import { SearchField } from '@/components/ui/SearchField';
 import { Select } from '@/components/ui/Select';
 import { TagFilter } from '@/components/ui/TagFilter';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -35,13 +35,11 @@ export const JournalFilters: React.FC<JournalFiltersProps> = observer(
       <div className={`space-y-4 ${className || ''}`}>
         <div>
           <div className="min-w-0">
-            <Input
-              type="search"
+            <SearchField
               placeholder={t('app.journal.search.placeholder')}
-              aria-label={t('app.journal.search.label')}
+              ariaLabel={t('app.journal.search.label')}
               value={searchQuery}
-              onChange={e => JournalStore.setSearchQuery(e.target.value)}
-              fullWidth
+              onChange={value => JournalStore.setSearchQuery(value)}
             />
           </div>
         </div>
