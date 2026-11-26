@@ -127,8 +127,6 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
           return t('auth.profile.notifications.errors.permissionTimeout');
         case 'push_not_configured':
           return t('auth.profile.notifications.errors.pushNotConfigured');
-        case 'other_device_conflict':
-          return t('auth.profile.notifications.errors.otherDeviceConflict');
         case 'unauthorized':
           return t('auth.profile.notifications.errors.unauthorized');
         case 'endpoint_required':
@@ -218,13 +216,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
 
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { code?: string };
-        const code =
-          data.code ||
-          (res.status === 409
-            ? 'other_device_conflict'
-            : res.status === 401
-              ? 'unauthorized'
-              : 'internal');
+        const code = data.code || (res.status === 401 ? 'unauthorized' : 'internal');
         updateState({ error: getErrorMessage(code) });
         return false;
       }

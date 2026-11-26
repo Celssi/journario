@@ -33,7 +33,6 @@ export async function POST(request: Request) {
     }
 
     const userRef = db.collection('users').doc(uid);
-    const userDoc = await userRef.get();
 
     const newSubscription = {
       endpoint,
@@ -42,29 +41,7 @@ export async function POST(request: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    let pushSubscriptions: Array<{
-      endpoint: string;
-      expirationTime: number | null;
-      keys: { p256dh: string; auth: string };
-      createdAt: string;
-    }> = [];
-
-    if (userDoc.exists) {
-      pushSubscriptions = userDoc.data()?.pushSubscriptions || [];
-    }
-
-    const otherSubscriptions = pushSubscriptions.filter(s => s.endpoint !== endpoint);
-
-    if (otherSubscriptions.length > 0) {
-      return NextResponse.json(
-        {
-          code: 'other_device_conflict',
-        },
-        { status: 409 }
-      );
-    }
-
-    // Always keep at most one subscription per user (this one)
+    // One device per user: a newly enabled device replaces the previous one.
     await userRef.set(
       {
         pushSubscriptions: [newSubscription],
