@@ -277,7 +277,6 @@
       "dueTime": "Määräaika",
       "firstOccurrence": "Ensimmäinen kerta",
       "endDate": "Päättymispäivä (valinnainen)",
-      "notificationTime": "Lähetä ilmoituksia",
       "priorityLabel": "Prioriteetti",
       "tags": "Tunnisteet",
       "tagsPlaceholder": "työ, henkilökohtainen, kiireellinen",
@@ -383,8 +382,7 @@
       "renameFailed": "Tunnisteen nimeäminen epäonnistui",
       "mergeFailed": "Tunnisteiden yhdistäminen epäonnistui",
       "colorFailed": "Tunnisteen värin päivitys epäonnistui",
-      "deleteFailed": "Tunnisteen poistaminen epäonnistui",
-      "limitReached": "Olet saavuttanut ilmaisen tason tunnisterajan."
+      "deleteFailed": "Tunnisteen poistaminen epäonnistui"
     },
     "colorFor": "Väri: {{color}}",
     "colors": {

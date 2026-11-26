@@ -16,10 +16,8 @@ import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { formatDate } from '@/utils/formatDate';
 import { formatLocalDateKey } from '@/utils/journalUtils';
-import { hasReachedJournalLimit } from '@/utils/subscriptionLimits';
 
 import ErrorStore from './ErrorStore';
-import UserStore from './UserStore';
 
 class JournalStore {
   entries: JournalEntry[] = [];
@@ -197,11 +195,6 @@ class JournalStore {
     if (!content.trim()) {
       this.setError(i18n.t('app.journal.new.errors.contentRequired'));
       return null;
-    }
-
-    // Check for free tier limits
-    if (hasReachedJournalLimit(this.entries.length, UserStore.currentUser?.isPremium)) {
-      return 'limit-reached';
     }
 
     try {

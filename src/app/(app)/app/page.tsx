@@ -16,7 +16,6 @@ import { MiniCard } from '@/components/ui/MiniCard';
 import { MoodScoreMiniCard } from '@/components/ui/MoodScoreMiniCard';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { RecentList } from '@/components/ui/RecentList';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { moodEmojis } from '@/lib/moods';
@@ -27,11 +26,9 @@ import {
   SettingsStore,
   TagStore,
   TasksStore,
-  UserStore,
 } from '@/stores';
 import { isAutoDateTitle } from '@/utils/entryTitle';
 import { weeklyGoalFromSettings, weeklyRhythm } from '@/utils/journalGame';
-import { hasReachedJournalLimit, hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 import { shouldShowPriorityBadge } from '@/utils/taskUtils';
 import { Task, groupTasks } from '@/utils/tasks';
 
@@ -68,10 +65,8 @@ function getDashboardPendingTasks(tasks: Task[]): Task[] {
 
 export default observer(function DashboardPage() {
   const [user, userLoading] = useAuthState(auth);
-  const [showJournalLimitDialog, setShowJournalLimitDialog] = useState(false);
   const [showNewJournalModal, setShowNewJournalModal] = useState(false);
   const [showNewTaskModal, setShowNewTaskModal] = useState(false);
-  const [showTaskLimitDialog, setShowTaskLimitDialog] = useState(false);
   const { t } = useTranslation();
 
   const fetchData = useCallback(async () => {
@@ -105,21 +100,9 @@ export default observer(function DashboardPage() {
     userLoading ||
     ((AnalyticsStore.loading || JournalStore.loading || TasksStore.loading) && !hasDashboardData);
 
-  const handleCreateJournalEntry = () => {
-    if (hasReachedJournalLimit(JournalStore.entries.length, UserStore.currentUser?.isPremium)) {
-      setShowJournalLimitDialog(true);
-    } else {
-      setShowNewJournalModal(true);
-    }
-  };
+  const handleCreateJournalEntry = () => setShowNewJournalModal(true);
 
-  const handleCreateTask = () => {
-    if (hasReachedTaskLimit(TasksStore.tasks.length, UserStore.currentUser?.isPremium)) {
-      setShowTaskLimitDialog(true);
-    } else {
-      setShowNewTaskModal(true);
-    }
-  };
+  const handleCreateTask = () => setShowNewTaskModal(true);
 
   if (loading) {
     return (
@@ -151,16 +134,6 @@ export default observer(function DashboardPage() {
         isOpen={showNewTaskModal}
         onClose={() => setShowNewTaskModal(false)}
         onCreated={fetchData}
-      />
-      <SubscriptionLimitDialog
-        isOpen={showJournalLimitDialog}
-        onClose={() => setShowJournalLimitDialog(false)}
-        limitType="journal"
-      />
-      <SubscriptionLimitDialog
-        isOpen={showTaskLimitDialog}
-        onClose={() => setShowTaskLimitDialog(false)}
-        limitType="task"
       />
       <PageHeader
         title={

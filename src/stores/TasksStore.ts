@@ -18,10 +18,8 @@ import { auth, db } from '@/lib/firebase';
 import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { showError, showSuccess } from '@/lib/toast';
 import { Task } from '@/models/task';
-import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
 
 import ErrorStore from './ErrorStore';
-import UserStore from './UserStore';
 
 class TasksStore {
   tasks: Task[] = [];
@@ -322,11 +320,6 @@ class TasksStore {
     if (!taskData.title || !taskData.title.trim()) {
       this.setError(i18n.t('app.tasks.errors.titleRequired'));
       return null;
-    }
-
-    // Check for free tier limits
-    if (hasReachedTaskLimit(this.tasks.length, UserStore.currentUser?.isPremium)) {
-      return 'limit-reached';
     }
 
     try {

@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -150,55 +148,6 @@ export function ProfilePasswordCard({
 
         {passwordError && <p className="text-red-500 text-sm">{passwordError}</p>}
         {passwordSuccess && <p className="text-green-500 text-sm">{passwordSuccess}</p>}
-      </CardContent>
-    </Card>
-  );
-}
-
-export function ProfileSubscriptionCard({
-  isPremium,
-  t,
-}: {
-  isPremium: boolean | undefined;
-  t: Translate;
-}) {
-  return (
-    <Card className="border-gray-200 dark:border-gray-800">
-      <CardHeader>
-        <CardTitle>{t('auth.profile.subscription.title')}</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          <div>
-            <Label htmlFor="current-plan">{t('auth.profile.subscription.currentPlan')}</Label>
-            <p className="text-lg font-semibold capitalize text-gray-700 dark:text-gray-100">
-              {isPremium ? 'premium' : 'free'}
-            </p>
-            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-              {t('auth.profile.subscription.patreonInfo')}
-            </p>
-          </div>
-          <div className="space-y-2 w-full">
-            {isPremium ? (
-              <a
-                href="https://www.patreon.com/StoriesbyLauri"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full block"
-              >
-                <Button className="w-full" variant="primary">
-                  {t('auth.profile.subscription.manageSubscription')}
-                </Button>
-              </a>
-            ) : (
-              <Link href="/pricing" className="w-full block">
-                <Button className="w-full" variant="primary">
-                  {t('auth.profile.subscription.upgradeToPremium')}
-                </Button>
-              </Link>
-            )}
-          </div>
-        </div>
       </CardContent>
     </Card>
   );

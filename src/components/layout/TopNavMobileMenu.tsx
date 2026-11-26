@@ -55,14 +55,9 @@ export function TopNavMobileMenu({
             </Link>
           </>
         ) : (
-          <>
-            <Link href="/home" className={`block ${isActive('/home')}`} onClick={onClose}>
-              {t('navigation.topNav.frontpage')}
-            </Link>
-            <Link href="/pricing" className={`block ${isActive('/pricing')}`} onClick={onClose}>
-              {t('navigation.topNav.pricing')}
-            </Link>
-          </>
+          <Link href="/home" className={`block ${isActive('/home')}`} onClick={onClose}>
+            {t('navigation.topNav.frontpage')}
+          </Link>
         )}
         {user ? (
           <>

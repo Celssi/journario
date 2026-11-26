@@ -16,16 +16,13 @@ import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
 import { SearchEmptyState } from '@/components/ui/SearchEmptyState';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
-import { ErrorStore, TagStore, UserStore } from '@/stores';
-import { hasReachedTagLimit } from '@/utils/subscriptionLimits';
+import { ErrorStore, TagStore } from '@/stores';
 
 export default observer(function TagsPage() {
   const [user] = useAuthState(auth);
   const [searchQuery, setSearchQuery] = useState('');
-  const [showLimitDialog, setShowLimitDialog] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [showMergeDialog, setShowMergeDialog] = useState(false);
   const { t } = useTranslation();
@@ -50,13 +47,7 @@ export default observer(function TagsPage() {
   );
   const selectedTagSet = new Set(selectedTags);
 
-  const handleCreateTagClick = () => {
-    if (hasReachedTagLimit(TagStore.tags.length, UserStore.currentUser?.isPremium)) {
-      setShowLimitDialog(true);
-    } else {
-      TagStore.setIsCreating(true);
-    }
-  };
+  const handleCreateTagClick = () => TagStore.setIsCreating(true);
 
   if (TagStore.loading) {
     return <PageSkeleton variant="list" />;
@@ -64,11 +55,6 @@ export default observer(function TagsPage() {
 
   return (
     <AppPage>
-      <SubscriptionLimitDialog
-        isOpen={showLimitDialog}
-        onClose={() => setShowLimitDialog(false)}
-        limitType="tag"
-      />
       <TagMergeDialog
         isOpen={showMergeDialog}
         selectedNames={selectedTags}

@@ -22,11 +22,6 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/pricing" className={linkClass}>
-                {t('navigation.topNav.pricing')}
-              </Link>
-            </li>
-            <li>
               <Link href="/privacy-policy" className={linkClass}>
                 {t('navigation.footer.privacyPolicy')}
               </Link>

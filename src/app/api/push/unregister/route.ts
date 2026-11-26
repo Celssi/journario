@@ -32,7 +32,10 @@ export async function POST(request: Request) {
 
     pushSubscriptions = pushSubscriptions.filter(s => s.endpoint !== endpoint);
 
-    await userRef.set({ pushSubscriptions, updatedAt: new Date() }, { merge: true });
+    await userRef.set(
+      { pushSubscriptions, pushEnabled: pushSubscriptions.length > 0, updatedAt: new Date() },
+      { merge: true }
+    );
 
     return NextResponse.json({ success: true });
   } catch (error) {

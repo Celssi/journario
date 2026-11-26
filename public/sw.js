@@ -2,7 +2,6 @@ const CACHE_NAME = 'journario-20261111T092';
 const urlsToCache = [
   '/',
   '/blog',
-  '/pricing',
   '/privacy-policy',
   '/terms-of-service',
   '/cookie-policy',

@@ -6,7 +6,7 @@
     "cta": {
       "getStarted": "Aloita ilmaiseksi",
       "signIn": "Kirjaudu sisään",
-      "manageSubscription": "Hallinnoi tilaustasi",
+      "profile": "Avaa profiilisi",
       "openApp": "Avaa sovellus"
     }
   },
@@ -121,91 +121,10 @@
       }
     }
   },
-  "pricing": {
-    "title": "Selkeä ja läpinäkyvä hinnoittelu",
-    "subtitle": "Yksi Patreon-jäsenyys avaa Premiumin täällä — sama jäsenyys avaa myös Wryterion ja tarinat sivustolla laurimukkala.com.",
-    "unlimited": "Rajaton",
-    "free": {
-      "title": "Ilmainen",
-      "subtitle": "Satunnaiseen päiväkirjailuun",
-      "price": "€0",
-      "period": "Aina ilmainen",
-      "cta": {
-        "currentPlan": "Nykyinen suunnitelma",
-        "getStarted": "Aloita",
-        "manageSubscription": "Hallinnoi tilaustasi"
-      },
-      "features": {
-        "journalEntries": "5 päiväkirjamerkintää",
-        "taskItems": "10 tehtävää",
-        "tags": "5 tunnistetta"
-      }
-    },
-    "premium": {
-      "title": "Premium",
-      "subtitle": "Päivittäiseen päiväkirjaan ja tehtävien hallintaan kaikissa sovelluksissani",
-      "badge": "Suosittu",
-      "price": "€5",
-      "period": "kuukausi",
-      "cta": {
-        "upgrade": "Päivitä nyt",
-        "loading": "Ladataan...",
-        "getStarted": "Aloita",
-        "manageSubscription": "Hallinnoi tilaustasi"
-      },
-      "features": {
-        "journalEntries": "Päiväkirjamerkinnät",
-        "taskItems": "Tehtävät",
-        "tags": "Tunnisteet"
-      }
-    },
-    "faq": {
-      "title": "Usein kysytyt kysymykset",
-      "upgrade": {
-        "question": "Voinko päivittää tai alentaa tilausta milloin vain?",
-        "answer": "Kyllä, voit päivittää Premiumiin milloin tahansa. Jos vaihdat takaisin ilmaiseen, Premium pysyy käytössä laskutuskauden loppuun asti."
-      },
-      "cancel": {
-        "question": "Miten perun tilaukseni?",
-        "answer": "Voit perua tilauksesi milloin tahansa tilisi asetuksista. Tilauksesi pysyy aktiivisena nykyisen laskutuskauden loppuun asti."
-      },
-      "downgrade": {
-        "question": "Mitä datalleni tapahtuu, jos vaihdan ilmaiseen?",
-        "answer": "Kun vaihdat ilmaiseen, kaikki olemassa oleva data säilyy käytettävissä. Uusien merkintöjen luontia rajoitetaan vasta, kun saavutat ilmaisen suunnitelman rajat (5 päiväkirjamerkintää, 10 tehtävää ja 5 tunnistetta). Mitään ei poisteta."
-      },
-      "limitReached": {
-        "question": "Mitä tapahtuu, kun ilmainen raja täyttyy?",
-        "answer": "Voit yhä lukea, muokata ja viedä kaiken jo kirjoittamasi. Uuden päiväkirjamerkinnän, tehtävän tai tunnisteen luonti estetään, kunnes päivität Premiumiin Patreonin kautta — tai poistat jotain, jotta jäät alle 5 merkinnän / 10 tehtävän / 5 tunnisteen."
-      },
-      "bundle": {
-        "question": "Saanko pääsyn muihin sovelluksiin?",
-        "answer": "Kyllä. Sama Patreon-jäsenyys avaa Journario Premiumin, Wryterion (kirjoittamisen kumppanisovellus) ja tarinat sivustolla laurimukkala.com. Yksi jäsenyys, ei kolmea kassaa."
-      }
-    },
-    "plans": {
-      "free": {
-        "name": "Ilmainen",
-        "features": {
-          "journalEntries": "5 päiväkirjamerkintää",
-          "taskItems": "10 tehtävää",
-          "tags": "5 tunnistetta"
-        }
-      },
-      "premium": {
-        "name": "Premium",
-        "features": {
-          "journalEntries": "Rajattomasti päiväkirjamerkintöjä",
-          "taskItems": "Rajattomasti tehtäviä",
-          "tags": "Rajattomasti tunnisteita"
-        }
-      }
-    }
-  },
   "cta": {
     "title": "Valmis aloittamaan matkasi?",
     "subtitle": "Liity tuhansien käyttäjien joukkoon, jotka ovat löytäneet täydellisen digitaalisen kumppanin päiväkirjailuun ja tehtävien hallintaan.",
     "button": "Aloita ilmaiseksi",
-    "manageSubscription": "Hallinnoi tilaustasi",
     "note": "Ei luottokorttia. Peru milloin tahansa.",
     "openApp": "Avaa sovellus"
   }

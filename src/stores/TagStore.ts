@@ -14,10 +14,7 @@ import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { JournalEntry } from '@/models/journal';
 import { Task } from '@/models/task';
-import { hasReachedTagLimit } from '@/utils/subscriptionLimits';
 import { type TagColorId, replaceTagNames } from '@/utils/tagColors';
-
-import UserStore from './UserStore';
 
 export interface Tag {
   name: string;
@@ -223,14 +220,6 @@ class TagStore {
         this.setError(i18n.t('app.tags.error.tagExists'));
       });
       return false;
-    }
-
-    // Check for free tier limits
-    if (hasReachedTagLimit(this.tags.length, UserStore.currentUser?.isPremium)) {
-      runInAction(() => {
-        this.setError(i18n.t('app.tags.errors.limitReached'));
-      });
-      return 'limit-reached';
     }
 
     try {

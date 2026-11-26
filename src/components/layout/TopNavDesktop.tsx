@@ -39,14 +39,9 @@ export function TopNavDesktop({ user, isActive, theme, toggleTheme, t }: TopNavD
             </Link>
           </>
         ) : (
-          <>
-            <Link href="/home" className={isActive('/home')}>
-              {t('navigation.topNav.frontpage')}
-            </Link>
-            <Link href="/pricing" className={isActive('/pricing')}>
-              {t('navigation.topNav.pricing')}
-            </Link>
-          </>
+          <Link href="/home" className={isActive('/home')}>
+            {t('navigation.topNav.frontpage')}
+          </Link>
         )}
       </nav>
 

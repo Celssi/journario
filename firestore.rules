@@ -22,16 +22,15 @@ service cloud.firestore {
         && request.resource.data.createdAt is timestamp;
       
       // Users can update their own document
-      // Prevent users from modifying sensitive fields like subscriptionId, customerId
+      // Prevent users from modifying server-managed fields like calendarFeedToken
       // Parenthesised so the owner check applies to both branches.
       allow update: if isOwner(userId)
-        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['subscriptionId', 'customerId', 'subscriptionStatus', 'isPremium', 'calendarFeedToken']));
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['calendarFeedToken']));
       
       // Users can delete their own document
       allow delete: if isOwner(userId);
       
       // Journal entries subcollection.
-      // Free-tier item counts are enforced in the app, not here.
       match /journal/{entryId} {
         // Users can read their own journal entries
         allow read: if isOwner(userId);
@@ -77,7 +76,6 @@ service cloud.firestore {
           && (!('tags' in request.resource.data) || request.resource.data.tags is list)
           && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is timestamp || request.resource.data.dueDate == null)
           && (!('dueTime' in request.resource.data) || request.resource.data.dueTime is string || request.resource.data.dueTime == null)
-          && (!('notificationTime' in request.resource.data) || request.resource.data.notificationTime is string || request.resource.data.notificationTime == null)
           && (!('recurrence' in request.resource.data) || request.resource.data.recurrence is map || request.resource.data.recurrence == null);
         
         // Users can update their own tasks
@@ -90,7 +88,6 @@ service cloud.firestore {
           && (!('tags' in request.resource.data) || request.resource.data.tags is list)
           && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is timestamp || request.resource.data.dueDate == null)
           && (!('dueTime' in request.resource.data) || request.resource.data.dueTime is string || request.resource.data.dueTime == null)
-          && (!('notificationTime' in request.resource.data) || request.resource.data.notificationTime is string || request.resource.data.notificationTime == null)
           && (!('recurrence' in request.resource.data) || request.resource.data.recurrence is map || request.resource.data.recurrence == null)
           && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp)
           && request.resource.data.createdAt == resource.data.createdAt; // createdAt cannot be changed

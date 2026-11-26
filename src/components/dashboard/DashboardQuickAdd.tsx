@@ -9,7 +9,6 @@ import Link from 'next/link';
 
 import { Card, CardContent } from '@/components/ui/Card';
 import { Composer } from '@/components/ui/Composer';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { JournalStore, TasksStore } from '@/stores';
 
@@ -24,7 +23,6 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
   const [mode, setMode] = useState<Mode>('task');
   const [value, setValue] = useState('');
   const [adding, setAdding] = useState(false);
-  const [limitType, setLimitType] = useState<'journal' | 'task' | null>(null);
 
   const placeholder =
     mode === 'entry'
@@ -41,20 +39,12 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
       setAdding(true);
       if (mode === 'entry') {
         const result = await JournalStore.addEntry('', text, '', '');
-        if (result === 'limit-reached') {
-          setLimitType('journal');
-          return;
-        }
         if (result) {
           setValue('');
           onCreated?.();
         }
       } else {
-        const result = await TasksStore.addTask({ title: text, priority: 'medium' });
-        if (result === 'limit-reached') {
-          setLimitType('task');
-          return;
-        }
+        await TasksStore.addTask({ title: text, priority: 'medium' });
         setValue('');
         onCreated?.();
       }
@@ -72,11 +62,6 @@ export const DashboardQuickAdd = observer(function DashboardQuickAdd({
 
   return (
     <Card>
-      <SubscriptionLimitDialog
-        isOpen={limitType !== null}
-        onClose={() => setLimitType(null)}
-        limitType={limitType ?? 'journal'}
-      />
       <CardContent className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div

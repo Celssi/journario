@@ -2,7 +2,7 @@
 
 import { observer } from 'mobx-react-lite';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect } from 'react';
 
 import { TagInput } from '@/components/TagInput';
 import { TiptapEditor } from '@/components/TiptapEditor';
@@ -11,7 +11,6 @@ import { Card, CardContent, CardFooter } from '@/components/ui/Card';
 import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTodayDateString } from '@/hooks/useTodayDateString';
 import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
@@ -252,7 +251,6 @@ export const JournalEntryForm = observer(
     onCancelClick,
   }: JournalEntryFormProps) => {
     const today = useTodayDateString();
-    const [showLimitDialog, setShowLimitDialog] = useState(false);
     const { t } = useTranslation();
     const {
       handleTitleChange,
@@ -288,10 +286,7 @@ export const JournalEntryForm = observer(
       }
 
       try {
-        const result = await onSubmitAction(e);
-        if (result === 'limit-reached') {
-          setShowLimitDialog(true);
-        }
+        await onSubmitAction(e);
       } catch (err) {
         const message = err instanceof Error ? err.message : t('app.journal.new.errors.saveError');
         ErrorStore.addError(message, 'JournalEntryForm', 'error');
@@ -308,11 +303,6 @@ export const JournalEntryForm = observer(
 
     return (
       <>
-        <SubscriptionLimitDialog
-          isOpen={showLimitDialog}
-          onClose={() => setShowLimitDialog(false)}
-          limitType="journal"
-        />
         <div className={inModal ? '' : undefined}>
           <Card variant={inModal ? 'embedded' : 'default'}>
             <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-6">

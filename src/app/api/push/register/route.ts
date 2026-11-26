@@ -9,6 +9,7 @@ interface PushSubscriptionKeys {
 
 interface PushSubscriptionBody {
   endpoint: string;
+  language?: string;
   expirationTime: number | null;
   keys: PushSubscriptionKeys;
 }
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     const uid = decoded.uid;
 
     const body = (await request.json()) as PushSubscriptionBody;
-    const { endpoint, expirationTime, keys } = body;
+    const { endpoint, expirationTime, keys, language } = body;
 
     if (!endpoint || !keys?.p256dh || !keys?.auth) {
       return NextResponse.json({ code: 'invalid_subscription' }, { status: 400 });
@@ -65,7 +66,12 @@ export async function POST(request: Request) {
 
     // Always keep at most one subscription per user (this one)
     await userRef.set(
-      { pushSubscriptions: [newSubscription], updatedAt: new Date() },
+      {
+        pushSubscriptions: [newSubscription],
+        pushEnabled: true,
+        notificationLanguage: language === 'en' ? 'en' : 'fi',
+        updatedAt: new Date(),
+      },
       { merge: true }
     );
 

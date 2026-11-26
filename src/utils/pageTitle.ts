@@ -4,7 +4,6 @@ export function pageTitleKeyForPath(pathname: string): string | null {
   const exact: Record<string, string> = {
     '/': 'home',
     '/home': 'home',
-    '/pricing': 'pricing',
     '/blog': 'blog',
     '/login': 'login',
     '/register': 'register',

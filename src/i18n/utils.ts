@@ -7,7 +7,6 @@ import cookieConsent from './locales/en/cookieConsent.json';
 import landing from './locales/en/landing.json';
 import legal from './locales/en/legal.json';
 import navigation from './locales/en/navigation.json';
-import pricing from './locales/en/pricing.json';
 import appFi from './locales/fi/app.json';
 import authFi from './locales/fi/auth.json';
 import commonFi from './locales/fi/common.json';
@@ -15,7 +14,6 @@ import cookieConsentFi from './locales/fi/cookieConsent.json';
 import landingFi from './locales/fi/landing.json';
 import legalFi from './locales/fi/legal.json';
 import navigationFi from './locales/fi/navigation.json';
-import pricingFi from './locales/fi/pricing.json';
 
 /**
  * Combines all translation files into a single object
@@ -31,7 +29,6 @@ const TRANSLATIONS_BY_LANGUAGE: Record<SupportedLanguage, ResourceKey> = {
     auth,
     app,
     legal,
-    pricing,
     cookieConsent,
   },
   fi: {
@@ -41,7 +38,6 @@ const TRANSLATIONS_BY_LANGUAGE: Record<SupportedLanguage, ResourceKey> = {
     auth: authFi,
     app: appFi,
     legal: legalFi,
-    pricing: pricingFi,
     cookieConsent: cookieConsentFi,
   },
 };

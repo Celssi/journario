@@ -31,7 +31,6 @@
     "html-react-parser": "^6.1.9",
     "i18next": "^27.1.1",
     "i18next-browser-languagedetector": "^8.3.0",
-    "iron-session": "^9.0.1",
     "isomorphic-dompurify": "^4.7.0",
     "lucide-react": "^1.72.0",
     "mobx": "^7.1.6",
@@ -44,7 +43,8 @@
     "react-markdown": "^10.1.0",
     "react-toastify": "^11.2.0",
     "recharts": "^3.10.1",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.0",
+    "web-push": "^4.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -52,6 +52,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
     "oxlint": "^1.93.0",
     "prettier": "^3.9.10",
     "react-doctor": "^0.9.22",

@@ -5,7 +5,6 @@ const LOCAL_STORAGE_KEY = 'journario_settings';
 interface Settings {
   theme: 'light' | 'dark' | 'system';
   language: string;
-  notifications: boolean;
   weekStartsOn: number; // 0 for Sunday, 1 for Monday, etc.
   defaultTaskPriority: 'low' | 'medium' | 'high';
   [key: string]: unknown; // Allow for custom settings
@@ -14,7 +13,6 @@ interface Settings {
 const defaultSettings: Settings = {
   theme: 'system',
   language: 'en',
-  notifications: true,
   weekStartsOn: 1, // Monday
   defaultTaskPriority: 'medium',
 };

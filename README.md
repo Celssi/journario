@@ -50,14 +50,33 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-### Web Push (Optional)
+### Web Push task reminders (optional)
 
-Browser push subscriptions use the Web Push API. Add to `.env.local`:
+Devices that turn on notifications on the profile page get a push reminder 30 minutes before a task's due time, or at 08:00 (user's time zone) on the due date when the task has no time. Cloud Scheduler calls `POST /api/cron/send-task-reminders` every 30 minutes; Cloud Run can scale to zero in between.
 
-- `VAPID_PRIVATE_KEY` – from `npx web-push generate-vapid-keys`
-- `NEXT_PUBLIC_FIREBASE_VAPID_KEY` or `NEXT_PUBLIC_VAPID_PUBLIC_KEY` – public key for the client
+Environment (`.env.local`, or Secret Manager in production):
 
-In production, store the private key in your host’s secret manager (for example `JOURNARIO_VAPID_PRIVATE_KEY` in GCP) and wire it into the runtime environment.
+- `NEXT_PUBLIC_FIREBASE_VAPID_KEY` / `VAPID_PRIVATE_KEY` – from `npx web-push generate-vapid-keys` (secrets `JOURNARIO_FIREBASE_VAPID_KEY`, `JOURNARIO_VAPID_PRIVATE_KEY`)
+- `CRON_SECRET` – long random string the scheduler sends as a bearer token (`JOURNARIO_CRON_SECRET`)
+- `NEXT_PUBLIC_BASE_URL` – also used as the VAPID subject
+
+Create the scheduler job once (Cloud Scheduler is not available in europe-north1, so use a nearby region):
+
+```bash
+gcloud scheduler jobs create http journario-task-reminders \
+  --project=celssi --location=europe-west1 \
+  --schedule="0,30 * * * *" --time-zone="Etc/UTC" \
+  --uri="https://<BASE_URL>/api/cron/send-task-reminders" \
+  --http-method=POST \
+  --headers="Authorization=Bearer <CRON_SECRET>" \
+  --attempt-deadline=120s
+```
+
+Test a run locally:
+
+```bash
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/cron/send-task-reminders
+```
 
 ## Project Structure
 

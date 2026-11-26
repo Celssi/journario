@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent } from 'react';
 
 import Link from 'next/link';
 
@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent } from '@/components/ui/Card';
 import { FormErrorAlert } from '@/components/ui/FormErrorAlert';
 import { Input } from '@/components/ui/Input';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTodayDateString } from '@/hooks/useTodayDateString';
 import { useTranslation } from '@/hooks/useTranslation';
 import i18n from '@/i18n/config';
@@ -95,23 +94,14 @@ export function TaskForm({
 }: TaskFormProps) {
   const { t } = useTranslation();
   const today = useTodayDateString();
-  const [showLimitDialog, setShowLimitDialog] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const result = await onSubmit(e);
-    if (result === 'limit-reached') {
-      setShowLimitDialog(true);
-    }
+    await onSubmit(e);
   };
 
   return (
     <>
-      <SubscriptionLimitDialog
-        isOpen={showLimitDialog}
-        onClose={() => setShowLimitDialog(false)}
-        limitType="task"
-      />
       <Card
         variant={inModal ? 'embedded' : 'default'}
         className={inModal ? undefined : 'hover:shadow-md transition-shadow duration-200'}

@@ -277,7 +277,6 @@
       "dueTime": "Due Time",
       "firstOccurrence": "First Occurrence",
       "endDate": "End Date (Optional)",
-      "notificationTime": "Send notifications",
       "priorityLabel": "Priority",
       "tags": "Tags",
       "tagsPlaceholder": "work, personal, urgent",
@@ -383,8 +382,7 @@
       "renameFailed": "Failed to rename tag",
       "mergeFailed": "Failed to merge tags",
       "colorFailed": "Failed to update tag color",
-      "deleteFailed": "Failed to delete tag",
-      "limitReached": "You have reached the tag limit for the free tier."
+      "deleteFailed": "Failed to delete tag"
     },
     "colorFor": "Color: {{color}}",
     "colors": {

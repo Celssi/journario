@@ -16,7 +16,6 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
-import { hasFullAccessEmail } from '@/lib/fullAccessAllowlist';
 import { showError, showSuccess } from '@/lib/toast';
 import { User } from '@/models/user';
 
@@ -39,8 +38,6 @@ class UserStore {
   resetPasswordError = '';
   resetPasswordSuccess = false;
   authLoading = false;
-  /** True once the premium flag (Firestore + Patreon sync) has been resolved for this session. */
-  premiumResolved = false;
 
   constructor() {
     makeAutoObservable(this);
@@ -64,18 +61,11 @@ class UserStore {
             };
             this.loading = false;
           });
-
-          // Sync Patreon-based premium status
-          await this.syncPatreonStatus();
-          runInAction(() => {
-            this.premiumResolved = true;
-          });
         } catch (err) {
           console.error('Error in auth state listener:', err);
           runInAction(() => {
             this.setError(i18n.t('auth.profile.errors.loadUserDataFailed'));
             this.loading = false;
-            this.premiumResolved = true;
           });
         }
       } else {
@@ -83,7 +73,6 @@ class UserStore {
           this.currentUser = null;
           this.isAuthenticated = false;
           this.loading = false;
-          this.premiumResolved = false;
         });
       }
     });
@@ -97,9 +86,6 @@ class UserStore {
         return {
           displayName: data.displayName,
           timezone: data.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
-          isPremium: data.isPremium || false,
-          subscriptionStatus: data.subscriptionStatus || 'free',
-          fcmTokens: data.fcmTokens || [],
           pushSubscriptions: data.pushSubscriptions || [],
           createdAt: data.createdAt?.toDate(),
           updatedAt: data.updatedAt?.toDate(),
@@ -121,40 +107,6 @@ class UserStore {
     this.registerError = '';
     this.resetPasswordError = '';
     this.resetPasswordSuccess = false;
-  };
-
-  syncPatreonStatus = async () => {
-    try {
-      if (this.currentUser && hasFullAccessEmail(this.currentUser.email)) {
-        runInAction(() => {
-          if (this.currentUser) {
-            this.currentUser.isPremium = true;
-          }
-        });
-        return;
-      }
-
-      const response = await fetch('/api/auth/status', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        cache: 'no-store',
-      });
-
-      if (!response.ok) return;
-
-      const data: { isPatron?: boolean } = await response.json();
-
-      runInAction(() => {
-        if (this.currentUser) {
-          this.currentUser.isPremium = !!data.isPatron;
-        }
-      });
-    } catch (error) {
-      // Ignore Patreon status errors and keep existing premium flag
-      if (process.env.NODE_ENV === 'development') {
-        console.error('Failed to sync Patreon status:', error);
-      }
-    }
   };
 
   get isGoogleUser() {
@@ -410,8 +362,6 @@ class UserStore {
         displayName: name,
         email,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        isPremium: false,
-        subscriptionStatus: 'free',
         createdAt: new Date(),
         updatedAt: new Date(),
       });
@@ -473,13 +423,6 @@ class UserStore {
           email: user.email,
           createdAt: new Date(),
           updatedAt: new Date(),
-          isPremium: false,
-          subscriptionStatus: 'free',
-          subscriptionUpdatedAt: Date.now(),
-          subscriptionId: null,
-          customerId: null,
-          subscriptionCurrentPeriodEnd: null,
-          subscriptionCancelAtPeriodEnd: false,
           timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         });
 

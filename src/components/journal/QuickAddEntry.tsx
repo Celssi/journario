@@ -6,7 +6,6 @@ import { FormEvent, useState } from 'react';
 
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { JournalStore } from '@/stores';
 
@@ -22,7 +21,6 @@ export const QuickAddEntry = observer(function QuickAddEntry({
   const { t } = useTranslation();
   const [content, setContent] = useState('');
   const [adding, setAdding] = useState(false);
-  const [showLimitDialog, setShowLimitDialog] = useState(false);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -31,10 +29,6 @@ export const QuickAddEntry = observer(function QuickAddEntry({
     try {
       setAdding(true);
       const result = await JournalStore.addEntry('', content.trim(), '', '');
-      if (result === 'limit-reached') {
-        setShowLimitDialog(true);
-        return;
-      }
       if (result) {
         setContent('');
         onCreated?.();
@@ -46,11 +40,6 @@ export const QuickAddEntry = observer(function QuickAddEntry({
 
   return (
     <>
-      <SubscriptionLimitDialog
-        isOpen={showLimitDialog}
-        onClose={() => setShowLimitDialog(false)}
-        limitType="journal"
-      />
       <form onSubmit={handleSubmit} className={className}>
         <div className="flex w-full max-w-2xl items-center gap-2">
           <Input

@@ -5,7 +5,6 @@ import React, { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showSuccess } from '@/lib/toast';
 import { cn } from '@/lib/utils';
@@ -18,15 +17,9 @@ interface TagCreateFormProps {
 export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className }) => {
   const { t } = useTranslation();
   const [newTagName, setNewTagName] = useState('');
-  const [showLimitDialog, setShowLimitDialog] = useState(false);
 
   const createNewTag = async () => {
     const result = await TagStore.createTag(newTagName);
-
-    if (result === 'limit-reached') {
-      setShowLimitDialog(true);
-      return;
-    }
 
     if (result) {
       // Show success notification
@@ -41,11 +34,6 @@ export const TagCreateForm: React.FC<TagCreateFormProps> = observer(({ className
 
   return (
     <>
-      <SubscriptionLimitDialog
-        isOpen={showLimitDialog}
-        onClose={() => setShowLimitDialog(false)}
-        limitType="tag"
-      />
       <Card
         className={cn(
           'rounded-lg border-slate-200 dark:border-slate-700',

@@ -4,13 +4,6 @@ export interface User {
   displayName: string;
   photoURL?: string;
   timezone?: string;
-  isPremium?: boolean;
-  subscriptionStatus?: 'free' | 'premium' | 'canceled';
-  fcmTokens?: Array<{
-    token: string;
-    deviceType: string;
-    lastActive: string;
-  }>;
   pushSubscriptions?: Array<{
     endpoint: string;
     expirationTime: number | null;

@@ -5,7 +5,6 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { JournalEntryForm } from '@/components/JournalEntryForm';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/Dialog';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
@@ -25,7 +24,6 @@ type FormState = {
   entryDate: string;
   error: string;
   isSubmitting: boolean;
-  showLimitDialog: boolean;
 };
 
 const initialFormState: FormState = {
@@ -36,7 +34,6 @@ const initialFormState: FormState = {
   entryDate: '',
   error: '',
   isSubmitting: false,
-  showLimitDialog: false,
 };
 
 type FormAction =
@@ -44,8 +41,7 @@ type FormAction =
   | { type: 'setField'; field: keyof FormState; value: string | boolean }
   | { type: 'setTags'; value: string }
   | { type: 'setError'; value: string }
-  | { type: 'setSubmitting'; value: boolean }
-  | { type: 'setLimitDialog'; value: boolean };
+  | { type: 'setSubmitting'; value: boolean };
 
 function formReducer(state: FormState, action: FormAction): FormState {
   switch (action.type) {
@@ -59,8 +55,6 @@ function formReducer(state: FormState, action: FormAction): FormState {
       return { ...state, error: action.value };
     case 'setSubmitting':
       return { ...state, isSubmitting: action.value };
-    case 'setLimitDialog':
-      return { ...state, showLimitDialog: action.value };
     default:
       return state;
   }
@@ -108,19 +102,7 @@ export function NewJournalModal({ isOpen, onClose, onCreated }: NewJournalModalP
       dispatch({ type: 'setError', value: '' });
 
       const date = state.entryDate ? new Date(state.entryDate + 'T12:00:00') : undefined;
-      const result = await JournalStore.addEntry(
-        state.title,
-        state.content,
-        state.mood,
-        state.tags,
-        date
-      );
-
-      if (result === 'limit-reached') {
-        dispatch({ type: 'setLimitDialog', value: true });
-        dispatch({ type: 'setSubmitting', value: false });
-        return;
-      }
+      await JournalStore.addEntry(state.title, state.content, state.mood, state.tags, date);
 
       dispatch({ type: 'reset' });
       onCreated?.();
@@ -134,12 +116,6 @@ export function NewJournalModal({ isOpen, onClose, onCreated }: NewJournalModalP
 
   return (
     <>
-      <SubscriptionLimitDialog
-        isOpen={state.showLimitDialog}
-        onClose={() => dispatch({ type: 'setLimitDialog', value: false })}
-        limitType="journal"
-      />
-
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-3xl max-h-[95vh] overflow-y-auto p-0 gap-0 border-gray-200 dark:border-gray-700/50">
           <DialogHeader className="sticky top-0 z-10 px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-800">

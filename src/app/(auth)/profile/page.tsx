@@ -12,7 +12,6 @@ import {
   ProfileDeleteCard,
   ProfileNotificationsCard,
   ProfilePasswordCard,
-  ProfileSubscriptionCard,
 } from '@/app/(auth)/profile/ProfileSections';
 import { AppPage } from '@/components/layout/AppPage';
 import { CalendarFeedCard } from '@/components/profile/CalendarFeedCard';
@@ -90,14 +89,6 @@ const ProfilePage = observer(() => {
     }
   }, [loading, storeLoading, authUser, currentUser, router]);
 
-  // Check for success message from subscription
-  useEffect(() => {
-    const searchParams = new URLSearchParams(window.location.search);
-    if (searchParams.get('success') === 'true') {
-      // Subscription success is now handled in the UserStore
-    }
-  }, []);
-
   const handleSaveProfile = async () => {
     resetMessages();
     updateProfile(displayName, timezone);
@@ -129,9 +120,7 @@ const ProfilePage = observer(() => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pineGreen-dark mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400">
-            {t('auth.profile.subscription.loading')}
-          </p>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -234,8 +223,6 @@ const ProfilePage = observer(() => {
           )}
 
           <CalendarFeedCard />
-
-          <ProfileSubscriptionCard isPremium={currentUser.isPremium} t={t} />
 
           <ExportDataCard />
 

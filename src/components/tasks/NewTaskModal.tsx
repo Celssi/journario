@@ -5,7 +5,6 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { TaskForm } from '@/components/tasks/TaskForm';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/Dialog';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
@@ -36,7 +35,6 @@ type FormState = {
   recurrence: RecurrenceState;
   error: string;
   isSubmitting: boolean;
-  showLimitDialog: boolean;
 };
 
 const initialRecurrence: RecurrenceState = { frequency: 'none', scheduleType: 'fromDueDate' };
@@ -51,7 +49,6 @@ const initialFormState: FormState = {
   recurrence: initialRecurrence,
   error: '',
   isSubmitting: false,
-  showLimitDialog: false,
 };
 
 type FormAction =
@@ -60,8 +57,7 @@ type FormAction =
   | { type: 'setTags'; value: string }
   | { type: 'setRecurrence'; value: RecurrenceState }
   | { type: 'setError'; value: string }
-  | { type: 'setSubmitting'; value: boolean }
-  | { type: 'setLimitDialog'; value: boolean };
+  | { type: 'setSubmitting'; value: boolean };
 
 function formReducer(state: FormState, action: FormAction): FormState {
   switch (action.type) {
@@ -77,8 +73,6 @@ function formReducer(state: FormState, action: FormAction): FormState {
       return { ...state, error: action.value };
     case 'setSubmitting':
       return { ...state, isSubmitting: action.value };
-    case 'setLimitDialog':
-      return { ...state, showLimitDialog: action.value };
     default:
       return state;
   }
@@ -135,7 +129,7 @@ export function NewTaskModal({ isOpen, onClose, onCreated }: NewTaskModalProps) 
       dispatch({ type: 'setSubmitting', value: true });
       dispatch({ type: 'setError', value: '' });
 
-      const result = await TasksStore.addTask(
+      await TasksStore.addTask(
         sanitizeForFirebase({
           title: state.title.trim(),
           description: state.description.trim() || '',
@@ -146,12 +140,6 @@ export function NewTaskModal({ isOpen, onClose, onCreated }: NewTaskModalProps) 
           recurrence: convertToFirestoreRecurrence(state.recurrence),
         })
       );
-
-      if (result === 'limit-reached') {
-        dispatch({ type: 'setLimitDialog', value: true });
-        dispatch({ type: 'setSubmitting', value: false });
-        return;
-      }
 
       dispatch({ type: 'reset' });
       onCreated?.();
@@ -165,12 +153,6 @@ export function NewTaskModal({ isOpen, onClose, onCreated }: NewTaskModalProps) 
 
   return (
     <>
-      <SubscriptionLimitDialog
-        isOpen={state.showLimitDialog}
-        onClose={() => dispatch({ type: 'setLimitDialog', value: false })}
-        limitType="task"
-      />
-
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-3xl max-h-[95vh] overflow-y-auto p-0 gap-0 border-gray-200 dark:border-gray-700/50">
           <DialogHeader className="sticky top-0 z-10 px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-slate-800">

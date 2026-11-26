@@ -52,7 +52,7 @@ function HeroActions({
           </Link>
           <Link href="/profile">
             <Button variant="outline" className="text-lg px-8 py-3 w-full sm:w-auto">
-              {t('landing.hero.cta.manageSubscription')}
+              {t('landing.hero.cta.profile')}
             </Button>
           </Link>
         </div>
@@ -208,118 +208,6 @@ export function LandingContent({
         </div>
       </section>
 
-      {/* Pricing */}
-      <section className="py-20 md:py-28">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-              {t('landing.pricing.title')}
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300">
-              {t('landing.pricing.subtitle')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {/* Free Plan */}
-            <div className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-8">
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                {t('landing.pricing.plans.free.name')}
-              </h3>
-              <div className="text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-2">
-                &euro;0
-              </div>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mb-8">
-                {t('landing.pricing.free.subtitle')}
-              </p>
-              <ul className="space-y-3 mb-8">
-                <PricingFeature text={t('landing.pricing.free.features.journalEntries')} />
-                <PricingFeature text={t('landing.pricing.free.features.taskItems')} />
-                <PricingFeature text={t('landing.pricing.free.features.tags')} />
-              </ul>
-              <Link href={user ? '/profile' : '/register'} className="block">
-                <Button variant="outline" className="w-full">
-                  {user
-                    ? t('landing.pricing.free.cta.manageSubscription')
-                    : t('landing.pricing.free.cta.getStarted')}
-                </Button>
-              </Link>
-            </div>
-
-            {/* Pro Plan */}
-            <div className="rounded-2xl border-2 border-blue-600 dark:border-blue-400 bg-white dark:bg-gray-900 p-8 relative">
-              <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-blue-600 dark:bg-blue-500 text-white text-xs font-semibold rounded-full tracking-wider">
-                {t('landing.pricing.premium.badge')}
-              </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
-                {t('landing.pricing.premium.title')}
-              </h3>
-              <div className="mt-4 mb-2">
-                <span className="text-4xl font-bold text-gray-900 dark:text-white">
-                  {t('landing.pricing.premium.price')}
-                </span>
-                <span className="text-gray-500 dark:text-gray-400 text-sm ml-1">
-                  /{t('landing.pricing.premium.period')}
-                </span>
-              </div>
-              <p className="text-gray-500 dark:text-gray-400 text-sm mb-8">
-                {t('landing.pricing.premium.subtitle')}
-              </p>
-              <ul className="space-y-3 mb-8">
-                <PricingFeature
-                  text={`${t('landing.pricing.unlimited')} ${t('landing.pricing.premium.features.journalEntries')}`}
-                  highlight
-                />
-                <PricingFeature
-                  text={`${t('landing.pricing.unlimited')} ${t('landing.pricing.premium.features.taskItems')}`}
-                  highlight
-                />
-                <PricingFeature
-                  text={`${t('landing.pricing.unlimited')} ${t('landing.pricing.premium.features.tags')}`}
-                  highlight
-                />
-              </ul>
-              <Link href={user ? '/profile' : '/register'} className="block">
-                <Button variant="primary" className="w-full">
-                  {user
-                    ? t('landing.pricing.premium.cta.manageSubscription')
-                    : t('landing.pricing.premium.cta.getStarted')}
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          {/* FAQ */}
-          <div className="mt-20 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-10">
-              {t('landing.pricing.faq.title')}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FaqCard
-                question={t('landing.pricing.faq.upgrade.question')}
-                answer={t('landing.pricing.faq.upgrade.answer')}
-              />
-              <FaqCard
-                question={t('landing.pricing.faq.cancel.question')}
-                answer={t('landing.pricing.faq.cancel.answer')}
-              />
-              <FaqCard
-                question={t('landing.pricing.faq.downgrade.question')}
-                answer={t('landing.pricing.faq.downgrade.answer')}
-              />
-              <FaqCard
-                question={t('landing.pricing.faq.limitReached.question')}
-                answer={t('landing.pricing.faq.limitReached.answer')}
-              />
-              <FaqCard
-                question={t('landing.pricing.faq.bundle.question')}
-                answer={t('landing.pricing.faq.bundle.answer')}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-20 md:py-28 bg-blue-600 dark:bg-blue-500/20">
         <div className="container mx-auto px-4 text-center max-w-3xl">
@@ -402,26 +290,6 @@ function TestimonialCard({
         <p className="font-semibold text-gray-900 dark:text-white text-sm">{author}</p>
         <p className="text-gray-500 dark:text-gray-400 text-xs">{title}</p>
       </div>
-    </div>
-  );
-}
-
-function PricingFeature({ text, highlight }: { text: string; highlight?: boolean }) {
-  return (
-    <li className="flex items-start gap-2.5">
-      <CheckCircle2
-        className={`w-5 h-5 mt-0.5 flex-shrink-0 ${highlight ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400'}`}
-      />
-      <span className="text-gray-700 dark:text-gray-300 text-sm">{text}</span>
-    </li>
-  );
-}
-
-function FaqCard({ question, answer }: { question: string; answer: string }) {
-  return (
-    <div className="rounded-xl border border-gray-200 dark:border-gray-700/50 bg-white dark:bg-gray-900 p-6">
-      <h4 className="font-semibold text-gray-900 dark:text-white text-sm mb-2">{question}</h4>
-      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{answer}</p>
     </div>
   );
 }

@@ -22,7 +22,6 @@ export interface Task {
   createdAt: Date;
   updatedAt: Date;
   completedAt?: Date | null;
-  notificationTime?: string;
   recurrence?: TaskRecurrence | null;
 }
 

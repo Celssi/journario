@@ -3,7 +3,6 @@ import { observer } from 'mobx-react-lite';
 import React, { FormEvent, useState } from 'react';
 
 import { Composer } from '@/components/ui/Composer';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
 import { TasksStore } from '@/stores';
 
@@ -18,7 +17,6 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(
     const { t } = useTranslation();
     const [newTaskTitle, setNewTaskTitle] = useState('');
     const [addingTask, setAddingTask] = useState(false);
-    const [showLimitDialog, setShowLimitDialog] = useState(false);
 
     const handleAddTask = async (e: FormEvent) => {
       e.preventDefault();
@@ -28,15 +26,10 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(
       try {
         setAddingTask(true);
 
-        const result = await TasksStore.addTask({
+        await TasksStore.addTask({
           title: newTaskTitle.trim(),
           priority: 'medium',
         });
-
-        if (result === 'limit-reached') {
-          setShowLimitDialog(true);
-          return;
-        }
 
         setNewTaskTitle('');
         onCreated?.();
@@ -49,11 +42,6 @@ export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(
 
     return (
       <>
-        <SubscriptionLimitDialog
-          isOpen={showLimitDialog}
-          onClose={() => setShowLimitDialog(false)}
-          limitType="task"
-        />
         <div className={className}>
           <Composer
             value={newTaskTitle}

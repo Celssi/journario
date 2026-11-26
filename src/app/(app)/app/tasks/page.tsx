@@ -13,17 +13,14 @@ import { TaskGroups } from '@/components/tasks/TaskGroups';
 import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import SubscriptionLimitDialog from '@/components/ui/SubscriptionLimitDialog';
 import { useTranslation } from '@/hooks/useTranslation';
-import { TagStore, TasksStore, UserStore } from '@/stores';
-import { hasReachedTaskLimit } from '@/utils/subscriptionLimits';
+import { TagStore, TasksStore } from '@/stores';
 
 type TaskView = 'active' | 'history' | 'all';
 
 const TasksPage = observer(() => {
   const { t } = useTranslation();
   const { tasks, loading } = TasksStore;
-  const [showLimitDialog, setShowLimitDialog] = useState(false);
   const [showNewModal, setShowNewModal] = useState(false);
   const [taskView, setTaskView] = useState<TaskView>(() =>
     TasksStore.showCompleted ? 'all' : 'active'
@@ -43,13 +40,7 @@ const TasksPage = observer(() => {
     TagStore.fetchTags();
   }, []);
 
-  const handleCreateNew = () => {
-    if (hasReachedTaskLimit(tasks.length, UserStore.currentUser?.isPremium)) {
-      setShowLimitDialog(true);
-    } else {
-      setShowNewModal(true);
-    }
-  };
+  const handleCreateNew = () => setShowNewModal(true);
 
   if (loading && !tasks.length) {
     return <PageSkeleton variant="list" />;
@@ -58,11 +49,6 @@ const TasksPage = observer(() => {
   return (
     <AppPage>
       <NewTaskModal isOpen={showNewModal} onClose={() => setShowNewModal(false)} />
-      <SubscriptionLimitDialog
-        isOpen={showLimitDialog}
-        onClose={() => setShowLimitDialog(false)}
-        limitType="task"
-      />
       <PageHeader title={t('app.tasks.title')} />
 
       <div className="space-y-5">

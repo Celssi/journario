@@ -3,6 +3,7 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
+import i18n from '@/i18n/config';
 import { auth } from '@/lib/firebase';
 
 export type PushNotificationState = {
@@ -190,8 +191,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
         }
       }
 
-      const publicKey =
-        process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
+      const publicKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
       if (!publicKey) {
         updateState({
           error: getErrorMessage('push_not_configured'),
@@ -213,7 +213,7 @@ export function PushNotificationProvider({ children }: { children: React.ReactNo
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`,
         },
-        body: JSON.stringify(subscription.toJSON()),
+        body: JSON.stringify({ ...subscription.toJSON(), language: i18n.language }),
       });
 
       if (!res.ok) {
