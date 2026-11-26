@@ -3,7 +3,7 @@ import type { Timestamp } from 'firebase-admin/firestore';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { db } from '@/lib/firebase-admin';
-import { type FeedTask, buildTasksCalendar } from '@/lib/icalFeed';
+import { type FeedTask, type UnscheduledFeedTask, buildTasksCalendar } from '@/lib/icalFeed';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
 import { getRequestBaseUrl } from '@/lib/requestBaseUrl';
 
@@ -54,13 +54,19 @@ export async function GET(
     }
 
     const tasks: FeedTask[] = [];
+    const unscheduledTasks: UnscheduledFeedTask[] = [];
     for (const doc of tasksSnap.docs) {
       const data = doc.data();
+      if (data.skipped === true) continue;
+      const title = typeof data.title === 'string' && data.title ? data.title : 'Task';
       const dueDate = toDate(data.dueDate);
-      if (!dueDate || data.skipped === true) continue;
+      if (!dueDate) {
+        unscheduledTasks.push({ id: doc.id, title });
+        continue;
+      }
       tasks.push({
         id: doc.id,
-        title: typeof data.title === 'string' && data.title ? data.title : 'Task',
+        title,
         description: typeof data.description === 'string' ? data.description : null,
         dueDate,
         dueTime: typeof data.dueTime === 'string' ? data.dueTime : null,
@@ -72,6 +78,8 @@ export async function GET(
       calendarName: 'Journario',
       timeZone: typeof user?.timezone === 'string' ? user.timezone : null,
       baseUrl: getRequestBaseUrl(request),
+      unscheduledTasks,
+      language: user?.notificationLanguage === 'en' ? 'en' : 'fi',
     });
 
     return new NextResponse(body, {

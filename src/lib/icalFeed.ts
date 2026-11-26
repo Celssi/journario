@@ -12,6 +12,12 @@ export interface FeedTask {
   updatedAt?: Date | null;
 }
 
+/** A task with no due date, listed in one summary event on today's date. */
+export interface UnscheduledFeedTask {
+  id: string;
+  title: string;
+}
+
 export interface FeedOptions {
   calendarName: string;
   /** IANA time zone used for tasks that have a due time. */
@@ -19,6 +25,9 @@ export interface FeedOptions {
   /** Origin used for links back to the task, e.g. https://journario.app */
   baseUrl: string;
   now?: Date;
+  /** Shown together as a single all-day event on today's date. */
+  unscheduledTasks?: UnscheduledFeedTask[];
+  language?: 'fi' | 'en';
 }
 
 const TIMED_EVENT_MINUTES = 30;
@@ -119,6 +128,47 @@ function isValidTimeZone(timeZone: string | null | undefined): timeZone is strin
   }
 }
 
+/** Today's date in the given time zone (UTC when unknown). */
+export function todayParts(now: Date, timeZone: string | null): { y: number; m: number; d: number } {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: timeZone ?? 'UTC',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return { y: get('year'), m: get('month'), d: get('day') };
+}
+
+function unscheduledEvent(
+  tasks: UnscheduledFeedTask[],
+  options: FeedOptions,
+  now: Date,
+  timeZone: string | null
+): string[] {
+  const { y, m, d } = todayParts(now, timeZone);
+  const end = nextDay(y, m, d);
+  const url = `${options.baseUrl}/app/tasks`;
+  const summary =
+    options.language === 'en'
+      ? `Unscheduled tasks (${tasks.length})`
+      : `Aikatauluttamattomat tehtävät (${tasks.length})`;
+  const list = tasks.map((task) => `• ${task.title}`).join('\n');
+  return [
+    'BEGIN:VEVENT',
+    'UID:unscheduled-tasks@journario',
+    `DTSTAMP:${formatUtcStamp(now)}`,
+    `LAST-MODIFIED:${formatUtcStamp(now)}`,
+    `DTSTART;VALUE=DATE:${formatDate(y, m, d)}`,
+    `DTEND;VALUE=DATE:${formatDate(end.y, end.m, end.d)}`,
+    'TRANSP:TRANSPARENT',
+    `SUMMARY:${escapeText(summary)}`,
+    `DESCRIPTION:${escapeText(`${list}\n\n${url}`)}`,
+    `URL:${url}`,
+    'END:VEVENT',
+  ];
+}
+
 export function buildTasksCalendar(tasks: FeedTask[], options: FeedOptions): string {
   const now = options.now ?? new Date();
   const timeZone = isValidTimeZone(options.timeZone) ? options.timeZone : null;
@@ -167,6 +217,10 @@ export function buildTasksCalendar(tasks: FeedTask[], options: FeedOptions): str
     lines.push(`DESCRIPTION:${escapeText(description)}`);
     lines.push(`URL:${url}`);
     lines.push('END:VEVENT');
+  }
+
+  if (options.unscheduledTasks?.length) {
+    lines.push(...unscheduledEvent(options.unscheduledTasks, options, now, timeZone));
   }
 
   lines.push('END:VCALENDAR');

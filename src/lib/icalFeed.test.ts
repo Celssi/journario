@@ -94,3 +94,41 @@ describe('text helpers', () => {
     expect(folded.replace(/\r\n /g, '')).toBe('SUMMARY:' + 'ä'.repeat(60));
   });
 });
+
+describe('unscheduled tasks', () => {
+  it('lists them in one all-day event on today in the user time zone', () => {
+    const ics = unfold(
+      buildTasksCalendar([], {
+        ...base,
+        // 23:30 UTC on Nov 26 is already Nov 27 in Helsinki
+        now: new Date(Date.UTC(2026, 10, 26, 23, 30)),
+        timeZone: 'Europe/Helsinki',
+        unscheduledTasks: [
+          { id: 'u1', title: 'Read a book' },
+          { id: 'u2', title: 'Fix bike, maybe' },
+        ],
+      })
+    );
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+    expect(ics).toContain('UID:unscheduled-tasks@journario');
+    expect(ics).toContain('DTSTART;VALUE=DATE:20261127');
+    expect(ics).toContain('DTEND;VALUE=DATE:20261128');
+    expect(ics).toContain('SUMMARY:Aikatauluttamattomat tehtävät (2)');
+    expect(ics).toContain('DESCRIPTION:• Read a book\\n• Fix bike\\, maybe\\n\\nhttps://example.test/app/tasks');
+  });
+
+  it('uses English when asked', () => {
+    const ics = buildTasksCalendar([], {
+      ...base,
+      language: 'en',
+      unscheduledTasks: [{ id: 'u1', title: 'A' }],
+    });
+    expect(ics).toContain('SUMMARY:Unscheduled tasks (1)');
+    expect(ics).toContain('DTSTART;VALUE=DATE:20261126');
+  });
+
+  it('adds no event when there are none', () => {
+    const ics = buildTasksCalendar([], { ...base, unscheduledTasks: [] });
+    expect(ics).not.toContain('BEGIN:VEVENT');
+  });
+});
