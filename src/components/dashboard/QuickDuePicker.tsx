@@ -1,10 +1,13 @@
 'use client';
 
-import { addDays, format, parseISO } from 'date-fns';
-import { Clock, X } from 'lucide-react';
+import { parseISO } from 'date-fns';
+import { CalendarDays, Clock, X } from 'lucide-react';
+
+import type { ComponentType, MouseEvent } from 'react';
 
 import { useTranslation } from '@/hooks/useTranslation';
-import { toDateLocale } from '@/utils/dateLocale';
+import { cn } from '@/lib/utils';
+import { formatLocaleDate, toDateLocale } from '@/utils/dateLocale';
 
 interface QuickDuePickerProps {
   today: string;
@@ -14,14 +17,69 @@ interface QuickDuePickerProps {
   onDueTimeChange: (value: string) => void;
 }
 
-const chipBase =
-  'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
-const chipIdle =
-  'border-slate-200 bg-white text-slate-700 hover:border-blue-400 hover:text-blue-800 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-blue-400 dark:hover:text-blue-200';
-const chipActive =
-  'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-400 dark:bg-blue-500/15 dark:text-blue-200';
+/** Opens the native picker on click so the whole field works as one big target. */
+function openPicker(event: MouseEvent<HTMLInputElement>) {
+  try {
+    event.currentTarget.showPicker?.();
+  } catch {
+    // showPicker is unsupported or blocked (e.g. cross-origin iframe); the browser default still applies.
+  }
+}
 
-/** Due date shortcuts (today, tomorrow, any day) and an optional time for quick add. */
+interface PickerFieldProps {
+  type: 'date' | 'time';
+  Icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+  label: string;
+  display: string;
+  value: string;
+  min?: string;
+  lang: string;
+  onChange: (value: string) => void;
+}
+
+/**
+ * A pill-shaped field that shows a friendly, localized value (or a placeholder) and keeps
+ * the native date/time input stretched invisibly on top, so the platform picker still handles
+ * input and accessibility.
+ */
+function PickerField({ type, Icon, label, display, value, min, lang, onChange }: PickerFieldProps) {
+  const filled = value !== '';
+  return (
+    <label
+      className={cn(
+        'relative flex min-h-11 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-xl border px-3 text-sm shadow-sm transition-[border-color,box-shadow,background-color] sm:min-h-10 sm:flex-none',
+        'focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/15',
+        filled
+          ? 'border-blue-300 bg-blue-50/70 text-blue-900 dark:border-blue-400/50 dark:bg-blue-500/10 dark:text-blue-100'
+          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 dark:border-slate-700/80 dark:bg-slate-900/60 dark:text-slate-300 dark:hover:border-slate-600',
+        type === 'date' ? 'sm:w-52' : 'sm:w-36'
+      )}
+    >
+      <Icon
+        className={cn(
+          'h-4 w-4 flex-shrink-0',
+          filled ? 'text-blue-700 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'
+        )}
+        aria-hidden="true"
+      />
+      <span className={cn('truncate', filled && 'font-medium')} aria-hidden="true">
+        {display}
+      </span>
+      <input
+        type={type}
+        lang={lang}
+        value={value}
+        min={min}
+        aria-label={label}
+        onClick={openPicker}
+        onChange={event => onChange(event.target.value)}
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0 [color-scheme:light_dark] [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+      />
+    </label>
+  );
+}
+
+/** Optional due date and time for quick add, shown as two tidy picker fields. */
 export function QuickDuePicker({
   today,
   dueDate,
@@ -30,71 +88,73 @@ export function QuickDuePicker({
   onDueTimeChange,
 }: QuickDuePickerProps) {
   const { t, language } = useTranslation();
-  const tomorrow = today ? format(addDays(parseISO(today), 1), 'yyyy-MM-dd') : '';
-  const isCustom = dueDate !== '' && dueDate !== today && dueDate !== tomorrow;
   const locale = toDateLocale(language);
 
-  const toggle = (value: string) => onDueDateChange(dueDate === value ? '' : value);
+  const dateDisplay = dueDate
+    ? formatLocaleDate(parseISO(dueDate), language, {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'numeric',
+        ...(today && dueDate.slice(0, 4) !== today.slice(0, 4) ? { year: 'numeric' } : {}),
+      })
+    : t('app.dashboard.quickAdd.pickDate');
+
+  const timeDisplay = dueTime
+    ? new Date(`1970-01-01T${dueTime}`).toLocaleTimeString(locale, {
+        hour: 'numeric',
+        minute: '2-digit',
+      })
+    : t('app.dashboard.quickAdd.dueTime');
+
+  const handleDateChange = (value: string) => {
+    onDueDateChange(value);
+    if (!value) onDueTimeChange('');
+  };
+
+  const handleTimeChange = (value: string) => {
+    onDueTimeChange(value);
+    // A time without a day would be dropped on save, so assume today.
+    if (value && !dueDate && today) onDueDateChange(today);
+  };
 
   return (
     <div
       role="group"
       aria-label={t('app.dashboard.quickAdd.dueLabel')}
-      className="flex flex-wrap items-center gap-2"
+      className="flex items-center gap-2"
     >
-      <button
-        type="button"
-        aria-pressed={dueDate !== '' && dueDate === today}
-        onClick={() => toggle(today)}
-        disabled={!today}
-        className={`${chipBase} ${dueDate !== '' && dueDate === today ? chipActive : chipIdle}`}
-      >
-        {t('app.dashboard.quickAdd.dueToday')}
-      </button>
-      <button
-        type="button"
-        aria-pressed={dueDate !== '' && dueDate === tomorrow}
-        onClick={() => toggle(tomorrow)}
-        disabled={!tomorrow}
-        className={`${chipBase} ${dueDate !== '' && dueDate === tomorrow ? chipActive : chipIdle}`}
-      >
-        {t('app.dashboard.quickAdd.dueTomorrow')}
-      </button>
-      <input
+      <PickerField
         type="date"
-        lang={locale}
+        Icon={CalendarDays}
+        label={t('app.dashboard.quickAdd.pickDate')}
+        display={dateDisplay}
         value={dueDate}
         min={today || undefined}
-        onChange={event => onDueDateChange(event.target.value)}
-        aria-label={t('app.dashboard.quickAdd.pickDate')}
-        className={`${chipBase} ${isCustom ? chipActive : chipIdle} [color-scheme:light_dark]`}
+        lang={locale}
+        onChange={handleDateChange}
       />
-      {dueDate && (
-        <>
-          <label className={`${chipBase} ${dueTime ? chipActive : chipIdle} cursor-pointer`}>
-            <Clock className="h-4 w-4" aria-hidden="true" />
-            <span className="sr-only">{t('app.dashboard.quickAdd.dueTime')}</span>
-            <input
-              type="time"
-              lang={locale}
-              value={dueTime}
-              onChange={event => onDueTimeChange(event.target.value)}
-              className="bg-transparent [color-scheme:light_dark] focus:outline-none"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={() => {
-              onDueDateChange('');
-              onDueTimeChange('');
-            }}
-            aria-label={t('app.dashboard.quickAdd.clearDue')}
-            title={t('app.dashboard.quickAdd.clearDue')}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </>
+      <PickerField
+        type="time"
+        Icon={Clock}
+        label={t('app.dashboard.quickAdd.dueTime')}
+        display={timeDisplay}
+        value={dueTime}
+        lang={locale}
+        onChange={handleTimeChange}
+      />
+      {(dueDate || dueTime) && (
+        <button
+          type="button"
+          onClick={() => {
+            onDueDateChange('');
+            onDueTimeChange('');
+          }}
+          aria-label={t('app.dashboard.quickAdd.clearDue')}
+          title={t('app.dashboard.quickAdd.clearDue')}
+          className="inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+        >
+          <X className="h-4 w-4" aria-hidden="true" />
+        </button>
       )}
     </div>
   );
