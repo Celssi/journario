@@ -97,7 +97,9 @@ self.addEventListener('push', event => {
   const options = {
     body: body,
     icon: '/icons/icon-192x192.png',
-    badge: '/icons/icon-72x72.png',
+    // Android draws the status-bar badge from the alpha channel only, so this
+    // must be a white silhouette on a transparent background.
+    badge: '/icons/badge-96x96.png',
     tag: taskId || 'task-due',
     data: payload.data || {},
     requireInteraction: false,
