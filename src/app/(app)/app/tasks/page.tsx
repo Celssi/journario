@@ -22,6 +22,7 @@ const TasksPage = observer(() => {
   const { t } = useTranslation();
   const { tasks, loading } = TasksStore;
   const [showNewModal, setShowNewModal] = useState(false);
+  const [draftTitle, setDraftTitle] = useState('');
   const [taskView, setTaskView] = useState<TaskView>(() =>
     TasksStore.showCompleted ? 'all' : 'active'
   );
@@ -48,11 +49,22 @@ const TasksPage = observer(() => {
 
   return (
     <AppPage>
-      <NewTaskModal isOpen={showNewModal} onClose={() => setShowNewModal(false)} />
+      <NewTaskModal
+        isOpen={showNewModal}
+        initialTitle={draftTitle}
+        onClose={() => setShowNewModal(false)}
+        onCreated={() => setDraftTitle('')}
+      />
       <PageHeader title={t('app.tasks.title')} />
 
       <div className="space-y-5">
-        {taskView !== 'history' && <QuickAddTask onOpenFullForm={handleCreateNew} />}
+        {taskView !== 'history' && (
+          <QuickAddTask
+            title={draftTitle}
+            onTitleChange={setDraftTitle}
+            onOpenFullForm={handleCreateNew}
+          />
+        )}
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <SegmentedControl
             value={taskView}

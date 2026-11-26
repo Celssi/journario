@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useReducer } from 'react';
+import { FormEvent, useEffect, useReducer, useRef } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { TaskForm } from '@/components/tasks/TaskForm';
@@ -16,6 +16,7 @@ interface NewTaskModalProps {
   isOpen: boolean;
   onClose: () => void;
   onCreated?: () => void;
+  initialTitle?: string;
 }
 
 type RecurrenceState = {
@@ -52,7 +53,7 @@ const initialFormState: FormState = {
 };
 
 type FormAction =
-  | { type: 'reset' }
+  | { type: 'reset'; title?: string }
   | { type: 'setField'; field: keyof FormState; value: FormState[keyof FormState] }
   | { type: 'setTags'; value: string }
   | { type: 'setRecurrence'; value: RecurrenceState }
@@ -62,7 +63,11 @@ type FormAction =
 function formReducer(state: FormState, action: FormAction): FormState {
   switch (action.type) {
     case 'reset':
-      return { ...initialFormState, recurrence: { ...initialRecurrence } };
+      return {
+        ...initialFormState,
+        title: action.title ?? '',
+        recurrence: { ...initialRecurrence },
+      };
     case 'setField':
       return { ...state, [action.field]: action.value };
     case 'setTags':
@@ -88,10 +93,18 @@ function convertToFirestoreRecurrence(rec: RecurrenceState) {
   };
 }
 
-export function NewTaskModal({ isOpen, onClose, onCreated }: NewTaskModalProps) {
+export function NewTaskModal({ isOpen, onClose, onCreated, initialTitle = '' }: NewTaskModalProps) {
   const [user] = useAuthState(auth);
   const { t } = useTranslation();
   const [state, dispatch] = useReducer(formReducer, initialFormState);
+
+  const wasOpenRef = useRef(false);
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      dispatch({ type: 'reset', title: initialTitle });
+    }
+    wasOpenRef.current = isOpen;
+  }, [isOpen, initialTitle]);
 
   const handleTagsChange = (value: string | Tag[]) => {
     if (typeof value === 'string') {

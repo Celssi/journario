@@ -10,12 +10,16 @@ interface QuickAddTaskProps {
   className?: string;
   onCreated?: () => void;
   onOpenFullForm?: () => void;
+  title?: string;
+  onTitleChange?: (title: string) => void;
 }
 
 export const QuickAddTask: React.FC<QuickAddTaskProps> = observer(
-  ({ className, onCreated, onOpenFullForm }) => {
+  ({ className, onCreated, onOpenFullForm, title, onTitleChange }) => {
     const { t } = useTranslation();
-    const [newTaskTitle, setNewTaskTitle] = useState('');
+    const [internalTitle, setInternalTitle] = useState('');
+    const newTaskTitle = title !== undefined ? title : internalTitle;
+    const setNewTaskTitle = onTitleChange ?? setInternalTitle;
     const [addingTask, setAddingTask] = useState(false);
 
     const handleAddTask = async (e: FormEvent) => {
