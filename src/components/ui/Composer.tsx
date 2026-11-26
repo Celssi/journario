@@ -1,9 +1,14 @@
 'use client';
 
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, type LucideIcon } from 'lucide-react';
 
 import { FormEvent, useId } from 'react';
 
+import {
+  prominentFieldIconClass,
+  prominentFieldInputClass,
+  prominentFieldShellClass,
+} from '@/components/ui/fieldStyles';
 import { cn } from '@/lib/utils';
 
 interface ComposerProps {
@@ -13,6 +18,8 @@ interface ComposerProps {
   placeholder: string;
   submitLabel: string;
   busy?: boolean;
+  /** Optional decorative icon shown before the input. */
+  icon?: LucideIcon;
   className?: string;
 }
 
@@ -24,6 +31,7 @@ export function Composer({
   placeholder,
   submitLabel,
   busy = false,
+  icon: Icon,
   className,
 }: ComposerProps) {
   const inputId = useId();
@@ -32,14 +40,15 @@ export function Composer({
       <label htmlFor={inputId} className="sr-only">
         {placeholder}
       </label>
-      <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1.5 pl-4 pr-1.5 shadow-sm transition-[border-color,box-shadow] focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/15 dark:border-slate-700/80 dark:bg-slate-900/60">
+      <div className={prominentFieldShellClass}>
+        {Icon && <Icon className={prominentFieldIconClass} aria-hidden="true" />}
         <input
           id={inputId}
           type="text"
           value={value}
           onChange={event => onChange(event.target.value)}
           placeholder={placeholder}
-          className="min-w-0 flex-1 bg-transparent py-1.5 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none dark:text-slate-100 dark:placeholder:text-slate-400"
+          className={prominentFieldInputClass}
         />
         <button
           type="submit"

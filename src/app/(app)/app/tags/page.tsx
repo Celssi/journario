@@ -1,6 +1,5 @@
 'use client';
 
-import { Search } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
 import { useEffect, useState } from 'react';
@@ -14,8 +13,8 @@ import { TagMergeDialog } from '@/components/tags/TagMergeDialog';
 import { PageSkeleton } from '@/components/ui/AppShellSkeleton';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
-import { Input } from '@/components/ui/Input';
 import { SearchEmptyState } from '@/components/ui/SearchEmptyState';
+import { SearchField } from '@/components/ui/SearchField';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { ErrorStore, TagStore } from '@/stores';
@@ -65,24 +64,12 @@ export default observer(function TagsPage() {
 
       <div className="space-y-6 mt-4">
         <div className="flex flex-col gap-3">
-          <div className="relative">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-              aria-hidden="true"
-            />
-            <Input
-              type="search"
-              placeholder={t('app.tags.search.placeholder')}
-              aria-label={t('app.tags.search.placeholder')}
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-20"
-              fullWidth
-            />
-            <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs tabular-nums text-slate-500 dark:text-slate-400">
-              {t('app.tags.count', { count: filteredTags.length })}
-            </span>
-          </div>
+          <SearchField
+            placeholder={t('app.tags.search.placeholder')}
+            value={searchQuery}
+            onChange={setSearchQuery}
+            trailing={t('app.tags.count', { count: filteredTags.length })}
+          />
           {selectedTags.length > 0 && (
             <div
               role="region"
