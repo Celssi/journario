@@ -6,9 +6,8 @@ import { Card } from '@/components/ui/Card';
 import { useConfirm } from '@/hooks/useConfirm';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError, showSuccess } from '@/lib/toast';
-import { omitTaskId } from '@/models/task';
 import { ErrorStore, TasksStore, UIStore } from '@/stores';
-import { calculateNextDueDate, setTaskCompleted } from '@/utils/taskCompletion';
+import { setTaskCompleted, skipTask as skipCurrentOccurrence } from '@/utils/taskCompletion';
 
 interface TaskProps {
   task: {
@@ -57,30 +56,8 @@ export function Task({ task, onUpdate }: TaskProps) {
     UIStore.setLoading(`skipTask_${task.id}`, true);
 
     try {
-      if (task.recurrence) {
-        const currentDueDate =
-          task.dueDate instanceof Date ? task.dueDate : new Date(task.dueDate as string);
-        const nextDueDate = calculateNextDueDate(
-          currentDueDate,
-          task.recurrence.frequency,
-          task.recurrence.interval,
-          task.recurrence.scheduleType || 'fromDueDate'
-        );
-
-        if (task.recurrence.endDate && nextDueDate > task.recurrence.endDate) {
-          await TasksStore.fetchTasks();
-        } else {
-          await TasksStore.addTask({
-            ...omitTaskId(task),
-            completed: false,
-            skipped: false,
-            dueDate: nextDueDate,
-            dueTime: task.dueTime,
-          });
-          await TasksStore.fetchTasks();
-        }
-      } else {
-        await TasksStore.fetchTasks();
+      if (!(await skipCurrentOccurrence(task))) {
+        throw new Error('Skipping the task failed');
       }
 
       showSuccess(t('app.tasks.toasts.skipped', { title: task.title }));

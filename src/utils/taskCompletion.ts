@@ -65,3 +65,25 @@ export async function setTaskCompleted(task: RecurringTask, completed: boolean):
   }
   return TasksStore.updateTaskStatus(task.id, completed);
 }
+
+/**
+ * Skips the current occurrence of a task: the task is marked skipped and, for a
+ * recurring task that has not ended, its next occurrence is created. Returns
+ * false if either write fails; the original is only marked skipped once the next
+ * occurrence exists, so a failure never loses the series.
+ */
+export async function skipTask(task: RecurringTask): Promise<boolean> {
+  const nextDueDate = nextOccurrenceDueDate(task);
+  if (nextDueDate) {
+    const newTaskId = await TasksStore.addTask({
+      ...(omitTaskId(task) as Partial<Task>),
+      completed: false,
+      skipped: false,
+      completedAt: null,
+      dueDate: nextDueDate,
+      dueTime: task.dueTime,
+    });
+    if (!newTaskId) return false;
+  }
+  return TasksStore.updateTaskSkipped(task.id, true);
+}
