@@ -44,6 +44,7 @@ class TasksStore {
     this.fetchTask = this.fetchTask.bind(this);
     this.addTask = this.addTask.bind(this);
     this.updateTaskStatus = this.updateTaskStatus.bind(this);
+    this.updateTaskSkipped = this.updateTaskSkipped.bind(this);
     this.deleteTask = this.deleteTask.bind(this);
     this.getFilteredTasks = this.getFilteredTasks.bind(this);
   }
@@ -415,6 +416,34 @@ class TasksStore {
         console.error('Error updating task:', error);
         this.setError(i18n.t('app.tasks.errors.updateFailed'));
         showError(i18n.t('app.tasks.errors.statusUpdateFailed'));
+        this.setLoading(false);
+      });
+      return false;
+    }
+  }
+
+  /** Sets a task's skipped flag. Callers are responsible for user-facing feedback. */
+  async updateTaskSkipped(taskId: string, skipped: boolean) {
+    const user = auth.currentUser;
+    if (!user) {
+      this.setError(i18n.t('app.tasks.errors.mustBeLoggedIn'));
+      return false;
+    }
+
+    try {
+      this.setLoading(true);
+      const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
+      await updateDoc(taskRef, sanitizeForFirebase({ skipped, updatedAt: new Date() }));
+
+      runInAction(() => {
+        this.setTasks(this.tasks.map(task => (task.id === taskId ? { ...task, skipped } : task)));
+        this.setLoading(false);
+      });
+      return true;
+    } catch (error) {
+      runInAction(() => {
+        console.error('Error updating task skipped status:', error);
+        this.setError(i18n.t('app.tasks.errors.updateFailed'));
         this.setLoading(false);
       });
       return false;
