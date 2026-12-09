@@ -1,7 +1,4 @@
-import { doc, updateDoc } from 'firebase/firestore';
-
 import { ReactNode } from 'react';
-import { useAuthState } from 'react-firebase-hooks/auth';
 
 import Link from 'next/link';
 
@@ -9,9 +6,6 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { TagChip } from '@/components/ui/TagChip';
-import { useTranslation } from '@/hooks/useTranslation';
-import { auth, db } from '@/lib/firebase';
-import { showError } from '@/lib/toast';
 
 interface RecentListProps {
   title: string;
@@ -25,8 +19,6 @@ interface RecentListProps {
         icon?: ReactNode;
         tags?: string[];
         href: string;
-        completed?: boolean;
-        isTask?: boolean;
       }>
     | Array<{
         title: string;
@@ -37,8 +29,6 @@ interface RecentListProps {
           icon?: ReactNode;
           tags?: string[];
           href: string;
-          completed?: boolean;
-          isTask?: boolean;
         }>;
       }>;
   emptyText: string;
@@ -47,7 +37,6 @@ interface RecentListProps {
   showCreateFirst?: boolean;
   onCreateFirst?: () => void;
   icon: ReactNode;
-  onTaskUpdate?: () => void;
 }
 
 const theme = {
@@ -73,96 +62,35 @@ export function RecentList({
   showCreateFirst = true,
   onCreateFirst,
   icon,
-  onTaskUpdate,
 }: RecentListProps) {
-  const [user] = useAuthState(auth);
-  const { t } = useTranslation();
-
-  const toggleTaskComplete = async (taskId: string, currentStatus: boolean) => {
-    if (!user) return;
-
-    try {
-      const taskRef = doc(db, 'users', user.uid, 'tasks', taskId);
-      await updateDoc(taskRef, {
-        completed: !currentStatus,
-      });
-
-      if (onTaskUpdate) {
-        onTaskUpdate();
-      }
-    } catch (error) {
-      console.error('Error updating task:', error);
-      showError(t('app.tasks.errors.statusUpdateFailed'));
-    }
-  };
-
-  const renderTaskItem = (item: {
+  const renderItem = (item: {
     id: string;
     title: string;
     subtitle?: ReactNode;
     icon?: ReactNode;
     tags?: string[];
     href: string;
-    completed?: boolean;
-    isTask?: boolean;
   }) => (
-    <div key={item.id} className="flex items-center gap-3">
-      {item.isTask && (
-        <button
-          type="button"
-          onClick={() => toggleTaskComplete(item.id, item.completed || false)}
-          aria-label={item.completed ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
-          className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors duration-200 ${
-            item.completed
-              ? 'bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-500'
-              : 'border-slate-300 dark:border-slate-600 hover:border-blue-400 dark:hover:border-blue-400'
-          }`}
-        >
-          <span className="sr-only">
-            {item.completed ? t('app.tasks.markIncomplete') : t('app.tasks.markComplete')}
-          </span>
-          {item.completed && (
-            <svg
-              className="w-3 h-3 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
-          )}
-        </button>
-      )}
-      <Link
-        href={item.href}
-        className={`block px-4 py-3 rounded-lg ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-colors duration-200 flex-1`}
-      >
-        <div className="flex items-center justify-between gap-3">
-          <h3
-            className={`font-medium text-sm ${theme.itemTitle} ${item.completed ? 'line-through text-slate-500 dark:text-slate-400' : ''}`}
-          >
-            {item.title}
-          </h3>
-          {item.icon}
-        </div>
-        <div className="flex items-center justify-between mt-1.5">
-          {item.subtitle && <p className={`text-xs ${theme.itemSubtitle}`}>{item.subtitle}</p>}
-          {item.tags && item.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1">
-              {item.tags.map((tag: string, index: number) => (
-                <TagChip key={tag} tag={tag} index={index} />
-              ))}
-            </div>
-          )}
-        </div>
-      </Link>
-    </div>
+    <Link
+      key={item.id}
+      href={item.href}
+      className={`block px-4 py-3 rounded-lg ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-colors duration-200`}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h3 className={`font-medium text-sm ${theme.itemTitle}`}>{item.title}</h3>
+        {item.icon}
+      </div>
+      <div className="flex items-center justify-between mt-1.5">
+        {item.subtitle && <p className={`text-xs ${theme.itemSubtitle}`}>{item.subtitle}</p>}
+        {item.tags && item.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {item.tags.map((tag: string, index: number) => (
+              <TagChip key={tag} tag={tag} index={index} />
+            ))}
+          </div>
+        )}
+      </div>
+    </Link>
   );
 
   return (
@@ -194,8 +122,6 @@ export function RecentList({
                       icon?: ReactNode;
                       tags?: string[];
                       href: string;
-                      completed?: boolean;
-                      isTask?: boolean;
                     }>;
                   }>
                 ).map(group => (
@@ -206,7 +132,7 @@ export function RecentList({
                       {group.title}
                       <span className="ml-1.5 text-xs opacity-60">({group.items.length})</span>
                     </h3>
-                    <div className="space-y-2">{group.items.map(item => renderTaskItem(item))}</div>
+                    <div className="space-y-2">{group.items.map(item => renderItem(item))}</div>
                   </div>
                 ))
               : (
@@ -217,10 +143,8 @@ export function RecentList({
                     icon?: ReactNode;
                     tags?: string[];
                     href: string;
-                    completed?: boolean;
-                    isTask?: boolean;
                   }>
-                ).map(item => renderTaskItem(item))}
+                ).map(item => renderItem(item))}
           </div>
         ) : (
           <EmptyState className={theme.itemSubtitle}>

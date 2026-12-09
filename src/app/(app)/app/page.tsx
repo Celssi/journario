@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 
 import { DashboardQuickAdd } from '@/components/dashboard/DashboardQuickAdd';
+import { DashboardTaskList } from '@/components/dashboard/DashboardTaskList';
 import { OnThisDayCard } from '@/components/dashboard/OnThisDayCard';
 import { RhythmGardenCard } from '@/components/dashboard/RhythmGardenCard';
 import { NewJournalModal } from '@/components/journal/NewJournalModal';
@@ -29,39 +30,6 @@ import {
 } from '@/stores';
 import { isAutoDateTitle } from '@/utils/entryTitle';
 import { weeklyGoalFromSettings, weeklyRhythm } from '@/utils/journalGame';
-import { shouldShowPriorityBadge } from '@/utils/taskUtils';
-import { Task, groupTasks } from '@/utils/tasks';
-
-const PRIORITY_ORDER = { high: 3, medium: 2, low: 1, undefined: 0 } as const;
-
-function getDashboardPendingTasks(tasks: Task[]): Task[] {
-  const nonSkippedTasks = tasks.filter(task => !task.completed && !task.skipped);
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const todaysTasks = nonSkippedTasks.filter(task => {
-    if (!task.dueDate) return false;
-    const taskDate = new Date(task.dueDate);
-    taskDate.setHours(0, 0, 0, 0);
-    return taskDate.getTime() === today.getTime();
-  });
-
-  const otherTasks = nonSkippedTasks.filter(task => {
-    if (!task.dueDate) return true;
-    const taskDate = new Date(task.dueDate);
-    taskDate.setHours(0, 0, 0, 0);
-    return taskDate.getTime() !== today.getTime();
-  });
-
-  otherTasks.sort((a, b) => {
-    const priorityA = PRIORITY_ORDER[a.priority || 'undefined'];
-    const priorityB = PRIORITY_ORDER[b.priority || 'undefined'];
-    return priorityB - priorityA;
-  });
-
-  return [...todaysTasks, ...otherTasks.slice(0, 5)];
-}
 
 export default observer(function DashboardPage() {
   const [user, userLoading] = useAuthState(auth);
@@ -90,8 +58,9 @@ export default observer(function DashboardPage() {
   }, [fetchData]);
 
   const recentEntries = JournalStore.entries.slice(0, 3);
-  const pendingTasks = getDashboardPendingTasks(TasksStore.tasks);
-  const allTasksDone = pendingTasks.length === 0 && AnalyticsStore.analytics.totalTasks > 0;
+  const pendingTasks = TasksStore.getOpenTasks();
+  const allTasksDone =
+    pendingTasks.length === 0 && AnalyticsStore.analytics.totalTasks > 0;
   const hasDashboardData =
     JournalStore.entries.length > 0 ||
     TasksStore.tasks.length > 0 ||
@@ -274,54 +243,13 @@ export default observer(function DashboardPage() {
         />
 
         {/* Pending Tasks */}
-        <RecentList
+        <DashboardTaskList
           title={t('app.dashboard.pendingTasks.title')}
           viewAllText={t('app.dashboard.pendingTasks.viewAll')}
           viewAllHref="/app/tasks"
-          items={groupTasks(pendingTasks, t).map(group => ({
-            title: group.title,
-            items: group.items.map(item => {
-              const task = pendingTasks.find(t => t.id === item.id);
-              if (!task) return item;
-
-              const getPriorityColor = () => {
-                switch (task.priority) {
-                  case 'high':
-                    return 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 font-medium';
-                  case 'medium':
-                    return 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 font-medium';
-                  case 'low':
-                    return 'bg-blue-600/15 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 font-medium';
-                  default:
-                    return 'bg-gray-100 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300 font-medium';
-                }
-              };
-
-              const getPriorityLabel = () => {
-                if (!task.priority) return '';
-                return t(`app.tasks.form.priority.${task.priority}`);
-              };
-
-              return {
-                ...item,
-                completed: task.completed,
-                isTask: true,
-                icon: shouldShowPriorityBadge(task.priority) ? (
-                  <span className={`px-2 py-0.5 text-xs rounded-full ${getPriorityColor()}`}>
-                    {getPriorityLabel()}
-                  </span>
-                ) : undefined,
-              };
-            }),
-          }))}
-          emptyText={
-            allTasksDone
-              ? t('app.dashboard.pendingTasks.allDone')
-              : t('app.dashboard.pendingTasks.noTasks')
-          }
+          tasks={pendingTasks}
+          allTasksDone={allTasksDone}
           createFirstText={t('app.dashboard.pendingTasks.createFirst')}
-          createFirstHref="/app/tasks"
-          showCreateFirst={!allTasksDone}
           onCreateFirst={handleCreateTask}
           icon={
             <svg
@@ -339,7 +267,6 @@ export default observer(function DashboardPage() {
               />
             </svg>
           }
-          onTaskUpdate={fetchData}
         />
       </div>
     </AppPage>
