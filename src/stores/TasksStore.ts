@@ -22,6 +22,9 @@ import { type GetOpenTasksOptions, getOpenTasks } from '@/utils/openTasks';
 
 import ErrorStore from './ErrorStore';
 
+/** Which tasks the list shows: open only, completed history, or both. */
+export type TasksView = 'active' | 'completed' | 'all';
+
 class TasksStore {
   tasks: Task[] = [];
   historyTasks: Task[] = [];
@@ -31,6 +34,8 @@ class TasksStore {
   error = '';
   /** Which tasks the list shows: open, completed history, or both. */
   tasksView: TasksView = 'active';
+  /** True when the open list is empty but the user has tasks that are hidden. */
+  hasHiddenTasks = false;
   sortBy: 'createdAt' | 'dueDate' | 'priority' = 'createdAt';
   sortOrder: 'asc' | 'desc' = 'asc';
   uniqueTags: string[] = [];
@@ -63,8 +68,8 @@ class TasksStore {
     }
   }
 
-  setShowCompleted(showCompleted: boolean) {
-    this.showCompleted = showCompleted;
+  setTasksView(tasksView: TasksView) {
+    this.tasksView = tasksView;
     this.fetchTasks();
   }
 
@@ -103,8 +108,8 @@ class TasksStore {
       task =>
         // Filter by selected tag if any
         (!this.selectedTag || (task.tags && task.tags.includes(this.selectedTag))) &&
-        // Filter out skipped and completed tasks based on showCompleted
-        (this.showCompleted || (!task.completed && !task.skipped))
+        // Filter out skipped and completed tasks unless the view includes them
+        (this.tasksView === 'all' || (!task.completed && !task.skipped))
     );
   }
 
@@ -128,7 +133,7 @@ class TasksStore {
 
       let taskQuery;
 
-      if (this.showCompleted) {
+      if (this.tasksView !== 'active') {
         taskQuery = query(
           collection(db, 'users', user.uid, 'tasks'),
           orderBy(this.sortBy === 'priority' ? 'priority' : this.sortBy, this.sortOrder)
@@ -143,6 +148,13 @@ class TasksStore {
       }
 
       const snapshot = await getDocs(taskQuery);
+      let hasHiddenTasks = false;
+      if (this.tasksView === 'active' && snapshot.empty) {
+        const anyTaskSnapshot = await getDocs(
+          query(collection(db, 'users', user.uid, 'tasks'), limit(1))
+        );
+        hasHiddenTasks = !anyTaskSnapshot.empty;
+      }
 
       const fetchedTasks = snapshot.docs.map(doc => {
         const data = doc.data();
@@ -172,6 +184,7 @@ class TasksStore {
       }) as Task[];
 
       runInAction(() => {
+        this.hasHiddenTasks = hasHiddenTasks;
         this.setTasks(fetchedTasks);
         this.setLoading(false);
       });

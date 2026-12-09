@@ -11,9 +11,9 @@ import { TagChip } from '@/components/ui/TagChip';
 import { useTranslation } from '@/hooks/useTranslation';
 import { showError } from '@/lib/toast';
 import { Task } from '@/models/task';
-import { TasksStore, UIStore } from '@/stores';
-import { shouldShowPriorityBadge } from '@/utils/taskUtils';
+import { ErrorStore, TasksStore, UIStore } from '@/stores';
 import { setTaskCompleted } from '@/utils/taskCompletion';
+import { shouldShowPriorityBadge } from '@/utils/taskUtils';
 import { groupTasks } from '@/utils/tasks';
 
 interface DashboardTaskListProps {
@@ -74,13 +74,18 @@ export const DashboardTaskList = observer(function DashboardTaskList({
     UIStore.setLoading(`completeTask_${taskId}`, true);
     try {
       // Completing a recurring task also creates its next occurrence.
-      await setTaskCompleted(task, completed);
+      const updated = await setTaskCompleted(task, completed);
+      if (!updated) throw new Error('Task status update failed');
       // Refetch so the dashboard reflects the change (e.g. a recurring task's
       // next occurrence) without requiring a navigation.
       await TasksStore.fetchTasks();
     } catch (error) {
       console.error('Error updating task:', error);
       showError(t('app.tasks.errors.statusUpdateFailed'));
+      ErrorStore.addError(t('app.tasks.errors.updateFailed'), 'DashboardTaskList', 'error');
+      // Reload the list so a partially written change never stays out of sync
+      // with the database.
+      await TasksStore.fetchTasks();
     } finally {
       UIStore.setLoading(`completeTask_${taskId}`, false);
     }
@@ -106,7 +111,9 @@ export const DashboardTaskList = observer(function DashboardTaskList({
           <div className="space-y-4">
             {groups.map(group => (
               <div key={group.title} className="space-y-2">
-                <h3 className={`text-xs font-semibold uppercase tracking-wider ${theme.itemSubtitle}`}>
+                <h3
+                  className={`text-xs font-semibold uppercase tracking-wider ${theme.itemSubtitle}`}
+                >
                   {group.title}
                   <span className="ml-1.5 text-xs opacity-60">({group.items.length})</span>
                 </h3>
@@ -161,7 +168,11 @@ export const DashboardTaskList = observer(function DashboardTaskList({
           </div>
         ) : (
           <EmptyState className={theme.itemSubtitle}>
-            <p>{allTasksDone ? t('app.dashboard.pendingTasks.allDone') : t('app.dashboard.pendingTasks.noTasks')}</p>
+            <p>
+              {allTasksDone
+                ? t('app.dashboard.pendingTasks.allDone')
+                : t('app.dashboard.pendingTasks.noTasks')}
+            </p>
             <Button variant="text" className="mt-2" onClick={onCreateFirst}>
               {createFirstText}
             </Button>
