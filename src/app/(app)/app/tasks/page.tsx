@@ -23,16 +23,19 @@ const TasksPage = observer(() => {
   const { tasks, loading } = TasksStore;
   const [showNewModal, setShowNewModal] = useState(false);
   const [draftTitle, setDraftTitle] = useState('');
-  const [taskView, setTaskView] = useState<TaskView>(() =>
-    TasksStore.showCompleted ? 'all' : 'active'
+  const [taskView, setTaskView] = useState<TaskView>(
+    TasksStore.tasksView === 'all' ? 'all' : 'active'
   );
 
   const handleViewChange = (view: TaskView) => {
     setTaskView(view);
     if (view === 'history') {
       TasksStore.fetchHistoryTasks();
-    } else if (TasksStore.showCompleted !== (view === 'all')) {
-      TasksStore.setShowCompleted(view === 'all');
+    } else {
+      const storeView: 'active' | 'all' = view === 'all' ? 'all' : 'active';
+      if (TasksStore.tasksView !== storeView) {
+        TasksStore.setTasksView(storeView);
+      }
     }
   };
 
