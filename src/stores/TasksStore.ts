@@ -29,8 +29,8 @@ class TasksStore {
   loading = false;
   historyLoading = false;
   error = '';
-  showCompleted = false;
-  hasHiddenTasks = false;
+  /** Which tasks the list shows: open, completed history, or both. */
+  tasksView: TasksView = 'active';
   sortBy: 'createdAt' | 'dueDate' | 'priority' = 'createdAt';
   sortOrder: 'asc' | 'desc' = 'asc';
   uniqueTags: string[] = [];
@@ -143,13 +143,6 @@ class TasksStore {
       }
 
       const snapshot = await getDocs(taskQuery);
-      let hasHiddenTasks = false;
-      if (!this.showCompleted && snapshot.empty) {
-        const anyTaskSnapshot = await getDocs(
-          query(collection(db, 'users', user.uid, 'tasks'), limit(1))
-        );
-        hasHiddenTasks = !anyTaskSnapshot.empty;
-      }
 
       const fetchedTasks = snapshot.docs.map(doc => {
         const data = doc.data();
@@ -179,7 +172,6 @@ class TasksStore {
       }) as Task[];
 
       runInAction(() => {
-        this.hasHiddenTasks = hasHiddenTasks;
         this.setTasks(fetchedTasks);
         this.setLoading(false);
       });
