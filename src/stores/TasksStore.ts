@@ -18,6 +18,7 @@ import { auth, db } from '@/lib/firebase';
 import { sanitizeForFirebase } from '@/lib/sanitizeFirebaseData';
 import { showError, showSuccess } from '@/lib/toast';
 import { Task } from '@/models/task';
+import { type GetOpenTasksOptions, getOpenTasks } from '@/utils/openTasks';
 
 import ErrorStore from './ErrorStore';
 
@@ -47,6 +48,7 @@ class TasksStore {
     this.updateTaskSkipped = this.updateTaskSkipped.bind(this);
     this.deleteTask = this.deleteTask.bind(this);
     this.getFilteredTasks = this.getFilteredTasks.bind(this);
+    this.getOpenTasks = this.getOpenTasks.bind(this);
   }
 
   setLoading(loading: boolean) {
@@ -104,6 +106,16 @@ class TasksStore {
         // Filter out skipped and completed tasks based on showCompleted
         (this.showCompleted || (!task.completed && !task.skipped))
     );
+  }
+
+  /**
+   * Open (not completed or skipped) tasks, in the same order as this.tasks —
+   * i.e. in the list's current sort order. No extra Firestore query is made;
+   * this only filters the already-loaded list. An optional tag limits the
+   * result to tasks carrying that tag. Never returns null or undefined.
+   */
+  getOpenTasks(options: GetOpenTasksOptions = {}): Task[] {
+    return getOpenTasks(this.tasks, options);
   }
 
   async fetchTasks() {
