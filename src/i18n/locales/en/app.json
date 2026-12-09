@@ -33,8 +33,7 @@
       "noTasks": "No pending tasks",
       "allDone": "No pending tasks – all done 🎉",
       "createFirst": "Create your first task",
-      "viewAll": "View All",
-      "noDueDate": "No due date"
+      "viewAll": "View All"
     },
     "quickAdd": {
       "entryPlaceholder": "What's on your mind?",
