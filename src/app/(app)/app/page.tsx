@@ -59,8 +59,7 @@ export default observer(function DashboardPage() {
 
   const recentEntries = JournalStore.entries.slice(0, 3);
   const pendingTasks = TasksStore.getOpenTasks();
-  const allTasksDone =
-    pendingTasks.length === 0 && AnalyticsStore.analytics.totalTasks > 0;
+  const allTasksDone = pendingTasks.length === 0 && AnalyticsStore.analytics.totalTasks > 0;
   const hasDashboardData =
     JournalStore.entries.length > 0 ||
     TasksStore.tasks.length > 0 ||
@@ -247,6 +246,8 @@ export default observer(function DashboardPage() {
           title={t('app.dashboard.pendingTasks.title')}
           viewAllText={t('app.dashboard.pendingTasks.viewAll')}
           viewAllHref="/app/tasks"
+          goToTasksText={t('app.dashboard.pendingTasks.goToTasks')}
+          goToTasksHref="/app/tasks"
           tasks={pendingTasks}
           allTasksDone={allTasksDone}
           createFirstText={t('app.dashboard.pendingTasks.createFirst')}
