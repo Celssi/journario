@@ -100,11 +100,17 @@ export const DashboardTaskList = observer(function DashboardTaskList({
   return (
     <Card className="h-fit">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
-        <div className="flex items-center gap-3">
-          <div className={`p-2 ${theme.iconBg} rounded-xl`}>
+        <div className="flex min-w-0 items-center gap-3">
+          <div className={`p-2 shrink-0 ${theme.iconBg} rounded-xl`}>
             <div className={theme.iconText}>{icon}</div>
           </div>
-          <CardTitle className={`text-lg font-semibold ${theme.title}`}>{title}</CardTitle>
+          {/* min-w-0 + break-words so a long title wraps instead of squeezing
+              the header or forcing horizontal scroll on narrow screens. */}
+          <CardTitle
+            className={`min-w-0 break-words text-base font-semibold sm:text-lg ${theme.title}`}
+          >
+            {title}
+          </CardTitle>
         </div>
         <Link href={viewAllHref}>
           <Button variant="text" size="sm" className={theme.button}>
@@ -128,34 +134,46 @@ export const DashboardTaskList = observer(function DashboardTaskList({
                     const task = tasks.find(candidate => candidate.id === groupItem.id);
                     const isLoading = UIStore.isLoading(`completeTask_${groupItem.id}`);
                     return (
-                      <div key={groupItem.id} className="flex items-center gap-3">
+                      <div key={groupItem.id} className="flex min-w-0 items-start gap-3">
+                        {/* Touch target is at least 44px on small screens; the visible
+                            ring stays small and centred inside it. */}
                         <button
                           type="button"
                           onClick={() => toggleComplete(groupItem.id, true)}
                           disabled={isLoading}
                           aria-label={t('app.tasks.markComplete')}
-                          className="w-5 h-5 rounded-full border-2 border-slate-300 dark:border-slate-600 hover:border-blue-400 dark:hover:border-blue-400 flex-shrink-0 flex items-center justify-center transition-colors duration-200 disabled:opacity-50"
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-50"
                         >
+                          <span
+                            aria-hidden="true"
+                            className="h-5 w-5 rounded-full border-2 border-slate-300 dark:border-slate-600 hover:border-blue-400 dark:hover:border-blue-400 flex items-center justify-center transition-colors duration-200"
+                          />
                           <span className="sr-only">{t('app.tasks.markComplete')}</span>
                         </button>
                         <Link
                           href={groupItem.href}
-                          className={`block px-4 py-3 rounded-lg ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-colors duration-200 flex-1`}
+                          className={`block min-w-0 flex-1 px-4 py-3 rounded-lg ${theme.itemBg} ${theme.itemBorder} ${theme.itemHoverBorder} transition-colors duration-200`}
                         >
-                          <div className="flex items-center justify-between gap-3">
-                            <h3 className={`font-medium text-sm ${theme.itemTitle}`}>
+                          <div className="flex min-w-0 items-start justify-between gap-3">
+                            {/* break-words keeps long task titles inside the row
+                                instead of overflowing or widening the page. */}
+                            <h3
+                              className={`min-w-0 break-words font-medium text-sm ${theme.itemTitle}`}
+                            >
                               {task?.title ?? groupItem.title}
                             </h3>
                             {task && shouldShowPriorityBadge(task.priority) && (
                               <span
-                                className={`px-2 py-0.5 text-xs rounded-full ${getPriorityColor(task.priority)}`}
+                                className={`shrink-0 px-2 py-0.5 text-xs rounded-full ${getPriorityColor(task.priority)}`}
                               >
                                 {t(`app.tasks.form.priority.${task.priority}`)}
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center justify-between mt-1.5">
-                            <p className={`text-xs ${theme.itemSubtitle}`}>{groupItem.subtitle}</p>
+                          <div className="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                            <p className={`min-w-0 break-words text-xs ${theme.itemSubtitle}`}>
+                              {groupItem.subtitle}
+                            </p>
                             {groupItem.tags && groupItem.tags.length > 0 && (
                               <div className="flex flex-wrap gap-1">
                                 {groupItem.tags.map((tag: string, index: number) => (
