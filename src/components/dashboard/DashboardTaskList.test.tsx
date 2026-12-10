@@ -39,15 +39,25 @@ function createTestI18n() {
             errors: { statusUpdateFailed: 'Failed to update task status' },
             updateFailed: 'Failed to update task.',
             form: { priority: { high: 'High', medium: 'Medium', low: 'Low' } },
-            groups: {
-              overdue: 'Overdue',
-              today: 'Today',
-              tomorrow: 'Tomorrow',
-              future: 'Upcoming',
-              noDueDate: 'No due date',
-            },
-            list: { duePrefix: 'Due', noDueDate: 'No due date' },
             markComplete: 'Mark complete',
+          },
+          // The component's t() calls are fully qualified ("app.tasks.*"), matching
+          // the merged resource layout in src/i18n/config.ts.
+          app: {
+            tasks: {
+              errors: { statusUpdateFailed: 'Failed to update task status' },
+              updateFailed: 'Failed to update task.',
+              form: { priority: { high: 'High', medium: 'Medium', low: 'Low' } },
+              groups: {
+                overdue: 'Overdue',
+                today: 'Today',
+                tomorrow: 'Tomorrow',
+                future: 'Upcoming',
+                noDueDate: 'No due date',
+              },
+              list: { duePrefix: 'Due', noDueDate: 'No due date' },
+              markComplete: 'Mark complete',
+            },
           },
           dashboard: {
             pendingTasks: {
@@ -151,7 +161,8 @@ describe('DashboardTaskList', () => {
     const ring = button.querySelector('span[aria-hidden="true"]');
     expect(ring?.className).toContain('h-5');
     expect(ring?.className).toContain('w-5');
-    expect(container.querySelector('button')).toBe(button);
+    // The complete button comes before the task links in each row.
+    expect(container.querySelector('button:not([class*="cursor-pointer"])')).toBe(button);
   });
 
   it('lets long task titles and tags wrap instead of overflowing', () => {
