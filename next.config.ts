@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: '/sw.js', destination: '/api/pwa-sw' }],
+    };
+  },
   async headers() {
     return [
       {

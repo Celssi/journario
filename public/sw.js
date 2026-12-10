@@ -1,86 +1,111 @@
-const CACHE_NAME = 'journario-20261111T092';
-const urlsToCache = [
-  '/',
-  '/blog',
-  '/privacy-policy',
-  '/terms-of-service',
-  '/cookie-policy',
+// CACHE_NAME is replaced on each response with the Cloud Run revision.
+const CACHE_NAME = 'app';
+const PRECACHE_URLS = [
   '/manifest.json',
   '/icons/icon-192x192.png',
   '/icons/icon-512x512.png',
-  '/background.jpg',
 ];
 
+let updating = false;
+
 self.addEventListener('install', event => {
+  updating = Boolean(self.registration.active);
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      // Cache entries individually so one missing asset never breaks the install.
-      Promise.all(urlsToCache.map(url => cache.add(url).catch(() => undefined)))
-    )
+    caches
+      .open(CACHE_NAME)
+      .then(cache =>
+        Promise.all(
+          PRECACHE_URLS.map(url => cache.add(url).catch(() => undefined))
+        )
+      )
+      .then(() => self.skipWaiting())
   );
-  // Activate updated service worker immediately
-  self.skipWaiting();
 });
 
-function cacheResponse(request, response) {
-  if (!response || response.status !== 200 || response.type !== 'basic') {
-    return;
-  }
-  const responseToCache = response.clone();
-  caches.open(CACHE_NAME).then(cache => {
-    cache.put(request, responseToCache);
-  });
+function reloadOpenClients() {
+  return self.clients
+    .matchAll({ type: 'window', includeUncontrolled: true })
+    .then(clients =>
+      Promise.all(
+        clients.map(client => {
+          if (!client.navigate) return undefined;
+          return client.navigate(client.url).catch(() => undefined);
+        })
+      )
+    );
+}
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then(names =>
+        Promise.all(
+          names
+            .filter(name => name !== CACHE_NAME)
+            .map(name => caches.delete(name))
+        )
+      )
+      .then(() => self.clients.claim())
+      .then(() => {
+        if (updating) return reloadOpenClients();
+      })
+  );
+});
+
+function isStaticAsset(url) {
+  return (
+    url.pathname.startsWith('/_next/static/') ||
+    url.pathname.startsWith('/icons/') ||
+    url.pathname === '/favicon.ico' ||
+    url.pathname === '/manifest.json' ||
+    url.pathname === '/background.jpg'
+  );
 }
 
 self.addEventListener('fetch', event => {
-  const { request } = event;
+  const request = event.request;
   if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
-  // Pages: network first so users always get the latest (and correctly localized) HTML,
-  // falling back to the cache when offline.
-  if (request.mode === 'navigate') {
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
+
+  if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-store' })
         .then(response => {
-          cacheResponse(request, response);
+          if (response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          }
           return response;
         })
-        .catch(() => caches.match(request).then(cached => cached || caches.match('/')))
+        .catch(() =>
+          caches.match(request).then(cached => cached || Response.error())
+        )
     );
     return;
   }
 
+  if (!isStaticAsset(url)) return;
+
   event.respondWith(
     caches.match(request).then(cached => {
-      if (cached) {
-        return cached;
-      }
+      if (cached) return cached;
       return fetch(request).then(response => {
-        cacheResponse(request, response);
+        if (response.ok && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
         return response;
       });
     })
   );
 });
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    Promise.all([
-      caches.keys().then(cacheNames => {
-        return Promise.all(
-          cacheNames.map(cacheName => {
-            if (cacheName !== CACHE_NAME) {
-              return caches.delete(cacheName);
-            }
-          })
-        );
-      }),
-      // Ensure new worker starts controlling existing clients ASAP
-      self.clients.claim(),
-    ])
-  );
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('push', event => {

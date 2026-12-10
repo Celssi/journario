@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: '/sw.js', destination: '/api/pwa-sw' }],
+    };
+  },
   // firebase-admin is external by default. Its Firestore client is optional, so
   // Turbopack does not bundle it unless it is a direct external dependency.
   serverExternalPackages: ['@google-cloud/firestore'],
