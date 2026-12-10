@@ -20,6 +20,10 @@ interface DashboardTaskListProps {
   title: string;
   viewAllText: string;
   viewAllHref: string;
+  /** Text of the link to the full tasks overview in the card footer. */
+  goToTasksText: string;
+  /** Where the footer link navigates, e.g. `/app/tasks`. */
+  goToTasksHref: string;
   /** Open tasks to show, e.g. `TasksStore.getOpenTasks()`. */
   tasks: Task[];
   /** True when the user has tasks but every one of them is completed. */
@@ -58,6 +62,8 @@ export const DashboardTaskList = observer(function DashboardTaskList({
   title,
   viewAllText,
   viewAllHref,
+  goToTasksText,
+  goToTasksHref,
   tasks,
   allTasksDone,
   createFirstText,
@@ -165,6 +171,32 @@ export const DashboardTaskList = observer(function DashboardTaskList({
                 </div>
               </div>
             ))}
+            {/* Link to the full tasks view. Lives in the card footer so it never
+                takes space away from the task list itself on mobile. */}
+            <div className="pt-1">
+              <Link
+                href={goToTasksHref}
+                data-testid="dashboard-go-to-tasks-list"
+                className={`inline-flex items-center gap-1 text-sm font-medium rounded ${theme.button} focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900`}
+              >
+                {goToTasksText}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </Link>
+            </div>
           </div>
         ) : (
           <EmptyState className={theme.itemSubtitle}>
@@ -176,6 +208,13 @@ export const DashboardTaskList = observer(function DashboardTaskList({
             <Button variant="text" className="mt-2" onClick={onCreateFirst}>
               {createFirstText}
             </Button>
+            <Link
+              href={goToTasksHref}
+              data-testid="dashboard-go-to-tasks-empty"
+              className={`mt-2 inline-block text-sm font-medium ${theme.button} rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900`}
+            >
+              {goToTasksText}
+            </Link>
           </EmptyState>
         )}
       </CardContent>

@@ -33,7 +33,8 @@
       "noTasks": "Ei avoimia tehtäviä",
       "allDone": "Ei avoimia tehtäviä – kaikki valmista 🎉",
       "createFirst": "Luo ensimmäinen tehtäväsi",
-      "viewAll": "Näytä kaikki"
+      "viewAll": "Näytä kaikki",
+      "goToTasks": "Siirry tehtäviin"
     },
     "quickAdd": {
       "entryPlaceholder": "Mitä mielessä?",
