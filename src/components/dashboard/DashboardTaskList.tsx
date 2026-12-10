@@ -20,6 +20,10 @@ interface DashboardTaskListProps {
   title: string;
   viewAllText: string;
   viewAllHref: string;
+  /** Text of the link to the full tasks overview in the card footer. */
+  goToTasksText: string;
+  /** Where the footer link navigates, e.g. `/app/tasks`. */
+  goToTasksHref: string;
   /** Open tasks to show, e.g. `TasksStore.getOpenTasks()`. */
   tasks: Task[];
   /** True when the user has tasks but every one of them is completed. */
