@@ -1,6 +1,6 @@
 'use client';
 
-import { User } from 'lucide-react';
+import { User as UserIcon } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
@@ -26,7 +26,13 @@ import { Label } from '@/components/ui/Label';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
-import { resolveDateOnlyHour, resolveLeadMinutes } from '@/lib/taskReminders';
+import {
+  DATE_ONLY_REMINDER_HOUR,
+  REMIND_BEFORE_MINUTES,
+  resolveDateOnlyHour,
+  resolveLeadMinutes,
+} from '@/lib/taskReminders';
+import { User } from '@/models/user';
 import { UserStore } from '@/stores';
 
 function subscribeToMobileDevice() {
@@ -42,12 +48,93 @@ function getServerIsMobileDevice() {
   return false;
 }
 
+function ProfileInformationCard({
+  displayName,
+  onDisplayNameChange,
+  timezone,
+  onTimezoneChange,
+  email,
+  isSaving,
+  canSave,
+  onSave,
+  error,
+  saveSuccess,
+  t,
+}: {
+  displayName: string;
+  onDisplayNameChange: (value: string) => void;
+  timezone: string;
+  onTimezoneChange: (value: string) => void;
+  email: string;
+  isSaving: boolean;
+  canSave: boolean;
+  onSave: () => void;
+  error: string;
+  saveSuccess: string;
+  t: (key: string) => string;
+}) {
+  return (
+    <Card className="border-gray-200 dark:border-gray-800">
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="name">{t('auth.profile.displayName')}</Label>
+          <Input
+            id="name"
+            type="text"
+            value={displayName}
+            onChange={e => onDisplayNameChange(e.target.value)}
+            className="w-full"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="timezone">{t('auth.profile.timezone')}</Label>
+          <TimezoneSelect id="timezone" value={timezone} onChange={onTimezoneChange} />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="email">{t('auth.profile.email')}</Label>
+          <Input id="email" type="email" value={email} disabled className="w-full" />
+        </div>
+
+        <Button
+          onClick={onSave}
+          disabled={isSaving || !canSave}
+          className="w-full"
+          variant="primary"
+        >
+          {isSaving ? t('auth.profile.saving') : t('auth.profile.saveChanges')}
+        </Button>
+
+        {error && <p className="text-red-500 text-sm">{error}</p>}
+        {saveSuccess && <p className="text-green-500 text-sm">{saveSuccess}</p>}
+      </CardContent>
+    </Card>
+  );
+}
+
+function useReminderSettings(currentUser: User | null) {
+  const [leadMinutes, setLeadMinutes] = useState(REMIND_BEFORE_MINUTES);
+  const [dateOnlyHour, setDateOnlyHour] = useState(DATE_ONLY_REMINDER_HOUR);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    setLeadMinutes(resolveLeadMinutes(currentUser.reminderLeadMinutes));
+    setDateOnlyHour(resolveDateOnlyHour(currentUser.dateOnlyReminderHour));
+  }, [currentUser]);
+
+  const changed =
+    currentUser !== null &&
+    (resolveLeadMinutes(currentUser.reminderLeadMinutes) !== leadMinutes ||
+      resolveDateOnlyHour(currentUser.dateOnlyReminderHour) !== dateOnlyHour);
+
+  return { leadMinutes, setLeadMinutes, dateOnlyHour, setDateOnlyHour, changed };
+}
+
 const ProfilePage = observer(() => {
   const [authUser, loading] = useAuthState(auth);
   const [displayName, setDisplayName] = useState('');
   const [timezone, setTimezone] = useState('');
-  const [reminderLeadMinutes, setReminderLeadMinutes] = useState(30);
-  const [dateOnlyReminderHour, setDateOnlyReminderHour] = useState(8);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -78,15 +165,13 @@ const ProfilePage = observer(() => {
     resetMessages,
   } = UserStore;
 
-  // Load user data
-  useEffect(() => {
-    if (currentUser) {
-      setDisplayName(currentUser.displayName || '');
-      setTimezone(currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
-      setReminderLeadMinutes(resolveLeadMinutes(currentUser.reminderLeadMinutes));
-      setDateOnlyReminderHour(resolveDateOnlyHour(currentUser.dateOnlyReminderHour));
-    }
-  }, [currentUser]);
+  const {
+    leadMinutes: reminderLeadMinutes,
+    setLeadMinutes: setReminderLeadMinutes,
+    dateOnlyHour: dateOnlyReminderHour,
+    setDateOnlyHour: setDateOnlyReminderHour,
+    changed: remindersChanged,
+  } = useReminderSettings(currentUser);
 
   // Redirect if not logged in
   useEffect(() => {
@@ -99,11 +184,6 @@ const ProfilePage = observer(() => {
     resetMessages();
     updateProfile(displayName, timezone, reminderLeadMinutes, dateOnlyReminderHour);
   };
-
-  const remindersChanged =
-    currentUser !== null &&
-    (resolveLeadMinutes(currentUser.reminderLeadMinutes) !== reminderLeadMinutes ||
-      resolveDateOnlyHour(currentUser.dateOnlyReminderHour) !== dateOnlyReminderHour);
 
   const profileChanged =
     !displayName ||
@@ -134,14 +214,7 @@ const ProfilePage = observer(() => {
   };
 
   if (loading || storeLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pineGreen-dark mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400">{t('common.loading')}</p>
-        </div>
-      </div>
-    );
+    return <ProfilePageLoading t={t} />;
   }
 
   if (!currentUser) {
@@ -154,7 +227,7 @@ const ProfilePage = observer(() => {
       <AppPage narrow>
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 mb-4 px-8 sm:px-4">
           <div className="flex items-center gap-3">
-            <User className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600 dark:text-blue-400" />
+            <UserIcon className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600 dark:text-blue-400" />
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100">
               {t('auth.profile.title')}
             </h1>
@@ -166,48 +239,19 @@ const ProfilePage = observer(() => {
 
         <div className="space-y-6">
           {/* Profile Information */}
-          <Card className="border-gray-200 dark:border-gray-800">
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="name">{t('auth.profile.displayName')}</Label>
-                <Input
-                  id="name"
-                  type="text"
-                  value={displayName}
-                  onChange={e => setDisplayName(e.target.value)}
-                  className="w-full"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="timezone">{t('auth.profile.timezone')}</Label>
-                <TimezoneSelect id="timezone" value={timezone} onChange={setTimezone} />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="email">{t('auth.profile.email')}</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={currentUser.email}
-                  disabled
-                  className="w-full"
-                />
-              </div>
-
-              <Button
-                onClick={handleSaveProfile}
-                disabled={isSaving || !profileChanged}
-                className="w-full"
-                variant="primary"
-              >
-                {isSaving ? t('auth.profile.saving') : t('auth.profile.saveChanges')}
-              </Button>
-
-              {error && <p className="text-red-500 text-sm">{error}</p>}
-              {saveSuccess && <p className="text-green-500 text-sm">{saveSuccess}</p>}
-            </CardContent>
-          </Card>
+          <ProfileInformationCard
+            displayName={displayName}
+            onDisplayNameChange={setDisplayName}
+            timezone={timezone}
+            onTimezoneChange={setTimezone}
+            email={currentUser.email}
+            isSaving={isSaving}
+            canSave={profileChanged}
+            onSave={handleSaveProfile}
+            error={error}
+            saveSuccess={saveSuccess}
+            t={t}
+          />
 
           <ProfileReminderSettingsCard
             leadMinutes={reminderLeadMinutes}
@@ -262,5 +306,16 @@ const ProfilePage = observer(() => {
     </>
   );
 });
+
+function ProfilePageLoading({ t }: { t: (key: string) => string }) {
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pineGreen-dark mx-auto"></div>
+        <p className="mt-4 text-gray-600 dark:text-gray-400">{t('common.loading')}</p>
+      </div>
+    </div>
+  );
+}
 
 export default ProfilePage;
