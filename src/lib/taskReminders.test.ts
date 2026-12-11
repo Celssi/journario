@@ -5,6 +5,8 @@ import {
   reminderKey,
   reminderMessage,
   reminderTime,
+  resolveDateOnlyHour,
+  resolveLeadMinutes,
   resolveTimeZone,
   zonedWallTimeToUtc,
 } from './taskReminders';
@@ -30,12 +32,17 @@ describe('zonedWallTimeToUtc', () => {
 });
 
 describe('reminderTime', () => {
-  it('reminds at 8:00 local time for a date-only task', () => {
+  it('reminds at 8:00 local time for a date-only task by default', () => {
     const at = reminderTime({ dueDate: new Date('2026-11-27') }, 'Europe/Helsinki');
     expect(at.toISOString()).toBe('2026-11-27T06:00:00.000Z');
   });
 
-  it('reminds 30 minutes before a timed task', () => {
+  it('uses the chosen hour for a date-only task', () => {
+    const at = reminderTime({ dueDate: new Date('2026-11-27') }, 'Europe/Helsinki', undefined, 18);
+    expect(at.toISOString()).toBe('2026-11-27T16:00:00.000Z');
+  });
+
+  it('reminds 30 minutes before a timed task by default', () => {
     const at = reminderTime(
       { dueDate: new Date('2026-11-27'), dueTime: '14:15' },
       'Europe/Helsinki'
@@ -43,9 +50,60 @@ describe('reminderTime', () => {
     expect(at.toISOString()).toBe('2026-11-27T11:45:00.000Z');
   });
 
+  it('reminds 15 minutes before a timed task when chosen', () => {
+    const at = reminderTime(
+      { dueDate: new Date('2026-11-27'), dueTime: '14:00' },
+      'Europe/Helsinki',
+      15
+    );
+    // 13:45 Helsinki winter time (UTC+2).
+    expect(at.toISOString()).toBe('2026-11-27T11:45:00.000Z');
+  });
+
+  it('reminds 60 minutes before a timed task when chosen', () => {
+    const at = reminderTime(
+      { dueDate: new Date('2026-11-27'), dueTime: '14:00' },
+      'Europe/Helsinki',
+      60
+    );
+    // 13:00 Helsinki winter time (UTC+2).
+    expect(at.toISOString()).toBe('2026-11-27T11:00:00.000Z');
+  });
+
   it('crosses midnight for an early task', () => {
     const at = reminderTime({ dueDate: new Date('2026-11-27'), dueTime: '00:10' }, 'UTC');
     expect(at.toISOString()).toBe('2026-11-26T23:40:00.000Z');
+  });
+});
+
+describe('resolveLeadMinutes', () => {
+  it('accepts the offered lead times', () => {
+    expect(resolveLeadMinutes(15)).toBe(15);
+    expect(resolveLeadMinutes(30)).toBe(30);
+    expect(resolveLeadMinutes(60)).toBe(60);
+  });
+
+  it('falls back to 30 for missing or invalid values', () => {
+    expect(resolveLeadMinutes(undefined)).toBe(30);
+    expect(resolveLeadMinutes(0)).toBe(30);
+    expect(resolveLeadMinutes(45)).toBe(30);
+    expect(resolveLeadMinutes('30')).toBe(30);
+  });
+});
+
+describe('resolveDateOnlyHour', () => {
+  it('accepts hours 0-23', () => {
+    expect(resolveDateOnlyHour(0)).toBe(0);
+    expect(resolveDateOnlyHour(8)).toBe(8);
+    expect(resolveDateOnlyHour(23)).toBe(23);
+  });
+
+  it('falls back to 8 for missing or invalid values', () => {
+    expect(resolveDateOnlyHour(undefined)).toBe(8);
+    expect(resolveDateOnlyHour(-1)).toBe(8);
+    expect(resolveDateOnlyHour(24)).toBe(8);
+    expect(resolveDateOnlyHour(8.5)).toBe(8);
+    expect(resolveDateOnlyHour('8')).toBe(8);
   });
 });
 

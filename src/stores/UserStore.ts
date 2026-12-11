@@ -16,6 +16,7 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
+import { resolveDateOnlyHour, resolveLeadMinutes } from '@/lib/taskReminders';
 import { showError, showSuccess } from '@/lib/toast';
 import { User } from '@/models/user';
 
@@ -86,6 +87,8 @@ class UserStore {
         return {
           displayName: data.displayName,
           timezone: data.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
+          reminderLeadMinutes: data.reminderLeadMinutes,
+          dateOnlyReminderHour: data.dateOnlyReminderHour,
           pushSubscriptions: data.pushSubscriptions || [],
           createdAt: data.createdAt?.toDate(),
           updatedAt: data.updatedAt?.toDate(),
@@ -117,12 +120,20 @@ class UserStore {
     );
   }
 
-  updateProfile = async (displayName: string, timezone: string) => {
+  updateProfile = async (
+    displayName: string,
+    timezone: string,
+    reminderLeadMinutes?: number,
+    dateOnlyReminderHour?: number
+  ) => {
     if (!auth.currentUser) return false;
 
     this.isSaving = true;
     this.error = '';
     this.saveSuccess = '';
+
+    const leadMinutes = resolveLeadMinutes(reminderLeadMinutes);
+    const reminderHour = resolveDateOnlyHour(dateOnlyReminderHour);
 
     try {
       // Update display name in Firebase Auth
@@ -134,6 +145,8 @@ class UserStore {
       await updateDoc(doc(db, 'users', auth.currentUser.uid), {
         displayName,
         timezone,
+        reminderLeadMinutes: leadMinutes,
+        dateOnlyReminderHour: reminderHour,
         updatedAt: new Date(),
       });
 
@@ -144,6 +157,8 @@ class UserStore {
         if (this.currentUser) {
           this.currentUser.displayName = displayName;
           this.currentUser.timezone = timezone;
+          this.currentUser.reminderLeadMinutes = leadMinutes;
+          this.currentUser.dateOnlyReminderHour = reminderHour;
         }
         this.saveSuccess = i18n.t('auth.profile.errors.saveSuccess');
         this.isSaving = false;

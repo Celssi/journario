@@ -12,6 +12,7 @@ import {
   ProfileDeleteCard,
   ProfileNotificationsCard,
   ProfilePasswordCard,
+  ProfileReminderSettingsCard,
 } from '@/app/(auth)/profile/ProfileSections';
 import { AppPage } from '@/components/layout/AppPage';
 import { CalendarFeedCard } from '@/components/profile/CalendarFeedCard';
@@ -25,6 +26,7 @@ import { Label } from '@/components/ui/Label';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
+import { resolveDateOnlyHour, resolveLeadMinutes } from '@/lib/taskReminders';
 import { UserStore } from '@/stores';
 
 function subscribeToMobileDevice() {
@@ -44,6 +46,8 @@ const ProfilePage = observer(() => {
   const [authUser, loading] = useAuthState(auth);
   const [displayName, setDisplayName] = useState('');
   const [timezone, setTimezone] = useState('');
+  const [reminderLeadMinutes, setReminderLeadMinutes] = useState(30);
+  const [dateOnlyReminderHour, setDateOnlyReminderHour] = useState(8);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -79,6 +83,8 @@ const ProfilePage = observer(() => {
     if (currentUser) {
       setDisplayName(currentUser.displayName || '');
       setTimezone(currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
+      setReminderLeadMinutes(resolveLeadMinutes(currentUser.reminderLeadMinutes));
+      setDateOnlyReminderHour(resolveDateOnlyHour(currentUser.dateOnlyReminderHour));
     }
   }, [currentUser]);
 
@@ -91,8 +97,20 @@ const ProfilePage = observer(() => {
 
   const handleSaveProfile = async () => {
     resetMessages();
-    updateProfile(displayName, timezone);
+    updateProfile(displayName, timezone, reminderLeadMinutes, dateOnlyReminderHour);
   };
+
+  const remindersChanged =
+    currentUser !== null &&
+    (resolveLeadMinutes(currentUser.reminderLeadMinutes) !== reminderLeadMinutes ||
+      resolveDateOnlyHour(currentUser.dateOnlyReminderHour) !== dateOnlyReminderHour);
+
+  const profileChanged =
+    !displayName ||
+    remindersChanged ||
+    (currentUser !== null &&
+      (displayName !== currentUser.displayName ||
+        timezone !== (currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone)));
 
   const handleChangePassword = async () => {
     resetMessages();
@@ -179,13 +197,7 @@ const ProfilePage = observer(() => {
 
               <Button
                 onClick={handleSaveProfile}
-                disabled={
-                  isSaving ||
-                  !displayName ||
-                  (displayName === currentUser.displayName &&
-                    timezone ===
-                      (currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone))
-                }
+                disabled={isSaving || !profileChanged}
                 className="w-full"
                 variant="primary"
               >
@@ -196,6 +208,14 @@ const ProfilePage = observer(() => {
               {saveSuccess && <p className="text-green-500 text-sm">{saveSuccess}</p>}
             </CardContent>
           </Card>
+
+          <ProfileReminderSettingsCard
+            leadMinutes={reminderLeadMinutes}
+            dateOnlyHour={dateOnlyReminderHour}
+            onLeadMinutesChange={setReminderLeadMinutes}
+            onDateOnlyHourChange={setDateOnlyReminderHour}
+            t={t}
+          />
 
           {pushState.isSupported && isMobileDevice && (
             <ProfileNotificationsCard
