@@ -17,6 +17,19 @@ interface QuickDuePickerProps {
   onDueTimeChange: (value: string) => void;
 }
 
+/** Clock time from an `<input type="time">` value, stable across server and browser. */
+function formatDueTime(dueTime: string, locale: string): string {
+  const match = /^(\d{2}):(\d{2})/.exec(dueTime);
+  if (!match) return dueTime;
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  return new Date(Date.UTC(1970, 0, 1, hour, minute)).toLocaleTimeString(locale, {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'UTC',
+  });
+}
+
 /** Opens the native picker on click so the whole field works as one big target. */
 function openPicker(event: MouseEvent<HTMLInputElement>) {
   try {
@@ -100,10 +113,7 @@ export function QuickDuePicker({
     : t('app.dashboard.quickAdd.pickDate');
 
   const timeDisplay = dueTime
-    ? new Date(`1970-01-01T${dueTime}`).toLocaleTimeString(locale, {
-        hour: 'numeric',
-        minute: '2-digit',
-      })
+    ? formatDueTime(dueTime, locale)
     : t('app.dashboard.quickAdd.dueTime');
 
   const handleDateChange = (value: string) => {

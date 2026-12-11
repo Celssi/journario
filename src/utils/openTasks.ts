@@ -31,13 +31,20 @@ export function isOpenTask(task: Task): boolean {
  * @param options.tag - Optional tag filter; only tasks carrying the tag count.
  * @returns The open tasks, in the same order as they appear in `tasks`.
  */
+function taskHasTag(task: Task, tag: string): boolean {
+  const tags = task.tags;
+  if (!tags) return false;
+  for (const item of tags) {
+    if (item === tag) return true;
+  }
+  return false;
+}
+
 export function getOpenTasks(tasks: Task[], options: GetOpenTasksOptions = {}): Task[] {
   const { tag } = options;
   return tasks.filter(task => {
     if (!isOpenTask(task)) return false;
-    if (tag !== undefined) {
-      return (task.tags ?? []).includes(tag);
-    }
+    if (tag !== undefined) return taskHasTag(task, tag);
     return true;
   });
 }

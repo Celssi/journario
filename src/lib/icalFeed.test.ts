@@ -114,7 +114,9 @@ describe('unscheduled tasks', () => {
     expect(ics).toContain('DTSTART;VALUE=DATE:20261127');
     expect(ics).toContain('DTEND;VALUE=DATE:20261128');
     expect(ics).toContain('SUMMARY:Aikatauluttamattomat tehtävät (2)');
-    expect(ics).toContain('DESCRIPTION:• Read a book\\n• Fix bike\\, maybe\\n\\nhttps://example.test/app/tasks');
+    expect(ics).toContain(
+      'DESCRIPTION:• Read a book\\n• Fix bike\\, maybe\\n\\nhttps://example.test/app/tasks'
+    );
   });
 
   it('uses English when asked', () => {

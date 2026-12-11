@@ -1,10 +1,6 @@
 // CACHE_NAME is replaced on each response with the Cloud Run revision.
 const CACHE_NAME = 'app';
-const PRECACHE_URLS = [
-  '/manifest.json',
-  '/icons/icon-192x192.png',
-  '/icons/icon-512x512.png',
-];
+const PRECACHE_URLS = ['/manifest.json', '/icons/icon-192x192.png', '/icons/icon-512x512.png'];
 
 let updating = false;
 
@@ -13,26 +9,20 @@ self.addEventListener('install', event => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then(cache =>
-        Promise.all(
-          PRECACHE_URLS.map(url => cache.add(url).catch(() => undefined))
-        )
-      )
+      .then(cache => Promise.all(PRECACHE_URLS.map(url => cache.add(url).catch(() => undefined))))
       .then(() => self.skipWaiting())
   );
 });
 
 function reloadOpenClients() {
-  return self.clients
-    .matchAll({ type: 'window', includeUncontrolled: true })
-    .then(clients =>
-      Promise.all(
-        clients.map(client => {
-          if (!client.navigate) return undefined;
-          return client.navigate(client.url).catch(() => undefined);
-        })
-      )
-    );
+  return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clients =>
+    Promise.all(
+      clients.map(client => {
+        if (!client.navigate) return undefined;
+        return client.navigate(client.url).catch(() => undefined);
+      })
+    )
+  );
 }
 
 self.addEventListener('activate', event => {
@@ -40,11 +30,7 @@ self.addEventListener('activate', event => {
     caches
       .keys()
       .then(names =>
-        Promise.all(
-          names
-            .filter(name => name !== CACHE_NAME)
-            .map(name => caches.delete(name))
-        )
+        Promise.all(names.filter(name => name !== CACHE_NAME).map(name => caches.delete(name)))
       )
       .then(() => self.clients.claim())
       .then(() => {
@@ -81,9 +67,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() =>
-          caches.match(request).then(cached => cached || Response.error())
-        )
+        .catch(() => caches.match(request).then(cached => cached || Response.error()))
     );
     return;
   }

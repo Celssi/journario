@@ -129,14 +129,17 @@ function isValidTimeZone(timeZone: string | null | undefined): timeZone is strin
 }
 
 /** Today's date in the given time zone (UTC when unknown). */
-export function todayParts(now: Date, timeZone: string | null): { y: number; m: number; d: number } {
+export function todayParts(
+  now: Date,
+  timeZone: string | null
+): { y: number; m: number; d: number } {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: timeZone ?? 'UTC',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
   }).formatToParts(now);
-  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  const get = (type: string) => Number(parts.find(p => p.type === type)?.value);
   return { y: get('year'), m: get('month'), d: get('day') };
 }
 
@@ -153,7 +156,7 @@ function unscheduledEvent(
     options.language === 'en'
       ? `Unscheduled tasks (${tasks.length})`
       : `Aikatauluttamattomat tehtävät (${tasks.length})`;
-  const list = tasks.map((task) => `• ${task.title}`).join('\n');
+  const list = tasks.map(task => `• ${task.title}`).join('\n');
   return [
     'BEGIN:VEVENT',
     'UID:unscheduled-tasks@journario',
