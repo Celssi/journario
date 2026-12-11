@@ -173,6 +173,14 @@ const ProfilePage = observer(() => {
     changed: remindersChanged,
   } = useReminderSettings(currentUser);
 
+  // Load user data
+  useEffect(() => {
+    if (currentUser) {
+      setDisplayName(currentUser.displayName || '');
+      setTimezone(currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
+    }
+  }, [currentUser]);
+
   // Redirect if not logged in
   useEffect(() => {
     if (!loading && !storeLoading && !authUser && !currentUser) {
