@@ -1,8 +1,7 @@
-import type { Timestamp } from 'firebase-admin/firestore';
-
 import { NextRequest, NextResponse } from 'next/server';
 
 import { db } from '@/lib/firebase-admin';
+import { asFirestoreDate } from '@/lib/firestoreDate';
 import { type FeedTask, type UnscheduledFeedTask, buildTasksCalendar } from '@/lib/icalFeed';
 import { RATE_LIMITS, rateLimitMiddleware } from '@/lib/rateLimit';
 import { getRequestBaseUrl } from '@/lib/requestBaseUrl';
@@ -12,9 +11,8 @@ export const dynamic = 'force-dynamic';
 const TOKEN_PATTERN = /^[A-Za-z0-9_-]{20,64}$/;
 
 function toDate(value: unknown): Date | null {
-  if (!value) return null;
-  if (value instanceof Date) return value;
-  if (typeof (value as Timestamp).toDate === 'function') return (value as Timestamp).toDate();
+  const fromFirestore = asFirestoreDate(value);
+  if (fromFirestore) return fromFirestore;
   if (typeof value === 'string' || typeof value === 'number') {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? null : date;
