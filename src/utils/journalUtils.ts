@@ -8,6 +8,17 @@ export function formatLocalDateKey(date: Date): string {
   return format(date, 'yyyy-MM-dd');
 }
 
+/**
+ * Timestamp at noon local time for a calendar day key (`yyyy-MM-dd`), so grouping by
+ * local calendar day lands on that day. Returns `null` for an empty or invalid value.
+ */
+export function toNoonTimestamp(dateKey: string | null | undefined): Date | null {
+  const trimmed = dateKey?.trim();
+  if (!trimmed) return null;
+  const date = new Date(`${trimmed}T12:00:00`);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 /** "Today" / "Yesterday" or the weekday + date in the current UI language. */
 export const formatJournalDate = (date: Date | string, language?: string): string => {
   if (!date) return '';

@@ -52,7 +52,10 @@ service cloud.firestore {
           && (!('mood' in request.resource.data) || request.resource.data.mood is string || request.resource.data.mood == null)
           && (!('tags' in request.resource.data) || request.resource.data.tags is list)
           && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp)
-          && request.resource.data.createdAt == resource.data.createdAt; // createdAt cannot be changed
+          // Editing an entry may move it to another calendar day, so `createdAt` may change.
+          // It stays a required timestamp on every write, so a day change can never drop the
+          // entry's date or turn it into something other than a timestamp.
+          && request.resource.data.createdAt is timestamp;
         
         // Users can delete their own journal entries
         allow delete: if isOwner(userId);
