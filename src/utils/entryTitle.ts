@@ -30,3 +30,30 @@ export function isAutoDateTitle(title: string | null | undefined, createdAt: Dat
   // Generic "[weekday] d.m.yyyy" fallback
   return /^[\p{L}]*,?\s*\d{1,2}\.\d{1,2}\.\d{4}$/u.test(normalized);
 }
+
+/** Languages whose automatic date title can be regenerated. */
+const AUTO_TITLE_LANGUAGES = ['fi', 'en'] as const;
+
+/**
+ * Title to save when the entry day changes. An automatic date title is regenerated for
+ * the new day; a title the user typed (or an empty one) is kept as is. The title is
+ * compared against every supported language, since an entry created in another language
+ * still carries its own automatic title.
+ */
+export function retitledEntryTitle(
+  title: string | null | undefined,
+  createdAt: Date,
+  entryDate: Date,
+  language?: string | null
+): string {
+  const normalized = (title ?? '').trim();
+  // An empty title stays empty so the automatic date title is applied on save.
+  if (!normalized) return normalized;
+
+  const matchesAutoTitle = AUTO_TITLE_LANGUAGES.some(
+    lang => resolveEntryTitle('', createdAt, lang).trim().toLowerCase() === normalized.toLowerCase()
+  );
+  if (!matchesAutoTitle) return normalized;
+
+  return resolveEntryTitle('', entryDate, language);
+}

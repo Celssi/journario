@@ -17,7 +17,8 @@ import i18n from '@/i18n/config';
 import { auth, db } from '@/lib/firebase';
 import { showError, showSuccess } from '@/lib/toast';
 import { Tag } from '@/models/tag';
-import { resolveEntryTitle } from '@/utils/entryTitle';
+import { resolveEntryTitle, retitledEntryTitle } from '@/utils/entryTitle';
+import { formatLocalDateKey, toNoonTimestamp } from '@/utils/journalUtils';
 
 type PageState = {
   loading: boolean;
@@ -27,6 +28,7 @@ type PageState = {
   content: string;
   mood: string;
   tags: string;
+  entryDate: string;
 };
 
 const initialState: PageState = {
@@ -37,16 +39,17 @@ const initialState: PageState = {
   content: '',
   mood: '',
   tags: '',
+  entryDate: '',
 };
 
 type PageAction =
   | { type: 'loadStart' }
   | {
       type: 'loadSuccess';
-      payload: { title: string; content: string; mood: string; tags: string };
+      payload: { title: string; content: string; mood: string; tags: string; entryDate: string };
     }
   | { type: 'loadError'; error: string }
-  | { type: 'setField'; field: 'title' | 'content' | 'mood'; value: string }
+  | { type: 'setField'; field: 'title' | 'content' | 'mood' | 'entryDate'; value: string }
   | { type: 'setTags'; value: string }
   | { type: 'setError'; error: string }
   | { type: 'saveStart' }
@@ -65,6 +68,7 @@ function pageReducer(state: PageState, action: PageAction): PageState {
         content: action.payload.content,
         mood: action.payload.mood,
         tags: action.payload.tags,
+        entryDate: action.payload.entryDate,
       };
     case 'loadError':
       return { ...state, loading: false, error: action.error };
@@ -132,6 +136,7 @@ export default function EditJournalEntryPage() {
             content: data.content,
             mood: data.mood || '',
             tags: data.tags?.join(', ') || '',
+            entryDate: formatLocalDateKey(createdAt),
           },
         });
       } catch (error) {
@@ -173,9 +178,13 @@ export default function EditJournalEntryPage() {
         : [];
 
       const entryRef = doc(db, 'users', user.uid, 'journal', params.id as string);
+      // The original day stays the fallback so the automatic title is never invented.
+      const previousDay = entryDateRef.current ?? new Date();
+      // A chosen day is stored at noon local time, so list/calendar grouping lands on that day.
+      const entryDate = toNoonTimestamp(state.entryDate) ?? previousDay;
       const title = resolveEntryTitle(
-        state.title,
-        entryDateRef.current ?? new Date(),
+        retitledEntryTitle(state.title, previousDay, entryDate, i18n.language),
+        entryDate,
         i18n.language
       );
       await updateDoc(entryRef, {
@@ -183,6 +192,7 @@ export default function EditJournalEntryPage() {
         content: state.content.trim(),
         mood: state.mood || null,
         tags: formattedTags,
+        createdAt: entryDate,
         updatedAt: new Date(),
       });
 
@@ -233,7 +243,9 @@ export default function EditJournalEntryPage() {
         submitButtonText={t('common.save')}
         cancelButtonText={t('common.cancel')}
         cancelButtonHref={`/app/journal/${params?.id}`}
-        isEdit
+        entryDate={state.entryDate}
+        onEntryDateChange={value => dispatch({ type: 'setField', field: 'entryDate', value })}
+        allowFutureDates
       />
     </AppPage>
   );

@@ -9,6 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { auth } from '@/lib/firebase';
 import { Tag } from '@/models/tag';
 import { JournalStore } from '@/stores';
+import { toNoonTimestamp } from '@/utils/journalUtils';
 
 interface NewJournalModalProps {
   isOpen: boolean;
@@ -101,8 +102,13 @@ export function NewJournalModal({ isOpen, onClose, onCreated }: NewJournalModalP
       dispatch({ type: 'setSubmitting', value: true });
       dispatch({ type: 'setError', value: '' });
 
-      const date = state.entryDate ? new Date(state.entryDate + 'T12:00:00') : undefined;
-      await JournalStore.addEntry(state.title, state.content, state.mood, state.tags, date);
+      await JournalStore.addEntry(
+        state.title,
+        state.content,
+        state.mood,
+        state.tags,
+        toNoonTimestamp(state.entryDate) ?? undefined
+      );
 
       dispatch({ type: 'reset' });
       onCreated?.();

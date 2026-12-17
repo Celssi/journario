@@ -34,10 +34,11 @@ interface JournalEntryFormProps {
   submitButtonText: string;
   cancelButtonText: string;
   cancelButtonHref: string;
-  isEdit?: boolean;
   formId?: string;
   entryDate?: string;
   onEntryDateChange?: (value: string) => void;
+  /** Allow the date picker to go past today; used when editing an existing entry. */
+  allowFutureDates?: boolean;
   inModal?: boolean;
   onCancelClick?: () => void;
 }
@@ -196,16 +197,17 @@ function useJournalEntryFormSync({
 
 function JournalEntryDateField({
   entryDate,
-  today,
   onEntryDateChange,
   label,
   hint,
+  maxDate,
 }: {
   entryDate?: string;
-  today: string;
   onEntryDateChange: (value: string) => void;
   label: string;
   hint: string;
+  /** Cap the picker; omit to allow any day (used when editing an existing entry). */
+  maxDate?: string;
 }) {
   return (
     <div>
@@ -218,7 +220,7 @@ function JournalEntryDateField({
         lang={toDateLocale(i18n.language)}
         value={entryDate || ''}
         onChange={e => onEntryDateChange(e.target.value)}
-        max={today || undefined}
+        max={maxDate || undefined}
         fullWidth
         className="[color-scheme:light_dark]"
       />
@@ -243,10 +245,10 @@ export const JournalEntryForm = observer(
     submitButtonText,
     cancelButtonText,
     cancelButtonHref,
-    isEdit = false,
     formId,
     entryDate,
     onEntryDateChange,
+    allowFutureDates = false,
     inModal = false,
     onCancelClick,
   }: JournalEntryFormProps) => {
@@ -358,13 +360,15 @@ export const JournalEntryForm = observer(
                   />
                 </div>
 
-                {!isEdit && onEntryDateChange && (
+                {onEntryDateChange && (
                   <JournalEntryDateField
                     entryDate={entryDate}
-                    today={today}
                     onEntryDateChange={onEntryDateChange}
                     label={t('app.journal.new.entryDate')}
                     hint={t('app.journal.new.entryDateHint')}
+                    // A new entry can't be dated in the future; editing one can move the
+                    // day either way.
+                    maxDate={allowFutureDates ? undefined : today}
                   />
                 )}
               </CardContent>
