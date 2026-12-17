@@ -1,9 +1,9 @@
-import type { Timestamp } from 'firebase-admin/firestore';
 import { timingSafeEqual } from 'node:crypto';
 
 import { NextResponse } from 'next/server';
 
 import { db } from '@/lib/firebase-admin';
+import { asFirestoreDate } from '@/lib/firestoreDate';
 import {
   REMINDER_WINDOW_MS,
   isReminderDue,
@@ -31,13 +31,6 @@ function isAuthorized(request: Request): boolean {
   const a = Buffer.from(given);
   const b = Buffer.from(secret);
   return a.length === b.length && timingSafeEqual(a, b);
-}
-
-function toDate(value: unknown): Date | null {
-  if (!value) return null;
-  if (value instanceof Date) return value;
-  if (typeof (value as Timestamp).toDate === 'function') return (value as Timestamp).toDate();
-  return null;
 }
 
 export async function POST(request: Request) {
@@ -78,7 +71,7 @@ export async function POST(request: Request) {
       for (const taskDoc of tasks.docs) {
         const data = taskDoc.data();
         if (data.completed === true || data.skipped === true) continue;
-        const dueDate = toDate(data.dueDate);
+        const dueDate = asFirestoreDate(data.dueDate);
         if (!dueDate) continue;
         const task = {
           title: typeof data.title === 'string' ? data.title : '',
