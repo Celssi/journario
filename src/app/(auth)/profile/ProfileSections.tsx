@@ -2,9 +2,62 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
+import { Select } from '@/components/ui/Select';
 import type { PushNotificationState } from '@/hooks/usePushNotifications';
+import { LEAD_MINUTE_OPTIONS } from '@/lib/taskReminders';
 
 type Translate = (key: string) => string;
+
+export function ProfileReminderSettingsCard({
+  leadMinutes,
+  dateOnlyHour,
+  onLeadMinutesChange,
+  onDateOnlyHourChange,
+  t,
+}: {
+  leadMinutes: number;
+  dateOnlyHour: number;
+  onLeadMinutesChange: (value: number) => void;
+  onDateOnlyHourChange: (value: number) => void;
+  t: Translate;
+}) {
+  const hours = Array.from({ length: 24 }, (_, hour) => hour);
+  const leadOptions = LEAD_MINUTE_OPTIONS.map(minutes => ({
+    value: String(minutes),
+    label: t(`auth.profile.reminders.leadOption${minutes}`),
+  }));
+  return (
+    <Card className="border-gray-200 dark:border-gray-800">
+      <CardHeader>
+        <CardTitle>{t('auth.profile.reminders.title')}</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="reminderLeadMinutes">{t('auth.profile.reminders.leadLabel')}</Label>
+          <Select
+            id="reminderLeadMinutes"
+            value={String(leadMinutes)}
+            onChange={e => onLeadMinutesChange(Number(e.target.value))}
+            options={leadOptions}
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="dateOnlyReminderHour">{t('auth.profile.reminders.dateOnlyLabel')}</Label>
+          <Select
+            id="dateOnlyReminderHour"
+            value={String(dateOnlyHour)}
+            onChange={e => onDateOnlyHourChange(Number(e.target.value))}
+            options={hours.map(hour => ({
+              value: String(hour),
+              label: `${String(hour).padStart(2, '0')}:00`,
+            }))}
+          />
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export function ProfileNotificationsCard({
   pushState,

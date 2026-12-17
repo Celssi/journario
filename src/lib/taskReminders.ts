@@ -1,13 +1,17 @@
 import { dueDayParts } from '@/lib/icalFeed';
 
 /**
- * When to remind about a task, computed from its due date alone:
- * - with a due time: REMIND_BEFORE_MINUTES before it
- * - date only: at DATE_ONLY_REMINDER_HOUR o'clock on the due day
- * All wall-clock times are in the user's time zone.
+ * When to remind about a task, computed from its due date and the user's
+ * profile settings:
+ * - with a due time: leadMinutes before it
+ * - date only: at dateOnlyHour o'clock on the due day
+ * All wall-clock times are in the user's time zone. Missing profile settings
+ * fall back to the defaults REMIND_BEFORE_MINUTES and DATE_ONLY_REMINDER_HOUR.
  */
 export const REMIND_BEFORE_MINUTES = 30;
 export const DATE_ONLY_REMINDER_HOUR = 8;
+/** The lead times a user can pick in their profile. */
+export const LEAD_MINUTE_OPTIONS = [15, 30, 60];
 /** The scheduler runs every 30 minutes; a little slack covers late runs. */
 export const REMINDER_WINDOW_MS = 35 * 60 * 1000;
 export const DEFAULT_TIME_ZONE = 'Europe/Helsinki';
@@ -78,14 +82,33 @@ export function zonedWallTimeToUtc(
   return new Date(second);
 }
 
-export function reminderTime(task: ReminderTask, timeZone: string): Date {
+/** Validates the user's lead minutes; anything unknown falls back to 30. */
+export function resolveLeadMinutes(value: unknown): number {
+  return typeof value === 'number' && LEAD_MINUTE_OPTIONS.includes(value)
+    ? value
+    : REMIND_BEFORE_MINUTES;
+}
+
+/** Validates the user's hour for date-only tasks; anything else falls back to 8. */
+export function resolveDateOnlyHour(value: unknown): number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 23
+    ? value
+    : DATE_ONLY_REMINDER_HOUR;
+}
+
+export function reminderTime(
+  task: ReminderTask,
+  timeZone: string,
+  leadMinutes: number = REMIND_BEFORE_MINUTES,
+  dateOnlyHour: number = DATE_ONLY_REMINDER_HOUR
+): Date {
   const { y, m, d } = dueDayParts(task.dueDate);
   const time = parseDueTime(task.dueTime);
   if (time) {
     const due = zonedWallTimeToUtc(y, m, d, time.h, time.min, timeZone);
-    return new Date(due.getTime() - REMIND_BEFORE_MINUTES * 60 * 1000);
+    return new Date(due.getTime() - resolveLeadMinutes(leadMinutes) * 60 * 1000);
   }
-  return zonedWallTimeToUtc(y, m, d, DATE_ONLY_REMINDER_HOUR, 0, timeZone);
+  return zonedWallTimeToUtc(y, m, d, resolveDateOnlyHour(dateOnlyHour), 0, timeZone);
 }
 
 /** Identifies which due date a reminder was sent for, so a moved task is reminded again. */

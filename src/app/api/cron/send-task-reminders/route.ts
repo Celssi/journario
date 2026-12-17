@@ -10,6 +10,8 @@ import {
   reminderKey,
   reminderMessage,
   reminderTime,
+  resolveDateOnlyHour,
+  resolveLeadMinutes,
   resolveTimeZone,
 } from '@/lib/taskReminders';
 import { type StoredPushSubscription, configureWebPush, sendPush } from '@/lib/webPush';
@@ -64,6 +66,8 @@ export async function POST(request: Request) {
         : [];
       if (subscriptions.length === 0) continue;
       const timeZone = resolveTimeZone(user.timezone);
+      const leadMinutes = resolveLeadMinutes(user.reminderLeadMinutes);
+      const dateOnlyHour = resolveDateOnlyHour(user.dateOnlyReminderHour);
 
       const tasks = await userDoc.ref
         .collection('tasks')
@@ -83,7 +87,7 @@ export async function POST(request: Request) {
         };
         const key = reminderKey(task);
         if (data.reminderSentFor === key) continue;
-        if (!isReminderDue(reminderTime(task, timeZone), now)) continue;
+        if (!isReminderDue(reminderTime(task, timeZone, leadMinutes, dateOnlyHour), now)) continue;
 
         const message = reminderMessage(task, user.notificationLanguage);
         const results = await Promise.all(
