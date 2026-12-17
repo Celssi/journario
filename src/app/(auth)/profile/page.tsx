@@ -194,11 +194,10 @@ const ProfilePage = observer(() => {
   };
 
   const profileChanged =
-    !displayName ||
-    remindersChanged ||
-    (currentUser !== null &&
-      (displayName !== currentUser.displayName ||
-        timezone !== (currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone)));
+    currentUser !== null &&
+    (displayName !== (currentUser.displayName || '') ||
+      timezone !== (currentUser.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone) ||
+      remindersChanged);
 
   const handleChangePassword = async () => {
     resetMessages();
@@ -254,7 +253,7 @@ const ProfilePage = observer(() => {
             onTimezoneChange={setTimezone}
             email={currentUser.email}
             isSaving={isSaving}
-            canSave={profileChanged}
+            canSave={Boolean(displayName) && profileChanged}
             onSave={handleSaveProfile}
             error={error}
             saveSuccess={saveSuccess}
