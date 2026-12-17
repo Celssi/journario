@@ -109,7 +109,8 @@ export function foldLine(line: string): string {
   return parts.join('\r\n ');
 }
 
-function parseTime(value: string | null | undefined): { h: number; min: number } | null {
+/** Parses `HH:MM` / `H:MM` due times; null means all-day (calendar) or date-only reminder. */
+export function parseDueTime(value: string | null | undefined): { h: number; min: number } | null {
   const match = value?.match(/^(\d{1,2}):(\d{2})/);
   if (!match) return null;
   const h = Number(match[1]);
@@ -189,7 +190,7 @@ export function buildTasksCalendar(tasks: FeedTask[], options: FeedOptions): str
 
   for (const task of tasks) {
     const { y, m, d } = dueDayParts(task.dueDate);
-    const time = parseTime(task.dueTime);
+    const time = parseDueTime(task.dueTime);
     const url = `${options.baseUrl}/app/tasks/${task.id}`;
     const description = [task.description ? htmlToPlainText(task.description) : '', url]
       .filter(Boolean)

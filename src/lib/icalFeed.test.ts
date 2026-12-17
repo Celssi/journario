@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildTasksCalendar, dueDayParts, escapeText, foldLine, htmlToPlainText } from './icalFeed';
+import {
+  buildTasksCalendar,
+  dueDayParts,
+  escapeText,
+  foldLine,
+  htmlToPlainText,
+  parseDueTime,
+} from './icalFeed';
 
 const base = {
   calendarName: 'Journario',
@@ -11,6 +18,18 @@ const base = {
 function unfold(ics: string): string {
   return ics.replace(/\r\n /g, '');
 }
+
+describe('parseDueTime', () => {
+  it('parses valid times', () => {
+    expect(parseDueTime('9:05')).toEqual({ h: 9, min: 5 });
+    expect(parseDueTime('23:45')).toEqual({ h: 23, min: 45 });
+  });
+
+  it('returns null for out-of-range times', () => {
+    expect(parseDueTime('24:00')).toBeNull();
+    expect(parseDueTime('12:60')).toBeNull();
+  });
+});
 
 describe('dueDayParts', () => {
   it('reads UTC midnight as that day', () => {
