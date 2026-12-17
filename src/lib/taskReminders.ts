@@ -1,4 +1,4 @@
-import { dueDayParts } from '@/lib/icalFeed';
+import { dueDayParts, parseDueTime } from '@/lib/icalFeed';
 
 /**
  * When to remind about a task, computed from its due date and the user's
@@ -19,15 +19,6 @@ export const DEFAULT_TIME_ZONE = 'Europe/Helsinki';
 export interface ReminderTask {
   dueDate: Date;
   dueTime?: string | null;
-}
-
-export function parseDueTime(value: string | null | undefined): { h: number; min: number } | null {
-  const match = value?.match(/^(\d{1,2}):(\d{2})/);
-  if (!match) return null;
-  const h = Number(match[1]);
-  const min = Number(match[2]);
-  if (h > 23 || min > 59) return null;
-  return { h, min };
 }
 
 export function resolveTimeZone(value: unknown): string {
